@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-010-T06",
+  "parent": "F-010",
+  "title": "Spares: more categories, consumable levels, ordered state",
+  "goal": "The core holds every kind of spare the owner keeps, not only drone components",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-11-29 in the 𖣂 nerv chat, from the real spares list: \"plates top too\" (approving the additions proposed there).",
+    "Categories beyond the 11 drone part categories: frame plates (top, middle, bottom, and frame-specific pieces such as the AOS \"stone\"), hardware with a size (standoffs, screws, for example M3x20), connectors (for example XT-60 male), consumables (for example zip ties) and accessories (for example a camera UV filter); a spare no longer needs a drone part with the same model first",
+    "A consumable can be counted or carry a level instead (plenty, enough, reorder); a spare can be marked ordered, so it is not reported missing, and marked arrived with its count",
+    "A committed failing test first for each rule; invented data only"
+  ],
+  "dependsOn": [
+    "F-010-T02"
+  ],
+  "resources": [
+    "src/fpv-core/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test",
+    "npm run core:build"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A behaviour difference from NERV's FPV pack is recorded and goes to the owner before it lands"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-29",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "prs": [
+    {
+      "pr": 46,
+      "note": "plan"
+    }
+  ]
+}
