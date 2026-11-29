@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "F-010-T09",
+  "parent": "F-010",
+  "title": "Owner: import the real spares list and check it",
+  "goal": "The owner's real list is in FPVBuddy and matches the paper list",
+  "status": "planned",
+  "acceptance": [
+    "The owner's list of 2026-11-29 is kept private on the Mac (never in git) and imported through the core's import once F-010-T06 to T08 are in; the owner compares the result with the list (counts, places, ordered UV filter, printed feet by side and colour) and the differences are fixed or recorded"
+  ],
+  "dependsOn": [
+    "F-010-T07",
+    "F-010-T08"
+  ],
+  "resources": [
+    "src/fpv-core/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "Owner confirmation recorded in F-010"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A behaviour difference from NERV's FPV pack is recorded and goes to the owner before it lands"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-29",
+    "ownerHours": 0.25
+  }
+}

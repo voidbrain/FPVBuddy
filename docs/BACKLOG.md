@@ -169,7 +169,7 @@ Current work ledger, reviewed 27 November 2026 against main `84cdc12`. PR #43 me
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 9.5 h | — | [F-011-T01](#f-011-t01), [F-011-T02](#f-011-t02), [F-011-T04](#f-011-t04), [F-011-T06](#f-011-t06), [F-012-T03](#f-012-t03), [F-017-T01](#f-017-t01), [F-024-T01](#f-024-t01), [F-024-T02](#f-024-t02) | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 13 h agent + 0.25 h owner | — | [F-011-T01](#f-011-t01), [F-011-T02](#f-011-t02), [F-011-T04](#f-011-t04), [F-011-T06](#f-011-t06), [F-012-T03](#f-012-t03), [F-017-T01](#f-017-t01), [F-024-T01](#f-024-t01), [F-024-T02](#f-024-t02) | 🤖 | — | — |
 
 💻 **→** Next: F-010-T01 — Fleet and parts in the core (Planned).
 
@@ -184,11 +184,15 @@ Current work ledger, reviewed 27 November 2026 against main `84cdc12`. PR #43 me
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
 |---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-010-t01"></a>F-010-T01 — Fleet and parts in the core | 2.5 h | 0 h | 2.5 h | Planned | — | [F-010-T02](#f-010-t02), [F-010-T04](#f-010-t04), [F-011-T01](#f-011-t01) |
-| 🟡 Medium | <a id="f-010-t02"></a>F-010-T02 — Spares and warehouse in the core | 2 h | 0 h | 2 h | Planned | [F-010-T01](#f-010-t01) | [F-010-T03](#f-010-t03), [F-010-T04](#f-010-t04), [F-011-T02](#f-011-t02), [F-012-T03](#f-012-t03), [F-024-T02](#f-024-t02) |
+| 🟡 Medium | <a id="f-010-t02"></a>F-010-T02 — Spares and warehouse in the core | 2 h | 0 h | 2 h | Planned | [F-010-T01](#f-010-t01) | [F-010-T03](#f-010-t03), [F-010-T04](#f-010-t04), [F-010-T06](#f-010-t06), [F-011-T02](#f-011-t02), [F-012-T03](#f-012-t03), [F-024-T02](#f-024-t02) |
 | 🟡 Medium | <a id="f-010-t03"></a>F-010-T03 — Crashes and the crash-to-battery-damage link in the core | 2.5 h | 0 h | 2.5 h | Planned | [F-010-T02](#f-010-t02) | [F-010-T05](#f-010-t05), [F-011-T02](#f-011-t02), [F-011-T04](#f-011-t04), [F-011-T06](#f-011-t06), [F-024-T01](#f-024-t01) |
-| 🟡 Medium | <a id="f-010-t04"></a>F-010-T04 — Fleet import in the core | 2 h | 0 h | 2 h | Planned | [F-010-T01](#f-010-t01), [F-010-T02](#f-010-t02) | [F-010-T05](#f-010-t05), [F-017-T01](#f-017-t01) |
+| 🟡 Medium | <a id="f-010-t04"></a>F-010-T04 — Fleet import in the core | 2 h | 0 h | 2 h | Planned | [F-010-T01](#f-010-t01), [F-010-T02](#f-010-t02) | [F-010-T05](#f-010-t05), [F-010-T08](#f-010-t08), [F-017-T01](#f-017-t01) |
 | 🟢 Small | <a id="f-010-t05"></a>F-010-T05 — Document the fleet, spares and crash API | 0.5 h | 0 h | 0.5 h | Planned | [F-010-T03](#f-010-t03), [F-010-T04](#f-010-t04) | — |
-| 🟣 Very large | **Total** | 9.5 h | 0 h (0 of 5 steps recorded) | 9.5 h | 0 of 5 completed | | |
+| 🟡 Medium | <a id="f-010-t06"></a>F-010-T06 — Spares: more categories, consumable levels, ordered state | 1.5 h | 0 h | 1.5 h | Planned | [F-010-T02](#f-010-t02) | [F-010-T07](#f-010-t07), [F-010-T08](#f-010-t08) |
+| 🟡 Medium | <a id="f-010-t07"></a>F-010-T07 — Spares: home stock and the field bag, with refill and shopping lists | 1.25 h | 0 h | 1.25 h | Planned | [F-010-T06](#f-010-t06) | [F-010-T09](#f-010-t09) |
+| 🟢 Small | <a id="f-010-t08"></a>F-010-T08 — Printed parts in the spares: side, colour and a to-print list | 0.75 h | 0 h | 0.75 h | Planned | [F-010-T06](#f-010-t06), [F-010-T04](#f-010-t04) | [F-010-T09](#f-010-t09) |
+| 🟢 Small | <a id="f-010-t09"></a>F-010-T09 — Owner: import the real spares list and check it | — | 0 h | 0.25 h owner | Planned | [F-010-T07](#f-010-t07), [F-010-T08](#f-010-t08) | — |
+| 🟣 Very large | **Total** | 13 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 13 h agent + 0.25 h owner | 0 of 9 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>

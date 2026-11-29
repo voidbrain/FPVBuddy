@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "F-010-T07",
+  "parent": "F-010",
+  "title": "Spares: home stock and the field bag, with refill and shopping lists",
+  "goal": "The owner knows what to put back in the field bag and what to buy",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-11-29 in the 𖣂 nerv chat, from the real spares list: \"plates top too\" (approving the additions proposed there).",
+    "Each spare has a count per place (home stock, field bag) and an optional minimum per place; using one from the bag yields a refill-from-stock item, and stock below its minimum (or a consumable at reorder) yields a shopping item; ordered spares are left out of the shopping list",
+    "Pure functions with tests; the MCP and screens that show these lists are F-011's"
+  ],
+  "dependsOn": [
+    "F-010-T06"
+  ],
+  "resources": [
+    "src/fpv-core/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test",
+    "npm run core:build"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A behaviour difference from NERV's FPV pack is recorded and goes to the owner before it lands"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.25 h agent",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-29",
+    "agentHours": 1.25,
+    "baselineAgentHours": 1.25,
+    "estimateAgentHours": 1.25
+  }
+}
