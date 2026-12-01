@@ -39,3 +39,7 @@ PR #42 merged on green CI (46014008511); F-009 setup instructions now require an
 ## 2026-11-27 — main `84cdc12`
 
 PR #43 merged on green CI (46016470279); F-009 records the corrected NERV grant syntax and CLI listing command.
+
+## 2026-12-01 — main `3c370a6`
+
+PRs #44 (F-009 Tailscale MCP path), #45 (relative template path) and #46 (F-010 spares plan) merged on green CI. Reconciling `project-harness v10.26.0` (from v10.24.2) and adding the 2026-12-01 periodic full audit.
