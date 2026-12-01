@@ -3,7 +3,7 @@ import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { BatteryRegistry } from '../src/fpv-core/index.js';
+import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
 import { createFpvBuddyMcpHandler, isAllowedMcpRequest } from './fpvbuddy-mcp.js';
 
 describe('FPVBuddy MCP HTTP server', () => {
@@ -53,6 +53,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       await client.connect(transport);
       const { tools } = await client.listTools();
       assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+        'fpv_preflight',
         'get_battery',
         'list_batteries',
         'list_storage_alerts',
@@ -180,6 +181,126 @@ describe('FPVBuddy MCP HTTP server', () => {
       currentNow = new Date('2026-11-23T20:00:00.000Z');
       const cleared = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
       assert.deepEqual(cleared.structuredContent, { alerts: [] });
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('serves read-only fpv_preflight with bilingual labels, empty and populated fleets, and rejects unknown arguments (F-024-T03)', async () => {
+    const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
+    const fleet = new FleetStore(undefined, { createId: (prefix) => `${prefix}-fixture` });
+
+    const handler = createFpvBuddyMcpHandler({
+      registry,
+      fleet,
+      allowedHost: '127.0.0.1',
+      now: () => new Date('2026-12-01T10:00:00.000Z'),
+      timeZone: 'Europe/Rome',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+
+    const endpoint = new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`);
+    const transport = new StreamableHTTPClientTransport(endpoint);
+    const client = new Client({ name: 'fpvbuddy-preflight-test', version: '1.0.0' });
+
+    try {
+      await client.connect(transport);
+
+      const { tools } = await client.listTools();
+      const preflightTool = tools.find((t) => t.name === 'fpv_preflight');
+      assert.ok(preflightTool);
+      assert.equal(preflightTool.annotations?.readOnlyHint, true);
+      assert.match(preflightTool.description ?? '', /pre-flight/i);
+      assert.match(preflightTool.description ?? '', /Italiano:/);
+
+      // Empty fleet -> ok with empty sections
+      const emptyRes = await client.callTool({ name: 'fpv_preflight', arguments: {} });
+      const emptyData = emptyRes.structuredContent as Record<string, unknown>;
+      assert.equal(emptyData['overallVerdict'], 'ok');
+      assert.deepEqual(emptyData['batteries'], []);
+      assert.deepEqual(emptyData['drones'], []);
+      assert.deepEqual(emptyData['spares'], []);
+
+      // Populate fleet with ok, attenzione, and bloccante items
+      registry.register({
+        id: 'pack-ok',
+        packNumber: 1,
+        series: 'Blu',
+        brand: 'VoltCraft',
+        batteryType: 'LiPo 6S',
+        cellCount: 6,
+        capacityMah: 1300,
+        purchaseDate: '2026-11-01',
+        initialResistanceMohm: [2.1, 2.1, 2.2, 2.0, 2.1, 2.2],
+        initialState: 'charged',
+        recordedAt: '2026-12-01T08:00:00.000Z',
+      });
+      registry.register({
+        id: 'pack-low',
+        packNumber: 2,
+        series: 'Blu',
+        brand: 'VoltCraft',
+        batteryType: 'LiPo 6S',
+        cellCount: 6,
+        capacityMah: 1300,
+        purchaseDate: '2026-11-01',
+        initialResistanceMohm: [2.2, 2.2, 2.1, 2.1, 2.2, 2.2],
+        initialState: 'stored',
+        recordedAt: '2026-11-28T08:00:00.000Z',
+      });
+      fleet.addDrone({ name: 'Zephyr 5' });
+      fleet.setPart({
+        droneIdOrName: 'Zephyr 5',
+        category: 'arm',
+        position: 'rear-left',
+        componentModel: 'Nimbus 5 Arm 5mm',
+        installedAt: '2026-11-01T10:00:00.000Z',
+      });
+      fleet.recordCrash({
+        droneName: 'Zephyr 5',
+        category: 'arm',
+        position: 'rear-left',
+        damage: 'snapped arm',
+        crashedAt: '2026-11-30T15:00:00.000Z',
+      });
+      fleet.upsertSpare({
+        componentModel: 'TriBlade 5143',
+        category: 'prop',
+        places: { home: 4, fieldBag: 1 },
+        minimums: { home: 4, fieldBag: 2 },
+      });
+
+      const fullRes = await client.callTool({
+        name: 'fpv_preflight',
+        arguments: { date: '2026-12-01T10:00:00.000Z' },
+      });
+      const fullData = fullRes.structuredContent as {
+        overallVerdict: string;
+        batteries: Array<{ id: string; verdict: string }>;
+        drones: Array<{ name: string; verdict: string }>;
+        spares: Array<{ componentModel: string; verdict: string }>;
+      };
+      assert.equal(fullData.overallVerdict, 'bloccante');
+      assert.equal(fullData.batteries.find((b) => b.id === 'pack-ok')?.verdict, 'ok');
+      assert.equal(fullData.batteries.find((b) => b.id === 'pack-low')?.verdict, 'attenzione');
+      assert.equal(fullData.drones.find((d) => d.name === 'Zephyr 5')?.verdict, 'bloccante');
+      assert.equal(fullData.spares.find((s) => s.componentModel === 'TriBlade 5143')?.verdict, 'attenzione');
+
+      // Unknown argument is refused
+      let rejected = false;
+      try {
+        const bad = await client.callTool({
+          name: 'fpv_preflight',
+          arguments: { unknownField: 'nope' },
+        });
+        rejected = bad.isError === true;
+      } catch {
+        rejected = true;
+      }
+      assert.equal(rejected, true);
     } finally {
       await client.close();
     }

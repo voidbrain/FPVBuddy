@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  BatteryRegistry,
-  FleetStore,
-  assessPreflight,
-  recordBatteryDamageNote,
-} from './index.js';
+import { BatteryRegistry, FleetStore, assessPreflight, recordBatteryDamageNote } from './index.js';
 
 describe('assessPreflight (F-024-T01 / F-024-T02)', () => {
   it('returns empty sections and overall verdict ok for an empty fleet', () => {
@@ -181,5 +176,70 @@ describe('assessPreflight (F-024-T01 / F-024-T02)', () => {
     expect(bySpare.get('MicroCore F4')?.verdict).toBe('ok');
     expect(bySpare.get('TriBlade 5143')?.verdict).toBe('attenzione');
     expect(bySpare.get('ClearView Camera UV Filter')?.verdict).toBe('ok');
+  });
+
+  it('omits retired batteries, clears a drone once a crashed part is replaced, and flags zero-count printed and legacy spares', () => {
+    const batteries = new BatteryRegistry();
+    const fleet = new FleetStore();
+
+    const retired = batteries.register({
+      id: 'pack-old',
+      packNumber: 9,
+      series: 'Verde',
+      brand: 'VoltCraft',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1300,
+      purchaseDate: '2025-01-01',
+      initialResistanceMohm: [14, 14, 14, 14, 14, 14],
+      initialState: 'discharged',
+      recordedAt: '2025-01-01T08:00:00.000Z',
+    });
+    batteries.retire(retired.id, '2026-10-01T08:00:00.000Z');
+
+    fleet.addDrone({ name: 'Zephyr 5' });
+    fleet.setPart({
+      droneIdOrName: 'Zephyr 5',
+      category: 'arm',
+      position: 'front-left',
+      componentModel: 'Nimbus 5 Arm 5mm',
+      installedAt: '2026-11-01T10:00:00.000Z',
+    });
+    fleet.recordCrash({
+      droneName: 'Zephyr 5',
+      category: 'arm',
+      position: 'front-left',
+      damage: 'cracked',
+      crashedAt: '2026-11-10T10:00:00.000Z',
+    });
+    fleet.replacePart({
+      droneName: 'Zephyr 5',
+      category: 'arm',
+      position: 'front-left',
+      componentModel: 'Nimbus 5 Arm 5mm',
+      replacedAt: '2026-11-11T10:00:00.000Z',
+    });
+
+    fleet.upsertSpare({
+      category: 'printed',
+      printed: { model: 'Nimbus 5', part: 'feet', side: 'left', colour: 'orange' },
+      places: { home: 0, fieldBag: 0 },
+    });
+
+    const result = assessPreflight(
+      { batteries, fleet },
+      { now: new Date('2026-12-01T10:00:00.000Z'), timeZone: 'Europe/Rome' },
+    );
+
+    expect(result.batteries).toEqual([]);
+    expect(result.drones).toEqual([
+      expect.objectContaining({ name: 'Zephyr 5', verdict: 'ok', flags: [] }),
+    ]);
+    const bySpare = new Map(result.spares.map((s) => [s.componentModel, s]));
+    expect(bySpare.get('Nimbus 5 Arm 5mm')?.verdict).toBe('attenzione');
+    expect(bySpare.get('Nimbus 5 Arm 5mm')?.flags).toContain('zero_stock');
+    expect(bySpare.get('Nimbus 5 feet (left, orange)')?.verdict).toBe('attenzione');
+    expect(bySpare.get('Nimbus 5 feet (left, orange)')?.flags).toContain('to_print');
+    expect(result.overallVerdict).toBe('attenzione');
   });
 });

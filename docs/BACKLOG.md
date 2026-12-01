@@ -729,9 +729,9 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🔴 Large | 5.5 h agent + 0.25 h owner | [F-013-T01](#f-013-t01), [F-013-T02](#f-013-t02), [F-017-T03](#f-017-t03) | — | ⏳ | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h owner | [F-013-T01](#f-013-t01), [F-013-T02](#f-013-t02), [F-017-T03](#f-017-t03) | — | 🤖 | — | — |
 
-💻 **→** Next: F-024-T01 — Plan fpv&#95;preflight: rules, thresholds and the Italian-friendly output shape (Planned).
+💻 **→** Next: F-024-T01 — Plan fpv&#95;preflight: rules, thresholds and the Italian-friendly output shape (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -743,12 +743,12 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
 |---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-024-t01"></a>F-024-T01 — Plan fpv&#95;preflight: rules, thresholds and the Italian-friendly output shape | 1 h | 0 h | 1 h | Planned | [F-013-T01](#f-013-t01) | [F-024-T02](#f-024-t02) | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-024-t02"></a>F-024-T02 — Pre-flight assessment in the core | 2 h | 0 h | 2 h | Planned | [F-024-T01](#f-024-t01), [F-013-T02](#f-013-t02) | [F-024-T03](#f-024-t03) | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-024-t03"></a>F-024-T03 — MCP tool fpv&#95;preflight, read-only | 1.5 h | 0 h | 1.5 h | Planned | [F-024-T02](#f-024-t02) | [F-024-T04](#f-024-t04), [F-024-T05](#f-024-t05) | ⏳ 🤖 |
-| 🟢 Small | <a id="f-024-t04"></a>F-024-T04 — Document fpv&#95;preflight and add its Gauntlet case | 1 h | 0 h | 1 h | Planned | [F-024-T03](#f-024-t03) | — | ⏳ 🤖 |
+| 🟢 Small | <a id="f-024-t01"></a>F-024-T01 — Plan fpv&#95;preflight: rules, thresholds and the Italian-friendly output shape | 1 h | 0 h | 0 h | Implemented; verification pending | [F-013-T01](#f-013-t01) | [F-024-T02](#f-024-t02) | 🤖 |
+| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Pre-flight assessment in the core | 2 h | 0 h | 0 h | Implemented; verification pending | [F-024-T01](#f-024-t01), [F-013-T02](#f-013-t02) | [F-024-T03](#f-024-t03) | 🤖 |
+| 🟢 Small | <a id="f-024-t03"></a>F-024-T03 — MCP tool fpv&#95;preflight, read-only | 1.5 h | 0 h | 0 h | Implemented; verification pending | [F-024-T02](#f-024-t02) | [F-024-T04](#f-024-t04), [F-024-T05](#f-024-t05) | 🤖 |
+| 🟢 Small | <a id="f-024-t04"></a>F-024-T04 — Document fpv&#95;preflight and add its Gauntlet case | 1 h | 0 h | 0 h | Implemented; verification pending | [F-024-T03](#f-024-t03) | — | 🤖 |
 | 🟢 Small | <a id="f-024-t05"></a>F-024-T05 — Owner: check fpv&#95;preflight against the real fleet after the import | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-024-T03](#f-024-t03), [F-017-T03](#f-017-t03) | — | ⏳ 🧑‍🔧 |
-| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 5 steps recorded) | 5.5 h agent + 0.25 h owner | 0 of 5 completed | | | |
+| 🟢 Small | **Total** | 5.5 h | 0 h (0 of 5 steps recorded) | 0.25 h owner | 0 of 5 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -759,8 +759,8 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 |---|---|
 | PR / evidence | Plan: [#36](https://github.com/voidbrain/FPVBuddy/pull/36) (green CI) |
 | Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
+| Verification | Unit/integration · Pending · Core specs and MCP HTTP tests pass locally; owner check F-024-T05 awaits F-017-T03 |
+| Reviewed | 2026-12-01 |
 
 </details>
 

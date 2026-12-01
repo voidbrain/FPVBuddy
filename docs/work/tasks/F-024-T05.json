@@ -38,5 +38,6 @@
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
     "ownerKind": "procedure"
-  }
+  },
+  "ownerLink": "docs/acceptance/f024-preflight-2026-12-01.md"
 }
