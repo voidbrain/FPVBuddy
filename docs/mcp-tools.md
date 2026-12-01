@@ -88,6 +88,7 @@ Expected results: the first command confirms the endpoint was added; each grant 
 |---|---|---|---|
 | `list_batteries` | none | Battery records with identifiers and current status | Read-only |
 | `get_battery` | `batteryId` | One battery, usage history, resistance history and health advice | Read-only |
+| `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in `nerv:F-122` shape (`key`, `batteryId`, `stage`, `level`, `message`, `since`), newest first | Read-only |
 
 The service currently creates the core's in-memory `BatteryRegistry` at process start. It demonstrates the read-only MCP contract and returns an empty list in the installed service until the durable storage adapter and backup plan are implemented. Do not enter real battery data into this in-memory service; records disappear when the process restarts. See [the F-016 storage work](BACKLOG.md#f-016).
 

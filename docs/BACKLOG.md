@@ -306,9 +306,9 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 4.5 h | — | [F-024-T01](#f-024-t01), [F-024-T02](#f-024-t02) | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | [F-024-T01](#f-024-t01), [F-024-T02](#f-024-t02) | 🤖 | — | — |
 
-💻 **→** Next: F-013-T01 — Plan storage alerts against NERV's alert contract (Planned).
+💻 **→** Next: F-013-T01 — Plan storage alerts against NERV's alert contract (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -320,10 +320,10 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-013-t01"></a>F-013-T01 — Plan storage alerts against NERV's alert contract | 1 h | 0 h | 1 h | Planned | — | [F-013-T02](#f-013-t02), [F-024-T01](#f-024-t01) |
-| 🟡 Medium | <a id="f-013-t02"></a>F-013-T02 — Storage alert rules in the core | 2 h | 0 h | 2 h | Planned | [F-013-T01](#f-013-t01) | [F-013-T03](#f-013-t03), [F-024-T02](#f-024-t02) |
-| 🟡 Medium | <a id="f-013-t03"></a>F-013-T03 — MCP alerts tool for storage alerts | 1.5 h | 0 h | 1.5 h | Planned | [F-013-T02](#f-013-t02) | — |
-| 🔴 Large | **Total** | 4.5 h | 0 h (0 of 3 steps recorded) | 4.5 h | 0 of 3 completed | | |
+| 🟢 Small | <a id="f-013-t01"></a>F-013-T01 — Plan storage alerts against NERV's alert contract | 1 h | 0 h | 0 h | Implemented; verification pending | — | [F-013-T02](#f-013-t02), [F-024-T01](#f-024-t01) |
+| 🟢 Small | <a id="f-013-t02"></a>F-013-T02 — Storage alert rules in the core | 2 h | 0 h | 0 h | Implemented; verification pending | [F-013-T01](#f-013-t01) | [F-013-T03](#f-013-t03), [F-024-T02](#f-024-t02) |
+| 🟢 Small | <a id="f-013-t03"></a>F-013-T03 — MCP alerts tool for storage alerts | 1.5 h | 0 h | 0 h | Implemented; verification pending | [F-013-T02](#f-013-t02) | — |
+| 🟢 Small | **Total** | 4.5 h | 0 h (0 of 3 steps recorded) | 0 h | 0 of 3 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -334,8 +334,8 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 |---|---|
 | PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record) |
 | Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-26 |
+| Verification | Unit/integration · Pending · Core specs and MCP HTTP tests pass locally; CI pending |
+| Reviewed | 2026-12-01 |
 
 </details>
 

@@ -52,7 +52,11 @@ describe('FPVBuddy MCP HTTP server', () => {
     try {
       await client.connect(transport);
       const { tools } = await client.listTools();
-      assert.deepEqual(tools.map((tool) => tool.name).sort(), ['get_battery', 'list_batteries']);
+      assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+        'get_battery',
+        'list_batteries',
+        'list_storage_alerts',
+      ]);
       assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
 
       const list = await client.callTool({ name: 'list_batteries', arguments: {} });
@@ -97,5 +101,87 @@ describe('FPVBuddy MCP HTTP server', () => {
 
     const response = await fetch(`http://127.0.0.1:${address.port}/mcp`);
     assert.equal(response.status, 405);
+  });
+
+  it('lists open storage alerts newest first, preserves key/since in the same stage, advances daily, and clears when stored (F-013-T03)', async () => {
+    const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
+    registry.register({
+      id: 'battery-7',
+      packNumber: 7,
+      series: 'Blu',
+      brand: 'VoltCraft',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1300,
+      purchaseDate: '2026-10-01',
+      initialResistanceMohm: [3.1, 3.2, 3.0, 3.3, 3.1, 3.2],
+      recordedAt: '2026-10-01T08:00:00.000Z',
+    });
+    registry.recordState('battery-7', 'charged', '2026-11-16T09:00:00.000Z');
+
+    let currentNow = new Date('2026-11-16T20:00:00.000Z');
+    const handler = createFpvBuddyMcpHandler({
+      registry,
+      allowedHost: '127.0.0.1',
+      now: () => currentNow,
+      timeZone: 'Europe/Rome',
+      language: 'it',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+
+    const endpoint = new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`);
+    const transport = new StreamableHTTPClientTransport(endpoint);
+    const client = new Client({ name: 'fpvbuddy-alerts-test', version: '1.0.0' });
+
+    try {
+      await client.connect(transport);
+
+      // Raised at 21:00 same day
+      const first = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.deepEqual(first.structuredContent, {
+        alerts: [
+          {
+            key: 'storage:battery-7',
+            batteryId: 'battery-7',
+            stage: 'same_day',
+            level: 'warn',
+            message: 'Metti in storage batteria #7 (Blu) (charged)',
+            since: Date.parse('2026-11-16T20:00:00.000Z'),
+          },
+        ],
+      });
+
+      // Re-poll within same stage -> identical key and since
+      currentNow = new Date('2026-11-17T10:00:00.000Z');
+      const repoll = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.deepEqual(repoll.structuredContent, first.structuredContent);
+
+      // Repeated daily stage (+6 days at 21:00 local) -> new since, level bad
+      currentNow = new Date('2026-11-22T20:00:00.000Z');
+      const daily = await client.callTool({ name: 'list_storage_alerts', arguments: { language: 'en' } });
+      assert.deepEqual(daily.structuredContent, {
+        alerts: [
+          {
+            key: 'storage:battery-7',
+            batteryId: 'battery-7',
+            stage: 'daily',
+            level: 'bad',
+            message: 'Store battery #7 (Blu) (charged)',
+            since: Date.parse('2026-11-22T20:00:00.000Z'),
+          },
+        ],
+      });
+
+      // Cleared once stored
+      registry.recordState('battery-7', 'stored', '2026-11-23T09:00:00.000Z');
+      currentNow = new Date('2026-11-23T20:00:00.000Z');
+      const cleared = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.deepEqual(cleared.structuredContent, { alerts: [] });
+    } finally {
+      await client.close();
+    }
   });
 });

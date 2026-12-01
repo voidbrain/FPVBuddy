@@ -1,5 +1,10 @@
 import { evaluateBatteryHealth, type BatteryHealthReport } from './battery-health.js';
 import {
+  computeOpenStorageAlerts,
+  type BatteryStorageAlert,
+  type StorageAlertOptions,
+} from './battery-storage-alerts.js';
+import {
   createInMemoryBatteryStorage,
   type BatteryChargeState,
   type BatteryNoteEntry,
@@ -108,7 +113,11 @@ function defaultCreateId(prefix: string): string {
 }
 
 function toPublicBattery(stored: StoredBattery): BatteryRecord {
-  const { resistancePromptedRecordId: _prompted, ...publicRecord } = stored;
+  const {
+    resistancePromptedRecordId: _prompted,
+    storageReminderAnchorAt: _anchor,
+    ...publicRecord
+  } = stored;
   return publicRecord;
 }
 
@@ -216,6 +225,7 @@ export class BatteryRegistry {
       currentState,
       cycles: 0,
       resistancePromptedRecordId: null,
+      storageReminderAnchorAt: currentState === 'stored' ? null : createdAt,
       createdAt,
     });
 
@@ -283,9 +293,9 @@ export class BatteryRegistry {
     state: BatteryChargeState,
     recordedAt = new Date().toISOString(),
   ): BatteryRecord {
-    const existing = this.get(batteryId);
-    if (!existing) throw new Error(`Battery not found: ${batteryId}`);
-    const cycleIncrement = existing.currentState === 'charged' && state === 'discharged' ? 1 : 0;
+    const stored = this.storage.getBattery(batteryId);
+    if (!stored) throw new Error(`Battery not found: ${batteryId}`);
+    const cycleIncrement = stored.currentState === 'charged' && state === 'discharged' ? 1 : 0;
 
     this.storage.insertUsage({
       id: this.createId('use'),
@@ -294,7 +304,30 @@ export class BatteryRegistry {
       recordedAt,
     });
     this.storage.updateBatteryState(batteryId, state, cycleIncrement);
+    if (state === 'stored' || stored.retiredAt) {
+      this.storage.setStorageReminderAnchorAt?.(batteryId, null);
+    } else if (!stored.storageReminderAnchorAt) {
+      this.storage.setStorageReminderAnchorAt?.(batteryId, recordedAt);
+    }
     return this.get(batteryId)!;
+  }
+
+  retire(batteryId: string, retiredAt = new Date().toISOString()): BatteryRecord {
+    const stored = this.storage.getBattery(batteryId);
+    if (!stored) throw new Error(`Battery not found: ${batteryId}`);
+    if (!Number.isFinite(Date.parse(retiredAt))) {
+      throw new Error('retiredAt must be a valid timestamp.');
+    }
+    if (!this.storage.retireBattery) {
+      throw new Error('BatteryStorage adapter does not support retiring batteries.');
+    }
+    this.storage.retireBattery(batteryId, retiredAt);
+    return this.get(batteryId)!;
+  }
+
+  /** Lists open storage reminder alerts in `nerv:F-122` shape, newest first (F-013-T02). */
+  openStorageAlerts(options: StorageAlertOptions = {}): BatteryStorageAlert[] {
+    return computeOpenStorageAlerts(this.storage.listBatteries(), options);
   }
 
   recordResistance(
