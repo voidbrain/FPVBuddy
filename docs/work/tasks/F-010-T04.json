@@ -4,7 +4,7 @@
   "parent": "F-010",
   "title": "Fleet import in the core",
   "goal": "A whole fleet file loads in one transaction as NERV's fleet import does",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "parseFleetImport (unknown fields refused) and importFleet move into src/fpv-core for drones, parts and spares: missing drones and slots created, existing drones kept, each component model gets a spares row at 0 new and 0 used unless one exists, a report of what changed",
     "Printed-part and print-job fields stay out (see F-010's scope); a file carrying them is refused or ignored as the record decides, with a test",
@@ -33,10 +33,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: about 200 lines of parse and import code; separating out the printed-part fields carries the uncertainty. Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Implemented 2026-12-01 in src/fpv-core/fleet.ts (parseFleetImport refusing printed-part/print-job fields, transactional importFleet) and fleet-import.spec.ts; awaiting CI verification.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

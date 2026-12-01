@@ -4,7 +4,7 @@
   "parent": "F-010",
   "title": "Spares and warehouse in the core",
   "goal": "The core keeps spare counts per component model, new and used, as NERV does",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The spares data and its operations (upsert, adjust, set counts, get, find by text and category, list by category, replace a part using a new or used spare) move into src/fpv-core, behaviour unchanged, counts never below zero",
     "Tests carried over or rewritten with invented component models, including the replace-part transaction"
@@ -31,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: about 150 lines of store code plus their cases. Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Implemented 2026-12-01 in src/fpv-core/fleet.ts (spares, findSpares, replacePart with rollback) and fleet.spec.ts; awaiting CI verification.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

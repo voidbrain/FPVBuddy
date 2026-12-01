@@ -169,9 +169,9 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 13 h agent + 0.25 h owner | — | [F-011-T01](#f-011-t01), [F-011-T02](#f-011-t02), [F-011-T04](#f-011-t04), [F-011-T06](#f-011-t06), [F-012-T03](#f-012-t03), [F-017-T01](#f-017-t01), [F-024-T01](#f-024-t01), [F-024-T02](#f-024-t02) | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 4 h agent + 0.25 h owner | — | [F-011-T01](#f-011-t01), [F-011-T02](#f-011-t02), [F-011-T04](#f-011-t04), [F-011-T06](#f-011-t06), [F-012-T03](#f-012-t03), [F-017-T01](#f-017-t01), [F-024-T01](#f-024-t01), [F-024-T02](#f-024-t02) | 🤖 | — | — |
 
-💻 **→** Next: F-010-T01 — Fleet and parts in the core (Planned).
+💻 **→** Next: F-010-T01 — Fleet and parts in the core (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -183,16 +183,16 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-010-t01"></a>F-010-T01 — Fleet and parts in the core | 2.5 h | 0 h | 2.5 h | Planned | — | [F-010-T02](#f-010-t02), [F-010-T04](#f-010-t04), [F-011-T01](#f-011-t01) | — |
-| 🟡 Medium | <a id="f-010-t02"></a>F-010-T02 — Spares and warehouse in the core | 2 h | 0 h | 2 h | Planned | [F-010-T01](#f-010-t01) | [F-010-T03](#f-010-t03), [F-010-T04](#f-010-t04), [F-010-T06](#f-010-t06), [F-011-T02](#f-011-t02), [F-012-T03](#f-012-t03), [F-024-T02](#f-024-t02) | — |
-| 🟡 Medium | <a id="f-010-t03"></a>F-010-T03 — Crashes and the crash-to-battery-damage link in the core | 2.5 h | 0 h | 2.5 h | Planned | [F-010-T02](#f-010-t02) | [F-010-T05](#f-010-t05), [F-011-T02](#f-011-t02), [F-011-T04](#f-011-t04), [F-011-T06](#f-011-t06), [F-024-T01](#f-024-t01) | — |
-| 🟡 Medium | <a id="f-010-t04"></a>F-010-T04 — Fleet import in the core | 2 h | 0 h | 2 h | Planned | [F-010-T01](#f-010-t01), [F-010-T02](#f-010-t02) | [F-010-T05](#f-010-t05), [F-010-T08](#f-010-t08), [F-017-T01](#f-017-t01) | — |
+| 🟢 Small | <a id="f-010-t01"></a>F-010-T01 — Fleet and parts in the core | 2.5 h | 0 h | 0 h | Implemented; verification pending | — | [F-010-T02](#f-010-t02), [F-010-T04](#f-010-t04), [F-011-T01](#f-011-t01) | — |
+| 🟢 Small | <a id="f-010-t02"></a>F-010-T02 — Spares and warehouse in the core | 2 h | 0 h | 0 h | Implemented; verification pending | [F-010-T01](#f-010-t01) | [F-010-T03](#f-010-t03), [F-010-T04](#f-010-t04), [F-010-T06](#f-010-t06), [F-011-T02](#f-011-t02), [F-012-T03](#f-012-t03), [F-024-T02](#f-024-t02) | — |
+| 🟢 Small | <a id="f-010-t03"></a>F-010-T03 — Crashes and the crash-to-battery-damage link in the core | 2.5 h | 0 h | 0 h | Implemented; verification pending | [F-010-T02](#f-010-t02) | [F-010-T05](#f-010-t05), [F-011-T02](#f-011-t02), [F-011-T04](#f-011-t04), [F-011-T06](#f-011-t06), [F-024-T01](#f-024-t01) | — |
+| 🟢 Small | <a id="f-010-t04"></a>F-010-T04 — Fleet import in the core | 2 h | 0 h | 0 h | Implemented; verification pending | [F-010-T01](#f-010-t01), [F-010-T02](#f-010-t02) | [F-010-T05](#f-010-t05), [F-010-T08](#f-010-t08), [F-017-T01](#f-017-t01) | — |
 | 🟢 Small | <a id="f-010-t05"></a>F-010-T05 — Document the fleet, spares and crash API | 0.5 h | 0 h | 0.5 h | Planned | [F-010-T03](#f-010-t03), [F-010-T04](#f-010-t04) | — | — |
 | 🟡 Medium | <a id="f-010-t06"></a>F-010-T06 — Spares: more categories, consumable levels, ordered state | 1.5 h | 0 h | 1.5 h | Planned | [F-010-T02](#f-010-t02) | [F-010-T07](#f-010-t07), [F-010-T08](#f-010-t08) | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan |
 | 🟡 Medium | <a id="f-010-t07"></a>F-010-T07 — Spares: home stock and the field bag, with refill and shopping lists | 1.25 h | 0 h | 1.25 h | Planned | [F-010-T06](#f-010-t06) | [F-010-T09](#f-010-t09) | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan |
 | 🟢 Small | <a id="f-010-t08"></a>F-010-T08 — Printed parts in the spares: side, colour and a to-print list | 0.75 h | 0 h | 0.75 h | Planned | [F-010-T06](#f-010-t06), [F-010-T04](#f-010-t04) | [F-010-T09](#f-010-t09) | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan |
 | 🟢 Small | <a id="f-010-t09"></a>F-010-T09 — Owner: import the real spares list and check it | — | 0 h | 0.25 h owner | Planned | [F-010-T07](#f-010-t07), [F-010-T08](#f-010-t08) | — | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan |
-| 🟣 Very large | **Total** | 13 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 13 h agent + 0.25 h owner | 0 of 9 completed | | | |
+| 🟡 Medium | **Total** | 13 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 4 h agent + 0.25 h owner | 0 of 9 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -201,10 +201,10 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan. [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (NERV reaches FPVBuddy over MCP) |
+| PR / evidence | Steps: F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan. [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (NERV reaches FPVBuddy over MCP); [#46](https://github.com/voidbrain/FPVBuddy/pull/46) (T06–T09 plan) |
 | Opened | 2026-11-25 |
-| Verification | Pending |
-| Reviewed | 2026-11-25 |
+| Verification | Unit/integration · Pending · T01–T04 core build and 19 Vitest specs pass locally; CI pending |
+| Reviewed | 2026-12-01 |
 
 </details>
 

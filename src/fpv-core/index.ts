@@ -55,3 +55,33 @@ export {
   type BatteryHealthSeverity,
   type BatteryModelProfile,
 } from './battery-health.js';
+
+export {
+  createInMemoryFleetStorage,
+  type CrashFilter,
+  type CrashRecord,
+  type DroneModelRecord,
+  type DronePartRecord,
+  type DroneRecord,
+  type FleetStorage,
+  type PartStatus,
+  type SpareRecord,
+} from './fleet-storage.js';
+
+export {
+  FleetStore,
+  PART_CATEGORIES,
+  defaultPartPositions,
+  normalizePartCategory,
+  normalizePosition,
+  parseFleetImport,
+  recordBatteryDamageNote,
+  type BatteryDamageLinkInput,
+  type BatteryDamageLinkResult,
+  type FleetImportDrone,
+  type FleetImportFile,
+  type FleetImportModel,
+  type FleetImportPart,
+  type FleetImportReport,
+  type FleetStoreOptions,
+} from './fleet.js';
