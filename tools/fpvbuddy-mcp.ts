@@ -2,10 +2,11 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
-import { BatteryRegistry } from '../src/fpv-core/index.js';
+import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
 
 export interface FpvBuddyMcpOptions {
   registry: BatteryRegistry;
+  fleet?: FleetStore;
   allowedHost: string;
   now?: () => Date;
   timeZone?: string;
@@ -57,6 +58,8 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   if (!/^[a-z0-9.-]+$/.test(allowedHost) || allowedHost.startsWith('.') || allowedHost.endsWith('.')) {
     throw new Error('FPVBUDDY_MCP_HOST must be a DNS hostname without scheme, path, or port.');
   }
+
+  const fleet = options.fleet ?? new FleetStore();
 
   const createServerInstance = () => {
     const server = new McpServer({ name: 'fpvbuddy', version: '1.0.0' });
@@ -115,6 +118,44 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         });
         const result = { alerts };
         return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
+      },
+    );
+    server.registerTool(
+      'fpv_preflight',
+      {
+        title: 'Pre-flight assessment / Controllo pre-volo',
+        description:
+          'Read-only deterministic pre-flight readiness assessment across batteries, drones, and spares (verdicts: ok, attenzione, bloccante) with English keys and Italian/English labels. Italiano: valutazione pre-volo in sola lettura per batterie, droni e ricambi (esiti: ok, attenzione, bloccante).',
+        inputSchema: z
+          .object({
+            date: z.string().min(1).optional(),
+            timeZone: z.string().min(1).optional(),
+          })
+          .strict(),
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      async ({ date, timeZone }) => {
+        let now: Date;
+        if (date !== undefined) {
+          const parsed = Date.parse(date);
+          if (!Number.isFinite(parsed)) {
+            return {
+              content: [{ type: 'text', text: `Invalid date: ${date}` }],
+              isError: true,
+            };
+          }
+          now = new Date(parsed);
+        } else {
+          now = options.now ? options.now() : new Date();
+        }
+        const assessment = assessPreflight(
+          { batteries: options.registry, fleet },
+          { now, timeZone: timeZone ?? options.timeZone },
+        );
+        return {
+          content: [{ type: 'text', text: JSON.stringify(assessment) }],
+          structuredContent: assessment as unknown as Record<string, unknown>,
+        };
       },
     );
     return server;

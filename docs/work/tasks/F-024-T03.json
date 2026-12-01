@@ -4,7 +4,7 @@
   "parent": "F-024",
   "title": "MCP tool fpv_preflight, read-only",
   "goal": "NERV and any MCP client can ask FPVBuddy for the pre-flight assessment",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"y\" to the pre-flight check plan (earlier: \"pre flight check, ok\" and \"real\" data).",
     "The F-009-T02 server exposes fpv_preflight, annotated read-only (it never changes data) and taking no required arguments (an optional date); its description and every field carry the Italian and English text fixed in F-024-T01",
@@ -37,12 +37,18 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h",
-    "basis": "Estimated 2026-11-26: one tool on the server pattern of F-009-T02 over the F-024-T02 function. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "estimate": "0 remaining",
+    "basis": "Implemented 2026-12-01 in tools/fpvbuddy-mcp.ts (fpv_preflight read-only tool, strict input schema, bilingual labels) and tools/fpvbuddy-mcp.test.ts.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
-  }
+  },
+  "prs": [
+    {
+      "pr": 52,
+      "note": "implemented"
+    }
+  ]
 }

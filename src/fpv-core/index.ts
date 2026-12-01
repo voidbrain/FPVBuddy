@@ -121,3 +121,18 @@ export {
   type ToPrintItem,
   type UpsertSpareInput,
 } from './fleet.js';
+
+export {
+  assessPreflight,
+  type PreflightAssessment,
+  type PreflightBatteryFlag,
+  type PreflightBatteryItem,
+  type PreflightBilingualLabel,
+  type PreflightDroneFlag,
+  type PreflightDroneItem,
+  type PreflightInput,
+  type PreflightOptions,
+  type PreflightSpareFlag,
+  type PreflightSpareItem,
+  type PreflightVerdict,
+} from './preflight.js';
