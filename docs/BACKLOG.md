@@ -201,7 +201,7 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan. [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (NERV reaches FPVBuddy over MCP); [#46](https://github.com/voidbrain/FPVBuddy/pull/46) (T06–T09 plan) |
+| PR / evidence | Steps: F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan. [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (NERV reaches FPVBuddy over MCP); [#46](https://github.com/voidbrain/FPVBuddy/pull/46) (T06–T09 plan); [#49](https://github.com/voidbrain/FPVBuddy/pull/49) |
 | Opened | 2026-11-25 |
 | Verification | Unit/integration · Pending · T01–T04 core build and 19 Vitest specs pass locally; CI pending |
 | Reviewed | 2026-12-01 |
