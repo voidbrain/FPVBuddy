@@ -206,9 +206,9 @@ describe('Spares home stock, field bag, refill and shopping lists (F-010-T07)', 
       ['FastTie Nylon Zip Ties', 'consumable_reorder'],
       ['HexLock Screw M3x10', 'below_minimum'],
     ]);
-    expect(shoppingBefore.find((i) => i.spare.componentModel === 'HexLock Screw M3x10')?.needed).toBe(
-      4,
-    );
+    expect(
+      shoppingBefore.find((i) => i.spare.componentModel === 'HexLock Screw M3x10')?.needed,
+    ).toBe(4);
 
     // Refilling the bag from home stock clears the refill item and puts home stock below its minimum
     store.refillFieldBag('TriBlade 5143', 1);
@@ -227,7 +227,9 @@ describe('Spares home stock, field bag, refill and shopping lists (F-010-T07)', 
       places: { home: 1, fieldBag: 1 },
       minimums: { home: 2, fieldBag: 1 },
     });
-    expect(() => store.useSpareFromPlace('Nimbus 5 Arm 5mm', 'field-bag', 2)).toThrow(/below zero/i);
+    expect(() => store.useSpareFromPlace('Nimbus 5 Arm 5mm', 'field-bag', 2)).toThrow(
+      /below zero/i,
+    );
     expect(() => store.refillFieldBag('Nimbus 5 Arm 5mm', 2)).toThrow(/below zero/i);
   });
 });

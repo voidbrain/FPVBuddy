@@ -1,6 +1,6 @@
 # `@fpvbuddy/fpv-core` Public API
 
-`@fpvbuddy/fpv-core` (`src/fpv-core/`) is FPVBuddy's framework-free TypeScript battery-management package. It contains zero Angular, application, browser, or Node globals so FPVBuddy's web app, local tools, MCP server, and standalone TypeScript consumers share identical validation, cycle-counting, and internal-resistance health logic.
+`@fpvbuddy/fpv-core` (`src/fpv-core/`) is FPVBuddy's framework-free TypeScript FPV-management package covering batteries, fleet, spares, and crashes. It contains zero Angular, application, browser, or Node globals so FPVBuddy's web app, local tools, MCP server, and standalone TypeScript consumers share identical validation, cycle-counting, internal-resistance health, and fleet/spares logic.
 
 ## Build and test
 
@@ -106,3 +106,59 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
   - Relative thresholds: `GROWTH_WARNING_PCT` (`50`), `GROWTH_STRONG_WARNING_PCT` (`100`) vs. the first recorded value of each cell; `PACK_SPREAD_WARNING_PCT` (`30`), `PACK_SPREAD_STRONG_WARNING_PCT` (`50`) vs. the median of the pack's other cells.
   - Retirement and model profiles: `matchBatteryModelProfile(battery)` matches `TATTU_RLINE_V6_1480_6S_PROFILE` (`agingWarningMohm: 4.5`, `strongWarningMohm: 7`, `retireMohm: 8`, `retireSpreadPct: 30`); otherwise `defaultRetirementMohm(battery)` returns `10` mΩ for `LiHV` packs and `12` mΩ for `LiPo` and other chemistries.
 - `buildBatteryDashboardCards(registry, now?): BatteryDashboardCard[]` — returns one summary card per active battery with `currentState`, `cycles`, `lastResistance`, `resistanceDueAt`, `resistanceOverdue`, `resistanceDueReasons`, `storageReminderActive` (`currentState !== 'stored'`), and `healthStatus`.
+
+## Fleet, spares, crashes, and import (`F-010`)
+
+### Storage contract and record types
+
+- `createInMemoryFleetStorage(): FleetStorage` — reference in-memory adapter enforcing case-insensitive unique drone names, drone model names, and spare `componentModel` keys, at most one live (`status !== 'removed'`) part per `(droneId, category, position)` slot, deterministic list ordering, and atomic rollback in `transaction(fn)`.
+- Custom backends (SQLite, IndexedDB, JSON files) implement `FleetStorage`: `transaction`, `insertDrone` / `getDrone` / `getDroneByName` / `listDrones`, `insertPart` / `updatePart` / `getPart` / `getCurrentPart` / `listParts`, `insertDroneModel` / `getDroneModel` / `listDroneModels` / `linkDroneModel` / `getDroneModelForDrone`, `insertSpare` / `updateSpare` / `getSpare` / `listSpares`, and `insertCrash` / `getCrash` / `listCrashes`.
+- Record types:
+  - `PartStatus`: `'installed' | 'damaged' | 'removed'`.
+  - `DroneRecord`: `{ id, name, frame?, notes?, createdAt }`.
+  - `DronePartRecord`: `{ id, droneId, category, position, componentModel, status, installedAt }`.
+  - `DroneModelRecord`: `{ id, name, notes?, createdAt }`.
+  - `ConsumableLevel`: `'plenty' | 'enough' | 'reorder'`.
+  - `SparePlace`: `'home' | 'field-bag'`; `SparePlaces`: `{ home, fieldBag }`; `SpareMinimums`: `{ home?, fieldBag? }`.
+  - `SpareOrder`: `{ quantity?, orderedAt, notes? }`.
+  - `PrintedPartSide`: `'left' | 'right'`; `PrintedSpareDetails`: `{ model, part, side?, colour? }`.
+  - `SpareRecord`: `{ id, componentModel, category, newCount, usedCount, plateKind?, size?, consumableLevel?, places?, minimums?, ordered?, printed?, notes?, updatedAt }`.
+  - `CrashRecord`: `{ id, droneId, partId?, category, position, componentModel?, damage, spareUsed?, crashedAt }`.
+  - `CrashFilter`: `{ droneId?, category?, position? }`.
+
+### Category and position helpers
+
+- `PART_CATEGORIES`: the 11 drone part categories (`frame`, `motor`, `prop`, `arm`, `fc`, `esc`, `vtx`, `camera`, `rx`, `antenna`, `gps`).
+- `EXTENDED_SPARE_CATEGORIES`: `'frame-plate'`, `'hardware'`, `'connector'`, `'consumable'`, `'accessory'`, `'printed'`.
+- `SPARE_CATEGORIES`: `[...PART_CATEGORIES, ...EXTENDED_SPARE_CATEGORIES]`.
+- `normalizePartCategory(raw)` / `normalizeSpareCategory(raw)` — normalises English and Italian singular/plural words (for example `motori -> motor`, `plates`/`piastre -> frame-plate`, `standoffs`/`screws -> hardware`).
+- `normalizePosition(raw)` — normalises Italian and English quad corners (`posteriore sinistro -> rear-left`, `anteriore destro -> front-right`, etc.).
+- `defaultPartPositions(category)` — returns the 4 quad corners for `motor`, `prop`, `arm`, and `['main']` otherwise.
+- `formatPrintedSpareKey(details)` — deterministic unique `componentModel` key for a printed spare (`"<model> <part>"` plus optional `" (<side>, <colour>)"`).
+
+### `FleetStore`
+
+`new FleetStore(storage?: FleetStorage, options?: FleetStoreOptions)` wraps `storage` (defaulting to `createInMemoryFleetStorage()`).
+
+| Method | Summary and validation errors |
+|---|---|
+| `addDrone` / `getDrone` / `getDroneByName` / `listDrones` | Creates and queries drones; rejects blank or duplicate (case-insensitive) names. |
+| `setPart` / `getPart` / `listParts` | Updates the live part in `(drone, category, position)` in place or inserts one; throws if drone is unknown or required fields are blank. |
+| `addDroneModel` / `getDroneModel` / `listDroneModels` / `linkDroneModel` / `droneModel` | Manages reusable drone models and links a drone to one model (returning `{ previous?, model }`). |
+| `upsertSpare(input: UpsertSpareInput)` | Creates or updates any spare (including standalone extended categories without needing a drone part first). Validates non-negative integer counts, `consumableLevel` (only on `consumable`), `places`, `minimums`, `ordered`, and `printed` details (required on `printed`, refused otherwise). |
+| `adjustSpare` / `setSpareCounts` / `getSpare` / `findSpares` / `listSpares` | Adjusts `newCount`/`usedCount` (throwing if any count would go below zero and keeping `places` in sync), queries by exact or substring match, and filters by normalised spare category. |
+| `markSpareOrdered` / `markSpareArrived` | Marks a spare ordered (`orderedAt`, optional positive integer `quantity` and `notes`) so it is left out of shopping lists; `markSpareArrived` adds arrived count (default `new` at `home`, or specified `place`/`condition`/`level`) and clears `ordered`. |
+| `setSparePlaces` / `setSpareMinimums` / `useSpareFromPlace` / `refillFieldBag` | Tracks `home` and `fieldBag` counts and minimums; throws if a decrement or refill would go below zero. |
+| `replacePart(input)` | Atomic transaction: marks the current live part `removed` (preserving history), installs the replacement, optionally spends a `'new'` or `'used'` spare, and creates a `0/0` spare for an unseen component model. Rolls back completely on error. |
+| `recordCrash(input)` / `getCrash` / `listCrashes` / `lastCrashForPart` | Atomic transaction: marks an installed part `damaged`, optionally spends a `'new'` or `'used'` spare (throwing if part or spare is missing or count would go below zero), and inserts a `CrashRecord` (damage 1–500 chars, valid timestamp). |
+| `refillFromStockList()` / `shoppingList()` / `toPrintList(importedPrintedParts?)` | Convenience wrappers over the pure list builders below. |
+| `importFleet(file, now?)` | Atomic idempotent import of models, drones, parts, and optional standalone `spares`; creates missing rows, keeps existing rows, links models (refusing silent relink), and ensures every drone part model has a `0/0` spare. |
+
+### Pure list builders, battery-damage link, and fleet import helpers
+
+- `buildRefillFromStockList(spares): RefillFromStockItem[]` — returns spares where `places.fieldBag < minimums.fieldBag` and `places.home > 0`, with `needed`, `availableAtHome`, and `canRefill`.
+- `buildShoppingList(spares): ShoppingListItem[]` — returns non-ordered, non-printed spares that either have `consumableLevel === 'reorder'`, `places.home < minimums.home`, or a field-bag shortfall `places.home` cannot cover.
+- `buildToPrintList(spares, importedPrintedParts?): ToPrintItem[]` — returns printed spares with total count `0`, joined by `(model, part, side, colour)` with optional metadata (`file`, `material`, `notes`) separated from an import.
+- `recordBatteryDamageNote(batteries, input): BatteryDamageLinkResult` — looks up a battery in `BatteryRegistry` by `packNumber` and optional `series` and appends the damage note (`'recorded'`), or returns `'not_found'` / `'ambiguous'` without mutating state.
+- `parseFleetImport(raw): FleetImportFile` — strictly validates `{ version: 1, models?, drones, spares? }`, naming the offending field path on error and refusing unknown fields, duplicate slots, and out-of-scope printed-part / print-job fields (`printedParts`, `printJobs`, `models[].parts`).
+- `separateFleetImportPrintedFields(raw): SeparatedFleetImport` — strips `printedParts`, `printJobs`, and `models[].parts` from a raw export object so `fleet` passes `parseFleetImport`, and returns normalized `printedParts: ImportedPrintedPart[]` ready to pass into `buildToPrintList`.

@@ -2,12 +2,19 @@ import type { BatteryRegistry } from './batteries.js';
 import type { BatteryNoteEntry, BatteryRecord } from './storage.js';
 import {
   createInMemoryFleetStorage,
+  type ConsumableLevel,
   type CrashRecord,
   type DroneModelRecord,
   type DronePartRecord,
   type DroneRecord,
   type FleetStorage,
   type PartStatus,
+  type PrintedPartSide,
+  type PrintedSpareDetails,
+  type SpareMinimums,
+  type SpareOrder,
+  type SparePlace,
+  type SparePlaces,
   type SpareRecord,
 } from './fleet-storage.js';
 
@@ -26,6 +33,22 @@ export const PART_CATEGORIES: readonly string[] = [
   'rx',
   'antenna',
   'gps',
+];
+
+/** Additional spare categories beyond the 11 drone part categories (F-010-T06 / F-010-T08). */
+export const EXTENDED_SPARE_CATEGORIES: readonly string[] = [
+  'frame-plate',
+  'hardware',
+  'connector',
+  'consumable',
+  'accessory',
+  'printed',
+];
+
+/** All known spare categories (the 11 drone part categories plus extended spare categories). */
+export const SPARE_CATEGORIES: readonly string[] = [
+  ...PART_CATEGORIES,
+  ...EXTENDED_SPARE_CATEGORIES,
 ];
 
 const QUAD_POSITIONS: readonly string[] = ['front-left', 'front-right', 'rear-left', 'rear-right'];
@@ -48,10 +71,74 @@ const CATEGORY_WORDS: Readonly<Record<string, string>> = {
   receiver: 'rx',
 };
 
+const SPARE_CATEGORY_WORDS: Readonly<Record<string, string>> = {
+  'frame-plate': 'frame-plate',
+  'frame plate': 'frame-plate',
+  'frame-plates': 'frame-plate',
+  'frame plates': 'frame-plate',
+  plate: 'frame-plate',
+  plates: 'frame-plate',
+  piastra: 'frame-plate',
+  piastre: 'frame-plate',
+  hardware: 'hardware',
+  screw: 'hardware',
+  screws: 'hardware',
+  vite: 'hardware',
+  viti: 'hardware',
+  standoff: 'hardware',
+  standoffs: 'hardware',
+  nut: 'hardware',
+  nuts: 'hardware',
+  bolt: 'hardware',
+  bolts: 'hardware',
+  connector: 'connector',
+  connectors: 'connector',
+  connettore: 'connector',
+  connettori: 'connector',
+  consumable: 'consumable',
+  consumables: 'consumable',
+  consumabile: 'consumable',
+  consumabili: 'consumable',
+  accessory: 'accessory',
+  accessories: 'accessory',
+  accessorio: 'accessory',
+  accessori: 'accessory',
+  printed: 'printed',
+  'printed-part': 'printed',
+  'printed part': 'printed',
+  'printed-parts': 'printed',
+  'printed parts': 'printed',
+  stampato: 'printed',
+  stampati: 'printed',
+};
+
+const CONSUMABLE_LEVELS: ReadonlySet<string> = new Set<ConsumableLevel>([
+  'plenty',
+  'enough',
+  'reorder',
+]);
+
 /** Italian and English part words (singular or plural) to one category; shared by crashes, spares and import. */
 export function normalizePartCategory(raw: string): string {
   const token = raw.trim().toLowerCase();
   return CATEGORY_WORDS[token] ?? token;
+}
+
+/** Normalise any spare category, covering both the 11 drone part categories and extended spare categories. */
+export function normalizeSpareCategory(raw: string): string {
+  const token = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+  return SPARE_CATEGORY_WORDS[token] ?? normalizePartCategory(token);
+}
+
+/** Deterministic unique key for a printed spare (`model part` plus optional `(side, colour)`). */
+export function formatPrintedSpareKey(details: PrintedSpareDetails): string {
+  const model = details.model.trim();
+  const part = details.part.trim();
+  if (!model || !part) throw new Error('Printed spare model and part are required.');
+  const extras = [details.side?.trim(), details.colour?.trim()].filter((v): v is string =>
+    Boolean(v),
+  );
+  return extras.length ? `${model} ${part} (${extras.join(', ')})` : `${model} ${part}`;
 }
 
 /** Italian and English corner words to front-left, front-right, rear-left, rear-right. */
@@ -115,10 +202,87 @@ export interface FleetImportModel {
   notes?: string;
 }
 
+export interface FleetImportSpare {
+  componentModel?: string;
+  category: string;
+  newCount?: number;
+  usedCount?: number;
+  plateKind?: string;
+  size?: string;
+  consumableLevel?: ConsumableLevel;
+  places?: SparePlaces;
+  minimums?: SpareMinimums;
+  ordered?: SpareOrder;
+  printed?: PrintedSpareDetails;
+  notes?: string;
+}
+
 export interface FleetImportFile {
   version: 1;
   models?: FleetImportModel[];
   drones: FleetImportDrone[];
+  spares?: FleetImportSpare[];
+}
+
+export interface ImportedPrintedPart {
+  model: string;
+  part: string;
+  side?: PrintedPartSide;
+  colour?: string;
+  file?: string;
+  material?: string;
+  notes?: string;
+}
+
+export interface SeparatedFleetImport {
+  fleet: Record<string, unknown>;
+  printedParts: ImportedPrintedPart[];
+}
+
+export interface RefillFromStockItem {
+  spare: SpareRecord;
+  currentFieldBag: number;
+  minimumFieldBag: number;
+  needed: number;
+  availableAtHome: number;
+  canRefill: number;
+}
+
+export type ShoppingListReason = 'below_minimum' | 'consumable_reorder';
+
+export interface ShoppingListItem {
+  spare: SpareRecord;
+  reason: ShoppingListReason;
+  needed?: number;
+  currentHome?: number;
+  minimumHome?: number;
+}
+
+export interface ToPrintItem {
+  spare: SpareRecord;
+  model: string;
+  part: string;
+  side?: PrintedPartSide;
+  colour?: string;
+  file?: string;
+  material?: string;
+  notes?: string;
+}
+
+export interface UpsertSpareInput {
+  componentModel?: string;
+  category: string;
+  newCount?: number;
+  usedCount?: number;
+  plateKind?: string;
+  size?: string;
+  consumableLevel?: ConsumableLevel;
+  places?: SparePlaces;
+  minimums?: SpareMinimums;
+  ordered?: SpareOrder;
+  printed?: PrintedSpareDetails;
+  notes?: string;
+  updatedAt?: string;
 }
 
 export interface FleetImportReport {
@@ -207,15 +371,271 @@ function parseImportModels(raw: unknown): FleetImportModel[] {
   });
 }
 
+function optionalNonNegativeInt(value: unknown, where: string): number | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    throw new Error(`${where} must be a non-negative integer.`);
+  }
+  return value;
+}
+
+function validateConsumableLevel(
+  level: unknown,
+  category: string,
+  where: string,
+): ConsumableLevel | undefined {
+  if (level === undefined) return undefined;
+  if (category !== 'consumable') {
+    throw new Error(`${where}: consumableLevel is only allowed for consumable spares.`);
+  }
+  if (typeof level !== 'string' || !CONSUMABLE_LEVELS.has(level)) {
+    throw new Error(`${where}: consumableLevel must be "plenty", "enough", or "reorder".`);
+  }
+  return level as ConsumableLevel;
+}
+
+function validatePlaces(raw: unknown, where: string): SparePlaces | undefined {
+  if (raw === undefined) return undefined;
+  if (!isPlainObject(raw)) throw new Error(`${where} must be an object.`);
+  rejectUnknownFields(raw, ['home', 'fieldBag'], where);
+  const home = optionalNonNegativeInt(raw['home'], `${where}.home`);
+  const fieldBag = optionalNonNegativeInt(raw['fieldBag'], `${where}.fieldBag`);
+  if (home === undefined || fieldBag === undefined) {
+    throw new Error(`${where} must include non-negative integers home and fieldBag.`);
+  }
+  return { home, fieldBag };
+}
+
+function validateMinimums(raw: unknown, where: string): SpareMinimums | undefined {
+  if (raw === undefined) return undefined;
+  if (!isPlainObject(raw)) throw new Error(`${where} must be an object.`);
+  rejectUnknownFields(raw, ['home', 'fieldBag'], where);
+  const home = optionalNonNegativeInt(raw['home'], `${where}.home`);
+  const fieldBag = optionalNonNegativeInt(raw['fieldBag'], `${where}.fieldBag`);
+  return {
+    ...(home !== undefined ? { home } : {}),
+    ...(fieldBag !== undefined ? { fieldBag } : {}),
+  };
+}
+
+function validateOrder(raw: unknown, where: string): SpareOrder | undefined {
+  if (raw === undefined) return undefined;
+  if (!isPlainObject(raw)) throw new Error(`${where} must be an object.`);
+  rejectUnknownFields(raw, ['quantity', 'orderedAt', 'notes'], where);
+  let quantity: number | undefined;
+  if (raw['quantity'] !== undefined) {
+    if (
+      typeof raw['quantity'] !== 'number' ||
+      !Number.isInteger(raw['quantity']) ||
+      raw['quantity'] < 1
+    ) {
+      throw new Error(`${where}.quantity must be a positive integer.`);
+    }
+    quantity = raw['quantity'];
+  }
+  const orderedAt = requiredString(raw['orderedAt'], `${where}.orderedAt`);
+  if (!Number.isFinite(Date.parse(orderedAt))) {
+    throw new Error(`${where}.orderedAt must be a valid timestamp.`);
+  }
+  const notes = optionalString(raw['notes'], `${where}.notes`);
+  return {
+    ...(quantity !== undefined ? { quantity } : {}),
+    orderedAt,
+    ...(notes !== undefined ? { notes } : {}),
+  };
+}
+
+function validatePrintedDetails(
+  raw: unknown,
+  category: string,
+  where: string,
+): PrintedSpareDetails | undefined {
+  if (raw === undefined) {
+    if (category === 'printed') {
+      throw new Error(`${where}: printed spares require printed details (model and part).`);
+    }
+    return undefined;
+  }
+  if (category !== 'printed') {
+    throw new Error(`${where}: printed details are only valid for printed spares.`);
+  }
+  if (!isPlainObject(raw)) throw new Error(`${where} must be an object.`);
+  rejectUnknownFields(raw, ['model', 'part', 'side', 'colour'], where);
+  const model = requiredString(raw['model'], `${where}.model`);
+  const part = requiredString(raw['part'], `${where}.part`);
+  let side: PrintedPartSide | undefined;
+  if (raw['side'] !== undefined) {
+    if (raw['side'] !== 'left' && raw['side'] !== 'right') {
+      throw new Error(`${where}.side must be "left" or "right".`);
+    }
+    side = raw['side'];
+  }
+  const colour = optionalString(raw['colour'], `${where}.colour`);
+  return {
+    model,
+    part,
+    ...(side !== undefined ? { side } : {}),
+    ...(colour !== undefined ? { colour } : {}),
+  };
+}
+
+function parseImportSpares(raw: unknown): FleetImportSpare[] {
+  if (!Array.isArray(raw)) throw new Error('spares must be an array.');
+  const seen = new Set<string>();
+  return raw.map((rawSpare, s): FleetImportSpare => {
+    const where = `spares[${s}]`;
+    if (!isPlainObject(rawSpare)) throw new Error(`${where} must be an object.`);
+    rejectUnknownFields(
+      rawSpare,
+      [
+        'componentModel',
+        'category',
+        'newCount',
+        'usedCount',
+        'plateKind',
+        'size',
+        'consumableLevel',
+        'places',
+        'minimums',
+        'ordered',
+        'printed',
+        'notes',
+      ],
+      where,
+    );
+    const rawCategory = requiredString(rawSpare['category'], `${where}.category`);
+    const category = normalizeSpareCategory(rawCategory);
+    const printed = validatePrintedDetails(rawSpare['printed'], category, `${where}.printed`);
+    const explicitModel = optionalString(rawSpare['componentModel'], `${where}.componentModel`);
+    const componentModel = explicitModel ?? (printed ? formatPrintedSpareKey(printed) : undefined);
+    if (!componentModel) {
+      throw new Error(`${where}.componentModel must be a non-empty string.`);
+    }
+    if (seen.has(componentModel.toLowerCase())) {
+      throw new Error(`${where}: duplicate spare "${componentModel}".`);
+    }
+    seen.add(componentModel.toLowerCase());
+    const newCount = optionalNonNegativeInt(rawSpare['newCount'], `${where}.newCount`);
+    const usedCount = optionalNonNegativeInt(rawSpare['usedCount'], `${where}.usedCount`);
+    const plateKind = optionalString(rawSpare['plateKind'], `${where}.plateKind`);
+    const size = optionalString(rawSpare['size'], `${where}.size`);
+    const consumableLevel = validateConsumableLevel(
+      rawSpare['consumableLevel'],
+      category,
+      `${where}.consumableLevel`,
+    );
+    const places = validatePlaces(rawSpare['places'], `${where}.places`);
+    const minimums = validateMinimums(rawSpare['minimums'], `${where}.minimums`);
+    const ordered = validateOrder(rawSpare['ordered'], `${where}.ordered`);
+    const notes = optionalString(rawSpare['notes'], `${where}.notes`);
+    return {
+      componentModel,
+      category,
+      ...(newCount !== undefined ? { newCount } : {}),
+      ...(usedCount !== undefined ? { usedCount } : {}),
+      ...(plateKind !== undefined ? { plateKind } : {}),
+      ...(size !== undefined ? { size } : {}),
+      ...(consumableLevel !== undefined ? { consumableLevel } : {}),
+      ...(places !== undefined ? { places } : {}),
+      ...(minimums !== undefined ? { minimums } : {}),
+      ...(ordered !== undefined ? { ordered } : {}),
+      ...(printed !== undefined ? { printed } : {}),
+      ...(notes !== undefined ? { notes } : {}),
+    };
+  });
+}
+
+function extractPrintedPartRecord(
+  raw: Record<string, unknown>,
+  fallbackModel?: string,
+): ImportedPrintedPart | undefined {
+  const model =
+    (typeof raw['model'] === 'string' && raw['model'].trim()) || fallbackModel?.trim() || '';
+  const part =
+    (typeof raw['part'] === 'string' && raw['part'].trim()) ||
+    (typeof raw['name'] === 'string' && raw['name'].trim()) ||
+    '';
+  if (!model || !part) return undefined;
+  const side =
+    raw['side'] === 'left' || raw['side'] === 'right'
+      ? (raw['side'] as PrintedPartSide)
+      : undefined;
+  const colour =
+    (typeof raw['colour'] === 'string' && raw['colour'].trim()) ||
+    (typeof raw['color'] === 'string' && raw['color'].trim()) ||
+    undefined;
+  const file =
+    typeof raw['file'] === 'string' && raw['file'].trim() ? raw['file'].trim() : undefined;
+  const material =
+    typeof raw['material'] === 'string' && raw['material'].trim()
+      ? raw['material'].trim()
+      : undefined;
+  const notes =
+    typeof raw['notes'] === 'string' && raw['notes'].trim() ? raw['notes'].trim() : undefined;
+  return {
+    model,
+    part,
+    ...(side ? { side } : {}),
+    ...(colour ? { colour } : {}),
+    ...(file ? { file } : {}),
+    ...(material ? { material } : {}),
+    ...(notes ? { notes } : {}),
+  };
+}
+
+/**
+ * Separate printed-part and print-job fields (`printedParts`, `printJobs`, `models[].parts`) from a
+ * raw import object so the fleet portion passes `parseFleetImport` and the printed-part metadata
+ * can be joined into `buildToPrintList` (F-010-T04 / F-010-T08).
+ */
+export function separateFleetImportPrintedFields(raw: unknown): SeparatedFleetImport {
+  if (!isPlainObject(raw)) throw new Error('The fleet file must be a JSON object.');
+  const fleet: Record<string, unknown> = {};
+  const printedParts: ImportedPrintedPart[] = [];
+
+  for (const [key, value] of Object.entries(raw)) {
+    if (PRINTED_PART_KEYS.has(key)) {
+      if ((key === 'printedParts' || key === 'printed_parts') && Array.isArray(value)) {
+        for (const item of value) {
+          if (!isPlainObject(item)) continue;
+          const parsed = extractPrintedPartRecord(item);
+          if (parsed) printedParts.push(parsed);
+        }
+      }
+      continue;
+    }
+    if (key === 'models' && Array.isArray(value)) {
+      fleet['models'] = value.map((item) => {
+        if (!isPlainObject(item)) return item;
+        const { parts, ...rest } = item;
+        const modelName = typeof item['name'] === 'string' ? item['name'].trim() : undefined;
+        if (Array.isArray(parts)) {
+          for (const partItem of parts) {
+            if (!isPlainObject(partItem)) continue;
+            const parsed = extractPrintedPartRecord(partItem, modelName);
+            if (parsed) printedParts.push(parsed);
+          }
+        }
+        return rest;
+      });
+      continue;
+    }
+    fleet[key] = value;
+  }
+
+  return { fleet, printedParts };
+}
+
 /**
  * Validate a fleet import file strictly. Every error names the offending field (for example
  * `drones[0].parts[1].model`); unknown fields and printed-part / print-job fields are refused.
  */
 export function parseFleetImport(raw: unknown): FleetImportFile {
   if (!isPlainObject(raw)) throw new Error('The fleet file must be a JSON object.');
-  rejectUnknownFields(raw, ['version', 'models', 'drones'], 'fleet file');
+  rejectUnknownFields(raw, ['version', 'models', 'drones', 'spares'], 'fleet file');
   if (raw['version'] !== 1) throw new Error('version must be 1.');
   const models = raw['models'] === undefined ? undefined : parseImportModels(raw['models']);
+  const spares = raw['spares'] === undefined ? undefined : parseImportSpares(raw['spares']);
   if (!Array.isArray(raw['drones'])) throw new Error('drones must be an array.');
   const seenNames = new Set<string>();
   const drones = raw['drones'].map((rawDrone, d): FleetImportDrone => {
@@ -261,7 +681,140 @@ export function parseFleetImport(raw: unknown): FleetImportFile {
       parts,
     };
   });
-  return { version: 1, ...(models ? { models } : {}), drones };
+  return {
+    version: 1,
+    ...(models ? { models } : {}),
+    drones,
+    ...(spares ? { spares } : {}),
+  };
+}
+
+function compareTextAsc(a: string, b: string): number {
+  const al = a.toLowerCase();
+  const bl = b.toLowerCase();
+  return al < bl ? -1 : al > bl ? 1 : a < b ? -1 : a > b ? 1 : 0;
+}
+
+function effectivePlaces(spare: SpareRecord): SparePlaces {
+  return spare.places ?? { home: spare.newCount + spare.usedCount, fieldBag: 0 };
+}
+
+/**
+ * Pure list of spares whose field-bag count is below its field-bag minimum and can be refilled from
+ * home stock (F-010-T07).
+ */
+export function buildRefillFromStockList(spares: readonly SpareRecord[]): RefillFromStockItem[] {
+  const items: RefillFromStockItem[] = [];
+  for (const spare of spares) {
+    const minBag = spare.minimums?.fieldBag;
+    if (minBag === undefined || minBag <= 0) continue;
+    const places = effectivePlaces(spare);
+    if (places.fieldBag >= minBag || places.home <= 0) continue;
+    const needed = minBag - places.fieldBag;
+    items.push({
+      spare,
+      currentFieldBag: places.fieldBag,
+      minimumFieldBag: minBag,
+      needed,
+      availableAtHome: places.home,
+      canRefill: Math.min(needed, places.home),
+    });
+  }
+  return items.sort((a, b) => compareTextAsc(a.spare.componentModel, b.spare.componentModel));
+}
+
+/**
+ * Pure list of non-ordered, non-printed spares that need buying: home stock below its minimum, a
+ * field-bag shortfall home stock cannot cover, or a consumable at `reorder` (F-010-T07).
+ */
+export function buildShoppingList(spares: readonly SpareRecord[]): ShoppingListItem[] {
+  const items: ShoppingListItem[] = [];
+  for (const spare of spares) {
+    if (spare.ordered) continue;
+    if (normalizeSpareCategory(spare.category) === 'printed') continue;
+    if (spare.consumableLevel === 'reorder') {
+      items.push({ spare, reason: 'consumable_reorder' });
+      continue;
+    }
+    const places = effectivePlaces(spare);
+    const minHome = spare.minimums?.home;
+    if (minHome !== undefined && places.home < minHome) {
+      items.push({
+        spare,
+        reason: 'below_minimum',
+        needed: minHome - places.home,
+        currentHome: places.home,
+        minimumHome: minHome,
+      });
+      continue;
+    }
+    const minBag = spare.minimums?.fieldBag;
+    if (minBag !== undefined && places.fieldBag < minBag) {
+      const bagGap = minBag - places.fieldBag;
+      if (places.home < bagGap) {
+        items.push({
+          spare,
+          reason: 'below_minimum',
+          needed: bagGap - places.home,
+          currentHome: places.home,
+          ...(minHome !== undefined ? { minimumHome: minHome } : {}),
+        });
+      }
+    }
+  }
+  return items.sort((a, b) => compareTextAsc(a.spare.componentModel, b.spare.componentModel));
+}
+
+function matchImportedPrintedPart(
+  details: PrintedSpareDetails,
+  imported: readonly ImportedPrintedPart[],
+): ImportedPrintedPart | undefined {
+  const model = details.model.toLowerCase();
+  const part = details.part.toLowerCase();
+  const side = details.side;
+  const colour = details.colour?.toLowerCase();
+  return imported.find(
+    (item) =>
+      item.model.toLowerCase() === model &&
+      item.part.toLowerCase() === part &&
+      (item.side === undefined || item.side === side) &&
+      (item.colour === undefined || item.colour.toLowerCase() === colour),
+  );
+}
+
+/**
+ * Pure list of printed spares whose total count is zero, optionally joined with the printed-part
+ * fields separated from a fleet import (F-010-T08).
+ */
+export function buildToPrintList(
+  spares: readonly SpareRecord[],
+  importedPrintedParts: readonly ImportedPrintedPart[] = [],
+): ToPrintItem[] {
+  const items: ToPrintItem[] = [];
+  for (const spare of spares) {
+    if (normalizeSpareCategory(spare.category) !== 'printed' || !spare.printed) continue;
+    const places = effectivePlaces(spare);
+    const total = spare.places ? places.home + places.fieldBag : spare.newCount + spare.usedCount;
+    if (total > 0) continue;
+    const joined = matchImportedPrintedPart(spare.printed, importedPrintedParts);
+    items.push({
+      spare,
+      model: spare.printed.model,
+      part: spare.printed.part,
+      ...(spare.printed.side !== undefined ? { side: spare.printed.side } : {}),
+      ...(spare.printed.colour !== undefined ? { colour: spare.printed.colour } : {}),
+      ...(joined?.file !== undefined ? { file: joined.file } : {}),
+      ...(joined?.material !== undefined ? { material: joined.material } : {}),
+      ...(joined?.notes !== undefined ? { notes: joined.notes } : {}),
+    });
+  }
+  return items.sort(
+    (a, b) =>
+      compareTextAsc(a.model, b.model) ||
+      compareTextAsc(a.part, b.part) ||
+      compareTextAsc(a.side ?? '', b.side ?? '') ||
+      compareTextAsc(a.colour ?? '', b.colour ?? ''),
+  );
 }
 
 /**
@@ -444,47 +997,97 @@ export class FleetStore {
     return this.storage.getDroneModelForDrone(drone.id);
   }
 
-  upsertSpare(input: {
-    componentModel: string;
-    category: string;
-    newCount: number;
-    usedCount: number;
-    notes?: string;
-    updatedAt?: string;
-  }): SpareRecord {
-    const model = input.componentModel.trim();
-    const category = normalizePartCategory(input.category);
-    if (!model || !category) throw new Error('componentModel and category are required.');
-    if (!Number.isInteger(input.newCount) || input.newCount < 0) {
+  upsertSpare(input: UpsertSpareInput): SpareRecord {
+    const category = normalizeSpareCategory(input.category);
+    if (!category) throw new Error('componentModel and category are required.');
+    const printed = validatePrintedDetails(input.printed, category, 'printed');
+    const model = input.componentModel?.trim() || (printed ? formatPrintedSpareKey(printed) : '');
+    if (!model) throw new Error('componentModel and category are required.');
+
+    const consumableLevel = validateConsumableLevel(
+      input.consumableLevel,
+      category,
+      'consumableLevel',
+    );
+    const places = validatePlaces(input.places, 'places');
+    const minimums = validateMinimums(input.minimums, 'minimums');
+    const ordered = validateOrder(input.ordered, 'ordered');
+    const plateKind = input.plateKind?.trim() || undefined;
+    const size = input.size?.trim() || undefined;
+
+    const newCount =
+      input.newCount !== undefined
+        ? input.newCount
+        : places !== undefined
+          ? places.home + places.fieldBag
+          : 0;
+    const usedCount = input.usedCount !== undefined ? input.usedCount : 0;
+
+    if (!Number.isInteger(newCount) || newCount < 0) {
       throw new Error('newCount must be a non-negative integer.');
     }
-    if (!Number.isInteger(input.usedCount) || input.usedCount < 0) {
+    if (!Number.isInteger(usedCount) || usedCount < 0) {
       throw new Error('usedCount must be a non-negative integer.');
     }
+
     const updatedAt = input.updatedAt ?? new Date().toISOString();
     const notes = input.notes?.trim() || undefined;
     const existing = this.storage.getSpare(model);
-    if (existing) {
-      this.storage.updateSpare({
-        ...existing,
-        category,
-        newCount: input.newCount,
-        usedCount: input.usedCount,
-        ...(notes !== undefined ? { notes } : {}),
-        updatedAt,
-      });
-      return this.storage.getSpare(model)!;
-    }
-    const id = this.createId('spare');
-    this.storage.insertSpare({
-      id,
-      componentModel: model,
+
+    const record: SpareRecord = {
+      id: existing ? existing.id : this.createId('spare'),
+      componentModel: existing ? existing.componentModel : model,
       category,
-      newCount: input.newCount,
-      usedCount: input.usedCount,
-      ...(notes !== undefined ? { notes } : {}),
+      newCount,
+      usedCount,
+      ...(plateKind !== undefined
+        ? { plateKind }
+        : existing?.plateKind !== undefined
+          ? { plateKind: existing.plateKind }
+          : {}),
+      ...(size !== undefined
+        ? { size }
+        : existing?.size !== undefined
+          ? { size: existing.size }
+          : {}),
+      ...(consumableLevel !== undefined
+        ? { consumableLevel }
+        : existing?.consumableLevel !== undefined && category === 'consumable'
+          ? { consumableLevel: existing.consumableLevel }
+          : {}),
+      ...(places !== undefined
+        ? { places }
+        : existing?.places !== undefined
+          ? { places: existing.places }
+          : {}),
+      ...(minimums !== undefined
+        ? { minimums }
+        : existing?.minimums !== undefined
+          ? { minimums: existing.minimums }
+          : {}),
+      ...(ordered !== undefined
+        ? { ordered }
+        : existing?.ordered !== undefined
+          ? { ordered: existing.ordered }
+          : {}),
+      ...(printed !== undefined
+        ? { printed }
+        : existing?.printed !== undefined && category === 'printed'
+          ? { printed: existing.printed }
+          : {}),
+      ...(notes !== undefined
+        ? { notes }
+        : existing?.notes !== undefined
+          ? { notes: existing.notes }
+          : {}),
       updatedAt,
-    });
+    };
+
+    if (existing) {
+      this.storage.updateSpare(record);
+    } else {
+      this.storage.insertSpare(record);
+    }
     return this.storage.getSpare(model)!;
   }
 
@@ -505,13 +1108,205 @@ export class FleetStore {
     if (nextNew < 0 || nextUsed < 0) {
       throw new Error(`Spare count for "${componentModel}" cannot go below zero.`);
     }
+    const nextPlaces = existing.places ? { ...existing.places } : undefined;
+    if (nextPlaces) {
+      const totalDelta = newDelta + usedDelta;
+      if (totalDelta > 0) {
+        nextPlaces.home += totalDelta;
+      } else if (totalDelta < 0) {
+        let remove = -totalDelta;
+        const fromHome = Math.min(nextPlaces.home, remove);
+        nextPlaces.home -= fromHome;
+        remove -= fromHome;
+        nextPlaces.fieldBag = Math.max(0, nextPlaces.fieldBag - remove);
+      }
+    }
     this.storage.updateSpare({
       ...existing,
       newCount: nextNew,
       usedCount: nextUsed,
+      ...(nextPlaces ? { places: nextPlaces } : {}),
       updatedAt,
     });
     return this.storage.getSpare(componentModel)!;
+  }
+
+  markSpareOrdered(
+    componentModel: string,
+    input: { quantity?: number; orderedAt?: string; notes?: string } = {},
+  ): SpareRecord {
+    const existing = this.storage.getSpare(componentModel);
+    if (!existing) throw new Error(`Spare not found: ${componentModel}`);
+    const orderedAt = input.orderedAt ?? new Date().toISOString();
+    const ordered = validateOrder(
+      {
+        ...(input.quantity !== undefined ? { quantity: input.quantity } : {}),
+        orderedAt,
+        ...(input.notes !== undefined ? { notes: input.notes } : {}),
+      },
+      'ordered',
+    )!;
+    this.storage.updateSpare({
+      ...existing,
+      ordered,
+      updatedAt: orderedAt,
+    });
+    return this.storage.getSpare(componentModel)!;
+  }
+
+  markSpareArrived(
+    componentModel: string,
+    input: {
+      count?: number;
+      level?: ConsumableLevel;
+      place?: SparePlace;
+      condition?: 'new' | 'used';
+      arrivedAt?: string;
+    },
+  ): SpareRecord {
+    const existing = this.storage.getSpare(componentModel);
+    if (!existing) throw new Error(`Spare not found: ${componentModel}`);
+    const arrivedAt = input.arrivedAt ?? new Date().toISOString();
+    if (!Number.isFinite(Date.parse(arrivedAt))) {
+      throw new Error('arrivedAt must be a valid timestamp.');
+    }
+    const level = validateConsumableLevel(input.level, existing.category, 'level');
+    let count = 0;
+    if (input.count !== undefined) {
+      if (!Number.isInteger(input.count) || input.count < 1) {
+        throw new Error('Arrived count must be a positive integer.');
+      }
+      count = input.count;
+    } else if (level === undefined) {
+      throw new Error('Arrived count (positive integer) or consumable level is required.');
+    }
+
+    const condition = input.condition ?? 'new';
+    const place: SparePlace = input.place ?? 'home';
+    const basePlaces = effectivePlaces(existing);
+    const nextPlaces: SparePlaces = {
+      home: basePlaces.home + (place === 'home' ? count : 0),
+      fieldBag: basePlaces.fieldBag + (place === 'field-bag' ? count : 0),
+    };
+    const next: SpareRecord = {
+      ...existing,
+      newCount: existing.newCount + (condition === 'new' ? count : 0),
+      usedCount: existing.usedCount + (condition === 'used' ? count : 0),
+      ...(count > 0 || existing.places ? { places: nextPlaces } : {}),
+      ...(level !== undefined ? { consumableLevel: level } : {}),
+      updatedAt: arrivedAt,
+    };
+    delete next.ordered;
+    this.storage.updateSpare(next);
+    return this.storage.getSpare(componentModel)!;
+  }
+
+  setSparePlaces(
+    componentModel: string,
+    places: { home?: number; fieldBag?: number },
+    updatedAt = new Date().toISOString(),
+  ): SpareRecord {
+    const existing = this.storage.getSpare(componentModel);
+    if (!existing) throw new Error(`Spare not found: ${componentModel}`);
+    const current = effectivePlaces(existing);
+    const nextPlaces = validatePlaces(
+      {
+        home: places.home ?? current.home,
+        fieldBag: places.fieldBag ?? current.fieldBag,
+      },
+      'places',
+    )!;
+    const total = nextPlaces.home + nextPlaces.fieldBag;
+    const nextUsed = Math.min(existing.usedCount, total);
+    const nextNew = total - nextUsed;
+    this.storage.updateSpare({
+      ...existing,
+      newCount: nextNew,
+      usedCount: nextUsed,
+      places: nextPlaces,
+      updatedAt,
+    });
+    return this.storage.getSpare(componentModel)!;
+  }
+
+  setSpareMinimums(
+    componentModel: string,
+    minimums: SpareMinimums,
+    updatedAt = new Date().toISOString(),
+  ): SpareRecord {
+    const existing = this.storage.getSpare(componentModel);
+    if (!existing) throw new Error(`Spare not found: ${componentModel}`);
+    const validated = validateMinimums(minimums, 'minimums')!;
+    this.storage.updateSpare({
+      ...existing,
+      minimums: validated,
+      updatedAt,
+    });
+    return this.storage.getSpare(componentModel)!;
+  }
+
+  useSpareFromPlace(
+    componentModel: string,
+    place: SparePlace,
+    count = 1,
+    updatedAt = new Date().toISOString(),
+  ): SpareRecord {
+    const existing = this.storage.getSpare(componentModel);
+    if (!existing) throw new Error(`Spare not found: ${componentModel}`);
+    if (!Number.isInteger(count) || count < 1) {
+      throw new Error('Count to use must be a positive integer.');
+    }
+    const current = effectivePlaces(existing);
+    const nextHome = place === 'home' ? current.home - count : current.home;
+    const nextBag = place === 'field-bag' ? current.fieldBag - count : current.fieldBag;
+    if (nextHome < 0 || nextBag < 0) {
+      throw new Error(`Spare count for "${componentModel}" in ${place} cannot go below zero.`);
+    }
+    const total = nextHome + nextBag;
+    const nextUsed = Math.min(existing.usedCount, total);
+    const nextNew = total - nextUsed;
+    this.storage.updateSpare({
+      ...existing,
+      newCount: nextNew,
+      usedCount: nextUsed,
+      places: { home: nextHome, fieldBag: nextBag },
+      updatedAt,
+    });
+    return this.storage.getSpare(componentModel)!;
+  }
+
+  refillFieldBag(
+    componentModel: string,
+    count: number,
+    updatedAt = new Date().toISOString(),
+  ): SpareRecord {
+    const existing = this.storage.getSpare(componentModel);
+    if (!existing) throw new Error(`Spare not found: ${componentModel}`);
+    if (!Number.isInteger(count) || count < 1) {
+      throw new Error('Refill count must be a positive integer.');
+    }
+    const current = effectivePlaces(existing);
+    if (current.home - count < 0) {
+      throw new Error(`Spare count for "${componentModel}" at home cannot go below zero.`);
+    }
+    this.storage.updateSpare({
+      ...existing,
+      places: { home: current.home - count, fieldBag: current.fieldBag + count },
+      updatedAt,
+    });
+    return this.storage.getSpare(componentModel)!;
+  }
+
+  refillFromStockList(): RefillFromStockItem[] {
+    return buildRefillFromStockList(this.listSpares());
+  }
+
+  shoppingList(): ShoppingListItem[] {
+    return buildShoppingList(this.listSpares());
+  }
+
+  toPrintList(importedPrintedParts: readonly ImportedPrintedPart[] = []): ToPrintItem[] {
+    return buildToPrintList(this.listSpares(), importedPrintedParts);
   }
 
   getSpare(componentModel: string): SpareRecord | undefined {
@@ -521,9 +1316,9 @@ export class FleetStore {
   findSpares(query: string, category?: string): SpareRecord[] {
     const needle = query.trim().toLowerCase().replace(/\s+/g, ' ');
     if (!needle) return [];
-    const wanted = category ? normalizePartCategory(category) : undefined;
+    const wanted = category ? normalizeSpareCategory(category) : undefined;
     const candidates = this.listSpares().filter(
-      (spare) => !wanted || normalizePartCategory(spare.category) === wanted,
+      (spare) => !wanted || normalizeSpareCategory(spare.category) === wanted,
     );
     const exact = candidates.filter((spare) => spare.componentModel.toLowerCase() === needle);
     if (exact.length) return exact;
@@ -548,7 +1343,7 @@ export class FleetStore {
   }
 
   listSpares(category?: string): SpareRecord[] {
-    const normalized = category ? normalizePartCategory(category) : undefined;
+    const normalized = category ? normalizeSpareCategory(category) : undefined;
     return this.storage.listSpares(normalized);
   }
 
@@ -787,10 +1582,27 @@ export class FleetStore {
           }
         }
       }
+      for (const spareInput of file.spares ?? []) {
+        const key =
+          spareInput.componentModel ??
+          (spareInput.printed ? formatPrintedSpareKey(spareInput.printed) : '');
+        const existing = this.storage.getSpare(key);
+        if (existing) {
+          report.spares.present.push(existing.componentModel);
+        } else {
+          const created = this.upsertSpare({ ...spareInput, updatedAt: now });
+          report.spares.created.push(created.componentModel);
+        }
+      }
       for (const { model, category } of spareModels.values()) {
         const existing = this.storage.getSpare(model);
         if (existing) {
-          report.spares.present.push(existing.componentModel);
+          if (
+            !report.spares.created.includes(existing.componentModel) &&
+            !report.spares.present.includes(existing.componentModel)
+          ) {
+            report.spares.present.push(existing.componentModel);
+          }
         } else {
           this.upsertSpare({
             componentModel: model,

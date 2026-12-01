@@ -4,7 +4,7 @@
   "parent": "F-010",
   "title": "Document the fleet, spares and crash API",
   "goal": "Consumers know the core's fleet, spares and crash operations",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The core's public API document (F-005-T03) gains the fleet, spares, crash, damage-link and import operations, with the data shapes and errors"
   ],
@@ -30,10 +30,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h",
-    "basis": "Estimated 2026-11-25: one section added to an existing API document. Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 0.5,
+    "estimate": "0 remaining",
+    "basis": "Implemented 2026-12-01 in docs/architecture/fpv-core.md covering fleet, spares, extended spares, refill/shopping/to-print lists, crashes, battery-damage link, and fleet import.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5

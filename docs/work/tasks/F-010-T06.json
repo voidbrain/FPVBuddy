@@ -4,7 +4,7 @@
   "parent": "F-010",
   "title": "Spares: more categories, consumable levels, ordered state",
   "goal": "The core holds every kind of spare the owner keeps, not only drone components",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-11-29 in the 𖣂 nerv chat, from the real spares list: \"plates top too\" (approving the additions proposed there).",
     "Categories beyond the 11 drone part categories: frame plates (top, middle, bottom, and frame-specific pieces such as the AOS \"stone\"), hardware with a size (standoffs, screws, for example M3x20), connectors (for example XT-60 male), consumables (for example zip ties) and accessories (for example a camera UV filter); a spare no longer needs a drone part with the same model first",
@@ -33,10 +33,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-29",
-    "agentHours": 1.5,
+    "estimate": "0 remaining",
+    "basis": "Implemented 2026-12-01 in src/fpv-core/fleet-storage.ts and fleet.ts (extended spare categories, plateKind/size, consumableLevel, markSpareOrdered/markSpareArrived) after committed failing tests in fleet-spares.spec.ts.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },

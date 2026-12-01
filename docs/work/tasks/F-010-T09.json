@@ -31,9 +31,12 @@
     "size": "small",
     "estimate": "0.25 h owner",
     "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-29",
-    "ownerHours": 0.25
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
   },
+  "ownerLink": "docs/acceptance/spares-import.md",
   "prs": [
     {
       "pr": 46,
