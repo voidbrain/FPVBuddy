@@ -4,7 +4,7 @@
   "parent": "F-009",
   "title": "MCP server with read-only battery tools",
   "goal": "NERV can list FPVBuddy's MCP tools and read battery data",
-  "status": "implemented",
+  "status": "verified",
   "acceptance": [
     "A Streamable HTTP MCP endpoint over the F-005 BatteryRegistry exposes only read-only list_batteries and get_battery tools, with Italian phrasing in the model-facing tool descriptions and specs",
     "The HTTP service binds to loopback, checks configured Host and Origin values, and documents macOS LaunchAgent installation and tailnet HTTPS through Tailscale Serve",
@@ -38,12 +38,30 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h",
-    "basis": "Estimated 2026-11-25: a small server on an existing core; the host chosen in F-009-T01 carries the uncertainty. Not a measurement.",
-    "reviewed": "2026-11-27",
-    "agentHours": 3,
+    "estimate": "0 remaining",
+    "basis": "Verified 2026-12-01 on PRs #41-#44 green CI and 2026-11-27 owner check (external URL answers 405; NERV lists fpvbuddy.list_batteries and fpvbuddy.get_battery as reads). Actual time unavailable.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
-  }
+  },
+  "prs": [
+    {
+      "pr": 41,
+      "note": "MCP server"
+    },
+    {
+      "pr": 42,
+      "note": "setup docs"
+    },
+    {
+      "pr": 43,
+      "note": "NERV grants"
+    },
+    {
+      "pr": 44,
+      "note": "Tailscale Serve route"
+    }
+  ]
 }
