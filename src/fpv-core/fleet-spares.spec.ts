@@ -1,0 +1,362 @@
+import { describe, expect, it } from 'vitest';
+import {
+  FleetStore,
+  SPARE_CATEGORIES,
+  buildRefillFromStockList,
+  buildShoppingList,
+  buildToPrintList,
+  formatPrintedSpareKey,
+  normalizeSpareCategory,
+  parseFleetImport,
+  separateFleetImportPrintedFields,
+} from './index.js';
+
+describe('Spares extended categories, consumable levels and ordered state (F-010-T06)', () => {
+  it('supports extended spare categories without needing a matching drone part first', () => {
+    expect(SPARE_CATEGORIES).toEqual(
+      expect.arrayContaining([
+        'frame-plate',
+        'hardware',
+        'connector',
+        'consumable',
+        'accessory',
+        'printed',
+      ]),
+    );
+    expect(normalizeSpareCategory('plates')).toBe('frame-plate');
+    expect(normalizeSpareCategory('piastre')).toBe('frame-plate');
+    expect(normalizeSpareCategory('screws')).toBe('hardware');
+    expect(normalizeSpareCategory('standoffs')).toBe('hardware');
+    expect(normalizeSpareCategory('connectors')).toBe('connector');
+    expect(normalizeSpareCategory('consumables')).toBe('consumable');
+    expect(normalizeSpareCategory('accessories')).toBe('accessory');
+
+    const store = new FleetStore();
+
+    const topPlate = store.upsertSpare({
+      componentModel: 'Nimbus 5 Top Plate',
+      category: 'plates',
+      plateKind: 'top',
+      newCount: 1,
+      usedCount: 0,
+    });
+    const stone = store.upsertSpare({
+      componentModel: 'Nimbus 5 Frame Stone',
+      category: 'frame-plate',
+      plateKind: 'stone',
+      newCount: 2,
+      usedCount: 0,
+    });
+    const standoff = store.upsertSpare({
+      componentModel: 'HexLock Standoff M3x20',
+      category: 'standoffs',
+      size: 'M3x20',
+      newCount: 8,
+      usedCount: 0,
+    });
+    const connector = store.upsertSpare({
+      componentModel: 'VoltLock XT-60 Male',
+      category: 'connectors',
+      newCount: 6,
+      usedCount: 0,
+    });
+    const zipTies = store.upsertSpare({
+      componentModel: 'FastTie Nylon Zip Ties',
+      category: 'consumables',
+      newCount: 40,
+      usedCount: 0,
+    });
+    const uvFilter = store.upsertSpare({
+      componentModel: 'ClearView Camera UV Filter',
+      category: 'accessories',
+      newCount: 0,
+      usedCount: 0,
+    });
+
+    expect(store.listDrones()).toHaveLength(0);
+    expect(topPlate).toMatchObject({ category: 'frame-plate', plateKind: 'top', newCount: 1 });
+    expect(stone).toMatchObject({ category: 'frame-plate', plateKind: 'stone', newCount: 2 });
+    expect(standoff).toMatchObject({ category: 'hardware', size: 'M3x20', newCount: 8 });
+    expect(connector.category).toBe('connector');
+    expect(zipTies.category).toBe('consumable');
+    expect(uvFilter.category).toBe('accessory');
+    expect(store.listSpares('frame-plate')).toHaveLength(2);
+    expect(store.findSpares('M3x20', 'hardware')).toHaveLength(1);
+  });
+
+  it('allows consumables to carry a level (plenty, enough, reorder) instead of counts and rejects invalid use', () => {
+    const store = new FleetStore();
+    const tape = store.upsertSpare({
+      componentModel: 'GripWrap Silicone Tape',
+      category: 'consumable',
+      consumableLevel: 'plenty',
+    });
+    expect(tape.consumableLevel).toBe('plenty');
+    expect(tape.newCount).toBe(0);
+    expect(tape.usedCount).toBe(0);
+
+    const updated = store.upsertSpare({
+      componentModel: 'GripWrap Silicone Tape',
+      category: 'consumable',
+      consumableLevel: 'reorder',
+    });
+    expect(updated.consumableLevel).toBe('reorder');
+
+    expect(() =>
+      store.upsertSpare({
+        componentModel: 'VoltLock XT-60 Male',
+        category: 'connector',
+        consumableLevel: 'enough',
+      }),
+    ).toThrow(/consumableLevel/i);
+
+    expect(() =>
+      store.upsertSpare({
+        componentModel: 'GripWrap Silicone Tape',
+        category: 'consumable',
+        consumableLevel: 'low' as 'reorder',
+      }),
+    ).toThrow(/consumableLevel/i);
+  });
+
+  it('marks spares ordered so they are omitted from missing/shopping reports and marks them arrived with counts', () => {
+    const store = new FleetStore();
+    store.upsertSpare({
+      componentModel: 'ClearView Camera UV Filter',
+      category: 'accessory',
+      places: { home: 0, fieldBag: 0 },
+      minimums: { home: 1 },
+    });
+
+    expect(buildShoppingList(store.listSpares()).map((item) => item.spare.componentModel)).toEqual([
+      'ClearView Camera UV Filter',
+    ]);
+
+    const ordered = store.markSpareOrdered('ClearView Camera UV Filter', {
+      quantity: 2,
+      orderedAt: '2026-11-29T10:00:00Z',
+      notes: 'two-pack',
+    });
+    expect(ordered.ordered).toEqual({
+      quantity: 2,
+      orderedAt: '2026-11-29T10:00:00Z',
+      notes: 'two-pack',
+    });
+    expect(buildShoppingList(store.listSpares())).toEqual([]);
+
+    const arrived = store.markSpareArrived('ClearView Camera UV Filter', {
+      count: 2,
+      arrivedAt: '2026-12-01T09:00:00Z',
+    });
+    expect(arrived.ordered).toBeUndefined();
+    expect(arrived.newCount).toBe(2);
+    expect(arrived.places).toEqual({ home: 2, fieldBag: 0 });
+    expect(buildShoppingList(store.listSpares())).toEqual([]);
+  });
+});
+
+describe('Spares home stock, field bag, refill and shopping lists (F-010-T07)', () => {
+  it('tracks counts and minimums per place and produces refill-from-stock and shopping lists', () => {
+    const store = new FleetStore();
+    store.upsertSpare({
+      componentModel: 'TriBlade 5143',
+      category: 'prop',
+      places: { home: 4, fieldBag: 2 },
+      minimums: { home: 4, fieldBag: 2 },
+    });
+    store.upsertSpare({
+      componentModel: 'HexLock Screw M3x10',
+      category: 'hardware',
+      size: 'M3x10',
+      places: { home: 2, fieldBag: 1 },
+      minimums: { home: 6, fieldBag: 1 },
+    });
+    store.upsertSpare({
+      componentModel: 'FastTie Nylon Zip Ties',
+      category: 'consumable',
+      consumableLevel: 'reorder',
+    });
+    store.upsertSpare({
+      componentModel: 'VoltLock XT-60 Female',
+      category: 'connector',
+      places: { home: 0, fieldBag: 0 },
+      minimums: { home: 2 },
+    });
+    store.markSpareOrdered('VoltLock XT-60 Female', {
+      quantity: 5,
+      orderedAt: '2026-11-30T12:00:00Z',
+    });
+
+    // Using one prop from the field bag yields a refill-from-stock item
+    store.useSpareFromPlace('TriBlade 5143', 'field-bag', 1);
+    const refillBefore = buildRefillFromStockList(store.listSpares());
+    expect(refillBefore).toHaveLength(1);
+    expect(refillBefore[0]).toMatchObject({
+      currentFieldBag: 1,
+      minimumFieldBag: 2,
+      needed: 1,
+      availableAtHome: 4,
+      canRefill: 1,
+    });
+    expect(refillBefore[0]?.spare.componentModel).toBe('TriBlade 5143');
+
+    // Shopping list has low home stock + reorder consumable, excludes ordered spares
+    const shoppingBefore = buildShoppingList(store.listSpares());
+    expect(shoppingBefore.map((i) => [i.spare.componentModel, i.reason])).toEqual([
+      ['FastTie Nylon Zip Ties', 'consumable_reorder'],
+      ['HexLock Screw M3x10', 'below_minimum'],
+    ]);
+    expect(
+      shoppingBefore.find((i) => i.spare.componentModel === 'HexLock Screw M3x10')?.needed,
+    ).toBe(4);
+
+    // Refilling the bag from home stock clears the refill item and puts home stock below its minimum
+    store.refillFieldBag('TriBlade 5143', 1);
+    expect(buildRefillFromStockList(store.listSpares())).toEqual([]);
+    expect(store.getSpare('TriBlade 5143')?.places).toEqual({ home: 3, fieldBag: 2 });
+    const shoppingAfter = buildShoppingList(store.listSpares());
+    expect(shoppingAfter.map((i) => i.spare.componentModel)).toContain('TriBlade 5143');
+    expect(shoppingAfter.find((i) => i.spare.componentModel === 'TriBlade 5143')?.needed).toBe(1);
+  });
+
+  it('rejects negative place counts or using more than available in a place', () => {
+    const store = new FleetStore();
+    store.upsertSpare({
+      componentModel: 'Nimbus 5 Arm 5mm',
+      category: 'arm',
+      places: { home: 1, fieldBag: 1 },
+      minimums: { home: 2, fieldBag: 1 },
+    });
+    expect(() => store.useSpareFromPlace('Nimbus 5 Arm 5mm', 'field-bag', 2)).toThrow(
+      /below zero/i,
+    );
+    expect(() => store.refillFieldBag('Nimbus 5 Arm 5mm', 2)).toThrow(/below zero/i);
+  });
+});
+
+describe('Printed spares and to-print list joined with separated import fields (F-010-T08)', () => {
+  it('stores printed spares with model, part, optional side and colour and lists zero-count ones to print', () => {
+    const store = new FleetStore();
+    const leftFootKey = formatPrintedSpareKey({
+      model: 'Nimbus 5',
+      part: 'feet',
+      side: 'left',
+      colour: 'orange',
+    });
+    const rightFootKey = formatPrintedSpareKey({
+      model: 'Nimbus 5',
+      part: 'feet',
+      side: 'right',
+      colour: 'orange',
+    });
+    expect(leftFootKey).not.toBe(rightFootKey);
+
+    store.upsertSpare({
+      category: 'printed',
+      printed: { model: 'Nimbus 5', part: 'feet', side: 'left', colour: 'orange' },
+      places: { home: 0, fieldBag: 0 },
+    });
+    store.upsertSpare({
+      category: 'printed',
+      printed: { model: 'Nimbus 5', part: 'feet', side: 'right', colour: 'orange' },
+      places: { home: 2, fieldBag: 0 },
+    });
+    store.upsertSpare({
+      category: 'printed',
+      printed: { model: 'Nimbus 5', part: 'antenna back', colour: 'black' },
+      places: { home: 0, fieldBag: 0 },
+    });
+
+    // Printed spares are not placed on the shopping list; zero-count ones go to the to-print list
+    expect(buildShoppingList(store.listSpares())).toEqual([]);
+    const toPrint = buildToPrintList(store.listSpares());
+    expect(toPrint).toHaveLength(2);
+    expect(toPrint.map((item) => [item.model, item.part, item.side, item.colour])).toEqual([
+      ['Nimbus 5', 'antenna back', undefined, 'black'],
+      ['Nimbus 5', 'feet', 'left', 'orange'],
+    ]);
+
+    expect(() =>
+      store.upsertSpare({
+        category: 'printed',
+        printed: { model: 'Nimbus 5', part: 'feet', side: 'center' as 'left' },
+        places: { home: 0, fieldBag: 0 },
+      }),
+    ).toThrow(/side/i);
+  });
+
+  it('separates printed-part fields from a raw import and joins them onto the to-print list', () => {
+    const rawExport = {
+      version: 1,
+      models: [
+        {
+          name: 'Nimbus 5',
+          notes: '5-inch quad',
+          parts: [
+            {
+              name: 'feet',
+              side: 'left',
+              colour: 'orange',
+              file: 'nimbus5-foot-left.stl',
+              material: 'TPU 95A',
+            },
+          ],
+        },
+      ],
+      drones: [],
+      printedParts: [
+        {
+          model: 'Nimbus 5',
+          part: 'GPS and buzzer mount',
+          colour: 'black',
+          file: 'nimbus5-gps-buzzer.3mf',
+          material: 'TPU 95A',
+        },
+      ],
+      printJobs: [{ id: 'job-1', part: 'feet' }],
+      spares: [
+        {
+          category: 'printed',
+          printed: { model: 'Nimbus 5', part: 'feet', side: 'left', colour: 'orange' },
+          places: { home: 0, fieldBag: 0 },
+        },
+        {
+          category: 'printed',
+          printed: { model: 'Nimbus 5', part: 'GPS and buzzer mount', colour: 'black' },
+          places: { home: 0, fieldBag: 0 },
+        },
+        {
+          componentModel: 'ClearView Camera UV Filter',
+          category: 'accessory',
+          places: { home: 0, fieldBag: 0 },
+          minimums: { home: 1 },
+          ordered: { quantity: 1, orderedAt: '2026-11-29T10:00:00Z' },
+        },
+      ],
+    };
+
+    const { fleet, printedParts } = separateFleetImportPrintedFields(rawExport);
+    const parsed = parseFleetImport(fleet);
+    const store = new FleetStore();
+    store.importFleet(parsed, '2026-12-01T10:00:00Z');
+
+    expect(store.getSpare('ClearView Camera UV Filter')?.ordered?.quantity).toBe(1);
+    const toPrint = buildToPrintList(store.listSpares(), printedParts);
+    expect(toPrint).toHaveLength(2);
+    expect(toPrint[0]).toMatchObject({
+      model: 'Nimbus 5',
+      part: 'feet',
+      side: 'left',
+      colour: 'orange',
+      file: 'nimbus5-foot-left.stl',
+      material: 'TPU 95A',
+    });
+    expect(toPrint[1]).toMatchObject({
+      model: 'Nimbus 5',
+      part: 'GPS and buzzer mount',
+      colour: 'black',
+      file: 'nimbus5-gps-buzzer.3mf',
+      material: 'TPU 95A',
+    });
+  });
+});

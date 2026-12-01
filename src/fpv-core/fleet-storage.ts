@@ -25,12 +25,48 @@ export interface DroneModelRecord {
   createdAt: string;
 }
 
+export type ConsumableLevel = 'plenty' | 'enough' | 'reorder';
+
+export type SparePlace = 'home' | 'field-bag';
+
+export interface SparePlaces {
+  home: number;
+  fieldBag: number;
+}
+
+export interface SpareMinimums {
+  home?: number;
+  fieldBag?: number;
+}
+
+export interface SpareOrder {
+  quantity?: number;
+  orderedAt: string;
+  notes?: string;
+}
+
+export type PrintedPartSide = 'left' | 'right';
+
+export interface PrintedSpareDetails {
+  model: string;
+  part: string;
+  side?: PrintedPartSide;
+  colour?: string;
+}
+
 export interface SpareRecord {
   id: string;
   componentModel: string;
   category: string;
   newCount: number;
   usedCount: number;
+  plateKind?: string;
+  size?: string;
+  consumableLevel?: ConsumableLevel;
+  places?: SparePlaces;
+  minimums?: SpareMinimums;
+  ordered?: SpareOrder;
+  printed?: PrintedSpareDetails;
   notes?: string;
   updatedAt: string;
 }
@@ -126,6 +162,13 @@ function cloneSpare(s: SpareRecord): SpareRecord {
     category: s.category,
     newCount: s.newCount,
     usedCount: s.usedCount,
+    ...(s.plateKind !== undefined ? { plateKind: s.plateKind } : {}),
+    ...(s.size !== undefined ? { size: s.size } : {}),
+    ...(s.consumableLevel !== undefined ? { consumableLevel: s.consumableLevel } : {}),
+    ...(s.places !== undefined ? { places: { ...s.places } } : {}),
+    ...(s.minimums !== undefined ? { minimums: { ...s.minimums } } : {}),
+    ...(s.ordered !== undefined ? { ordered: { ...s.ordered } } : {}),
+    ...(s.printed !== undefined ? { printed: { ...s.printed } } : {}),
     ...(s.notes !== undefined ? { notes: s.notes } : {}),
     updatedAt: s.updatedAt,
   };
