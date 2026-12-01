@@ -19,6 +19,7 @@ export interface BatteryRecord {
 
 export interface StoredBattery extends BatteryRecord {
   resistancePromptedRecordId?: string | null;
+  storageReminderAnchorAt?: string | null;
 }
 
 export interface BatteryUsageEntry {
@@ -53,6 +54,8 @@ export interface BatteryStorage {
   listBatteries(): StoredBattery[];
   updateBatteryState(id: string, state: BatteryChargeState, cycleIncrement: number): void;
   setResistancePromptedRecordId(id: string, recordId: string | null): void;
+  setStorageReminderAnchorAt?(id: string, anchorAt: string | null): void;
+  retireBattery?(id: string, retiredAt: string): void;
   insertUsage(entry: BatteryUsageEntry): void;
   listUsage(batteryId: string): BatteryUsageEntry[];
   insertResistance(entry: BatteryResistanceEntry): void;
@@ -86,6 +89,9 @@ function cloneBattery(b: StoredBattery): StoredBattery {
     ...(b.retiredAt !== undefined ? { retiredAt: b.retiredAt } : {}),
     ...(b.resistancePromptedRecordId !== undefined
       ? { resistancePromptedRecordId: b.resistancePromptedRecordId }
+      : {}),
+    ...(b.storageReminderAnchorAt !== undefined
+      ? { storageReminderAnchorAt: b.storageReminderAnchorAt }
       : {}),
     createdAt: b.createdAt,
   };
@@ -142,6 +148,19 @@ export function createInMemoryBatteryStorage(): BatteryStorage {
       const existing = batteries.get(id);
       if (!existing) throw new Error(`Battery not found: ${id}`);
       existing.resistancePromptedRecordId = recordId;
+    },
+
+    setStorageReminderAnchorAt(id, anchorAt) {
+      const existing = batteries.get(id);
+      if (!existing) throw new Error(`Battery not found: ${id}`);
+      existing.storageReminderAnchorAt = anchorAt;
+    },
+
+    retireBattery(id, retiredAt) {
+      const existing = batteries.get(id);
+      if (!existing) throw new Error(`Battery not found: ${id}`);
+      existing.retiredAt = retiredAt;
+      existing.storageReminderAnchorAt = null;
     },
 
     insertUsage(entry) {

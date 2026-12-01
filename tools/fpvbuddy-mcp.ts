@@ -7,6 +7,9 @@ import { BatteryRegistry } from '../src/fpv-core/index.js';
 export interface FpvBuddyMcpOptions {
   registry: BatteryRegistry;
   allowedHost: string;
+  now?: () => Date;
+  timeZone?: string;
+  language?: 'it' | 'en';
 }
 
 function normalizedHost(value: string | string[] | undefined): string | undefined {
@@ -89,6 +92,28 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           resistanceHistory: options.registry.resistanceHistory(batteryId),
           healthAdvice: options.registry.healthAdvice(batteryId),
         };
+        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
+      },
+    );
+    server.registerTool(
+      'list_storage_alerts',
+      {
+        title: 'List storage alerts',
+        description:
+          'List open FPVBuddy battery storage reminder alerts (newest first) in the nerv:F-122 alert shape. Italiano: elenca gli allarmi aperti per mettere le batterie FPVBuddy in storage.',
+        inputSchema: {
+          language: z.enum(['it', 'en']).optional(),
+          timeZone: z.string().min(1).optional(),
+        },
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      async ({ language, timeZone }) => {
+        const alerts = options.registry.openStorageAlerts({
+          now: options.now ? options.now() : new Date(),
+          timeZone: timeZone ?? options.timeZone,
+          language: language ?? options.language ?? 'it',
+        });
+        const result = { alerts };
         return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
       },
     );
