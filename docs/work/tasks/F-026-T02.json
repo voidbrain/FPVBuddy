@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-026-T02",
+  "parent": "F-026",
+  "title": "Failing tests, then the journal store with request ids",
+  "goal": "Batteries, fleet, spares, crashes and applied request ids survive a restart",
+  "status": "implemented",
+  "acceptance": [
+    "Specs on temporary directories, committed failing first, cover a restart, a failed fleet transaction, a torn last line, invalid lines (refused with their line number), the data directory (relative path refused) and request ids"
+  ],
+  "dependsOn": [
+    "F-026-T01"
+  ],
+  "resources": [
+    "tools/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h",
+    "basis": "Estimated 2026-12-02: a proxy over the two storage interfaces plus replay; transaction buffering carries the uncertainty. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "agentHours": 1.5,
+    "ownerHours": 0,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "prs": [
+    {
+      "pr": 58
+    }
+  ]
+}

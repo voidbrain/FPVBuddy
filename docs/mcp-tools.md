@@ -66,6 +66,20 @@ The Node service is a LaunchAgent with `RunAtLoad` and `KeepAlive`, so it restar
 launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
 ```
 
+## Data (F-026)
+
+The service keeps its batteries, fleet, spares, crashes and applied write `requestId`s in one append-only journal, `fpvbuddy.jsonl`, in `FPVBUDDY_DATA_DIR` (an absolute path; default `~/.fpvbuddy/data`, created with owner-only permissions). Each change is one JSON line written and synced before the tool answers; at start the service replays the journal, and a last line torn by a crash is dropped. A line that is not a valid change stops the start with its line number: fix or move the file, never edit it while the service runs. The start log names the data directory.
+
+To load a fleet or spares file (`FleetImportFile`, `{ "version": 1, "drones": [], "spares": [...] }`), build, import, then restart so the running service reads it:
+
+```sh
+npm run mcp:build
+node dist/mcp/tools/fpvbuddy-import.js /path/to/fleet-file.json
+launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
+```
+
+Expected: the import prints how many drones and spares it created or found present; a file that is not JSON or not a fleet file stops with the reason and stores nothing. Importing the same file again creates nothing new.
+
 To move the service to another base later, install the same checkout there, set that host's `FPVBUDDY_MCP_HOST`, install and start its LaunchAgent, configure its Tailscale Serve path, then update the consumer URL. The tool names and schemas remain unchanged.
 
 ## NERV client setup and owner check

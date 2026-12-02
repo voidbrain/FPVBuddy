@@ -7,9 +7,11 @@ Run this 15-minute check once `F-010-T06`, `F-010-T07`, and `F-010-T08` are merg
 1. **Prepare a local JSON import file** outside the repository (for example `/tmp/my-spares.json` or in your private notes folder) matching `FleetImportFile` (`{ "version": 1, "drones": [], "spares": [...] }`) with your 2026-11-29 list:
    - Frame plates (`category: "frame-plate"`, `plateKind: "top" | "middle" | "bottom" | "stone"`), hardware (`category: "hardware"`, `size`), connectors (`category: "connector"`), consumables (`category: "consumable"`, counted or `consumableLevel: "plenty" | "enough" | "reorder"`), accessories (`category: "accessory"`, including the ordered UV filter with `ordered: { orderedAt: ... }`), and printed spares (`category: "printed"`, `printed: { model, part, side?, colour? }`).
    - Per-place counts (`places: { home, fieldBag }`) and optional minimums (`minimums: { home?, fieldBag? }`).
-2. **Validate and import locally through `@fpvbuddy/fpv-core`**:
-   - Run `npm run core:build` in the repo.
-   - Load the local JSON via `parseFleetImport` (or `separateFleetImportPrintedFields` first if it carries `printedParts` / `models[].parts`), then call `store.importFleet(parsed)` on a `FleetStore`.
+2. **Import into the MCP service's durable store (F-026)**, in the checkout the service runs from, after updating it to `main`:
+   - `npm ci && npm run mcp:build`
+   - `node dist/mcp/tools/fpvbuddy-import.js /path/to/your-spares.json` (it prints how many spares it created; a bad file stops with the reason and stores nothing)
+   - `launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"` so the service reads the new data.
+   - In NERV chat ask "quanti motori ho di scorta?" (or call `list_spares`): the counts match your list.
 3. **Compare the imported state against the paper list**:
    - Confirm every spare's counts and `places` (`home` stock vs `fieldBag`) match the paper list.
    - Confirm the ordered UV filter appears as ordered and is **excluded** from `store.shoppingList()`.
