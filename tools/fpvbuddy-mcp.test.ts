@@ -55,7 +55,11 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.deepEqual(tools.map((tool) => tool.name).sort(), [
         'fpv_preflight',
         'get_battery',
+        'get_drone',
         'list_batteries',
+        'list_crashes',
+        'list_drones',
+        'list_spares',
         'list_storage_alerts',
       ]);
       assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
@@ -301,6 +305,79 @@ describe('FPVBuddy MCP HTTP server', () => {
         rejected = true;
       }
       assert.equal(rejected, true);
+    } finally {
+      await client.close();
+    }
+  });
+  it('serves read-only fleet tools: drones, drone detail, spares by category and recent crashes (F-011-T01, F-011-T02)', async () => {
+    let seq = 0;
+    const fleet = new FleetStore(undefined, { createId: (prefix) => `${prefix}-${++seq}` });
+    fleet.addDrone({ id: 'drone-a', name: 'Alpha', frame: 'Example 5in', notes: 'private note', createdAt: '2026-01-01T00:00:00.000Z' });
+    fleet.addDrone({ id: 'drone-b', name: 'Bravo', createdAt: '2026-01-02T00:00:00.000Z' });
+    fleet.setPart({ droneIdOrName: 'Alpha', category: 'motor', position: 'front-left', componentModel: 'Motor X1', installedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.upsertSpare({ componentModel: 'Motor X1', category: 'motor', newCount: 3, usedCount: 1, notes: 'private note', updatedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.upsertSpare({ componentModel: 'Motor Y2', category: 'motor', newCount: 2, usedCount: 2, updatedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.upsertSpare({ componentModel: 'Prop P5', category: 'props', newCount: 8, usedCount: 0, updatedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.recordCrash({ droneName: 'Alpha', category: 'motor', position: 'front-left', damage: 'bent shaft', spareUsed: 'new', crashedAt: '2026-02-01T00:00:00.000Z' });
+    fleet.recordCrash({ droneName: 'Bravo', category: 'frame', position: 'arm', damage: 'cracked arm', crashedAt: '2026-02-02T00:00:00.000Z' });
+
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-fleet-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      for (const name of ['list_drones', 'get_drone', 'list_spares', 'list_crashes']) {
+        const tool = tools.find((t) => t.name === name);
+        assert.ok(tool, name);
+        assert.equal(tool.annotations?.readOnlyHint, true);
+        assert.match(tool.description ?? '', /Italiano:/);
+      }
+
+      const drones = await client.callTool({ name: 'list_drones', arguments: {} });
+      assert.deepEqual(drones.structuredContent, {
+        drones: [
+          { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
+          { id: 'drone-b', name: 'Bravo', createdAt: '2026-01-02T00:00:00.000Z' },
+        ],
+      });
+
+      const detail = await client.callTool({ name: 'get_drone', arguments: { drone: 'Alpha' } });
+      assert.deepEqual(detail.structuredContent, {
+        drone: { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
+        parts: fleet.listParts('drone-a'),
+      });
+      assert.equal((detail.structuredContent as { parts: { status: string }[] }).parts[0]!.status, 'damaged');
+      const byId = await client.callTool({ name: 'get_drone', arguments: { drone: 'drone-b' } });
+      assert.equal((byId.structuredContent as { drone: { name: string } }).drone.name, 'Bravo');
+      const missing = await client.callTool({ name: 'get_drone', arguments: { drone: 'Nope' } });
+      assert.equal(missing.isError, true);
+
+      const motors = await client.callTool({ name: 'list_spares', arguments: { category: 'motor' } });
+      assert.deepEqual(motors.structuredContent, {
+        spares: [
+          { componentModel: 'Motor X1', category: 'motor', newCount: 2, usedCount: 1 },
+          { componentModel: 'Motor Y2', category: 'motor', newCount: 2, usedCount: 2 },
+        ],
+        totals: [{ category: 'motor', newCount: 4, usedCount: 3 }],
+      });
+      const all = await client.callTool({ name: 'list_spares', arguments: {} });
+      assert.equal((all.structuredContent as { totals: unknown[] }).totals.length, 2);
+      assert.equal(JSON.stringify(all.structuredContent).includes('private'), false);
+
+      const crashes = await client.callTool({ name: 'list_crashes', arguments: {} });
+      const list = (crashes.structuredContent as { crashes: { droneName: string; damage: string; spareUsed?: string; componentModel?: string }[] }).crashes;
+      assert.deepEqual(list.map((c) => [c.droneName, c.damage]), [['Bravo', 'cracked arm'], ['Alpha', 'bent shaft']]);
+      assert.equal(list[1]!.spareUsed, 'new');
+      assert.equal(list[1]!.componentModel, 'Motor X1');
+      const limited = await client.callTool({ name: 'list_crashes', arguments: { limit: 1 } });
+      assert.equal((limited.structuredContent as { crashes: unknown[] }).crashes.length, 1);
+      const alpha = await client.callTool({ name: 'list_crashes', arguments: { drone: 'Alpha' } });
+      assert.deepEqual((alpha.structuredContent as { crashes: { droneName: string }[] }).crashes.map((c) => c.droneName), ['Alpha']);
     } finally {
       await client.close();
     }
