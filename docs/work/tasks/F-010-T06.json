@@ -4,7 +4,7 @@
   "parent": "F-010",
   "title": "Spares: more categories, consumable levels, ordered state",
   "goal": "The core holds every kind of spare the owner keeps, not only drone components",
-  "status": "implemented",
+  "status": "verified",
   "acceptance": [
     "Owner 2026-11-29 in the 𖣂 nerv chat, from the real spares list: \"plates top too\" (approving the additions proposed there).",
     "Categories beyond the 11 drone part categories: frame plates (top, middle, bottom, and frame-specific pieces such as the AOS \"stone\"), hardware with a size (standoffs, screws, for example M3x20), connectors (for example XT-60 male), consumables (for example zip ties) and accessories (for example a camera UV filter); a spare no longer needs a drone part with the same model first",
@@ -47,7 +47,7 @@
     },
     {
       "pr": 50,
-      "note": "implemented"
+      "note": "implemented; verified by green CI"
     }
   ]
 }

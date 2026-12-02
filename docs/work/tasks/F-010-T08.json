@@ -4,7 +4,7 @@
   "parent": "F-010",
   "title": "Printed parts in the spares: side, colour and a to-print list",
   "goal": "Printed parts at zero appear on a to-print list",
-  "status": "implemented",
+  "status": "verified",
   "acceptance": [
     "Owner 2026-11-29 in the 𖣂 nerv chat, from the real spares list: \"plates top too\" (approving the additions proposed there).",
     "A printed spare has a model (for example AOS 5), a part (for example feet, antenna back, GPS and buzzer mount, camera bumper), an optional side (left, right) and colour; a count of zero puts it on a to-print list, joined with the printed-part fields that F-010-T04 separates from the import"
@@ -46,7 +46,7 @@
     },
     {
       "pr": 50,
-      "note": "implemented"
+      "note": "implemented; verified by green CI"
     }
   ]
 }
