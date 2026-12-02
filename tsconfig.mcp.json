@@ -10,6 +10,6 @@
     "declaration": false,
     "sourceMap": true
   },
-  "include": ["tools/fpvbuddy-mcp.ts", "tools/fpvbuddy-mcp.test.ts", "src/fpv-core/**/*.ts"],
+  "include": ["tools/fpvbuddy-mcp.ts", "tools/fpvbuddy-mcp.test.ts", "tools/fpvbuddy-store.ts", "tools/fpvbuddy-store.test.ts", "tools/fpvbuddy-import.ts", "src/fpv-core/**/*.ts"],
   "exclude": ["src/fpv-core/**/*.spec.ts", "src/fpv-core/dist/**"]
 }
