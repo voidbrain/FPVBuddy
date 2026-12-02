@@ -4,7 +4,7 @@
   "parent": "F-016",
   "title": "Plan FPVBuddy's data backup against NERV's",
   "goal": "The backup or replication of FPVBuddy's server data is chosen before any owner data arrives",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "From where F-009-T01 puts the server and its data, the record compares FPVBuddy's plan with NERV's store (a nightly integrity-checked snapshot, 7 kept, and a replicated standby store on a second machine, NERV-01 to NERV-02): a matching or better plan, or the exact gap (what can be lost, for how long) for the owner to accept"
   ],
@@ -34,5 +34,10 @@
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
-  }
+  },
+  "prs": [
+    {
+      "pr": 59
+    }
+  ]
 }
