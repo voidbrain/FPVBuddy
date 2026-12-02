@@ -4,7 +4,7 @@
   "parent": "F-010",
   "title": "Document the fleet, spares and crash API",
   "goal": "Consumers know the core's fleet, spares and crash operations",
-  "status": "implemented",
+  "status": "verified",
   "acceptance": [
     "The core's public API document (F-005-T03) gains the fleet, spares, crash, damage-link and import operations, with the data shapes and errors"
   ],
@@ -41,7 +41,7 @@
   "prs": [
     {
       "pr": 50,
-      "note": "implemented"
+      "note": "implemented; verified by green CI"
     }
   ]
 }
