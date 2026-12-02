@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 2 December 2026 against main `a83f904`. PRs #47–#54 merged on green CI: harness v10.26.0, F-009-T02 check, F-010-T01..T08, F-013-T01..T03, F-024-T01..T04, F-011-T01/T02 (code steps verified by CI; owner checks stay open) and F-011-T06 waiting on F-012-T01 (#55).
+Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand.
 
 ## Lifecycle
 
