@@ -6,6 +6,13 @@ import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/in
 import type { DroneRecord } from '../src/fpv-core/fleet-storage.js';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+// F-012-T01: a write NERV gates as an action needing the owner's approval; a caller-supplied requestId applies it once.
+const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
+type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Record<string, unknown>; isError?: true };
+
+function failure(error: unknown): ToolResult {
+  return { content: [{ type: 'text', text: error instanceof Error ? error.message : String(error) }], isError: true };
+}
 
 function publicDrone({ notes: _notes, ...drone }: DroneRecord): Omit<DroneRecord, 'notes'> {
   return drone;
@@ -71,6 +78,15 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   }
 
   const fleet = options.fleet ?? new FleetStore();
+  // Results of applied writes by requestId, shared by every request this handler serves (same lifetime as the registry).
+  const applied = new Map<string, ToolResult>();
+  const once = (requestId: string, apply: () => ToolResult): ToolResult => {
+    const previous = applied.get(requestId);
+    if (previous) return previous;
+    const outcome = apply();
+    if (!outcome.isError) applied.set(requestId, outcome);
+    return outcome;
+  };
 
   const createServerInstance = () => {
     const server = new McpServer({ name: 'fpvbuddy', version: '1.0.0' });
@@ -234,6 +250,29 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           .map((crash) => ({ ...crash, droneName: names.get(crash.droneId) ?? crash.droneId }));
         return result({ crashes });
       },
+    );
+    server.registerTool(
+      'set_battery_charge_state',
+      {
+        title: 'Set battery charge state',
+        description:
+          'Record a battery as charged, stored or discharged. A write: retry with the same requestId and it applies once. Italiano: registra una batteria come carica, in storage o scarica.',
+        inputSchema: {
+          batteryId: z.string().min(1),
+          state: z.enum(['charged', 'stored', 'discharged']),
+          requestId: z.string().min(1).max(200),
+          recordedAt: z.iso.datetime().optional(),
+        },
+        annotations: write,
+      },
+      async ({ batteryId, state, requestId, recordedAt }) =>
+        once(requestId, () => {
+          try {
+            return result({ battery: options.registry.recordState(batteryId, state, recordedAt) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
     );
     return server;
   };

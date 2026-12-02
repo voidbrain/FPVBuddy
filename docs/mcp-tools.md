@@ -98,6 +98,7 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `list_crashes` | optional `drone` (name), `limit` (1–50, default 10) | `crashes` newest first: `droneId`, `droneName`, `category`, `position`, optional `componentModel`, `damage`, optional `spareUsed` (`new` \| `used`), `crashedAt` | Read-only |
 | `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in `nerv:F-122` shape (`key`, `batteryId`, `stage`, `level`, `message`, `since`), newest first | Read-only |
 | `fpv_preflight` | optional `date` (ISO date/timestamp), `timeZone` (strict; unknown arguments refused) | Deterministic pre-flight assessment (`assessedAt`, `overallVerdict`, bilingual `labels`, `batteries`, `drones`, `spares`) with `ok` / `attenzione` / `bloccante` verdicts and Italian + English reasons | Read-only |
+| `set_battery_charge_state` | `batteryId`, `state` (`charged` \| `stored` \| `discharged`), `requestId`, optional `recordedAt` (ISO timestamp) | `battery` after the change; a retry with the same `requestId` returns the first result and applies once (per service run); core errors such as an unknown battery come back as tool errors | **Write** (`readOnlyHint: false`, not idempotent): NERV gates it as an action needing approval |
 
 ### `fpv_preflight` examples
 
