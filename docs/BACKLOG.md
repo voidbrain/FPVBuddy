@@ -222,7 +222,7 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 8.5 h agent + 0.5 h owner | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04) | [F-022-T03](#f-022-t03) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 8.5 h agent + 0.5 h owner | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04), [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) | 🤖 | — | — |
 
 💻 **→** Next: F-011-T01 — Read-only MCP tools: list drones and drone detail (Implemented; verification pending).
 
@@ -241,7 +241,7 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 | 🟡 Medium | <a id="f-011-t03"></a>F-011-T03 — Fleet tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-011-T02](#f-011-t02), [F-009-T03](#f-009-t03) | [F-011-T07](#f-011-t07) | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-011-t04"></a>F-011-T04 — Drones and warehouse screens in FPVBuddy, built with bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-011-T05](#f-011-t05) | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-011-t05"></a>F-011-T05 — Full drones and warehouse screens for NERV: MCP Apps page or link | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T04](#f-011-t04), [F-009-T04](#f-009-t04) | [F-011-T07](#f-011-t07) | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-011-T02](#f-011-t02) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-011-T02](#f-011-t02), [F-012-T01](#f-012-t01) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Owner: see drones, warehouse and a logged crash in NERV | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | ⏳ 🧑‍🔧 | — |
 | 🟣 Very large | **Total** | 12 h | 0 h (0 of 7 steps recorded) | 8.5 h agent + 0.5 h owner | 0 of 7 completed | | | | |
 
@@ -266,7 +266,7 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 5 h | — | [F-015-T05](#f-015-t05), [F-022-T02](#f-022-t02), [F-022-T03](#f-022-t03) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 5 h | — | [F-011-T06](#f-011-t06), [F-015-T05](#f-015-t05), [F-022-T02](#f-022-t02), [F-022-T03](#f-022-t03) | 🤖 | — | — |
 
 💻 **→** Next: F-012-T01 — Write-tool base and charge-state write over MCP (Planned).
 
@@ -280,7 +280,7 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-012-t01"></a>F-012-T01 — Write-tool base and charge-state write over MCP | 2 h | 0 h | 2 h | Planned | — | [F-012-T02](#f-012-t02), [F-012-T03](#f-012-t03), [F-015-T05](#f-015-t05), [F-022-T02](#f-022-t02) |
+| 🟡 Medium | <a id="f-012-t01"></a>F-012-T01 — Write-tool base and charge-state write over MCP | 2 h | 0 h | 2 h | Planned | — | [F-011-T06](#f-011-t06), [F-012-T02](#f-012-t02), [F-012-T03](#f-012-t03), [F-015-T05](#f-015-t05), [F-022-T02](#f-022-t02) |
 | 🟡 Medium | <a id="f-012-t02"></a>F-012-T02 — Write tools: internal resistance and charge cycles | 1.5 h | 0 h | 1.5 h | Planned | [F-012-T01](#f-012-t01) | — |
 | 🟡 Medium | <a id="f-012-t03"></a>F-012-T03 — Write tools: spares in and out | 1.5 h | 0 h | 1.5 h | Planned | [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) |
 | 🔴 Large | **Total** | 5 h | 0 h (0 of 3 steps recorded) | 5 h | 0 of 3 completed | | |
