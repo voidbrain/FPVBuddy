@@ -96,3 +96,29 @@ describe('FPVBuddy durable store (F-026)', () => {
     assert.throws(() => resolveDataDir({ FPVBUDDY_DATA_DIR: 'relative/dir' }, '/home/pilot'), /absolute/);
   });
 });
+
+describe('FPVBuddy fleet import into the durable store (F-026)', () => {
+  it('imports a fleet file so a reopened store lists its spares', async () => {
+    const { importFleetFile } = await import('./fpvbuddy-import.js');
+    const dir = tempDir();
+    const file = join(dir, 'invented-spares.json');
+    writeFileSync(file, JSON.stringify({ version: 1, drones: [], spares: [{ componentModel: 'Prop B', category: 'propeller', newCount: 8, usedCount: 0 }] }));
+    importFleetFile(dir, file);
+    assert.deepEqual(
+      openFpvBuddyStore(dir).fleet.listSpares().map((s) => [s.componentModel, s.newCount]),
+      [['Prop B', 8]],
+    );
+  });
+
+  it('rejects a file that is not JSON or not a fleet file, and stores nothing', async () => {
+    const { importFleetFile } = await import('./fpvbuddy-import.js');
+    const dir = tempDir();
+    const notJson = join(dir, 'a.json');
+    const wrongShape = join(dir, 'b.json');
+    writeFileSync(notJson, 'spares: none');
+    writeFileSync(wrongShape, JSON.stringify({ version: 2, drones: [] }));
+    assert.throws(() => importFleetFile(dir, notJson));
+    assert.throws(() => importFleetFile(dir, wrongShape));
+    assert.deepEqual(openFpvBuddyStore(dir).fleet.listSpares(), []);
+  });
+});

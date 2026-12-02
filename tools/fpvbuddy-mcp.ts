@@ -4,6 +4,7 @@ import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
 import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
 import type { DroneRecord } from '../src/fpv-core/fleet-storage.js';
+import { openFpvBuddyStore, resolveDataDir, type RequestLog } from './fpvbuddy-store.js';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 // F-012-T01: a write NERV gates as an action needing the owner's approval; a caller-supplied requestId applies it once.
@@ -25,6 +26,8 @@ function result<T extends Record<string, unknown>>(value: T) {
 export interface FpvBuddyMcpOptions {
   registry: BatteryRegistry;
   fleet?: FleetStore;
+  /** Results of applied writes by requestId (F-026: durable in the service). */
+  requests?: RequestLog<ToolResult>;
   allowedHost: string;
   now?: () => Date;
   timeZone?: string;
@@ -79,7 +82,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
 
   const fleet = options.fleet ?? new FleetStore();
   // Results of applied writes by requestId, shared by every request this handler serves (same lifetime as the registry).
-  const applied = new Map<string, ToolResult>();
+  const applied = options.requests ?? new Map<string, ToolResult>();
   const once = (requestId: string, apply: () => ToolResult): ToolResult => {
     const previous = applied.get(requestId);
     if (previous) return previous;
@@ -299,10 +302,12 @@ export function startFpvBuddyMcpServer(): void {
   const port = Number(portValue);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('FPVBUDDY_MCP_PORT must be a valid TCP port.');
 
-  const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), allowedHost });
+  const dataDir = resolveDataDir(process.env);
+  const store = openFpvBuddyStore<ToolResult>(dataDir);
+  const handler = createFpvBuddyMcpHandler({ ...store, allowedHost });
   const server = createServer((request, response) => void handler(request, response));
   server.listen(port, '127.0.0.1', () => {
-    process.stdout.write(`FPVBuddy MCP listening on 127.0.0.1:${port}/fpvbuddy/mcp for ${allowedHost}\n`);
+    process.stdout.write(`FPVBuddy MCP listening on 127.0.0.1:${port}/fpvbuddy/mcp for ${allowedHost}, data in ${dataDir}\n`);
   });
 }
 

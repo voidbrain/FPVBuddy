@@ -825,3 +825,43 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 </details>
 
 ---
+### <a id="f-026"></a>[✨ F-026](#top)
+
+**Durable local store for the MCP service**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2.75 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-026-T01 — Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Coordinator request 2026-12-02 with the owner's approval ("can add one for fpvbuddy?"): the live MCP service (`startFpvBuddyMcpServer`) starts with an empty in-memory battery registry, fleet, spares and crash store, and keeps write `requestId`s in memory; the read tools answer with nothing and the spares import (F-010-T09) has nowhere durable to land. No step covered it: F-016 backs up server data that did not exist. Assumption (cheap to undo, an environment variable): data lives in `FPVBUDDY_DATA_DIR`, default `~/.fpvbuddy/data`, outside the repository. |
+| **Reproduce** | Restart the service: `list_spares`, `list_drones` and `list_crashes` return empty lists. |
+| **Check** | The service loads batteries, fleet, spares, crashes and applied request ids from a journal in the data directory at start and appends each change before answering; a torn last line is dropped, an invalid line stops the start with its line number; a fleet file imports into the store; specs on temporary directories cover restart, failed transaction, torn line, invalid lines, data directory and import; build and CI pass; the owner imports the spares list and sees it from NERV (F-010-T09). |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-026-t01"></a>F-026-T01 — Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-026-T02](#f-026-t02) |
+| 🟡 Medium | <a id="f-026-t02"></a>F-026-T02 — Failing tests, then the journal store with request ids | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-026-T01](#f-026-t01) | [F-026-T03](#f-026-t03) |
+| 🟢 Small | <a id="f-026-t03"></a>F-026-T03 — Service loads and saves through the store; import command and docs | 1 h | 0 h | 1 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — |
+| 🟡 Medium | **Total** | 2.75 h | 0 h (0 of 3 steps recorded) | 2.75 h | 0 of 3 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-026.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | PR pending |
+| Opened | 2026-12-02 |
+| Verification | Pending |
+| Reviewed | 2026-12-02 |
+
+</details>
+
+---
