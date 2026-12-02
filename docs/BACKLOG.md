@@ -252,7 +252,7 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record) |
+| PR / evidence | [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#53](https://github.com/voidbrain/FPVBuddy/pull/53) |
 | Opened | 2026-11-25 |
 | Verification | Pending |
 | Reviewed | 2026-11-25 |
