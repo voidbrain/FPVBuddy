@@ -164,3 +164,13 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
 - `parseFleetImport(raw): FleetImportFile` — strictly validates `{ version: 1, models?, drones, spares? }`, naming the offending field path on error and refusing unknown fields, duplicate slots, and out-of-scope printed-part / print-job fields (`printedParts`, `printJobs`, `models[].parts`).
 - `separateFleetImportPrintedFields(raw): SeparatedFleetImport` — strips `printedParts`, `printJobs`, and `models[].parts` from a raw export object so `fleet` passes `parseFleetImport`, and returns normalized `printedParts: ImportedPrintedPart[]` ready to pass into `buildToPrintList`.
 - `assessPreflight({ batteries, fleet }, options?): PreflightAssessment` — deterministic, read-only pre-flight assessment (`F-024`) returning `assessedAt`, `overallVerdict` (`'ok' | 'attenzione' | 'bloccante'`), bilingual `labels` (English + Italian), and itemised `batteries`, `drones`, and `spares` verdicts with `flags`, `reasonIt`, and `reasonEn`. Empty fleets return empty sections with `overallVerdict: 'ok'`.
+
+## Builds, components and wiring (`F-015-T02`)
+
+`BuildStore` (`src/fpv-core/builds.ts`) keeps FPV builds with NERV's `FpvBuildStore` behaviour, behind the portable `BuildStorage` adapter (`createInMemoryBuildStorage()` for tests).
+
+- `importBuild({ name, sourceRef, notes?, components, wiring? }, now?)`: name, `sourceRef` and at least one component with role and model are required; input is checked before anything is written. A build is keyed by its normalized name (trimmed, lower case, single spaces): re-importing the same name keeps its id and `created`, replaces its components and wiring and updates `updated`. Components and wiring default `sourceRef` to the build's; wiring is `verified` unless `verified: false`. New builds are never shareable.
+- `getBuild(name)`: the build with its components and wiring, or `undefined`.
+- `listBuilds()`: `{ id, name, sourceRef, shareable }`, newest `updated` first, then by name.
+
+Manufacturer docs and wiring answers are F-015-T05; MCP tools are F-015-T03.

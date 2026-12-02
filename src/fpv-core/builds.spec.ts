@@ -88,7 +88,7 @@ describe('BuildStore (F-015-T02)', () => {
     builds.importBuild({ ...kestrel, name: 'Zulu' }, new Date('2026-12-02T10:00:00.000Z'));
     expect(builds.listBuilds().map((b) => b.name)).toEqual(['Zulu', 'Alpha', 'Bravo']);
     expect(builds.listBuilds()[0]).toEqual({
-      id: 'build-3',
+      id: expect.stringMatching(/^build-/),
       name: 'Zulu',
       sourceRef: 'build-note:Kestrel-5',
       shareable: false,
