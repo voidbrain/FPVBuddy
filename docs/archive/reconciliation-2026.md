@@ -50,4 +50,4 @@ PRs #47–#54 merged on green CI: harness v10.26.0, F-009-T02 check, F-010-T01..
 
 ## 2026-12-02 — main `f83d8ad`
 
-Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand.
+Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand (#56).

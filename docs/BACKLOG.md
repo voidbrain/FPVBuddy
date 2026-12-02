@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand.
+Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand (#56).
 
 ## Lifecycle
 
