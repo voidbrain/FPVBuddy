@@ -77,10 +77,14 @@ export FPV_HOST="fpv-mac.example-tailnet.ts.net"
 nerv tools add fpvbuddy "https://${FPV_HOST}/fpvbuddy/mcp"
 nerv tools grant fpvbuddy/list_batteries --effect read
 nerv tools grant fpvbuddy/get_battery --effect read
+nerv tools grant fpvbuddy/list_drones --effect read
+nerv tools grant fpvbuddy/get_drone --effect read
+nerv tools grant fpvbuddy/list_spares --effect read
+nerv tools grant fpvbuddy/list_crashes --effect read
 nerv tools
 ```
 
-Expected results: the first command confirms the endpoint was added; each grant confirms only the named read tool; the final `nerv tools` listing shows `list_batteries` and `get_battery`, with no write tools. Call `list_batteries` and expect an empty battery list until FPVBuddy connects this service to durable storage. For the later owner-data check, expect battery summaries; call `get_battery` with an existing battery ID and expect its record, usage history, resistance history and health advice, with notes omitted.
+Expected results: the first command confirms the endpoint was added; each grant confirms only the named read tool; the final `nerv tools` listing shows `list_batteries`, `get_battery`, `list_drones`, `get_drone`, `list_spares` and `list_crashes`, with no write tools. Call `list_batteries` and expect an empty battery list until FPVBuddy connects this service to durable storage. For the later owner-data check, expect battery summaries; call `get_battery` with an existing battery ID and expect its record, usage history, resistance history and health advice, with notes omitted.
 
 ## Tools
 
@@ -88,6 +92,10 @@ Expected results: the first command confirms the endpoint was added; each grant 
 |---|---|---|---|
 | `list_batteries` | none | Battery records with identifiers and current status | Read-only |
 | `get_battery` | `batteryId` | One battery, usage history, resistance history and health advice | Read-only |
+| `list_drones` | none | Drones (`id`, `name`, optional `frame`, `createdAt`); notes omitted | Read-only |
+| `get_drone` | `drone` (id or name) | One drone (notes omitted) and its `parts`: `category`, `position`, `componentModel`, `status` (`installed` \| `damaged` \| `removed`), `installedAt` | Read-only |
+| `list_spares` | optional `category` (for example `motor`) | `spares` (`componentModel`, `category`, `newCount`, `usedCount`) and per-category `totals`; "spare motors left" is `{ "category": "motor" }` | Read-only |
+| `list_crashes` | optional `drone` (name), `limit` (1–50, default 10) | `crashes` newest first: `droneId`, `droneName`, `category`, `position`, optional `componentModel`, `damage`, optional `spareUsed` (`new` \| `used`), `crashedAt` | Read-only |
 | `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in `nerv:F-122` shape (`key`, `batteryId`, `stage`, `level`, `message`, `since`), newest first | Read-only |
 | `fpv_preflight` | optional `date` (ISO date/timestamp), `timeZone` (strict; unknown arguments refused) | Deterministic pre-flight assessment (`assessedAt`, `overallVerdict`, bilingual `labels`, `batteries`, `drones`, `spares`) with `ok` / `attenzione` / `bloccante` verdicts and Italian + English reasons | Read-only |
 
