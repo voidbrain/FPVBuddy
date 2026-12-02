@@ -7,11 +7,13 @@
   "status": "planned",
   "acceptance": [
     "An MCP tool logs a crash through the F-010 core (drone, category, position, damage, optional new or used spare); it is annotated as a write (not read-only, not idempotent) so NERV gates it as an action needing approval; invalid input is refused with the core's errors",
-    "Specs cover the annotation, a logged crash, a spent spare and a refused input; the tool table marks it as a write"
+    "Specs cover the annotation, a logged crash, a spent spare and a refused input; the tool table marks it as a write",
+    "Owner 2026-12-02: the first write tool waits for the write-tool base with request-id retry handling (F-012-T01)"
   ],
   "dependsOn": [
     "F-011-T02",
-    "F-010-T03"
+    "F-010-T03",
+    "F-012-T01"
   ],
   "resources": [
     "src/**",
