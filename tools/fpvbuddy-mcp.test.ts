@@ -14,7 +14,7 @@ describe('FPVBuddy MCP HTTP server', () => {
     server = undefined;
   });
 
-  it('serves only read-only battery tools through the allowed host and origin', async () => {
+  it('serves read-only battery tools and the one charge-state write through the allowed host and origin', async () => {
     const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
     registry.register({
       id: 'battery-7',
@@ -61,8 +61,10 @@ describe('FPVBuddy MCP HTTP server', () => {
         'list_drones',
         'list_spares',
         'list_storage_alerts',
+        'set_battery_charge_state',
       ]);
-      assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
+      // F-012-T01: the first write tool; every other tool stays read-only.
+      assert.ok(tools.filter((tool) => tool.name !== 'set_battery_charge_state').every((tool) => tool.annotations?.readOnlyHint === true));
 
       const list = await client.callTool({ name: 'list_batteries', arguments: {} });
       assert.deepEqual(list.structuredContent, { batteries: [registry.get('battery-7')] });
@@ -378,6 +380,56 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.equal((limited.structuredContent as { crashes: unknown[] }).crashes.length, 1);
       const alpha = await client.callTool({ name: 'list_crashes', arguments: { drone: 'Alpha' } });
       assert.deepEqual((alpha.structuredContent as { crashes: { droneName: string }[] }).crashes.map((c) => c.droneName), ['Alpha']);
+    } finally {
+      await client.close();
+    }
+  });
+  it('sets a battery charge state as a write, applies a retried request id once and refuses invalid input (F-012-T01)', async () => {
+    const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
+    registry.register({
+      id: 'battery-7',
+      packNumber: 7,
+      brand: 'Example',
+      batteryType: 'LiPo',
+      cellCount: 6,
+      capacityMah: 1500,
+      purchaseDate: '2026-01-01',
+      initialResistanceMohm: [2, 2, 2, 2, 2, 2],
+      recordedAt: '2026-01-01T00:00:00.000Z',
+    });
+    const handler = createFpvBuddyMcpHandler({ registry, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const tool = tools.find((t) => t.name === 'set_battery_charge_state');
+      assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false });
+
+      const args = { batteryId: 'battery-7', state: 'charged', requestId: 'req-1', recordedAt: '2026-02-01T10:00:00.000Z' };
+      const first = await client.callTool({ name: 'set_battery_charge_state', arguments: args });
+      assert.equal(first.isError, undefined);
+      assert.equal((first.structuredContent as { battery: { currentState: string } }).battery.currentState, 'charged');
+      const retry = await client.callTool({ name: 'set_battery_charge_state', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.equal(registry.usageHistory('battery-7').length, 1);
+
+      await client.callTool({ name: 'set_battery_charge_state', arguments: { ...args, state: 'discharged', requestId: 'req-2' } });
+      assert.equal(registry.usageHistory('battery-7').length, 2);
+      assert.equal(registry.get('battery-7')!.currentState, 'discharged');
+
+      const missing = await client.callTool({ name: 'set_battery_charge_state', arguments: { ...args, batteryId: 'nope', requestId: 'req-3' } });
+      assert.equal(missing.isError, true);
+      assert.match(JSON.stringify(missing.content), /Battery not found: nope/);
+      const badState = await client.callTool({ name: 'set_battery_charge_state', arguments: { ...args, state: 'full', requestId: 'req-4' } });
+      assert.equal(badState.isError, true);
+      const noRequestId = await client.callTool({ name: 'set_battery_charge_state', arguments: { batteryId: 'battery-7', state: 'stored' } });
+      assert.equal(noRequestId.isError, true);
+      assert.equal(registry.usageHistory('battery-7').length, 2);
     } finally {
       await client.close();
     }

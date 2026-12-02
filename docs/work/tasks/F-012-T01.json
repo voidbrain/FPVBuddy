@@ -4,7 +4,7 @@
   "parent": "F-012",
   "title": "Write-tool base and charge-state write over MCP",
   "goal": "NERV can change a battery's charge state through FPVBuddy, as a write it gates with the owner's approval",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "FPVBuddy's MCP server (F-009-T02) gains a write tool that sets a battery's charge state through the F-005 core; it is annotated as a write (readOnlyHint false, not idempotent) so NERV gates it as an action needing the owner's approval (nerv:F-101-T10); invalid input is refused with the core's errors",
     "A caller-supplied request id makes a retried call apply once; specs cover the annotation, a write, a retry and a refused input; the consumer tool table marks it as a write"
