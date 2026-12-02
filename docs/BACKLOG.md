@@ -299,7 +299,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record) |
+| PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#57](https://github.com/voidbrain/FPVBuddy/pull/57) (F-012-T01) |
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
