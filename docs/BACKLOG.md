@@ -843,12 +843,12 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-026-t01"></a>F-026-T01 — Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-026-T02](#f-026-t02) |
-| 🟡 Medium | <a id="f-026-t02"></a>F-026-T02 — Failing tests, then the journal store with request ids | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-026-T01](#f-026-t01) | [F-026-T03](#f-026-t03) |
-| 🟢 Small | <a id="f-026-t03"></a>F-026-T03 — Service loads and saves through the store; import command and docs | 1 h | 0 h | 1 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — |
-| 🟡 Medium | **Total** | 2.75 h | 0 h (0 of 3 steps recorded) | 2.75 h | 0 of 3 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-026-t01"></a>F-026-T01 — Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-026-T02](#f-026-t02) | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
+| 🟡 Medium | <a id="f-026-t02"></a>F-026-T02 — Failing tests, then the journal store with request ids | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-026-T01](#f-026-t01) | [F-026-T03](#f-026-t03) | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
+| 🟢 Small | <a id="f-026-t03"></a>F-026-T03 — Service loads and saves through the store; import command and docs | 1 h | 0 h | 1 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
+| 🟡 Medium | **Total** | 2.75 h | 0 h (0 of 3 steps recorded) | 2.75 h | 0 of 3 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -857,7 +857,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Field | Value |
 |---|---|
-| PR / evidence | PR pending |
+| PR / evidence | Steps: F-026-T01: [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) · F-026-T02: [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) · F-026-T03: [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58). [#58](https://github.com/voidbrain/FPVBuddy/pull/58) |
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
