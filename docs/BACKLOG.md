@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F-009 Tailscale MCP path), #45 (relative template path) and #46 (F-010 spares plan) merged on green CI. Reconciling `project-harness v10.26.0` (from v10.24.2) and adding the 2026-12-01 periodic full audit.
+Current work ledger, reviewed 2 December 2026 against main `a83f904`. PRs #47–#54 merged on green CI: harness v10.26.0, F-009-T02 check, F-010-T01..T08, F-013-T01..T03, F-024-T01..T04, F-011-T01/T02 (code steps verified by CI; owner checks stay open) and F-011-T06 waiting on F-012-T01.
 
 ## Lifecycle
 
