@@ -492,7 +492,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🔴 Large | 6.5 h | — | [F-024-T05](#f-024-t05) | 🤖 | — | — |
 
-💻 **→** Next: F-017-T01 — NERV export format and mapping into FPVBuddy (Planned).
+💻 **→** Next: F-017-T01 — NERV export format and mapping into FPVBuddy (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -502,12 +502,12 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-017-t01"></a>F-017-T01 — NERV export format and mapping into FPVBuddy | 2 h | 0 h | 2 h | Planned | — | [F-017-T02](#f-017-t02) |
-| 🟡 Medium | <a id="f-017-t02"></a>F-017-T02 — Import command with dry run, run-once guard and ID map | 3 h | 0 h | 3 h | Planned | [F-017-T01](#f-017-t01) | [F-017-T03](#f-017-t03) |
-| 🟡 Medium | <a id="f-017-t03"></a>F-017-T03 — Import report: counts and a field-by-field sample | 1.5 h | 0 h | 1.5 h | Planned | [F-017-T02](#f-017-t02) | [F-024-T05](#f-024-t05) |
-| 🔴 Large | **Total** | 6.5 h | 0 h (0 of 3 steps recorded) | 6.5 h | 0 of 3 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-017-t01"></a>F-017-T01 — NERV export format and mapping into FPVBuddy | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-017-T02](#f-017-t02) | [PR #61](https://github.com/voidbrain/FPVBuddy/pull/61) |
+| 🟡 Medium | <a id="f-017-t02"></a>F-017-T02 — Import command with dry run, run-once guard and ID map | 3 h | 0 h | 3 h | Planned | [F-017-T01](#f-017-t01) | [F-017-T03](#f-017-t03) | — |
+| 🟡 Medium | <a id="f-017-t03"></a>F-017-T03 — Import report: counts and a field-by-field sample | 1.5 h | 0 h | 1.5 h | Planned | [F-017-T02](#f-017-t02) | [F-024-T05](#f-024-t05) | — |
+| 🔴 Large | **Total** | 6.5 h | 0 h (0 of 3 steps recorded) | 6.5 h | 0 of 3 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -516,10 +516,10 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record) |
+| PR / evidence | Steps: F-017-T01: [PR #61](https://github.com/voidbrain/FPVBuddy/pull/61). [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#61](https://github.com/voidbrain/FPVBuddy/pull/61) (F-017-T01) |
 | Opened | 2026-11-26 |
 | Verification | Pending |
-| Reviewed | 2026-11-26 |
+| Reviewed | 2026-12-02 |
 
 </details>
 
