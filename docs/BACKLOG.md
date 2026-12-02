@@ -222,9 +222,9 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 12 h agent + 0.5 h owner | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04) | [F-022-T03](#f-022-t03) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 8.5 h agent + 0.5 h owner | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04) | [F-022-T03](#f-022-t03) | 🤖 | — | — |
 
-💻 **→** Next: F-011-T01 — Read-only MCP tools: list drones and drone detail (Planned).
+💻 **→** Next: F-011-T01 — Read-only MCP tools: list drones and drone detail (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -234,16 +234,16 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
-|---|---|---|---|---|---|---|---|:---:|
-| 🟡 Medium | <a id="f-011-t01"></a>F-011-T01 — Read-only MCP tools: list drones and drone detail | 2 h | 0 h | 2 h | Planned | — | [F-011-T02](#f-011-t02), [F-022-T03](#f-022-t03) | 🤖 |
-| 🟡 Medium | <a id="f-011-t02"></a>F-011-T02 — Read-only MCP tools: spares by category and recent crashes | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T01](#f-011-t01) | [F-011-T03](#f-011-t03), [F-011-T06](#f-011-t06) | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-011-t03"></a>F-011-T03 — Fleet tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-011-T02](#f-011-t02), [F-009-T03](#f-009-t03) | [F-011-T07](#f-011-t07) | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-011-t04"></a>F-011-T04 — Drones and warehouse screens in FPVBuddy, built with bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-011-T05](#f-011-t05) | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-011-t05"></a>F-011-T05 — Full drones and warehouse screens for NERV: MCP Apps page or link | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T04](#f-011-t04), [F-009-T04](#f-009-t04) | [F-011-T07](#f-011-t07) | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-011-T02](#f-011-t02) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | ⏳ 🤖 |
-| 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Owner: see drones, warehouse and a logged crash in NERV | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | ⏳ 🧑‍🔧 |
-| 🟣 Very large | **Total** | 12 h | 0 h (0 of 7 steps recorded) | 12 h agent + 0.5 h owner | 0 of 7 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
+|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-011-t01"></a>F-011-T01 — Read-only MCP tools: list drones and drone detail | 2 h | 0 h | 0 h | Implemented; verification pending | — | [F-011-T02](#f-011-t02), [F-022-T03](#f-022-t03) | 🤖 | [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented |
+| 🟢 Small | <a id="f-011-t02"></a>F-011-T02 — Read-only MCP tools: spares by category and recent crashes | 1.5 h | 0 h | 0 h | Implemented; verification pending | [F-011-T01](#f-011-t01) | [F-011-T03](#f-011-t03), [F-011-T06](#f-011-t06) | 🤖 | [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented |
+| 🟡 Medium | <a id="f-011-t03"></a>F-011-T03 — Fleet tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-011-T02](#f-011-t02), [F-009-T03](#f-009-t03) | [F-011-T07](#f-011-t07) | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-011-t04"></a>F-011-T04 — Drones and warehouse screens in FPVBuddy, built with bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-011-T05](#f-011-t05) | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-011-t05"></a>F-011-T05 — Full drones and warehouse screens for NERV: MCP Apps page or link | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T04](#f-011-t04), [F-009-T04](#f-009-t04) | [F-011-T07](#f-011-t07) | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-011-T02](#f-011-t02) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | ⏳ 🤖 | — |
+| 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Owner: see drones, warehouse and a logged crash in NERV | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | ⏳ 🧑‍🔧 | — |
+| 🟣 Very large | **Total** | 12 h | 0 h (0 of 7 steps recorded) | 8.5 h agent + 0.5 h owner | 0 of 7 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -252,7 +252,7 @@ Current work ledger, reviewed 1 December 2026 against main `3c370a6`. PRs #44 (F
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record) |
+| PR / evidence | Steps: F-011-T01: [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented · F-011-T02: [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented. [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#53](https://github.com/voidbrain/FPVBuddy/pull/53) |
 | Opened | 2026-11-25 |
 | Verification | Pending |
 | Reviewed | 2026-11-25 |

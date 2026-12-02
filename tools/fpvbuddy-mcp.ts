@@ -3,6 +3,17 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
 import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
+import type { DroneRecord } from '../src/fpv-core/fleet-storage.js';
+
+const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
+function publicDrone({ notes: _notes, ...drone }: DroneRecord): Omit<DroneRecord, 'notes'> {
+  return drone;
+}
+
+function result<T extends Record<string, unknown>>(value: T) {
+  return { content: [{ type: 'text' as const, text: JSON.stringify(value) }], structuredContent: value };
+}
 
 export interface FpvBuddyMcpOptions {
   registry: BatteryRegistry;
@@ -156,6 +167,72 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           content: [{ type: 'text', text: JSON.stringify(assessment) }],
           structuredContent: assessment as unknown as Record<string, unknown>,
         };
+      },
+    );
+    server.registerTool(
+      'list_drones',
+      {
+        title: 'List drones',
+        description: 'List FPVBuddy drones with id, name and frame. Italiano: elenca i droni FPVBuddy con id, nome e telaio.',
+        inputSchema: z.object({}),
+        annotations: readOnly,
+      },
+      async () => result({ drones: fleet.listDrones().map(publicDrone) }),
+    );
+    server.registerTool(
+      'get_drone',
+      {
+        title: 'Get drone',
+        description:
+          'Read one FPVBuddy drone (by id or name) with its part slots: category, position, component model and status. Italiano: leggi un drone FPVBuddy (per id o nome) con i suoi componenti: categoria, posizione, modello e stato.',
+        inputSchema: { drone: z.string().min(1) },
+        annotations: readOnly,
+      },
+      async ({ drone: key }) => {
+        const drone = fleet.getDrone(key) ?? fleet.getDroneByName(key);
+        if (!drone) return { content: [{ type: 'text', text: `Drone not found: ${key}` }], isError: true };
+        return result({ drone: publicDrone(drone), parts: fleet.listParts(drone.id) });
+      },
+    );
+    server.registerTool(
+      'list_spares',
+      {
+        title: 'List spares',
+        description:
+          'List FPVBuddy spares for one category (for example motor) or all, with new and used counts per component model and per-category totals. Italiano: elenca i ricambi FPVBuddy di una categoria (per esempio motor) o tutti, con i pezzi nuovi e usati per modello e i totali per categoria.',
+        inputSchema: { category: z.string().min(1).optional() },
+        annotations: readOnly,
+      },
+      async ({ category }) => {
+        const spares = fleet
+          .listSpares(category)
+          .map(({ componentModel, category, newCount, usedCount }) => ({ componentModel, category, newCount, usedCount }));
+        const totals: { category: string; newCount: number; usedCount: number }[] = [];
+        for (const spare of spares) {
+          let total = totals.find((t) => t.category === spare.category);
+          if (!total) totals.push((total = { category: spare.category, newCount: 0, usedCount: 0 }));
+          total.newCount += spare.newCount;
+          total.usedCount += spare.usedCount;
+        }
+        return result({ spares, totals });
+      },
+    );
+    server.registerTool(
+      'list_crashes',
+      {
+        title: 'List crashes',
+        description:
+          'List recent FPVBuddy crashes, newest first (default 10, at most 50), optionally for one drone by name, with drone, part, damage and spare used. Italiano: elenca gli ultimi crash FPVBuddy, dal più recente (10 di default, massimo 50), anche per un solo drone, con drone, componente, danno e ricambio usato.',
+        inputSchema: { drone: z.string().min(1).optional(), limit: z.number().int().min(1).max(50).optional() },
+        annotations: readOnly,
+      },
+      async ({ drone, limit }) => {
+        const names = new Map(fleet.listDrones().map((d) => [d.id, d.name]));
+        const crashes = fleet
+          .listCrashes(drone ? { droneName: drone } : {})
+          .slice(0, limit ?? 10)
+          .map((crash) => ({ ...crash, droneName: names.get(crash.droneId) ?? crash.droneId }));
+        return result({ crashes });
       },
     );
     return server;
