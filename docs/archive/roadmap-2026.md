@@ -1,4 +1,6 @@
-# FPVBuddy roadmap
+# FPVBuddy roadmap (archived 2026-12-03)
+
+History only. Owner 2026-12-03 (coordinator:F-035-T05): M1 and M2 scope and acceptance moved into the fleet-and-mcp area of [docs/areas.json](../areas.json); the context notes below stay here as history.
 
 Milestones this repository owns. Work inside a milestone is planned as backlog records with small steps ([docs/BACKLOG.md](BACKLOG.md)); a milestone only names the outcome and its acceptance.
 

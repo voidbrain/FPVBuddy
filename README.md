@@ -74,7 +74,7 @@ The [FPVBuddy MCP service](docs/mcp-tools.md) provides read-only battery tools o
 ## Working on it
 
 - Agent instructions and workflows: [AGENTS.md](AGENTS.md)
-- Roadmap and milestones: [docs/ROADMAP.md](docs/ROADMAP.md)
+- Areas, in order, with scope and acceptance: [docs/areas.json](docs/areas.json)
 - Backlog and open issues: [docs/BACKLOG.md](docs/BACKLOG.md)
 - Visual tokens and typography: [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md)
 - Build VLM worker bundle: `npm run build:worker`
