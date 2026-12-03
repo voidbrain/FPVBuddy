@@ -35,5 +35,8 @@
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
     "ownerKind": "decision"
-  }
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ]
 }

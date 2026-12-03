@@ -42,5 +42,8 @@
       "pr": 46,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "fleet-and-mcp"
   ]
 }

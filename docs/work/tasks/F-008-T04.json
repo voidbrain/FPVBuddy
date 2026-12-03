@@ -43,5 +43,8 @@
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
-  }
+  },
+  "areas": [
+    "bricks-adoption"
+  ]
 }
