@@ -55,3 +55,4 @@ Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas fiel
 ## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
 
 PR [#62](https://github.com/voidbrain/FPVBuddy/pull/62) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
+- 2026-12-03: owner ("go with all", coordinator:F-035-T05): docs/ROADMAP.md archived as [docs/archive/roadmap-2026.md](roadmap-2026.md); M1 and M2 scope and acceptance moved into the fleet-and-mcp area of docs/areas.json; F-021 (roadmap status check) closed as superseded.

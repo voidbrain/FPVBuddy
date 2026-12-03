@@ -2,7 +2,9 @@
   "areas": [
     {
       "id": "fleet-and-mcp",
-      "title": "Fleet, spares, crashes and MCP tools"
+      "title": "Fleet, spares, crashes and MCP tools",
+      "scope": "The FPV core as a plain TypeScript package: batteries (charge state, internal resistance), then fleet and parts, spares, crashes with the crash-to-battery-damage link and fleet import, moved from NERV's FPV pack with behaviour unchanged; the MCP server exposes them to NERV (roadmap M1 and M2)",
+      "acceptance": "The core builds and is tested in this repository's CI; its public API is documented; a consumer installs it without the app; the MCP tools return surface-typed data and open the drones and warehouse screens from NERV"
     },
     {
       "id": "bricks-adoption",
