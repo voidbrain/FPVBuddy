@@ -858,7 +858,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Field | Value |
 |---|---|
-| PR / evidence | Plan: pending |
+| PR / evidence | Plan: [#64](https://github.com/voidbrain/fpvbuddy/pull/64) |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
