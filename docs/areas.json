@@ -1,0 +1,16 @@
+{
+  "areas": [
+    {
+      "id": "fleet-and-mcp",
+      "title": "Fleet, spares, crashes and MCP tools"
+    },
+    {
+      "id": "bricks-adoption",
+      "title": "Bricks in FPVBuddy"
+    },
+    {
+      "id": "maintenance",
+      "title": "Upgrades, audits, tests and settings"
+    }
+  ]
+}

@@ -34,14 +34,17 @@
     "estimate": "1.0 h agent",
     "basis": "About 8 cases from invented builds; waits on gauntlet-protocol:F-025-T02. Estimated 2026-11-26 at agent speed from the solution:F-016 shared-asset review. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1.0,
-    "baselineAgentHours": 1.0,
-    "estimateAgentHours": 1.0
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
   "prs": [
     {
       "pr": 31,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "fleet-and-mcp"
   ]
 }

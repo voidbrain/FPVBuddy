@@ -39,5 +39,8 @@
     "estimateAgentHours": 0,
     "ownerKind": "procedure"
   },
-  "ownerLink": "docs/acceptance/f024-preflight-2026-12-01.md"
+  "ownerLink": "docs/acceptance/f024-preflight-2026-12-01.md",
+  "areas": [
+    "fleet-and-mcp"
+  ]
 }

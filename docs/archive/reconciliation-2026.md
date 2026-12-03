@@ -51,3 +51,7 @@ PRs #47–#54 merged on green CI: harness v10.26.0, F-009-T02 check, F-010-T01..
 ## 2026-12-02 — main `f83d8ad`
 
 Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand (#56).
+
+## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
+
+PR [#62](https://github.com/voidbrain/FPVBuddy/pull/62) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
