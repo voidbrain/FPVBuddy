@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-011-T07",
   "parent": "F-011",
-  "title": "Owner: see drones, warehouse and a logged crash in NERV",
+  "title": "Agent check: see drones, warehouse and a logged crash in NERV",
   "goal": "The owner sees the fleet cards and screens in NERV and logs a crash with approval",
   "status": "planned",
   "acceptance": [
-    "The owner says the drones, spares and crash cards, the two full screens and the approved crash log work in NERV, or lists what differs; differences become steps or records in the repository that owns them"
+    "The owner says the drones, spares and crash cards, the two full screens and the approved crash log work in NERV, or lists what differs; differences become steps or records in the repository that owns them",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [
     "F-011-T03",
@@ -21,7 +22,7 @@
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
   "validation": [
-    "Owner check, recorded in F-011"
+    "Evidence (screenshot, command output or log) in the record"
   ],
   "escalation": [
     "A material scope or effort increase goes to the owner",
@@ -29,16 +30,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Estimated 2026-11-25: one check in NERV once its consumer side exists; its page is written by the step that makes it runnable. Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 0,
-    "ownerHours": 0.5,
-    "baselineAgentHours": 0,
-    "estimateAgentHours": 0,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 65,
+      "note": "owner check became agent work"
+    }
   ]
 }
