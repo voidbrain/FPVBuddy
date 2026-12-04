@@ -136,7 +136,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-009-t03"></a>F-009-T03 — Battery tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-008-T02](#f-008-t02) | [F-009-T05](#f-009-t05), [F-011-T03](#f-011-t03) | fleet-and-mcp | — |
 | 🟡 Medium | <a id="f-009-t04"></a>F-009-T04 — Full battery screen for NERV: MCP Apps page or link | 2 h | 0 h | 2 h | Planned | [F-008-T05](#f-008-t05) | [F-009-T05](#f-009-t05), [F-011-T05](#f-011-t05) | fleet-and-mcp | — |
-| 🟢 Small | <a id="f-009-t05"></a>F-009-T05 — Agent check: see FPVBuddy's battery card and full screen in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04) | — | fleet-and-mcp | — |
+| 🟢 Small | <a id="f-009-t05"></a>F-009-T05 — Agent check: see FPVBuddy's battery card and full screen in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04) | — | fleet-and-mcp | [PR #311](https://github.com/voidbrain/FPVBuddy/pull/311) owner check became agent work |
 | 🔴 Large | **Total** | 8.5 h | 0 h (0 of 5 steps recorded) | 4.5 h | 2 of 5 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
@@ -155,7 +155,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-009-T01: [PR #40](https://github.com/voidbrain/FPVBuddy/pull/40) · F-009-T02: [PR #41](https://github.com/voidbrain/FPVBuddy/pull/41) MCP server; [PR #42](https://github.com/voidbrain/FPVBuddy/pull/42) setup docs; [PR #43](https://github.com/voidbrain/FPVBuddy/pull/43) NERV grants; [PR #44](https://github.com/voidbrain/FPVBuddy/pull/44) Tailscale Serve route. [#13](https://github.com/voidbrain/FPVBuddy/pull/13) (record); [#24](https://github.com/voidbrain/FPVBuddy/pull/24) (CI 45791229262 green); [#38](https://github.com/voidbrain/FPVBuddy/pull/38) (reconciled #22–#37 and added #24 review evidence); [#40](https://github.com/voidbrain/FPVBuddy/pull/40) (T01 plan; CI 46007127894 green); T02 implementation in [#41](https://github.com/voidbrain/FPVBuddy/pull/41), setup docs in [#42](https://github.com/voidbrain/FPVBuddy/pull/42), NERV grants in [#43](https://github.com/voidbrain/FPVBuddy/pull/43), Tailscale route in [#44](https://github.com/voidbrain/FPVBuddy/pull/44) (green CI). Owner check 2026-11-27 passed: external URL answers 405 and NERV lists `fpvbuddy.list_batteries` and `fpvbuddy.get_battery` as reads. Review: fresh-context design review 2026-11-27, findings fixed in #41. Test: `tools/fpvbuddy-mcp.test.ts`, forwarded `/mcp` regression (`cef6051`, failed with 404 before fix). Earlier history: [archived F-009 evidence](archive/evidence-2026.md#f-009).; [#48](https://github.com/voidbrain/FPVBuddy/pull/48) |
+| PR / evidence | Steps: F-009-T01: [PR #40](https://github.com/voidbrain/FPVBuddy/pull/40) · F-009-T02: [PR #41](https://github.com/voidbrain/FPVBuddy/pull/41) MCP server; [PR #42](https://github.com/voidbrain/FPVBuddy/pull/42) setup docs; [PR #43](https://github.com/voidbrain/FPVBuddy/pull/43) NERV grants; [PR #44](https://github.com/voidbrain/FPVBuddy/pull/44) Tailscale Serve route · F-009-T05: [PR #311](https://github.com/voidbrain/FPVBuddy/pull/311) owner check became agent work. [#13](https://github.com/voidbrain/FPVBuddy/pull/13) (record); [#24](https://github.com/voidbrain/FPVBuddy/pull/24) (CI 45791229262 green); [#38](https://github.com/voidbrain/FPVBuddy/pull/38) (reconciled #22–#37 and added #24 review evidence); [#40](https://github.com/voidbrain/FPVBuddy/pull/40) (T01 plan; CI 46007127894 green); T02 implementation in [#41](https://github.com/voidbrain/FPVBuddy/pull/41), setup docs in [#42](https://github.com/voidbrain/FPVBuddy/pull/42), NERV grants in [#43](https://github.com/voidbrain/FPVBuddy/pull/43), Tailscale route in [#44](https://github.com/voidbrain/FPVBuddy/pull/44) (green CI). Owner check 2026-11-27 passed: external URL answers 405 and NERV lists `fpvbuddy.list_batteries` and `fpvbuddy.get_battery` as reads. Review: fresh-context design review 2026-11-27, findings fixed in #41. Test: `tools/fpvbuddy-mcp.test.ts`, forwarded `/mcp` regression (`cef6051`, failed with 404 before fix). Earlier history: [archived F-009 evidence](archive/evidence-2026.md#f-009).; [#48](https://github.com/voidbrain/FPVBuddy/pull/48) |
 | Opened | 2026-11-25 |
 | Verification | Unit/integration · 2026-12-01 · #44 merged on green CI (`fpvbuddy-mcp.test.ts` passes); Real-device · 2026-11-27 · owner confirmed external URL answers 405 and NERV lists `fpvbuddy.list_batteries` and `fpvbuddy.get_battery` as reads (F-009-T02 verified); F-009-T03/T04/T05 pending F-008 |
 | Reviewed | 2026-12-01 |
@@ -240,7 +240,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 | 🟡 Medium | <a id="f-011-t04"></a>F-011-T04 — Drones and warehouse screens in FPVBuddy, built with bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-011-T05](#f-011-t05) | fleet-and-mcp | — |
 | 🟡 Medium | <a id="f-011-t05"></a>F-011-T05 — Full drones and warehouse screens for NERV: MCP Apps page or link | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T04](#f-011-t04), [F-009-T04](#f-009-t04) | [F-011-T07](#f-011-t07) | fleet-and-mcp | — |
 | 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-012-T01](#f-012-t01) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | fleet-and-mcp | — |
-| 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Agent check: see drones, warehouse and a logged crash in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | fleet-and-mcp | — |
+| 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Agent check: see drones, warehouse and a logged crash in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | fleet-and-mcp | [PR #311](https://github.com/voidbrain/FPVBuddy/pull/311) owner check became agent work |
 | 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 7 steps recorded) | 9 h | 2 of 7 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
@@ -259,7 +259,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-011-T01: [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented; verified by green CI · F-011-T02: [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented; verified by green CI. [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#53](https://github.com/voidbrain/FPVBuddy/pull/53); [#54](https://github.com/voidbrain/FPVBuddy/pull/54) (F-011-T06 waits on F-012-T01) |
+| PR / evidence | Steps: F-011-T01: [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented; verified by green CI · F-011-T02: [PR #53](https://github.com/voidbrain/FPVBuddy/pull/53) implemented; verified by green CI · F-011-T07: [PR #311](https://github.com/voidbrain/FPVBuddy/pull/311) owner check became agent work. [#14](https://github.com/voidbrain/FPVBuddy/pull/14) (record); [#53](https://github.com/voidbrain/FPVBuddy/pull/53); [#54](https://github.com/voidbrain/FPVBuddy/pull/54) (F-011-T06 waits on F-012-T01) |
 | Opened | 2026-11-25 |
 | Verification | Pending |
 | Reviewed | 2026-11-25 |
@@ -719,7 +719,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-024-t05"></a>F-024-T05 — Agent check: fpv&#95;preflight against the real fleet after the import | 0.5 h | 0 h | 0.5 h | Planned | [F-017-T03](#f-017-t03) | — | fleet-and-mcp | — |
+| 🟢 Small | <a id="f-024-t05"></a>F-024-T05 — Agent check: fpv&#95;preflight against the real fleet after the import | 0.5 h | 0 h | 0.5 h | Planned | [F-017-T03](#f-017-t03) | — | fleet-and-mcp | [PR #311](https://github.com/voidbrain/FPVBuddy/pull/311) owner check became agent work |
 | 🟢 Small | **Total** | 6 h | 0 h (0 of 5 steps recorded) | 0.5 h | 4 of 5 completed | | | | |
 
 <details><summary>Done steps (4)</summary>
@@ -740,7 +740,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-024-T01: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI · F-024-T02: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI · F-024-T03: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI · F-024-T04: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI. Plan: [#36](https://github.com/voidbrain/FPVBuddy/pull/36) (green CI); [#52](https://github.com/voidbrain/FPVBuddy/pull/52) (T01–T04, T05 check doc) |
+| PR / evidence | Steps: F-024-T01: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI · F-024-T02: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI · F-024-T03: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI · F-024-T04: [PR #52](https://github.com/voidbrain/FPVBuddy/pull/52) implemented; verified by green CI · F-024-T05: [PR #311](https://github.com/voidbrain/FPVBuddy/pull/311) owner check became agent work. Plan: [#36](https://github.com/voidbrain/FPVBuddy/pull/36) (green CI); [#52](https://github.com/voidbrain/FPVBuddy/pull/52) (T01–T04, T05 check doc) |
 | Opened | 2026-11-26 |
 | Verification | Unit/integration · Pending · T01–T04 CI green in #52; owner check F-024-T05 awaits F-017-T03 |
 | Reviewed | 2026-12-01 |
