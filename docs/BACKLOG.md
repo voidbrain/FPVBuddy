@@ -120,7 +120,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h agent + 0.5 h owner | [F-008-T02](#f-008-t02), [F-008-T05](#f-008-t05) | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05) | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 4.5 h | [F-008-T02](#f-008-t02), [F-008-T05](#f-008-t05) | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05) | ⏳ | — | — |
 
 💻 **→** Next: F-009-T03 — Battery tools return surface-typed data for bricks surface cards (Planned).
 
@@ -132,12 +132,12 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-009-t03"></a>F-009-T03 — Battery tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-008-T02](#f-008-t02) | [F-009-T05](#f-009-t05), [F-011-T03](#f-011-t03) | fleet-and-mcp | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-009-t04"></a>F-009-T04 — Full battery screen for NERV: MCP Apps page or link | 2 h | 0 h | 2 h | Planned | [F-008-T05](#f-008-t05) | [F-009-T05](#f-009-t05), [F-011-T05](#f-011-t05) | fleet-and-mcp | ⏳ 🤖 | — |
-| 🟢 Small | <a id="f-009-t05"></a>F-009-T05 — Owner: see FPVBuddy's battery card and full screen in NERV | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
-| 🟡 Medium | **Total** | 8 h | 0 h (0 of 5 steps recorded) | 4 h agent + 0.5 h owner | 2 of 5 completed | | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-009-t03"></a>F-009-T03 — Battery tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-008-T02](#f-008-t02) | [F-009-T05](#f-009-t05), [F-011-T03](#f-011-t03) | fleet-and-mcp | — |
+| 🟡 Medium | <a id="f-009-t04"></a>F-009-T04 — Full battery screen for NERV: MCP Apps page or link | 2 h | 0 h | 2 h | Planned | [F-008-T05](#f-008-t05) | [F-009-T05](#f-009-t05), [F-011-T05](#f-011-t05) | fleet-and-mcp | — |
+| 🟢 Small | <a id="f-009-t05"></a>F-009-T05 — Agent check: see FPVBuddy's battery card and full screen in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04) | — | fleet-and-mcp | — |
+| 🔴 Large | **Total** | 8.5 h | 0 h (0 of 5 steps recorded) | 4.5 h | 2 of 5 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -222,7 +222,7 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 8.5 h agent + 0.5 h owner | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04), [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 9 h | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04), [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) | ⏳ | — | — |
 
 💻 **→** Next: F-011-T03 — Fleet tools return surface-typed data for bricks surface cards (Planned).
 
@@ -234,14 +234,14 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-011-t03"></a>F-011-T03 — Fleet tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-009-T03](#f-009-t03) | [F-011-T07](#f-011-t07) | fleet-and-mcp | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-011-t04"></a>F-011-T04 — Drones and warehouse screens in FPVBuddy, built with bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-011-T05](#f-011-t05) | fleet-and-mcp | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-011-t05"></a>F-011-T05 — Full drones and warehouse screens for NERV: MCP Apps page or link | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T04](#f-011-t04), [F-009-T04](#f-009-t04) | [F-011-T07](#f-011-t07) | fleet-and-mcp | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-012-T01](#f-012-t01) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | fleet-and-mcp | ⏳ 🤖 | — |
-| 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Owner: see drones, warehouse and a logged crash in NERV | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
-| 🟣 Very large | **Total** | 12 h | 0 h (0 of 7 steps recorded) | 8.5 h agent + 0.5 h owner | 2 of 7 completed | | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-011-t03"></a>F-011-T03 — Fleet tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-009-T03](#f-009-t03) | [F-011-T07](#f-011-t07) | fleet-and-mcp | — |
+| 🟡 Medium | <a id="f-011-t04"></a>F-011-T04 — Drones and warehouse screens in FPVBuddy, built with bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-011-T05](#f-011-t05) | fleet-and-mcp | — |
+| 🟡 Medium | <a id="f-011-t05"></a>F-011-T05 — Full drones and warehouse screens for NERV: MCP Apps page or link | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T04](#f-011-t04), [F-009-T04](#f-009-t04) | [F-011-T07](#f-011-t07) | fleet-and-mcp | — |
+| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-012-T01](#f-012-t01) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | fleet-and-mcp | — |
+| 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Agent check: see drones, warehouse and a logged crash in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | fleet-and-mcp | — |
+| 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 7 steps recorded) | 9 h | 2 of 7 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -705,9 +705,9 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h owner | [F-017-T03](#f-017-t03) | — | — | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | [F-017-T03](#f-017-t03) | — | ⏳ | — | — |
 
-💻 **→** Next: F-024-T05 — Owner: check fpv&#95;preflight against the real fleet after the import (Planned).
+💻 **→** Next: F-024-T05 — Agent check: fpv&#95;preflight against the real fleet after the import (Planned).
 
 | | |
 |---|---|
@@ -717,10 +717,10 @@ Current work ledger, reviewed 2 December 2026 against main `f83d8ad`. Reconcilin
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-024-t05"></a>F-024-T05 — Owner: check fpv&#95;preflight against the real fleet after the import | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-017-T03](#f-017-t03) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | **Total** | 5.5 h | 0 h (0 of 5 steps recorded) | 0.25 h owner | 4 of 5 completed | | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-024-t05"></a>F-024-T05 — Agent check: fpv&#95;preflight against the real fleet after the import | 0.5 h | 0 h | 0.5 h | Planned | [F-017-T03](#f-017-t03) | — | fleet-and-mcp | — |
+| 🟢 Small | **Total** | 6 h | 0 h (0 of 5 steps recorded) | 0.5 h | 4 of 5 completed | | | | |
 
 <details><summary>Done steps (4)</summary>
 

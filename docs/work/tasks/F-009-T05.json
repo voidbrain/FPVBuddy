@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-009-T05",
   "parent": "F-009",
-  "title": "Owner: see FPVBuddy's battery card and full screen in NERV",
+  "title": "Agent check: see FPVBuddy's battery card and full screen in NERV",
   "goal": "The owner sees the surface card in NERV's chat and opens the full screen",
   "status": "planned",
   "acceptance": [
-    "The owner says the card and the full screen work in NERV, or lists what differs; differences become steps or records in the repository that owns them"
+    "The owner says the card and the full screen work in NERV, or lists what differs; differences become steps or records in the repository that owns them",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [
     "F-009-T03",
@@ -20,7 +21,7 @@
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
   "validation": [
-    "Owner check, recorded in F-009"
+    "Evidence (screenshot, command output or log) in the record"
   ],
   "escalation": [
     "A material scope or effort increase goes to the owner",
@@ -28,14 +29,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Estimated 2026-11-25: one check in NERV once its consumer side exists; its page is written by the step that makes it runnable.",
-    "reviewed": "2026-11-25",
-    "agentHours": 0,
-    "ownerHours": 0.5,
-    "baselineAgentHours": 0,
-    "estimateAgentHours": 0,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
   "areas": [
     "fleet-and-mcp"

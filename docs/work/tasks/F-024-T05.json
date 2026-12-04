@@ -2,13 +2,14 @@
   "version": 1,
   "id": "F-024-T05",
   "parent": "F-024",
-  "title": "Owner: check fpv_preflight against the real fleet after the import",
+  "title": "Agent check: fpv_preflight against the real fleet after the import",
   "goal": "The owner confirms the verdicts match the real batteries and drones",
   "status": "planned",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"y\" to the pre-flight check plan (earlier: \"pre flight check, ok\" and \"real\" data).",
     "After F-017-T03 has imported the owner's real data and nerv:F-101-T08 points NERV at FPVBuddy, the owner follows a copy-paste page (docs/acceptance/f024-preflight-<date>.md, written by the agent): (1) call fpv_preflight from the MCP client or ask NERV \"cosa devo preparare per sabato?\"; (2) compare the batteries listed as ready, needing storage charge or check due with the real packs on the bench; (3) compare the flagged drones and low spares with the real ones; (4) note any wrong verdict",
-    "The owner decides whether the thresholds are right; a wrong verdict becomes a B- record, not an edit to this step"
+    "The owner decides whether the thresholds are right; a wrong verdict becomes a B- record, not an edit to this step",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [
     "F-024-T03",
@@ -22,7 +23,7 @@
   ],
   "privacy": "The owner's real data stays on their machine; the acceptance page holds invented examples only.",
   "validation": [
-    "Owner check, recorded in F-024"
+    "Evidence (screenshot, command output or log) in the record"
   ],
   "escalation": [
     "A material scope or effort increase goes to the owner",
@@ -30,16 +31,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-11-26: read and compare a few lines of output. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0,
-    "ownerHours": 0.25,
-    "baselineAgentHours": 0,
-    "estimateAgentHours": 0,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
-  "ownerLink": "docs/acceptance/f024-preflight-2026-12-01.md",
   "areas": [
     "fleet-and-mcp"
   ]
