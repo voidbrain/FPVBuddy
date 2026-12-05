@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-012-T04",
+  "parent": "F-012",
+  "title": "Spares: a buzzer category and \"compatible with\" between models",
+  "goal": "A spare can stand in for another model",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-05 in a NERV chat, asking whether Misato can do it: \"2 JHE20B buzzers (this is compatible with Vifly mini buzzer)\": there is no buzzer category today (it would fall under accessory) and no way to say a model replaces another",
+    "A buzzer category (Italian cicalino, buzzer); a spare may name the models it is compatible with; the refill and shopping lists count a compatible spare as covering the other model's need, and say so",
+    "Specs for the category words, the compatibility in the refill list, and a refused unknown model"
+  ],
+  "dependsOn": [
+    "F-010-T02"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test -- --watch=false",
+    "npm run build"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-11-26: two tools on the F-010 spares core, same pattern. Not a measurement.",
+    "reviewed": "2026-11-26",
+    "agentHours": 1,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ],
+  "prs": []
+}
