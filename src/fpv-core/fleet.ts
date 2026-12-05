@@ -869,6 +869,7 @@ export class FleetStore {
     id?: string;
     name: string;
     frame?: string;
+    colour?: string;
     notes?: string;
     createdAt?: string;
   }): DroneRecord {
@@ -880,11 +881,64 @@ export class FleetStore {
       id,
       name,
       ...(input.frame?.trim() ? { frame: input.frame.trim() } : {}),
+      ...(input.colour?.trim() ? { colour: input.colour.trim() } : {}),
       ...(input.notes?.trim() ? { notes: input.notes.trim() } : {}),
       createdAt,
     };
     this.storage.insertDrone(record);
     return this.storage.getDrone(id)!;
+  }
+
+  /**
+   * Add a drone built like another (F-012-T05): its frame, model and current parts copied from the
+   * named drone, installed, with its own colour; no spare is taken from home or the field bag. When a
+   * model is named it must be the source drone's.
+   */
+  addDroneLike(input: {
+    name: string;
+    like: string;
+    model?: string;
+    colour?: string;
+    createdAt?: string;
+  }): { drone: DroneRecord; model?: DroneModelRecord; parts: DronePartRecord[] } {
+    const source = this.storage.getDroneByName(input.like) ?? this.storage.getDrone(input.like);
+    if (!source) throw new Error(`Drone not found: ${input.like}`);
+    const model = this.storage.getDroneModelForDrone(source.id);
+    if (input.model && model?.name.toLowerCase() !== input.model.trim().toLowerCase()) {
+      throw new Error(`${source.name} is not a ${input.model.trim()}.`);
+    }
+    const createdAt = input.createdAt ?? new Date().toISOString();
+    return this.storage.transaction(() => {
+      const drone = this.addDrone({
+        name: input.name,
+        frame: source.frame,
+        colour: input.colour,
+        createdAt,
+      });
+      if (model) this.storage.linkDroneModel(drone.id, model.id, createdAt);
+      for (const part of this.storage.listParts(source.id)) {
+        if (part.status === 'removed') continue;
+        this.setPart({
+          droneIdOrName: drone.id,
+          category: part.category,
+          position: part.position,
+          componentModel: part.componentModel,
+          installedAt: createdAt,
+        });
+      }
+      return { drone, ...(model ? { model } : {}), parts: this.storage.listParts(drone.id) };
+    });
+  }
+
+  /** Set a drone's preferred colour, used for its printed parts (F-012-T05). */
+  setDroneColour(droneIdOrName: string, colour: string): DroneRecord {
+    const drone =
+      this.storage.getDroneByName(droneIdOrName) ?? this.storage.getDrone(droneIdOrName);
+    if (!drone) throw new Error(`Drone not found: ${droneIdOrName}`);
+    const trimmed = colour.trim();
+    if (!trimmed) throw new Error('Colour is required.');
+    this.storage.updateDrone({ ...drone, colour: trimmed });
+    return this.storage.getDrone(drone.id)!;
   }
 
   getDrone(id: string): DroneRecord | undefined {

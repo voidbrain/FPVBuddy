@@ -323,17 +323,41 @@ describe('FleetStore — a drone built like another, and its colour (F-012-T05)'
     store.addDrone({ name: 'Ember', frame: 'Example 5in' });
     store.linkDroneModel('Ember', 'Example 5 V1');
     for (const position of ['front-left', 'front-right', 'rear-left', 'rear-right']) {
-      store.setPart({ droneIdOrName: 'Ember', category: 'motor', position, componentModel: 'Example Motor 2207' });
+      store.setPart({
+        droneIdOrName: 'Ember',
+        category: 'motor',
+        position,
+        componentModel: 'Example Motor 2207',
+      });
     }
-    store.setPart({ droneIdOrName: 'Ember', category: 'vtx', position: 'main', componentModel: 'Example VTX' });
-    store.replacePart({ droneName: 'Ember', category: 'vtx', position: 'main', componentModel: 'Example VTX 2' });
-    store.upsertSpare({ componentModel: 'Example Motor 2207', category: 'motor', places: { home: 2, fieldBag: 1 } });
+    store.setPart({
+      droneIdOrName: 'Ember',
+      category: 'vtx',
+      position: 'main',
+      componentModel: 'Example VTX',
+    });
+    store.replacePart({
+      droneName: 'Ember',
+      category: 'vtx',
+      position: 'main',
+      componentModel: 'Example VTX 2',
+    });
+    store.upsertSpare({
+      componentModel: 'Example Motor 2207',
+      category: 'motor',
+      places: { home: 2, fieldBag: 1 },
+    });
     return store;
   }
 
   it('copies the frame, the model and the current parts, sets the colour and takes no spare', () => {
     const store = fleetWithExample();
-    const built = store.addDroneLike({ name: 'Pebble', like: 'ember', model: 'example 5 v1', colour: 'teal' });
+    const built = store.addDroneLike({
+      name: 'Pebble',
+      like: 'ember',
+      model: 'example 5 v1',
+      colour: 'teal',
+    });
     expect(built.drone).toMatchObject({ name: 'Pebble', frame: 'Example 5in', colour: 'teal' });
     expect(built.model?.name).toBe('Example 5 V1');
     expect(store.droneModel('Pebble')?.name).toBe('Example 5 V1');
@@ -350,18 +374,25 @@ describe('FleetStore — a drone built like another, and its colour (F-012-T05)'
 
   it('sets the colour of an existing drone', () => {
     const store = fleetWithExample();
-    expect(store.setDroneColour('ember', 'orange')).toMatchObject({ name: 'Ember', colour: 'orange' });
+    expect(store.setDroneColour('ember', 'orange')).toMatchObject({
+      name: 'Ember',
+      colour: 'orange',
+    });
     expect(store.getDroneByName('Ember')?.colour).toBe('orange');
     expect(() => store.setDroneColour('Nobody', 'gold')).toThrow(/Drone not found: Nobody/);
   });
 
   it('refuses an unknown source drone, another model, or a name already taken, and changes nothing', () => {
     const store = fleetWithExample();
-    expect(() => store.addDroneLike({ name: 'Pebble', like: 'Nobody' })).toThrow(/Drone not found: Nobody/);
+    expect(() => store.addDroneLike({ name: 'Pebble', like: 'Nobody' })).toThrow(
+      /Drone not found: Nobody/,
+    );
     expect(() => store.addDroneLike({ name: 'Pebble', like: 'Ember', model: 'Other 3' })).toThrow(
       /Ember is not a Other 3/,
     );
-    expect(() => store.addDroneLike({ name: 'ember', like: 'Ember' })).toThrow(/Drone already exists/);
+    expect(() => store.addDroneLike({ name: 'ember', like: 'Ember' })).toThrow(
+      /Drone already exists/,
+    );
     expect(store.listDrones().map((d) => d.name)).toEqual(['Ember']);
   });
 });
