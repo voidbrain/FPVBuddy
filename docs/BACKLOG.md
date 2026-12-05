@@ -301,7 +301,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#57](https://github.com/voidbrain/FPVBuddy/pull/57) (F-012-T01); [#66](https://github.com/voidbrain/FPVBuddy/pull/66) |
+| PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#57](https://github.com/voidbrain/FPVBuddy/pull/57) (F-012-T01); [#66](https://github.com/voidbrain/FPVBuddy/pull/66); [#67](https://github.com/voidbrain/FPVBuddy/pull/67) |
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
