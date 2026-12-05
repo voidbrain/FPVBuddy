@@ -6,7 +6,8 @@
   "goal": "NERV can add spares and take one out of the warehouse through FPVBuddy",
   "status": "planned",
   "acceptance": [
-    "Write tools add spares by category and take one new or used spare out, through the F-010 core, with the F-012-T01 annotation and request id; a crash still goes through F-011-T06; specs cover each and a refused input (no spare left)"
+    "Write tools add spares by category and take one new or used spare out, through the F-010 core, with the F-012-T01 annotation and request id; a crash still goes through F-011-T06; specs cover each and a refused input (no spare left)",
+    "Owner 2026-12-05 in a NERV chat, asking whether Misato can do it: \"add 4 iflight xing2 motors, 2 JHE20B buzzers (this is compatible with Vifly mini buzzer), 2 O4 Pro UV filters to the bag (this is the normal), 2 O4 Pro UV filters to the warehouse\". These are the first real cases: an add names its place (field bag or home/warehouse; 'the bag' is the field bag), a count, a model and a category from Italian or English words; one request may add several lines; the reply lists what was added where, and the tool is behind NERV's approval card"
   ],
   "dependsOn": [
     "F-012-T01",

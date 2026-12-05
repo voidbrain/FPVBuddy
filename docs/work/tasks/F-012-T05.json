@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-012-T05",
+  "parent": "F-012",
+  "title": "Write tool: add a drone built like another, with its colour, without taking spares",
+  "goal": "A new build is one sentence",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-05 in a NERV chat, asking whether Misato can do it: \"i'm going to build a new AOS 5 V5.1, name Butter. butter preferred (not mandatory) color is teal, smoke orange, supernova golden ... no spare parts was used for it. all its components are the same AOS 5 V5.1 i have, just count its set\"",
+    "A write tool adds a drone with a name, a model and the parts copied from a named drone of the same model (here Smoke or Supernova), a preferred colour per drone (Butter teal, Smoke orange, Supernova golden; used for its printed parts), and no spare taken from home or the field bag; behind NERV's approval card; the reply lists the parts counted",
+    "Specs: the copy, the colour, nothing taken from spares, a refused unknown source drone"
+  ],
+  "dependsOn": [
+    "F-012-T01"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test -- --watch=false",
+    "npm run build"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-11-26: two tools on the F-010 spares core, same pattern. Not a measurement.",
+    "reviewed": "2026-11-26",
+    "agentHours": 1.5,
+    "ownerHours": 0,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ],
+  "prs": []
+}
