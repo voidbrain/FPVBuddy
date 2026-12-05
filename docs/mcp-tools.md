@@ -98,9 +98,11 @@ nerv tools grant fpvbuddy/list_crashes --effect read
 nerv tools
 ```
 
-The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
+The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
 
 ```sh
+nerv tools grant fpvbuddy/add_spares --effect write-external
+nerv tools grant fpvbuddy/take_spare --effect write-external
 nerv tools grant fpvbuddy/add_drone_like --effect write-external
 nerv tools grant fpvbuddy/set_drone_colour --effect write-external
 ```
@@ -120,6 +122,8 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in `nerv:F-122` shape (`key`, `batteryId`, `stage`, `level`, `message`, `since`), newest first | Read-only |
 | `fpv_preflight` | optional `date` (ISO date/timestamp), `timeZone` (strict; unknown arguments refused) | Deterministic pre-flight assessment (`assessedAt`, `overallVerdict`, bilingual `labels`, `batteries`, `drones`, `spares`) with `ok` / `attenzione` / `bloccante` verdicts and Italian + English reasons | Read-only |
 | `set_battery_charge_state` | `batteryId`, `state` (`charged` \| `stored` \| `discharged`), `requestId`, optional `recordedAt` (ISO timestamp) | `battery` after the change; a retry with the same `requestId` returns the first result and applies once (per service run); core errors such as an unknown battery come back as tool errors | **Write** (`readOnlyHint: false`, not idempotent): NERV gates it as an action needing approval |
+| `add_spares` | `lines` (1–50 of `count`, `model`, `category` as an Italian or English word, `place`: `home`/`warehouse`/`casa`/`magazzino` or `bag`/`field bag`/`borsa`), `requestId` | `added`: per line `componentModel` (a known model matched case-insensitively), `category`, `place` (`home` \| `field-bag`), `count` and the spare's `newCount`, `usedCount`, `places` after the change; every line is checked first, so one refused line (unknown category or place) changes nothing | **Write**, as above |
+| `take_spare` | `model`, `place`, `condition` (`new` \| `used`), `requestId` | `taken`: the spare after one is taken out; refused when none is left in that place or condition. A crash that used a spare goes through the crash write instead | **Write**, as above |
 | `add_drone_like` | `name`, `like` (the drone it is built like, by name or id), optional `model` (must be that drone's), optional `colour`, `requestId` | `drone` (with `colour`), `model`, `parts` (`category`, `position`, `componentModel`) copied from the source's current parts and `partCount`; no spare is taken from home or the field bag; an unknown source drone, another model or a name already taken is refused and changes nothing | **Write**, as above |
 | `set_drone_colour` | `drone` (name or id), `colour`, `requestId` | `drone` with its preferred colour (used for its printed parts) | **Write**, as above |
 

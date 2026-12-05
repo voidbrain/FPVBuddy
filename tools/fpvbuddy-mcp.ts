@@ -3,7 +3,8 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
 import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
-import type { DroneRecord } from '../src/fpv-core/fleet-storage.js';
+import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
+import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
 import { openFpvBuddyStore, resolveDataDir, type RequestLog } from './fpvbuddy-store.js';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -272,6 +273,69 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         once(requestId, () => {
           try {
             return result({ battery: options.registry.recordState(batteryId, state, recordedAt) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    const spareLine = <T extends { spare: SpareRecord }>({ spare, ...line }: T) => ({
+      ...line,
+      newCount: spare.newCount,
+      usedCount: spare.usedCount,
+      places: spare.places,
+    });
+    server.registerTool(
+      'add_spares',
+      {
+        title: 'Add spares',
+        description:
+          'Add spares, one or more lines: a count, a model, a category (Italian or English word, for example motors, motori, accessory) and a place (home or warehouse, or the field bag: "the bag" is the field bag). The reply lists what was added where. A write: retry with the same requestId and it applies once; a refused line refuses the whole request. Italiano: aggiungi ricambi, una o più righe: quantità, modello, categoria e posto (casa/magazzino o borsa da campo); la risposta elenca cosa è stato aggiunto e dove.',
+        inputSchema: {
+          lines: z
+            .array(
+              z.object({
+                count: z.number().int().min(1),
+                model: z.string().min(1).max(200),
+                category: z.string().min(1).max(50),
+                place: z.string().min(1).max(50),
+              }),
+            )
+            .min(1)
+            .max(50),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ lines, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ added: fleet.addSpares(lines).map(spareLine) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'take_spare',
+      {
+        title: 'Take a spare out',
+        description:
+          'Take one new or used spare out of home (warehouse) or the field bag; refused when none is left there. A crash with a spare used goes through the crash tool instead. A write: retry with the same requestId and it applies once. Italiano: togli un ricambio nuovo o usato da casa o dalla borsa da campo; rifiutato se non ne resta nessuno.',
+        inputSchema: {
+          model: z.string().min(1).max(200),
+          place: z.string().min(1).max(50),
+          condition: z.enum(['new', 'used']),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ model, place, condition, requestId }) =>
+        once(requestId, () => {
+          try {
+            const spare = fleet.takeSpare(model, place, condition);
+            return result({
+              taken: spareLine({ componentModel: spare.componentModel, category: spare.category, place: normalizeSparePlace(place), condition, spare }),
+            });
           } catch (error) {
             return failure(error);
           }

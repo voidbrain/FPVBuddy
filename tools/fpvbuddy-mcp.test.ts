@@ -54,6 +54,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       const { tools } = await client.listTools();
       assert.deepEqual(tools.map((tool) => tool.name).sort(), [
         'add_drone_like',
+        'add_spares',
         'fpv_preflight',
         'get_battery',
         'get_drone',
@@ -64,9 +65,10 @@ describe('FPVBuddy MCP HTTP server', () => {
         'list_storage_alerts',
         'set_battery_charge_state',
         'set_drone_colour',
+        'take_spare',
       ]);
       // F-012: the write tools; every other tool stays read-only.
-      const writes = ['set_battery_charge_state', 'add_drone_like', 'set_drone_colour'];
+      const writes = ['set_battery_charge_state', 'add_spares', 'take_spare', 'add_drone_like', 'set_drone_colour'];
       assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
 
       const list = await client.callTool({ name: 'list_batteries', arguments: {} });
@@ -433,6 +435,71 @@ describe('FPVBuddy MCP HTTP server', () => {
       const noRequestId = await client.callTool({ name: 'set_battery_charge_state', arguments: { batteryId: 'battery-7', state: 'stored' } });
       assert.equal(noRequestId.isError, true);
       assert.equal(registry.usageHistory('battery-7').length, 2);
+    } finally {
+      await client.close();
+    }
+  });
+  it('adds spares by place, count, model and category words and takes one out, as writes applied once per request id (F-012-T03)', async () => {
+    const fleet = new FleetStore(undefined, { createId: (prefix) => `${prefix}-fixture-${Math.random()}` });
+    fleet.upsertSpare({ componentModel: 'Example Motor 2207', category: 'motor', places: { home: 1, fieldBag: 0 } });
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-spares-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      for (const name of ['add_spares', 'take_spare']) {
+        const tool = tools.find((t) => t.name === name);
+        assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }, name);
+        assert.match(tool?.description ?? '', /Italiano:/);
+      }
+
+      // The owner's sentence of 2026-12-05, as Misato would pass it (invented model names).
+      const args = {
+        requestId: 'req-add-1',
+        lines: [
+          { count: 4, model: 'example motor 2207', category: 'motors', place: 'warehouse' },
+          { count: 2, model: 'Lens Filter UV', category: 'accessory', place: 'bag' },
+          { count: 2, model: 'Lens Filter UV', category: 'accessorio', place: 'magazzino' },
+        ],
+      };
+      const first = await client.callTool({ name: 'add_spares', arguments: args });
+      assert.equal(first.isError, undefined);
+      assert.deepEqual((first.structuredContent as { added: unknown[] }).added, [
+        { componentModel: 'Example Motor 2207', category: 'motor', place: 'home', count: 4, newCount: 5, usedCount: 0, places: { home: 5, fieldBag: 0 } },
+        { componentModel: 'Lens Filter UV', category: 'accessory', place: 'field-bag', count: 2, newCount: 2, usedCount: 0, places: { home: 0, fieldBag: 2 } },
+        { componentModel: 'Lens Filter UV', category: 'accessory', place: 'home', count: 2, newCount: 4, usedCount: 0, places: { home: 2, fieldBag: 2 } },
+      ]);
+      const retry = await client.callTool({ name: 'add_spares', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.equal(fleet.getSpare('Example Motor 2207')!.newCount, 5);
+
+      const refused = await client.callTool({
+        name: 'add_spares',
+        arguments: { requestId: 'req-add-2', lines: [{ count: 1, model: 'Example Motor 2207', category: 'motor', place: 'home' }, { count: 1, model: 'Thing', category: 'teapot', place: 'home' }] },
+      });
+      assert.equal(refused.isError, true);
+      assert.match(JSON.stringify(refused.content), /Unknown spare category: teapot/);
+      assert.equal(fleet.getSpare('Example Motor 2207')!.newCount, 5);
+
+      const take = { requestId: 'req-take-1', model: 'Lens Filter UV', place: 'field bag', condition: 'new' };
+      const taken = await client.callTool({ name: 'take_spare', arguments: take });
+      assert.deepEqual(taken.structuredContent, {
+        taken: { componentModel: 'Lens Filter UV', category: 'accessory', place: 'field-bag', condition: 'new', newCount: 3, usedCount: 0, places: { home: 2, fieldBag: 1 } },
+      });
+      await client.callTool({ name: 'take_spare', arguments: take });
+      assert.equal(fleet.getSpare('Lens Filter UV')!.newCount, 3);
+      await client.callTool({ name: 'take_spare', arguments: { ...take, requestId: 'req-take-2' } });
+      const none = await client.callTool({ name: 'take_spare', arguments: { ...take, requestId: 'req-take-3' } });
+      assert.equal(none.isError, true);
+      assert.match(JSON.stringify(none.content), /No spare \\"Lens Filter UV\\" left in field-bag/);
+      const noRequestId = await client.callTool({ name: 'take_spare', arguments: { model: 'Lens Filter UV', place: 'home', condition: 'new' } });
+      assert.equal(noRequestId.isError, true);
+      assert.equal(fleet.getSpare('Lens Filter UV')!.places!.home, 2);
     } finally {
       await client.close();
     }
