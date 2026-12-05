@@ -53,6 +53,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       await client.connect(transport);
       const { tools } = await client.listTools();
       assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+        'add_drone_like',
         'add_spares',
         'fpv_preflight',
         'get_battery',
@@ -63,10 +64,11 @@ describe('FPVBuddy MCP HTTP server', () => {
         'list_spares',
         'list_storage_alerts',
         'set_battery_charge_state',
+        'set_drone_colour',
         'take_spare',
       ]);
       // F-012: the write tools; every other tool stays read-only.
-      const writes = ['set_battery_charge_state', 'add_spares', 'take_spare'];
+      const writes = ['set_battery_charge_state', 'add_spares', 'take_spare', 'add_drone_like', 'set_drone_colour'];
       assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
 
       const list = await client.callTool({ name: 'list_batteries', arguments: {} });
@@ -498,6 +500,61 @@ describe('FPVBuddy MCP HTTP server', () => {
       const noRequestId = await client.callTool({ name: 'take_spare', arguments: { model: 'Lens Filter UV', place: 'home', condition: 'new' } });
       assert.equal(noRequestId.isError, true);
       assert.equal(fleet.getSpare('Lens Filter UV')!.places!.home, 2);
+    } finally {
+      await client.close();
+    }
+  });
+  it('adds a drone built like another with its colour, takes no spare, and sets a colour, as writes applied once (F-012-T05)', async () => {
+    const fleet = new FleetStore();
+    fleet.addDroneModel({ name: 'Example 5 V1' });
+    for (const name of ['Ember', 'Flint']) {
+      fleet.addDrone({ name, frame: 'Example 5in' });
+      fleet.linkDroneModel(name, 'Example 5 V1');
+      fleet.setPart({ droneIdOrName: name, category: 'motor', position: 'front-left', componentModel: 'Example Motor 2207' });
+      fleet.setPart({ droneIdOrName: name, category: 'fc', position: 'main', componentModel: 'Example FC' });
+    }
+    fleet.upsertSpare({ componentModel: 'Example Motor 2207', category: 'motor', places: { home: 3, fieldBag: 1 } });
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-drone-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      for (const name of ['add_drone_like', 'set_drone_colour']) {
+        const tool = tools.find((t) => t.name === name);
+        assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }, name);
+        assert.match(tool?.description ?? '', /Italiano:/);
+      }
+
+      // The owner's sentence of 2026-12-05 with invented names: a new Example 5 V1 named Pebble, built like Ember, teal, no spare used.
+      const args = { requestId: 'req-build-1', name: 'Pebble', like: 'Ember', model: 'Example 5 V1', colour: 'teal' };
+      const first = await client.callTool({ name: 'add_drone_like', arguments: args });
+      assert.equal(first.isError, undefined);
+      const built = first.structuredContent as { drone: { name: string; colour: string; frame: string }; model: string; parts: { category: string; position: string; componentModel: string }[]; partCount: number };
+      assert.equal(built.drone.name, 'Pebble');
+      assert.equal(built.drone.colour, 'teal');
+      assert.equal(built.drone.frame, 'Example 5in');
+      assert.equal(built.model, 'Example 5 V1');
+      assert.equal(built.partCount, 2);
+      assert.deepEqual(built.parts.map((p) => [p.category, p.position, p.componentModel]), [['fc', 'main', 'Example FC'], ['motor', 'front-left', 'Example Motor 2207']]);
+      const retry = await client.callTool({ name: 'add_drone_like', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.equal(fleet.listDrones().length, 3);
+      assert.deepEqual(fleet.getSpare('Example Motor 2207')!.places, { home: 3, fieldBag: 1 });
+
+      const unknown = await client.callTool({ name: 'add_drone_like', arguments: { ...args, requestId: 'req-build-2', name: 'Slate', like: 'Nobody' } });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Drone not found: Nobody/);
+      assert.equal(fleet.listDrones().length, 3);
+
+      const colour = await client.callTool({ name: 'set_drone_colour', arguments: { requestId: 'req-colour-1', drone: 'Ember', colour: 'orange' } });
+      assert.equal((colour.structuredContent as { drone: { colour: string } }).drone.colour, 'orange');
+      const listed = await client.callTool({ name: 'list_drones', arguments: {} });
+      assert.deepEqual((listed.structuredContent as { drones: { name: string; colour?: string }[] }).drones.map((d) => [d.name, d.colour]), [['Ember', 'orange'], ['Flint', undefined], ['Pebble', 'teal']]);
     } finally {
       await client.close();
     }

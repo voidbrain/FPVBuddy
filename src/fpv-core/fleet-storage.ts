@@ -4,6 +4,8 @@ export interface DroneRecord {
   id: string;
   name: string;
   frame?: string;
+  /** Preferred colour, used for its printed parts (F-012-T05). */
+  colour?: string;
   notes?: string;
   createdAt: string;
 }
@@ -100,6 +102,7 @@ export interface FleetStorage {
   transaction<T>(fn: () => T): T;
 
   insertDrone(drone: DroneRecord): void;
+  updateDrone(drone: DroneRecord): void;
   getDrone(id: string): DroneRecord | undefined;
   getDroneByName(name: string): DroneRecord | undefined;
   listDrones(): DroneRecord[];
@@ -131,6 +134,7 @@ function cloneDrone(d: DroneRecord): DroneRecord {
     id: d.id,
     name: d.name,
     ...(d.frame !== undefined ? { frame: d.frame } : {}),
+    ...(d.colour !== undefined ? { colour: d.colour } : {}),
     ...(d.notes !== undefined ? { notes: d.notes } : {}),
     createdAt: d.createdAt,
   };
@@ -272,6 +276,11 @@ export function createInMemoryFleetStorage(): FleetStorage {
           throw new Error(`Drone already exists: ${drone.name}`);
         }
       }
+      state.drones.set(drone.id, cloneDrone(drone));
+    },
+
+    updateDrone(drone) {
+      if (!state.drones.has(drone.id)) throw new Error(`Drone not found: ${drone.id}`);
       state.drones.set(drone.id, cloneDrone(drone));
     },
 

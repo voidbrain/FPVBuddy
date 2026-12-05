@@ -4,7 +4,7 @@
   "parent": "F-012",
   "title": "Spares: a buzzer category and \"compatible with\" between models",
   "goal": "A spare can stand in for another model",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-05 in a NERV chat, asking whether Misato can do it: \"2 JHE20B buzzers (this is compatible with Vifly mini buzzer)\": there is no buzzer category today (it would fall under accessory) and no way to say a model replaces another",
     "A buzzer category (Italian cicalino, buzzer); a spare may name the models it is compatible with; the refill and shopping lists count a compatible spare as covering the other model's need, and say so",

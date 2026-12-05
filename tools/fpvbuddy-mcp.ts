@@ -349,6 +349,58 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           }
         }),
     );
+    server.registerTool(
+      'add_drone_like',
+      {
+        title: 'Add a drone built like another',
+        description:
+          'Add a new drone with a name, built like a named drone of the same model: its frame, model and current parts are copied and counted, with an optional preferred colour (used for its printed parts). No spare is taken from home or the field bag. When model is given it must be the source drone\'s. A write: retry with the same requestId and it applies once. Italiano: aggiungi un drone nuovo costruito come un altro dello stesso modello, con il suo colore; nessun ricambio viene preso.',
+        inputSchema: {
+          name: z.string().min(1).max(100),
+          like: z.string().min(1).max(100),
+          model: z.string().min(1).max(100).optional(),
+          colour: z.string().min(1).max(50).optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ name, like, model, colour, requestId }) =>
+        once(requestId, () => {
+          try {
+            const built = fleet.addDroneLike({ name, like, model, colour });
+            return result({
+              drone: publicDrone(built.drone),
+              model: built.model?.name,
+              parts: built.parts.map(({ category, position, componentModel }) => ({ category, position, componentModel })),
+              partCount: built.parts.length,
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'set_drone_colour',
+      {
+        title: 'Set a drone colour',
+        description:
+          'Set a drone\'s preferred colour (by id or name), used for its printed parts. A write: retry with the same requestId and it applies once. Italiano: imposta il colore preferito di un drone, usato per le sue parti stampate.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          colour: z.string().min(1).max(50),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, colour, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ drone: publicDrone(fleet.setDroneColour(drone, colour)) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
     return server;
   };
 
