@@ -449,18 +449,39 @@ describe('Buzzer category and spares compatible with another model (F-012-T04)',
 
   it('adds a spare compatible with a known model and refuses an unknown one, changing nothing', () => {
     const store = new FleetStore();
-    store.upsertSpare({ componentModel: 'Example Mini Buzzer', category: 'accessory', places: { home: 0, fieldBag: 0 } });
+    store.upsertSpare({
+      componentModel: 'Example Mini Buzzer',
+      category: 'accessory',
+      places: { home: 0, fieldBag: 0 },
+    });
     expect(() =>
       store.addSpares([
-        { count: 2, model: 'Example Buzzer 20', category: 'cicalini', place: 'bag', compatibleWith: ['Nobody Buzzer'] },
+        {
+          count: 2,
+          model: 'Example Buzzer 20',
+          category: 'cicalini',
+          place: 'bag',
+          compatibleWith: ['Nobody Buzzer'],
+        },
       ]),
     ).toThrow(/Unknown model: Nobody Buzzer/);
     expect(store.getSpare('Example Buzzer 20')).toBeUndefined();
 
     const [line] = store.addSpares([
-      { count: 2, model: 'Example Buzzer 20', category: 'cicalini', place: 'bag', compatibleWith: ['example mini buzzer'] },
+      {
+        count: 2,
+        model: 'Example Buzzer 20',
+        category: 'cicalini',
+        place: 'bag',
+        compatibleWith: ['example mini buzzer'],
+      },
     ]);
-    expect(line).toMatchObject({ componentModel: 'Example Buzzer 20', category: 'buzzer', place: 'field-bag', count: 2 });
+    expect(line).toMatchObject({
+      componentModel: 'Example Buzzer 20',
+      category: 'buzzer',
+      place: 'field-bag',
+      count: 2,
+    });
     expect(store.getSpare('Example Buzzer 20')?.compatibleWith).toEqual(['Example Mini Buzzer']);
   });
 
@@ -473,7 +494,13 @@ describe('Buzzer category and spares compatible with another model (F-012-T04)',
       minimums: { home: 3 },
     });
     store.addSpares([
-      { count: 2, model: 'Example Buzzer 20', category: 'buzzer', place: 'home', compatibleWith: ['Example Mini Buzzer'] },
+      {
+        count: 2,
+        model: 'Example Buzzer 20',
+        category: 'buzzer',
+        place: 'home',
+        compatibleWith: ['Example Mini Buzzer'],
+      },
     ]);
     const shopping = buildShoppingList(store.listSpares());
     expect(shopping).toHaveLength(1);
@@ -497,7 +524,13 @@ describe('Buzzer category and spares compatible with another model (F-012-T04)',
       minimums: { fieldBag: 2 },
     });
     store.addSpares([
-      { count: 1, model: 'Example Buzzer 20', category: 'buzzer', place: 'bag', compatibleWith: ['Example Mini Buzzer'] },
+      {
+        count: 1,
+        model: 'Example Buzzer 20',
+        category: 'buzzer',
+        place: 'bag',
+        compatibleWith: ['Example Mini Buzzer'],
+      },
     ]);
     const refill = buildRefillFromStockList(store.listSpares());
     expect(refill).toHaveLength(1);
