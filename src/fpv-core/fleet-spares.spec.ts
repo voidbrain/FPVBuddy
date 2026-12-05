@@ -377,7 +377,9 @@ describe('Spares in and out in one call (F-012-T03)', () => {
       ],
       '2026-12-05T10:00:00.000Z',
     );
-    expect(added.map((line) => [line.componentModel, line.category, line.place, line.count])).toEqual([
+    expect(
+      added.map((line) => [line.componentModel, line.category, line.place, line.count]),
+    ).toEqual([
       ['Example Motor 2207', 'motor', 'home', 4],
       ['Lens Filter UV', 'accessory', 'field-bag', 2],
       ['Lens Filter UV', 'accessory', 'home', 2],
@@ -397,8 +399,12 @@ describe('Spares in and out in one call (F-012-T03)', () => {
   it('refuses a whole request with an unknown category, place or count and changes nothing', () => {
     const store = new FleetStore();
     const ok = { count: 1, model: 'Example Motor 2207', category: 'motor', place: 'home' };
-    expect(() => store.addSpares([ok, { ...ok, category: 'teapot' }])).toThrow(/Unknown spare category: teapot/);
-    expect(() => store.addSpares([ok, { ...ok, place: 'garage' }])).toThrow(/Unknown place: garage/);
+    expect(() => store.addSpares([ok, { ...ok, category: 'teapot' }])).toThrow(
+      /Unknown spare category: teapot/,
+    );
+    expect(() => store.addSpares([ok, { ...ok, place: 'garage' }])).toThrow(
+      /Unknown place: garage/,
+    );
     expect(() => store.addSpares([ok, { ...ok, count: 0 }])).toThrow(/positive integer/);
     expect(() => store.addSpares([ok, { ...ok, model: ' ' }])).toThrow(/model is required/);
     expect(store.listSpares()).toEqual([]);

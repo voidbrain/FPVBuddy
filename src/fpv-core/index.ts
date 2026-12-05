@@ -120,6 +120,8 @@ export {
   type ShoppingListReason,
   type ToPrintItem,
   type UpsertSpareInput,
+  type AddSpareLine,
+  type AddedSpareLine,
 } from './fleet.js';
 
 export {

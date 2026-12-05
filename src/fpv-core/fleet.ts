@@ -112,6 +112,26 @@ const SPARE_CATEGORY_WORDS: Readonly<Record<string, string>> = {
   stampati: 'printed',
 };
 
+const PLACE_WORDS: Readonly<Record<string, SparePlace>> = {
+  home: 'home',
+  warehouse: 'home',
+  casa: 'home',
+  magazzino: 'home',
+  'field-bag': 'field-bag',
+  'field bag': 'field-bag',
+  bag: 'field-bag',
+  'the bag': 'field-bag',
+  borsa: 'field-bag',
+  zaino: 'field-bag',
+};
+
+/** Italian and English place words to a spare place: home (warehouse) or the field bag (F-012-T03). */
+export function normalizeSparePlace(raw: string): SparePlace {
+  const place = PLACE_WORDS[raw.trim().toLowerCase().replace(/\s+/g, ' ')];
+  if (!place) throw new Error(`Unknown place: ${raw}`);
+  return place;
+}
+
 const CONSUMABLE_LEVELS: ReadonlySet<string> = new Set<ConsumableLevel>([
   'plenty',
   'enough',
@@ -283,6 +303,21 @@ export interface UpsertSpareInput {
   printed?: PrintedSpareDetails;
   notes?: string;
   updatedAt?: string;
+}
+
+export interface AddSpareLine {
+  count: number;
+  model: string;
+  category: string;
+  place: string;
+}
+
+export interface AddedSpareLine {
+  componentModel: string;
+  category: string;
+  place: SparePlace;
+  count: number;
+  spare: SpareRecord;
 }
 
 export interface FleetImportReport {
@@ -1295,6 +1330,77 @@ export class FleetStore {
       updatedAt,
     });
     return this.storage.getSpare(componentModel)!;
+  }
+
+  /**
+   * Add spares, several lines in one change (F-012-T03): each names a count, a model (a known one
+   * matched case-insensitively, else a new spare), a category and a place in Italian or English words.
+   * Every line is checked before any is applied, so a refused request changes nothing.
+   */
+  addSpares(
+    lines: readonly AddSpareLine[],
+    updatedAt = new Date().toISOString(),
+  ): AddedSpareLine[] {
+    const checked = lines.map((line) => {
+      const model = line.model.trim();
+      if (!model) throw new Error('Spare model is required.');
+      const category = normalizeSpareCategory(line.category);
+      if (!SPARE_CATEGORIES.includes(category))
+        throw new Error(`Unknown spare category: ${line.category}`);
+      if (!Number.isInteger(line.count) || line.count < 1) {
+        throw new Error('Spare count must be a positive integer.');
+      }
+      return { model, category, count: line.count, place: normalizeSparePlace(line.place) };
+    });
+    return this.storage.transaction(() =>
+      checked.map(({ model, category, count, place }) => {
+        const known = this.findSpares(model).find(
+          (spare) => spare.componentModel.toLowerCase() === model.toLowerCase(),
+        );
+        const componentModel =
+          known?.componentModel ??
+          this.upsertSpare({
+            componentModel: model,
+            category,
+            places: { home: 0, fieldBag: 0 },
+            updatedAt,
+          }).componentModel;
+        const spare = this.markSpareArrived(componentModel, { count, place, arrivedAt: updatedAt });
+        return { componentModel, category: spare.category, place, count, spare };
+      }),
+    );
+  }
+
+  /** Take one new or used spare out of a place (F-012-T03); refused when none is left there. */
+  takeSpare(
+    model: string,
+    placeWord: string,
+    condition: 'new' | 'used',
+    updatedAt = new Date().toISOString(),
+  ): SpareRecord {
+    const place = normalizeSparePlace(placeWord);
+    const existing = this.findSpares(model).find(
+      (spare) => spare.componentModel.toLowerCase() === model.trim().toLowerCase(),
+    );
+    if (!existing) throw new Error(`Spare not found: ${model}`);
+    const current = effectivePlaces(existing);
+    if ((place === 'home' ? current.home : current.fieldBag) < 1) {
+      throw new Error(`No spare "${existing.componentModel}" left in ${place}.`);
+    }
+    if ((condition === 'new' ? existing.newCount : existing.usedCount) < 1) {
+      throw new Error(`No ${condition} spare "${existing.componentModel}" left.`);
+    }
+    this.storage.updateSpare({
+      ...existing,
+      newCount: existing.newCount - (condition === 'new' ? 1 : 0),
+      usedCount: existing.usedCount - (condition === 'used' ? 1 : 0),
+      places: {
+        home: current.home - (place === 'home' ? 1 : 0),
+        fieldBag: current.fieldBag - (place === 'field-bag' ? 1 : 0),
+      },
+      updatedAt,
+    });
+    return this.storage.getSpare(existing.componentModel)!;
   }
 
   refillFromStockList(): RefillFromStockItem[] {
