@@ -69,6 +69,8 @@ export interface SpareRecord {
   minimums?: SpareMinimums;
   ordered?: SpareOrder;
   printed?: PrintedSpareDetails;
+  /** Models this spare can stand in for (F-012-T04). */
+  compatibleWith?: string[];
   notes?: string;
   updatedAt: string;
 }
@@ -173,6 +175,7 @@ function cloneSpare(s: SpareRecord): SpareRecord {
     ...(s.minimums !== undefined ? { minimums: { ...s.minimums } } : {}),
     ...(s.ordered !== undefined ? { ordered: { ...s.ordered } } : {}),
     ...(s.printed !== undefined ? { printed: { ...s.printed } } : {}),
+    ...(s.compatibleWith !== undefined ? { compatibleWith: [...s.compatibleWith] } : {}),
     ...(s.notes !== undefined ? { notes: s.notes } : {}),
     updatedAt: s.updatedAt,
   };

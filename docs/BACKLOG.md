@@ -289,7 +289,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 |---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-012-t01"></a>F-012-T01 — Write-tool base and charge-state write over MCP | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-011-T06](#f-011-t06), [F-012-T02](#f-012-t02), [F-012-T03](#f-012-t03), [F-012-T05](#f-012-t05), [F-015-T05](#f-015-t05), [F-022-T02](#f-022-t02) | fleet-and-mcp |
 | 🟡 Medium | <a id="f-012-t03"></a>F-012-T03 — Write tools: spares in and out | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) | fleet-and-mcp |
-| 🟢 Small | <a id="f-012-t04"></a>F-012-T04 — Spares: a buzzer category and "compatible with" between models | 1 h | 0 h | 1 h | Planned | — | — | fleet-and-mcp |
+| 🟢 Small | <a id="f-012-t04"></a>F-012-T04 — Spares: a buzzer category and "compatible with" between models | 1 h | 0 h | 1 h | Implemented; verification pending | — | — | fleet-and-mcp |
 | 🟡 Medium | <a id="f-012-t05"></a>F-012-T05 — Write tool: add a drone built like another, with its colour, without taking spares | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-012-T01](#f-012-t01) | [F-028-T01](#f-028-t01) | fleet-and-mcp |
 | 🟡 Medium | <a id="f-012-t02"></a>F-012-T02 — Write tools: internal resistance and charge cycles | 1.5 h | 0 h | 1.5 h | Planned | [F-012-T01](#f-012-t01) | — | fleet-and-mcp |
 | 🔴 Large | **Total** | 7.5 h | 0 h (0 of 5 steps recorded) | 7.5 h | 0 of 5 completed | | | |
@@ -301,7 +301,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#57](https://github.com/voidbrain/FPVBuddy/pull/57) (F-012-T01); [#66](https://github.com/voidbrain/FPVBuddy/pull/66); [#67](https://github.com/voidbrain/FPVBuddy/pull/67); [#68](https://github.com/voidbrain/FPVBuddy/pull/68) |
+| PR / evidence | [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#57](https://github.com/voidbrain/FPVBuddy/pull/57) (F-012-T01); [#66](https://github.com/voidbrain/FPVBuddy/pull/66); [#67](https://github.com/voidbrain/FPVBuddy/pull/67); [#68](https://github.com/voidbrain/FPVBuddy/pull/68); [#69](https://github.com/voidbrain/FPVBuddy/pull/69) |
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |

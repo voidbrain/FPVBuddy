@@ -438,3 +438,106 @@ describe('Spares in and out in one call (F-012-T03)', () => {
     expect(() => store.takeSpare('Missing Part', 'home', 'new')).toThrow(/Spare not found/);
   });
 });
+
+describe('Buzzer category and spares compatible with another model (F-012-T04)', () => {
+  it('knows buzzer words in Italian and English', () => {
+    expect(SPARE_CATEGORIES).toContain('buzzer');
+    for (const word of ['buzzer', 'buzzers', 'cicalino', 'cicalini']) {
+      expect(normalizeSpareCategory(word)).toBe('buzzer');
+    }
+  });
+
+  it('adds a spare compatible with a known model and refuses an unknown one, changing nothing', () => {
+    const store = new FleetStore();
+    store.upsertSpare({
+      componentModel: 'Example Mini Buzzer',
+      category: 'accessory',
+      places: { home: 0, fieldBag: 0 },
+    });
+    expect(() =>
+      store.addSpares([
+        {
+          count: 2,
+          model: 'Example Buzzer 20',
+          category: 'cicalini',
+          place: 'bag',
+          compatibleWith: ['Nobody Buzzer'],
+        },
+      ]),
+    ).toThrow(/Unknown model: Nobody Buzzer/);
+    expect(store.getSpare('Example Buzzer 20')).toBeUndefined();
+
+    const [line] = store.addSpares([
+      {
+        count: 2,
+        model: 'Example Buzzer 20',
+        category: 'cicalini',
+        place: 'bag',
+        compatibleWith: ['example mini buzzer'],
+      },
+    ]);
+    expect(line).toMatchObject({
+      componentModel: 'Example Buzzer 20',
+      category: 'buzzer',
+      place: 'field-bag',
+      count: 2,
+    });
+    expect(store.getSpare('Example Buzzer 20')?.compatibleWith).toEqual(['Example Mini Buzzer']);
+  });
+
+  it('counts a compatible spare as covering the other model in the shopping list, and says so', () => {
+    const store = new FleetStore();
+    store.upsertSpare({
+      componentModel: 'Example Mini Buzzer',
+      category: 'buzzer',
+      places: { home: 0, fieldBag: 0 },
+      minimums: { home: 3 },
+    });
+    store.addSpares([
+      {
+        count: 2,
+        model: 'Example Buzzer 20',
+        category: 'buzzer',
+        place: 'home',
+        compatibleWith: ['Example Mini Buzzer'],
+      },
+    ]);
+    const shopping = buildShoppingList(store.listSpares());
+    expect(shopping).toHaveLength(1);
+    expect(shopping[0]?.spare.componentModel).toBe('Example Mini Buzzer');
+    expect(shopping[0]).toMatchObject({
+      reason: 'below_minimum',
+      needed: 1,
+      coveredBy: [{ componentModel: 'Example Buzzer 20', count: 2 }],
+    });
+
+    store.addSpares([{ count: 1, model: 'Example Buzzer 20', category: 'buzzer', place: 'home' }]);
+    expect(buildShoppingList(store.listSpares())).toEqual([]);
+  });
+
+  it('counts a compatible spare in the field bag as covering the other model in the refill list, and says so', () => {
+    const store = new FleetStore();
+    store.upsertSpare({
+      componentModel: 'Example Mini Buzzer',
+      category: 'buzzer',
+      places: { home: 2, fieldBag: 0 },
+      minimums: { fieldBag: 2 },
+    });
+    store.addSpares([
+      {
+        count: 1,
+        model: 'Example Buzzer 20',
+        category: 'buzzer',
+        place: 'bag',
+        compatibleWith: ['Example Mini Buzzer'],
+      },
+    ]);
+    const refill = buildRefillFromStockList(store.listSpares());
+    expect(refill).toHaveLength(1);
+    expect(refill[0]).toMatchObject({
+      needed: 1,
+      canRefill: 1,
+      coveredBy: [{ componentModel: 'Example Buzzer 20', count: 1 }],
+    });
+  });
+});

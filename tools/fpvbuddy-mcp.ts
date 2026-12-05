@@ -226,7 +226,13 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       async ({ category }) => {
         const spares = fleet
           .listSpares(category)
-          .map(({ componentModel, category, newCount, usedCount }) => ({ componentModel, category, newCount, usedCount }));
+          .map(({ componentModel, category, newCount, usedCount, compatibleWith }) => ({
+            componentModel,
+            category,
+            newCount,
+            usedCount,
+            ...(compatibleWith ? { compatibleWith } : {}),
+          }));
         const totals: { category: string; newCount: number; usedCount: number }[] = [];
         for (const spare of spares) {
           let total = totals.find((t) => t.category === spare.category);
@@ -283,13 +289,14 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       newCount: spare.newCount,
       usedCount: spare.usedCount,
       places: spare.places,
+      ...(spare.compatibleWith ? { compatibleWith: spare.compatibleWith } : {}),
     });
     server.registerTool(
       'add_spares',
       {
         title: 'Add spares',
         description:
-          'Add spares, one or more lines: a count, a model, a category (Italian or English word, for example motors, motori, accessory) and a place (home or warehouse, or the field bag: "the bag" is the field bag). The reply lists what was added where. A write: retry with the same requestId and it applies once; a refused line refuses the whole request. Italiano: aggiungi ricambi, una o più righe: quantità, modello, categoria e posto (casa/magazzino o borsa da campo); la risposta elenca cosa è stato aggiunto e dove.',
+          'Add spares, one or more lines: a count, a model, a category (Italian or English word, for example motors, motori, buzzer, cicalino, accessory), a place (home or warehouse, or the field bag: "the bag" is the field bag) and optionally the known models it is compatible with (it can stand in for them). The reply lists what was added where. A write: retry with the same requestId and it applies once; a refused line refuses the whole request. Italiano: aggiungi ricambi, una o più righe: quantità, modello, categoria (per esempio cicalino), posto (casa/magazzino o borsa da campo) e i modelli compatibili; la risposta elenca cosa è stato aggiunto e dove.',
         inputSchema: {
           lines: z
             .array(
@@ -298,6 +305,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
                 model: z.string().min(1).max(200),
                 category: z.string().min(1).max(50),
                 place: z.string().min(1).max(50),
+                compatibleWith: z.array(z.string().min(1).max(200)).max(10).optional(),
               }),
             )
             .min(1)

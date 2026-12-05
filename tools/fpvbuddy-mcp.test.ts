@@ -559,4 +559,34 @@ describe('FPVBuddy MCP HTTP server', () => {
       await client.close();
     }
   });
+  it('adds buzzers compatible with another model and lists the compatibility (F-012-T04)', async () => {
+    const fleet = new FleetStore();
+    fleet.upsertSpare({ componentModel: 'Example Mini Buzzer', category: 'accessory', places: { home: 0, fieldBag: 0 } });
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-buzzer-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      // The owner's line of 2026-12-05 with invented names: "2 ... buzzers (this is compatible with ... mini buzzer)".
+      const line = { count: 2, model: 'Example Buzzer 20', category: 'buzzers', place: 'warehouse', compatibleWith: ['example mini buzzer'] };
+      const unknown = await client.callTool({ name: 'add_spares', arguments: { requestId: 'req-b-1', lines: [{ ...line, compatibleWith: ['Nobody Buzzer'] }] } });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Unknown model: Nobody Buzzer/);
+
+      const added = await client.callTool({ name: 'add_spares', arguments: { requestId: 'req-b-2', lines: [line] } });
+      assert.deepEqual((added.structuredContent as { added: unknown[] }).added, [
+        { componentModel: 'Example Buzzer 20', category: 'buzzer', place: 'home', count: 2, newCount: 2, usedCount: 0, places: { home: 2, fieldBag: 0 }, compatibleWith: ['Example Mini Buzzer'] },
+      ]);
+      const listed = await client.callTool({ name: 'list_spares', arguments: { category: 'cicalino' } });
+      assert.deepEqual((listed.structuredContent as { spares: unknown[] }).spares, [
+        { componentModel: 'Example Buzzer 20', category: 'buzzer', newCount: 2, usedCount: 0, compatibleWith: ['Example Mini Buzzer'] },
+      ]);
+    } finally {
+      await client.close();
+    }
+  });
 });
