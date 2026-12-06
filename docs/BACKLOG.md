@@ -914,7 +914,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-029-T01 — Per-drone log in @fpvbuddy/fpv-core (Implemented; verification pending).
+💻 **→** Next: F-029-T03 — Show the per-drone log on the drone page (Planned).
 
 | | |
 |---|---|
@@ -924,12 +924,19 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-029-t01"></a>F-029-T01 — Per-drone log in @fpvbuddy/fpv-core | 1 h | 0 h | 0 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02), [F-029-T03](#f-029-t03) | fleet-and-mcp | [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T01 |
-| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — MCP tools add&#95;drone&#95;log (write) and list&#95;drone&#95;log (read) | 1 h | 0 h | 0 h | Implemented; verification pending | [F-029-T01](#f-029-t01) | — | fleet-and-mcp | [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T02 |
-| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — Show the per-drone log on the drone page | 1 h | 0 h | 1 h | Planned | [F-029-T01](#f-029-t01) | — | fleet-and-mcp | — |
-| 🟢 Small | **Total** | 3 h | 0 h (0 of 3 steps recorded) | 1 h | 0 of 3 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — Show the per-drone log on the drone page | 1 h | 0 h | 1 h | Planned | fleet-and-mcp | — |
+| 🟢 Small | **Total** | 3 h | 0 h (0 of 3 steps recorded) | 1 h | 2 of 3 completed | | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-029-t01"></a>F-029-T01 — Per-drone log in @fpvbuddy/fpv-core | 1 h | 0 h | Completed | [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T01 |
+| — | <a id="f-029-t02"></a>F-029-T02 — MCP tools add&#95;drone&#95;log (write) and list&#95;drone&#95;log (read) | 1 h | 0 h | Completed | [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T02 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
