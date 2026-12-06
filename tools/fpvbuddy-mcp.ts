@@ -401,6 +401,60 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           }
         }),
     );
+    server.registerTool(
+      'list_drone_log',
+      {
+        title: 'List drone log entries',
+        description:
+          'List per-drone maintenance and check log entries, newest first (default 20, at most 100), optionally filtered by drone (name or id) and kind (check, repair, note). Italiano: elenca le voci del log di manutenzione e controllo dei droni, dalla più recente (20 di default, massimo 100), filtrabili per drone e tipo (check, repair, note).',
+        inputSchema: {
+          drone: z.string().min(1).max(100).optional(),
+          kind: z.enum(['check', 'repair', 'note']).optional(),
+          limit: z.number().int().min(1).max(100).optional(),
+        },
+        annotations: readOnly,
+      },
+      async ({ drone, kind, limit }) => {
+        const names = new Map(fleet.listDrones().map((d) => [d.id, d.name]));
+        const entries = fleet
+          .listDroneLog({
+            ...(drone ? { drone } : {}),
+            ...(kind ? { kind } : {}),
+          })
+          .slice(0, limit ?? 20)
+          .map((entry) => ({ ...entry, droneName: names.get(entry.droneId) ?? entry.droneId }));
+        return result({ entries });
+      },
+    );
+    server.registerTool(
+      'add_drone_log',
+      {
+        title: 'Add a drone log entry',
+        description:
+          'Record a per-drone log entry (kind: check, repair or note) with text, optional part and optional date. A write: retry with the same requestId and it applies once. Italiano: aggiungi una voce al log di un drone (tipo: check per controllo, repair per riparazione, note per nota) con testo, componente opzionale e data opzionale.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          text: z.string().min(1).max(1000),
+          kind: z.enum(['check', 'repair', 'note']).optional(),
+          part: z.string().min(1).max(200).optional(),
+          date: z.string().min(1).max(40).optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, text, kind, part, date, requestId }) =>
+        once(requestId, () => {
+          try {
+            const entry = fleet.addDroneLog({ drone, text, kind, part, date });
+            const owner = fleet.getDrone(entry.droneId);
+            return result({
+              entry: { ...entry, droneName: owner?.name ?? entry.droneId },
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
     return server;
   };
 

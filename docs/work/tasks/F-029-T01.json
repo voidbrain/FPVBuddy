@@ -4,7 +4,7 @@
   "parent": "F-029",
   "title": "Per-drone log in @fpvbuddy/fpv-core",
   "goal": "FleetStore and FleetStorage store and query per-drone check, repair and note entries",
-  "status": "in_progress",
+  "status": "implemented",
   "acceptance": [
     "FleetStorage and FleetStore support addDroneLog (drone, text, kind check/repair/note, optional part, optional date) and listDroneLog (optional drone and kind filters, newest first)",
     "Unknown drone, empty text and invalid kind are rejected with clear errors",
@@ -35,10 +35,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Rough 2026-12-06 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Implemented 2026-12-06 in @fpvbuddy/fpv-core with red-first unit tests.",
     "reviewed": "2026-12-06",
-    "agentHours": 1,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
