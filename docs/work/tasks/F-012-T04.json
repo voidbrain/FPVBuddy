@@ -4,11 +4,12 @@
   "parent": "F-012",
   "title": "Spares: a buzzer category and \"compatible with\" between models",
   "goal": "A spare can stand in for another model",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-05 in a NERV chat, asking whether Misato can do it: \"2 JHE20B buzzers (this is compatible with Vifly mini buzzer)\": there is no buzzer category today (it would fall under accessory) and no way to say a model replaces another",
     "A buzzer category (Italian cicalino, buzzer); a spare may name the models it is compatible with; the refill and shopping lists count a compatible spare as covering the other model's need, and say so",
-    "Specs for the category words, the compatibility in the refill list, and a refused unknown model"
+    "Specs for the category words, the compatibility in the refill list, and a refused unknown model",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged in #69, green main CI run 47551495295 (buzzer category and compatibility specs)."
   ],
   "dependsOn": [
     "F-010-T02"
@@ -35,7 +36,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-11-26: two tools on the F-010 spares core, same pattern. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1

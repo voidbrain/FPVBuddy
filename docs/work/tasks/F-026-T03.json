@@ -4,9 +4,10 @@
   "parent": "F-026",
   "title": "Service loads and saves through the store; import command and docs",
   "goal": "The live service answers with real data and the owner can import the spares list",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "startFpvBuddyMcpServer opens the store and passes its registry, fleet and request log to the handler; a fleet-file import command writes into the store and refuses a bad file storing nothing; docs/mcp-tools.md and the F-010-T09 check say how to import and restart"
+    "startFpvBuddyMcpServer opens the store and passes its registry, fleet and request log to the handler; a fleet-file import command writes into the store and refuses a bad file storing nothing; docs/mcp-tools.md and the F-010-T09 check say how to import and restart",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged in #58, green main CI run 47691243797 (service wiring, import command and docs)."
   ],
   "dependsOn": [
     "F-026-T02"
@@ -32,7 +33,7 @@
     "estimate": "1 h",
     "basis": "Estimated 2026-12-02: wiring, one small command and docs. Not a measurement.",
     "reviewed": "2026-12-02",
-    "agentHours": 1,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1

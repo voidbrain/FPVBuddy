@@ -4,9 +4,10 @@
   "parent": "F-026",
   "title": "Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages",
   "goal": "The MCP service's data has a durable local home before any owner data arrives",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "The record names the store (one journal file in FPVBUDDY_DATA_DIR, default ~/.fpvbuddy/data), why (no new dependency, the core's storages stay the single implementation) and the assumption to undo if the owner wants another place"
+    "The record names the store (one journal file in FPVBUDDY_DATA_DIR, default ~/.fpvbuddy/data), why (no new dependency, the core's storages stay the single implementation) and the assumption to undo if the owner wants another place",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged in #58, green main CI run 47691243797 (journal store choice recorded)."
   ],
   "dependsOn": [],
   "resources": [
@@ -30,7 +31,7 @@
     "estimate": "0.25 h",
     "basis": "Estimated 2026-12-02: a short choice from the core's storage interfaces. Not a measurement.",
     "reviewed": "2026-12-02",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 0.25,
     "estimateAgentHours": 0.25

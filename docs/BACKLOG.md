@@ -68,9 +68,9 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 12.5 h agent + 0.5 h owner | — | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04), [F-025-T01](#f-025-t01) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 11.5 h agent + 0.5 h owner | — | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04), [F-025-T01](#f-025-t01) | 🤖 | — | — |
 
-💻 **→** Next: F-008-T01 — Check the bricks mapping against its first release (Implemented; verification pending).
+💻 **→** Next: F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme (Planned).
 
 | | |
 |---|---|
@@ -82,19 +82,19 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-008-t01"></a>F-008-T01 — Check the bricks mapping against its first release | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-008-T02](#f-008-t02) | bricks-adoption | 🤖 | [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented |
-| 🟡 Medium | <a id="f-008-t02"></a>F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme | 2.5 h | 0 h | 2.5 h | Planned | [F-008-T01](#f-008-t01) | [F-008-T03](#f-008-t03), [F-009-T03](#f-009-t03), [F-025-T01](#f-025-t01) | bricks-adoption | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-008-t02"></a>F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme | 2.5 h | 0 h | 2.5 h | Planned | — | [F-008-T03](#f-008-t03), [F-009-T03](#f-009-t03), [F-025-T01](#f-025-t01) | bricks-adoption | 🤖 | — |
 | 🟡 Medium | <a id="f-008-t03"></a>F-008-T03 — Primitives: buttons, input, filter toggles and badges | 2 h | 0 h | 2 h | Planned | [F-008-T02](#f-008-t02) | [F-008-T04](#f-008-t04) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t04"></a>F-008-T04 — Shell: header, panels and bottom navigation | 2 h | 0 h | 2 h | Planned | [F-008-T03](#f-008-t03) | [F-008-T05](#f-008-t05) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t05"></a>F-008-T05 — Batteries page: status rows, filters and empty state | 2 h | 0 h | 2 h | Planned | [F-008-T04](#f-008-t04) | [F-008-T06](#f-008-t06), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t06"></a>F-008-T06 — Contribute missing generic pieces to bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-008-T08](#f-008-t08) | bricks-adoption | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-008-T06](#f-008-t06) | — | bricks-adoption | ⏳ 🧑‍🔧 | — |
-| 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 8 steps recorded) | 12.5 h agent + 0.5 h owner | 1 of 8 completed | | | | | |
+| 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 8 steps recorded) | 11.5 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
+| — | <a id="f-008-t01"></a>F-008-T01 — Check the bricks mapping against its first release | 1 h | 0 h | Completed | [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented |
 | — | <a id="f-008-t07"></a>F-008-T07 — Owner: battery and fleet views as a bricks pattern or a shared domain package | 0 h | 0 h | Completed | [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision |
 
 </details>
@@ -222,9 +222,9 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 9 h | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04), [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 9 h | [F-009-T03](#f-009-t03), [F-008-T05](#f-008-t05), [F-009-T04](#f-009-t04) | [F-022-T03](#f-022-t03) | 🤖 | — | — |
 
-💻 **→** Next: F-011-T03 — Fleet tools return surface-typed data for bricks surface cards (Planned).
+💻 **→** Next: F-011-T06 — Write tool: log a crash, gated as an action needing approval (Planned).
 
 | | |
 |---|---|
@@ -236,10 +236,10 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | — | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | fleet-and-mcp | — |
 | 🟡 Medium | <a id="f-011-t03"></a>F-011-T03 — Fleet tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | [F-009-T03](#f-009-t03) | [F-011-T07](#f-011-t07) | fleet-and-mcp | — |
 | 🟡 Medium | <a id="f-011-t04"></a>F-011-T04 — Drones and warehouse screens in FPVBuddy, built with bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-011-T05](#f-011-t05) | fleet-and-mcp | — |
 | 🟡 Medium | <a id="f-011-t05"></a>F-011-T05 — Full drones and warehouse screens for NERV: MCP Apps page or link | 1.5 h | 0 h | 1.5 h | Planned | [F-011-T04](#f-011-t04), [F-009-T04](#f-009-t04) | [F-011-T07](#f-011-t07) | fleet-and-mcp | — |
-| 🟡 Medium | <a id="f-011-t06"></a>F-011-T06 — Write tool: log a crash, gated as an action needing approval | 2 h | 0 h | 2 h | Planned | [F-012-T01](#f-012-t01) | [F-011-T07](#f-011-t07), [F-022-T03](#f-022-t03) | fleet-and-mcp | — |
 | 🟢 Small | <a id="f-011-t07"></a>F-011-T07 — Agent check: see drones, warehouse and a logged crash in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05), [F-011-T06](#f-011-t06) | — | fleet-and-mcp | [PR #65](https://github.com/voidbrain/FPVBuddy/pull/65) owner check became agent work |
 | 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 7 steps recorded) | 9 h | 2 of 7 completed | | | | |
 
@@ -273,9 +273,9 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 7.5 h | — | [F-011-T06](#f-011-t06), [F-015-T05](#f-015-t05), [F-022-T02](#f-022-t02), [F-022-T03](#f-022-t03), [F-028-T01](#f-028-t01) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-012-T01 — Write-tool base and charge-state write over MCP (Implemented; verification pending).
+💻 **→** Next: F-012-T02 — Write tools: internal resistance and charge cycles (Planned).
 
 | | |
 |---|---|
@@ -285,14 +285,21 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-012-t01"></a>F-012-T01 — Write-tool base and charge-state write over MCP | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-011-T06](#f-011-t06), [F-012-T02](#f-012-t02), [F-012-T03](#f-012-t03), [F-012-T05](#f-012-t05), [F-015-T05](#f-015-t05), [F-022-T02](#f-022-t02) | fleet-and-mcp |
-| 🟡 Medium | <a id="f-012-t03"></a>F-012-T03 — Write tools: spares in and out | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) | fleet-and-mcp |
-| 🟢 Small | <a id="f-012-t04"></a>F-012-T04 — Spares: a buzzer category and "compatible with" between models | 1 h | 0 h | 1 h | Implemented; verification pending | — | — | fleet-and-mcp |
-| 🟡 Medium | <a id="f-012-t05"></a>F-012-T05 — Write tool: add a drone built like another, with its colour, without taking spares | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-012-T01](#f-012-t01) | [F-028-T01](#f-028-t01) | fleet-and-mcp |
-| 🟡 Medium | <a id="f-012-t02"></a>F-012-T02 — Write tools: internal resistance and charge cycles | 1.5 h | 0 h | 1.5 h | Planned | [F-012-T01](#f-012-t01) | — | fleet-and-mcp |
-| 🔴 Large | **Total** | 7.5 h | 0 h (0 of 5 steps recorded) | 7.5 h | 0 of 5 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-012-t02"></a>F-012-T02 — Write tools: internal resistance and charge cycles | 1.5 h | 0 h | 1.5 h | Planned | fleet-and-mcp |
+| 🟡 Medium | **Total** | 7.5 h | 0 h (0 of 5 steps recorded) | 1.5 h | 4 of 5 completed | |
+
+<details><summary>Done steps (4)</summary>
+
+| Effort | Step | Estimate | Actual | Status |
+|---|---|---|---|---|
+| — | <a id="f-012-t01"></a>F-012-T01 — Write-tool base and charge-state write over MCP | 2 h | 0 h | Completed |
+| — | <a id="f-012-t03"></a>F-012-T03 — Write tools: spares in and out | 1.5 h | 0 h | Completed |
+| — | <a id="f-012-t04"></a>F-012-T04 — Spares: a buzzer category and "compatible with" between models | 1 h | 0 h | Completed |
+| — | <a id="f-012-t05"></a>F-012-T05 — Write tool: add a drone built like another, with its colour, without taking spares | 1.5 h | 0 h | Completed |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -401,7 +408,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | [F-012-T01](#f-012-t01), [F-022-T01](#f-022-t01) | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | [F-022-T01](#f-022-t01) | — | 🤖 | — | — |
 
 💻 **→** Next: F-015-T02 — Builds, components and wiring in the core (Planned).
 
@@ -418,7 +425,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 | 🟡 Medium | <a id="f-015-t02"></a>F-015-T02 — Builds, components and wiring in the core | 2 h | 0 h | 2 h | Planned | — | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04) | fleet-and-mcp | 🤖 | — |
 | 🟡 Medium | <a id="f-015-t03"></a>F-015-T03 — Manufacturer docs and wiring answers in the core | 1.5 h | 0 h | 1.5 h | Planned | [F-015-T02](#f-015-t02) | [F-015-T05](#f-015-t05), [F-015-T06](#f-015-t06) | fleet-and-mcp | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-015-t04"></a>F-015-T04 — DIYFPV build import in the core | 1.5 h | 0 h | 1.5 h | Planned | [F-015-T02](#f-015-t02) | [F-015-T05](#f-015-t05) | fleet-and-mcp | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-015-t05"></a>F-015-T05 — MCP tools: import build, add doc, wiring answer | 2 h | 0 h | 2 h | Planned | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04), [F-012-T01](#f-012-t01) | — | fleet-and-mcp | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-015-t05"></a>F-015-T05 — MCP tools: import build, add doc, wiring answer | 2 h | 0 h | 2 h | Planned | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04) | — | fleet-and-mcp | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-015-t06"></a>F-015-T06 — Wiring-answer cases from cited sources, Italian and English | 1 h | 0 h | 1 h | Planned | [F-015-T03](#f-015-t03), [F-022-T01](#f-022-t01) | — | fleet-and-mcp | ⏳ 🤖 | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
 | 🔴 Large | **Total** | 8 h | 0 h (0 of 6 steps recorded) | 8 h | 1 of 6 completed | | | | | |
 
@@ -451,9 +458,9 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 4 h agent + 0.75 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h agent + 0.75 h owner | — | — | ⏳ | — | 🤔 |
 
-💻 **→** Next: F-016-T01 — Plan FPVBuddy's data backup against NERV's (Implemented; verification pending).
+🧑 **→** Next: [🤔](work/records/F-016.md) F-016-T02 — Owner: accept the backup plan or the recorded gap (Planned).
 
 | | |
 |---|---|
@@ -465,11 +472,18 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-016-t01"></a>F-016-T01 — Plan FPVBuddy's data backup against NERV's | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-016-T02](#f-016-t02) | fleet-and-mcp | 🤖 | [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) |
-| 🟢 Small | <a id="f-016-t02"></a>F-016-T02 — Owner: accept the backup plan or the recorded gap | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-016-T01](#f-016-t01) | [F-016-T03](#f-016-t03) | fleet-and-mcp | ⏳ 🤔 | — |
+| 🟢 Small | <a id="f-016-t02"></a>F-016-T02 — Owner: accept the backup plan or the recorded gap | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T03](#f-016-t03) | fleet-and-mcp | [🤔](work/records/F-016.md) | — |
 | 🟡 Medium | <a id="f-016-t03"></a>F-016-T03 — Nightly snapshot and off-host copy of FPVBuddy's data | 3 h | 0 h | 3 h | Planned | [F-016-T02](#f-016-t02) | [F-016-T04](#f-016-t04) | fleet-and-mcp | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-016-t04"></a>F-016-T04 — Owner: restore drill | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-016-T03](#f-016-t03) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
-| 🟡 Medium | **Total** | 4 h | 0 h (0 of 4 steps recorded) | 4 h agent + 0.75 h owner | 0 of 4 completed | | | | | |
+| 🟡 Medium | **Total** | 4 h | 0 h (0 of 4 steps recorded) | 3 h agent + 0.75 h owner | 1 of 4 completed | | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-016-t01"></a>F-016-T01 — Plan FPVBuddy's data backup against NERV's | 1 h | 0 h | Completed | [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -618,7 +632,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | [F-012-T01](#f-012-t01), [F-011-T06](#f-011-t06), [F-012-T03](#f-012-t03) | [F-015-T06](#f-015-t06) | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | [F-011-T06](#f-011-t06) | [F-015-T06](#f-015-t06) | 🤖 | — | — |
 
 💻 **→** Next: F-022-T01 — Pin gauntlet-protocol, validate in CI and record the skips (Planned).
 
@@ -633,8 +647,8 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-022-t01"></a>F-022-T01 — Pin gauntlet-protocol, validate in CI and record the skips | 0.5 h | 0 h | 0.5 h | Planned | — | [F-015-T06](#f-015-t06), [F-022-T02](#f-022-t02) | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
-| 🟡 Medium | <a id="f-022-t02"></a>F-022-T02 — Battery cases, Italian and English | 1.25 h | 0 h | 1.25 h | Planned | [F-022-T01](#f-022-t01), [F-012-T01](#f-012-t01) | [F-022-T03](#f-022-t03) | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
-| 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — Fleet, spares and crash cases, Italian and English | 1.25 h | 0 h | 1.25 h | Planned | [F-022-T02](#f-022-t02), [F-011-T06](#f-011-t06), [F-012-T03](#f-012-t03) | — | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
+| 🟡 Medium | <a id="f-022-t02"></a>F-022-T02 — Battery cases, Italian and English | 1.25 h | 0 h | 1.25 h | Planned | [F-022-T01](#f-022-t01) | [F-022-T03](#f-022-t03) | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
+| 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — Fleet, spares and crash cases, Italian and English | 1.25 h | 0 h | 1.25 h | Planned | [F-022-T02](#f-022-t02), [F-011-T06](#f-011-t06) | — | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
 | 🟡 Medium | **Total** | 3 h | 0 h (0 of 3 steps recorded) | 3 h | 0 of 3 completed | | | | |
 
 <details>
@@ -795,9 +809,9 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2.75 h | — | — | 🤖 | — | — |
+| 🔵 Closed | ◻️ P2 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-026-T01 — Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -807,12 +821,19 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-026-t01"></a>F-026-T01 — Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-026-T02](#f-026-t02) | fleet-and-mcp | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
-| 🟡 Medium | <a id="f-026-t02"></a>F-026-T02 — Failing tests, then the journal store with request ids | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-026-T01](#f-026-t01) | [F-026-T03](#f-026-t03) | fleet-and-mcp | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
-| 🟢 Small | <a id="f-026-t03"></a>F-026-T03 — Service loads and saves through the store; import command and docs | 1 h | 0 h | 1 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | fleet-and-mcp | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
-| 🟡 Medium | **Total** | 2.75 h | 0 h (0 of 3 steps recorded) | 2.75 h | 0 of 3 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 2.75 h | 0 h (0 of 3 steps recorded) | 0 h | 3 of 3 completed | |
+
+<details><summary>Done steps (3)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-026-t01"></a>F-026-T01 — Choose the store: an fsynced append-only JSON journal replayed into the core's in-memory storages | 0.25 h | 0 h | Completed | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
+| — | <a id="f-026-t02"></a>F-026-T02 — Failing tests, then the journal store with request ids | 1.5 h | 0 h | Completed | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
+| — | <a id="f-026-t03"></a>F-026-T03 — Service loads and saves through the store; import command and docs | 1 h | 0 h | Completed | [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -823,8 +844,8 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 |---|---|
 | PR / evidence | Steps: F-026-T01: [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) · F-026-T02: [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58) · F-026-T03: [PR #58](https://github.com/voidbrain/FPVBuddy/pull/58). [#58](https://github.com/voidbrain/FPVBuddy/pull/58) |
 | Opened | 2026-12-02 |
-| Verification | Pending |
-| Reviewed | 2026-12-02 |
+| Verification | Automated CI · 2026-12-06 · Closed 2026-12-06 (Batch #4 verify sweep): F-026-T01, F-026-T02 and F-026-T03 all closed (#58, green main CI run 47691243797). |
+| Reviewed | 2026-12-06 |
 
 </details>
 
@@ -874,7 +895,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | [F-012-T05](#f-012-t05) | — | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-028-T01 — The to-print list names the drone's colour (Planned).
 
@@ -886,10 +907,10 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-028-t01"></a>F-028-T01 — The to-print list names the drone's colour | 1 h | 0 h | 1 h | Planned | [F-012-T05](#f-012-t05) | — | fleet-and-mcp |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-028-t01"></a>F-028-T01 — The to-print list names the drone's colour | 1 h | 0 h | 1 h | Planned | fleet-and-mcp |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>

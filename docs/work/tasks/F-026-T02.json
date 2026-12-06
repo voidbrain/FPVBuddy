@@ -4,9 +4,10 @@
   "parent": "F-026",
   "title": "Failing tests, then the journal store with request ids",
   "goal": "Batteries, fleet, spares, crashes and applied request ids survive a restart",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Specs on temporary directories, committed failing first, cover a restart, a failed fleet transaction, a torn last line, invalid lines (refused with their line number), the data directory (relative path refused) and request ids"
+    "Specs on temporary directories, committed failing first, cover a restart, a failed fleet transaction, a torn last line, invalid lines (refused with their line number), the data directory (relative path refused) and request ids",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged in #58, green main CI run 47691243797 (failing-first journal store and request id specs)."
   ],
   "dependsOn": [
     "F-026-T01"
@@ -32,7 +33,7 @@
     "estimate": "1.5 h",
     "basis": "Estimated 2026-12-02: a proxy over the two storage interfaces plus replay; transaction buffering carries the uncertainty. Not a measurement.",
     "reviewed": "2026-12-02",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
