@@ -70,7 +70,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟣 Very large | 12.5 h agent + 0.5 h owner | — | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04), [F-025-T01](#f-025-t01) | 🤖 | — | — |
 
-💻 **→** Next: F-008-T01 — Check the bricks mapping against its first release (Planned).
+💻 **→** Next: F-008-T01 — Check the bricks mapping against its first release (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -82,7 +82,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-008-t01"></a>F-008-T01 — Check the bricks mapping against its first release | 1 h | 0 h | 1 h | Planned | — | [F-008-T02](#f-008-t02) | bricks-adoption | 🤖 | — |
+| 🟢 Small | <a id="f-008-t01"></a>F-008-T01 — Check the bricks mapping against its first release | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-008-T02](#f-008-t02) | bricks-adoption | 🤖 | — |
 | 🟡 Medium | <a id="f-008-t02"></a>F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme | 2.5 h | 0 h | 2.5 h | Planned | [F-008-T01](#f-008-t01) | [F-008-T03](#f-008-t03), [F-009-T03](#f-009-t03), [F-025-T01](#f-025-t01) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t03"></a>F-008-T03 — Primitives: buttons, input, filter toggles and badges | 2 h | 0 h | 2 h | Planned | [F-008-T02](#f-008-t02) | [F-008-T04](#f-008-t04) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t04"></a>F-008-T04 — Shell: header, panels and bottom navigation | 2 h | 0 h | 2 h | Planned | [F-008-T03](#f-008-t03) | [F-008-T05](#f-008-t05) | bricks-adoption | ⏳ 🤖 | — |
