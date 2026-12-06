@@ -2,8 +2,11 @@ import type { BatteryRegistry } from './batteries.js';
 import type { BatteryNoteEntry, BatteryRecord } from './storage.js';
 import {
   createInMemoryFleetStorage,
+  DRONE_LOG_KINDS,
   type ConsumableLevel,
   type CrashRecord,
+  type DroneLogEntry,
+  type DroneLogKind,
   type DroneModelRecord,
   type DronePartRecord,
   type DroneRecord,
@@ -17,6 +20,14 @@ import {
   type SparePlaces,
   type SpareRecord,
 } from './fleet-storage.js';
+
+export interface AddDroneLogInput {
+  drone: string;
+  text: string;
+  kind?: DroneLogKind;
+  part?: string;
+  date?: string;
+}
 
 const DEFAULT_PART_POSITION = 'main';
 
@@ -345,6 +356,7 @@ export interface FleetImportReport {
 
 export interface FleetStoreOptions {
   createId?: (prefix: string) => string;
+  now?: () => string;
 }
 
 export interface BatteryDamageLinkInput {
@@ -953,6 +965,7 @@ export function recordBatteryDamageNote(
 export class FleetStore {
   private readonly storage: FleetStorage;
   private readonly createId: (prefix: string) => string;
+  private readonly now: () => string;
 
   constructor(
     storage: FleetStorage = createInMemoryFleetStorage(),
@@ -960,6 +973,7 @@ export class FleetStore {
   ) {
     this.storage = storage;
     this.createId = options.createId ?? defaultCreateId;
+    this.now = options.now ?? (() => new Date().toISOString());
   }
 
   addDrone(input: {
@@ -1754,6 +1768,43 @@ export class FleetStore {
     droneName?: string,
   ): CrashRecord | undefined {
     return this.listCrashes({ category, position, droneName })[0];
+  }
+
+  addDroneLog(input: AddDroneLogInput): DroneLogEntry {
+    const drone = this.storage.getDroneByName(input.drone) ?? this.storage.getDrone(input.drone);
+    if (!drone) throw new Error(`Drone not found: ${input.drone}`);
+    const text = input.text.trim();
+    if (!text) throw new Error('Log text is required.');
+    const kind = input.kind ?? 'note';
+    if (!DRONE_LOG_KINDS.includes(kind)) {
+      throw new Error(`Unknown log kind: ${String(kind)}`);
+    }
+    const part = input.part?.trim() || undefined;
+    const date = input.date?.trim() || this.now();
+    const entry: DroneLogEntry = {
+      id: this.createId('log'),
+      droneId: drone.id,
+      date,
+      text,
+      kind,
+      ...(part !== undefined ? { part } : {}),
+    };
+    this.storage.insertDroneLog(entry);
+    return entry;
+  }
+
+  listDroneLog(filter: { drone?: string; kind?: DroneLogKind } = {}): DroneLogEntry[] {
+    let droneId: string | undefined;
+    if (filter.drone) {
+      const drone =
+        this.storage.getDroneByName(filter.drone) ?? this.storage.getDrone(filter.drone);
+      if (!drone) return [];
+      droneId = drone.id;
+    }
+    return this.storage.listDroneLog({
+      ...(droneId ? { droneId } : {}),
+      ...(filter.kind ? { kind: filter.kind } : {}),
+    });
   }
 
   /**

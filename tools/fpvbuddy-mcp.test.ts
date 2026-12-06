@@ -54,12 +54,14 @@ describe('FPVBuddy MCP HTTP server', () => {
       const { tools } = await client.listTools();
       assert.deepEqual(tools.map((tool) => tool.name).sort(), [
         'add_drone_like',
+        'add_drone_log',
         'add_spares',
         'fpv_preflight',
         'get_battery',
         'get_drone',
         'list_batteries',
         'list_crashes',
+        'list_drone_log',
         'list_drones',
         'list_spares',
         'list_storage_alerts',
@@ -68,7 +70,14 @@ describe('FPVBuddy MCP HTTP server', () => {
         'take_spare',
       ]);
       // F-012: the write tools; every other tool stays read-only.
-      const writes = ['set_battery_charge_state', 'add_spares', 'take_spare', 'add_drone_like', 'set_drone_colour'];
+      const writes = [
+        'set_battery_charge_state',
+        'add_spares',
+        'take_spare',
+        'add_drone_like',
+        'set_drone_colour',
+        'add_drone_log',
+      ];
       assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
 
       const list = await client.callTool({ name: 'list_batteries', arguments: {} });
@@ -585,6 +594,84 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.deepEqual((listed.structuredContent as { spares: unknown[] }).spares, [
         { componentModel: 'Example Buzzer 20', category: 'buzzer', newCount: 2, usedCount: 0, compatibleWith: ['Example Mini Buzzer'] },
       ]);
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('records and lists per-drone log entries with idempotent add_drone_log and read-only list_drone_log (F-029-T02)', async () => {
+    let seq = 0;
+    const fleet = new FleetStore(undefined, {
+      createId: (prefix) => `${prefix}-${++seq}`,
+      now: () => '2026-06-10T09:00:00.000Z',
+    });
+    fleet.addDrone({ id: 'drone-1', name: 'Comet 5' });
+    fleet.addDrone({ id: 'drone-2', name: 'Pulse 3' });
+
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-drone-log-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const addTool = tools.find((t) => t.name === 'add_drone_log');
+      const listTool = tools.find((t) => t.name === 'list_drone_log');
+      assert.ok(addTool);
+      assert.ok(listTool);
+      assert.equal(addTool.annotations?.readOnlyHint, false);
+      assert.equal(listTool.annotations?.readOnlyHint, true);
+      assert.match(addTool.description ?? '', /Italiano:/);
+      assert.match(listTool.description ?? '', /Italiano:/);
+
+      const args = {
+        drone: 'Comet 5',
+        kind: 'check',
+        part: 'front-left arm',
+        text: 'Check front-left arm screws',
+        date: '2026-06-09T08:00:00.000Z',
+        requestId: 'req-log-1',
+      };
+      const first = await client.callTool({ name: 'add_drone_log', arguments: args });
+      assert.equal(first.isError, undefined);
+      const retry = await client.callTool({ name: 'add_drone_log', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+
+      await client.callTool({
+        name: 'add_drone_log',
+        arguments: {
+          drone: 'Pulse 3',
+          kind: 'note',
+          text: 'Battery strap replaced',
+          requestId: 'req-log-2',
+        },
+      });
+
+      const unknown = await client.callTool({
+        name: 'add_drone_log',
+        arguments: { drone: 'Ghost', text: 'Check', requestId: 'req-log-3' },
+      });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Drone not found: Ghost/);
+
+      const all = await client.callTool({ name: 'list_drone_log', arguments: {} });
+      const allEntries = (all.structuredContent as { entries: Array<{ droneName: string; kind: string; part?: string; text: string }> }).entries;
+      assert.equal(allEntries.length, 2);
+      assert.equal(allEntries[0].droneName, 'Pulse 3');
+      assert.equal(allEntries[1].droneName, 'Comet 5');
+      assert.equal(allEntries[1].part, 'front-left arm');
+
+      const filtered = await client.callTool({
+        name: 'list_drone_log',
+        arguments: { drone: 'Comet 5', kind: 'check' },
+      });
+      const filteredEntries = (filtered.structuredContent as { entries: Array<{ droneName: string; kind: string }> }).entries;
+      assert.equal(filteredEntries.length, 1);
+      assert.equal(filteredEntries[0].droneName, 'Comet 5');
+      assert.equal(filteredEntries[0].kind, 'check');
     } finally {
       await client.close();
     }

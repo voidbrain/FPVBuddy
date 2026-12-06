@@ -70,10 +70,14 @@ export {
 } from './battery-storage-alerts.js';
 
 export {
+  DRONE_LOG_KINDS,
   createInMemoryFleetStorage,
   type ConsumableLevel,
   type CrashFilter,
   type CrashRecord,
+  type DroneLogEntry,
+  type DroneLogFilter,
+  type DroneLogKind,
   type DroneModelRecord,
   type DronePartRecord,
   type DroneRecord,
@@ -120,6 +124,7 @@ export {
   type ShoppingListReason,
   type ToPrintItem,
   type UpsertSpareInput,
+  type AddDroneLogInput,
   type AddSpareLine,
   type AddedSpareLine,
 } from './fleet.js';

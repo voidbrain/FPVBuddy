@@ -906,3 +906,43 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 </details>
 
 ---
+### <a id="f-029"></a>[✨ F-029](#top)
+
+**Per-drone maintenance and check log**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-029-T01 — Per-drone log in @fpvbuddy/fpv-core (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-06 asked why NERV did not log a drone check ("Ricordami di controllare il braccio anteriore sinistro di supernova"; "Dovrebbe segnarlo nel log"): FPVBuddy has no per-drone log. |
+| **Reproduce** | Look at `FleetStore` (`src/fpv-core/fleet.ts`) and `tools/fpvbuddy-mcp.ts`: drones have crashes and parts, but no general check/repair/note log and no MCP tools to record or read log entries. |
+| **Check** | `@fpvbuddy/fpv-core` stores a per-drone log (date, text, optional part, kind `check`/`repair`/`note`), persisted through the durable store; MCP tools `add_drone_log` (write, idempotent via `requestId`) and `list_drone_log` (read-only) expose it with Italian and English descriptions; the drone page displays the log; unit, MCP and CI checks pass with invented data only. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-029-t01"></a>F-029-T01 — Per-drone log in @fpvbuddy/fpv-core | 1 h | 0 h | 0 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02), [F-029-T03](#f-029-t03) | fleet-and-mcp | [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T01 |
+| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — MCP tools add&#95;drone&#95;log (write) and list&#95;drone&#95;log (read) | 1 h | 0 h | 0 h | Implemented; verification pending | [F-029-T01](#f-029-t01) | — | fleet-and-mcp | [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T02 |
+| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — Show the per-drone log on the drone page | 1 h | 0 h | 1 h | Planned | [F-029-T01](#f-029-t01) | — | fleet-and-mcp | — |
+| 🟢 Small | **Total** | 3 h | 0 h (0 of 3 steps recorded) | 1 h | 0 of 3 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-029.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-029-T01: [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T01 · F-029-T02: [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T02. [#71](https://github.com/voidbrain/FPVBuddy/pull/71) (record, F-029-T01, F-029-T02) |
+| Opened | 2026-12-06 |
+| Verification | Pending |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
