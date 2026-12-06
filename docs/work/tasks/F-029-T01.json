@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-029-T01",
+  "parent": "F-029",
+  "title": "Per-drone log in @fpvbuddy/fpv-core",
+  "goal": "FleetStore and FleetStorage store and query per-drone check, repair and note entries",
+  "status": "in_progress",
+  "acceptance": [
+    "FleetStorage and FleetStore support addDroneLog (drone, text, kind check/repair/note, optional part, optional date) and listDroneLog (optional drone and kind filters, newest first)",
+    "Unknown drone, empty text and invalid kind are rejected with clear errors",
+    "Durable JSONL store replays drone log entries across restarts",
+    "Core unit tests committed failing first using invented data only"
+  ],
+  "dependsOn": [
+    "F-010-T01"
+  ],
+  "resources": [
+    "src/fpv-core/fleet-storage.ts",
+    "src/fpv-core/fleet.ts",
+    "src/fpv-core/index.ts",
+    "src/fpv-core/drone-log.spec.ts"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral, invented test data only; never read or commit the owner's FPVBuddy data store.",
+  "validation": [
+    "npm run check:fast",
+    "npm test -- --watch=false",
+    "npm run core:test"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Rough 2026-12-06 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-06",
+    "agentHours": 1,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

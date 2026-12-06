@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-029-T02",
+  "parent": "F-029",
+  "title": "MCP tools add_drone_log (write) and list_drone_log (read)",
+  "goal": "NERV and other MCP clients can add and read per-drone log entries with Italian and English tool descriptions",
+  "status": "in_progress",
+  "acceptance": [
+    "add_drone_log is registered with write annotations, requestId idempotency, drone, text, optional kind (check/repair/note), optional part and optional date, and English + Italian description",
+    "list_drone_log is registered with readOnly annotations, optional drone/kind/limit filters, and English + Italian description",
+    "docs/mcp-tools.md documents both tools and their grant lines",
+    "MCP integration and durable store replay tests pass using invented data only"
+  ],
+  "dependsOn": [
+    "F-029-T01"
+  ],
+  "resources": [
+    "tools/fpvbuddy-mcp.ts",
+    "tools/fpvbuddy-mcp.test.ts",
+    "docs/mcp-tools.md"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral, invented test data only; never read or commit the owner's FPVBuddy data store.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test",
+    "npm run mcp:test"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Rough 2026-12-06 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-06",
+    "agentHours": 1,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}
