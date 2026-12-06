@@ -4,12 +4,13 @@
   "parent": "F-008",
   "title": "Check the bricks mapping against its first release",
   "goal": "The inventory and map in F-008 are checked against the published @voidbrain/bricks API and written into docs/STYLE-GUIDE.md",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Waits on bricks' first release (none on 2026-11-25); once bricks has records, its release step joins dependsOn as bricks:<STEP-ID>",
     "docs/STYLE-GUIDE.md has a table: each piece, its bricks token, component or pattern by exported name, or FPVBuddy-only with the reason",
     "Pieces bricks lacks are listed for F-008-T06",
-    "2026-12-06, implemented (Antigravity queue): checked inventory against published @voidbrain/bricks v0.11.0 public API; wrote mapping table into docs/STYLE-GUIDE.md with exact exported names/tokens, FPVBuddy-only reasons, and missing pieces listed for F-008-T06 (bottom navigation bar since BxTabs is an in-page ARIA tablist; toggle/chip FilterKind in BxFilterBar; optional display font token)."
+    "2026-12-06, implemented (Antigravity queue): checked inventory against published @voidbrain/bricks v0.11.0 public API; wrote mapping table into docs/STYLE-GUIDE.md with exact exported names/tokens, FPVBuddy-only reasons, and missing pieces listed for F-008-T06 (bottom navigation bar since BxTabs is an in-page ARIA tablist; toggle/chip FilterKind in BxFilterBar; optional display font token).",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged in #70, green main CI run 47634282739 (bricks mapping table in STYLE-GUIDE.md)."
   ],
   "dependsOn": [
     "F-007-T03"
@@ -34,7 +35,7 @@
     "estimate": "1 h",
     "basis": "Estimated 2026-11-25: the inventory is in the record; read bricks' exports and write one table. Not a measurement.",
     "reviewed": "2026-11-25",
-    "agentHours": 1,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1

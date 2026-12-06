@@ -4,10 +4,11 @@
   "parent": "F-012",
   "title": "Write tools: spares in and out",
   "goal": "NERV can add spares and take one out of the warehouse through FPVBuddy",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Write tools add spares by category and take one new or used spare out, through the F-010 core, with the F-012-T01 annotation and request id; a crash still goes through F-011-T06; specs cover each and a refused input (no spare left)",
-    "Owner 2026-12-05 in a NERV chat, asking whether Misato can do it: \"add 4 iflight xing2 motors, 2 JHE20B buzzers (this is compatible with Vifly mini buzzer), 2 O4 Pro UV filters to the bag (this is the normal), 2 O4 Pro UV filters to the warehouse\". These are the first real cases: an add names its place (field bag or home/warehouse; 'the bag' is the field bag), a count, a model and a category from Italian or English words; one request may add several lines; the reply lists what was added where, and the tool is behind NERV's approval card"
+    "Owner 2026-12-05 in a NERV chat, asking whether Misato can do it: \"add 4 iflight xing2 motors, 2 JHE20B buzzers (this is compatible with Vifly mini buzzer), 2 O4 Pro UV filters to the bag (this is the normal), 2 O4 Pro UV filters to the warehouse\". These are the first real cases: an add names its place (field bag or home/warehouse; 'the bag' is the field bag), a count, a model and a category from Italian or English words; one request may add several lines; the reply lists what was added where, and the tool is behind NERV's approval card",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged in #67, green main CI run 47691243797 (add_spares/take_spare MCP write tools and specs)."
   ],
   "dependsOn": [
     "F-012-T01",
@@ -35,7 +36,7 @@
     "estimate": "1.5 h",
     "basis": "Estimated 2026-11-26: two tools on the F-010 spares core, same pattern. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
