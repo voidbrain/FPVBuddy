@@ -42,6 +42,12 @@
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
+  "prs": [
+    {
+      "pr": 71,
+      "note": "F-029-T02"
+    }
+  ],
   "areas": [
     "fleet-and-mcp"
   ]
