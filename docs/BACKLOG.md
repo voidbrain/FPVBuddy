@@ -992,10 +992,10 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-030-t01"></a>F-030-T01 — Reconcile to the current Harness release, with built backlog views | 3 h | 0 h | 3 h | Planned | `project-harness:F-140-T01` | — |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-030-t01"></a>F-030-T01 — Reconcile to the current Harness release, with built backlog views | 3 h | 0 h | 3 h | Planned | `project-harness:F-140-T01` | — | [PR #75](https://github.com/voidbrain/FPVBuddy/pull/75) recorded |
+| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1004,7 +1004,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Field | Value |
 |---|---|
-| PR / evidence | Recorded 2026-12-10 |
+| PR / evidence | Steps: F-030-T01: [PR #75](https://github.com/voidbrain/FPVBuddy/pull/75) recorded. Recorded 2026-12-10 |
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
