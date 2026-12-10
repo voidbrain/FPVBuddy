@@ -942,7 +942,7 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 4.5 h | `coordinator:F-027-T05` | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 5.5 h | `coordinator:F-027-T05` | — | 🤖 | — | — |
 
 💻 **→** Next: F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order (Planned).
 
@@ -957,8 +957,9 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-027-t01"></a>F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order | 1.5 h | 0 h | 1.5 h | Planned | — | [F-027-T02](#f-027-t02) | fleet-and-mcp |
+| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file | 1 h | 0 h | 1 h | Planned | — | — | fleet-and-mcp |
 | 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | [F-027-T01](#f-027-t01), `coordinator:F-027-T05` | — | fleet-and-mcp |
-| 🔴 Large | **Total** | 4.5 h | 0 h (0 of 2 steps recorded) | 4.5 h | 0 of 2 completed | | | |
+| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 3 steps recorded) | 5.5 h | 0 of 3 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>

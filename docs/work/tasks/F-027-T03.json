@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-027-T03",
+  "parent": "F-027",
+  "title": "Printed spares name the blueprint part, so a to-print item resolves to a file",
+  "goal": "A printed spare (model, part, side, colour) carries its 🏗️ Blueprints part id, so a to-print item resolves to a file through Blueprints and its colour comes from the build",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-10 in chat: \"blueprints all yes\", yes to Q5 of the Blueprints evaluation (coordinator docs/ideas/blueprints.md, \"Evaluation (F-027-T05, 2026-12-10)\"): \"Printing stays in NERV, the file to print comes from the blueprint, and you enter the AOS 5 parts there instead of in NERV\"",
+    "Serves blueprints:F-002-T01 (part_file): the printed spares of F-010-T08 gain an optional blueprint part id (id@revision); list_spares and the to-print list return it, and the colour comes from the build (F-028)",
+    "Tests committed failing first, with invented parts; a spare without a part id keeps working as today"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "tools/**",
+    "docs/**",
+    "docs/work/records/F-027.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented parts only; owner data, export files and ID maps never enter Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-10 in the F-027-T05 evaluation; not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "fleet-and-mcp"
+  ],
+  "relates": [
+    {
+      "step": "F-028-T01",
+      "kind": "distinct",
+      "why": "F-028-T01 names the colour on the to-print list; F-027-T03 adds the blueprint part id so the item resolves to a file"
+    }
+  ]
+}
