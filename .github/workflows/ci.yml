@@ -26,6 +26,10 @@ jobs:
 
       - run: npm ci
 
+      # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
+      - run: npm run deps:audit
+
+      # SBOM for every stack: docs/apply/write-ci.md, "SBOM" (F-108-T06).
       - name: Generate CycloneDX SBOM
         run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
 
@@ -70,6 +74,15 @@ jobs:
 
       - name: Backlog records and layout
         run: npm run check:backlog
+
+      - name: Steps added or reworded are not near-copies of open steps (F-129)
+        run: npm run check:overlap
+
+      - name: The PR names itself in a record (skips pushes and bots)
+        run: npm run check:pr-record
+
+      - name: No merge conflict markers in tracked files
+        run: npm run check:conflict-markers
 
       - name: Harness template, for the release check below
         # check-harness compares this project with the template's release tags; the template is public, so no token.
