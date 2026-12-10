@@ -60,3 +60,7 @@ PR [#62](https://github.com/voidbrain/FPVBuddy/pull/62) adds `docs/areas.json` (
 ## 2026-12-05 — main `d293ae6`
 
 PRs #56–#59, #62–#66 merged on green CI. #56: harness v10.27.0 reconcile; #57: F-012-T01; #58: F-026; #59: F-016-T01; #62: area tags (🚦 Coordinator:F-035-T03); #63: F-021; #64: F-027; #65: owner checks became agent steps; #66: F-012 owner cases.
+
+## 2026-12-10 — merge train #78
+
+Merge train #78: #74, #60, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
