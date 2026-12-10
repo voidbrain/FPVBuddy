@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-030-T01",
+  "parent": "F-030",
+  "title": "Reconcile to Harness 12.7.0",
+  "goal": "The project is on the current published harness and its weekly maintenance review passes again",
+  "status": "implemented",
+  "acceptance": [
+    "Reconciled to v12.7.0 (APPLY.md, Reconciling): copied files updated, adapted files reconciled by hand, .harness.json version moved; timed with tools/friction.mjs and recorded with node tools/maintenance.mjs review",
+    "NERV owner 2026-12-10 \"yes\" to the optional harness parts below, adopted in this reconcile: Records as JSON plus prose (Harness 12.4.0, node tools/work-items.mjs migrate), so the live index and NERV read them without parsing Markdown; CI actions pinned by commit (check:tooling fails an unpinned action by default since Harness 12.0.0; NERV keeps its ciActionPins table for its own test, which no tool here reads); docs/entities.json (Harness 12.2.0): check:conventions reports a listed name declared in another domain; workItems.order: queue and workItems.estimation, so the project's steps rank and forecast in NERV",
+    "The axe pass per route stays with F-020-T01: there is no browser suite yet",
+    "The lander lands in trains by default (project-harness:B-152, 12.7.0); the reconcile targets 12.7.0 or later"
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "package.json",
+    ".github/workflows/ci.yml",
+    "docs/entities.json",
+    "docs/work/records"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Harness documentation and settings only; no personal data.",
+  "validation": [
+    "npm run check:freshness",
+    "npm run check:fast",
+    "npm test -- --watch=false"
+  ],
+  "escalation": [
+    "A rule that conflicts with a project override, or a project-vs-template doubt, goes to the owner before editing"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2,
+    "ownerHours": 0
+  },
+  "prs": [
+    {
+      "pr": 75,
+      "note": "recorded; batch 3"
+    }
+  ]
+}

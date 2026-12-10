@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-029",
+  "kind": "feature",
+  "title": "Per-drone maintenance and check log",
+  "priority": "P2",
+  "opened": "2026-12-06",
+  "reviewed": "2026-12-06"
+}

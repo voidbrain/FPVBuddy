@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-02T10:38:21.482Z",
+  "reviewed": "2026-12-10T07:29:51.612Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
-    "AGENTS.md": "ddb289be3f2fffdfa1a01f264e0a7cd63b64b396e22e5a240e4dbc7b3cd62329",
-    "docs/BACKLOG-RULES.md": "6532f1eb56de83659a76600b0ebf39484596e0497076bca0f56e47bf75964afb",
-    "docs/agents/architecture-review.md": "5d967314854912b1a5f1446aeab309763b14f9856bceb3c82df5c6c25c166526",
+    "AGENTS.md": "c7de857cebd41a763a699f39f41d92f949b6793e558486c54d8dc486cc87f682",
+    "docs/BACKLOG-RULES.md": "3b9e147c508560b4b38627a1f5f36c3497d7af55b54afc98c3760ce865e4a198",
+    "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "10210007029b708a769798ea94dbc3b50db5a804d34451802e2dc9a93593ffde",
-    "docs/agents/audit.md": "e58480c21e8afe9a825df4726fa93b8a7f841557f4267f1fc2c61ac3dac8f642",
+    "docs/agents/audit.md": "8c070e6d0751f32b6371004552d320e77c82815726a8ad47d7ee26f59c5a0d8e",
     "docs/agents/change-impact.md": "dc1c473e274f76bd70a87ff57bbc53fc75dc75a35d121cf67baf163a2fd2e975",
     "docs/agents/coverage-guide.md": "3d539eb8beedfa101a5e47d9973cdf85dce197436fab2ab096f760e12d208106",
-    "docs/agents/maintenance.md": "32c077eeab35a9bbe769ea4afa93454ca15631b398794b0bc423591e62f0cbe9",
-    "docs/agents/mcp.md": "06efbb58a50f9236506ca0afa9a79bb1d42c12ca380a29ed0254bf0a537f860d",
+    "docs/agents/maintenance.md": "610dc91d22a60d9f7c0131f0f360101ef75667ae21be7d714ef0a50a6cb0b26b",
+    "docs/agents/mcp.md": "7bafc3ad6eb4d137f7f1be21847680d337c41671c710d9c24605eccb46f1d86d",
     "docs/agents/parallel-work-plans.md": "d171d89ec5431668ff770e5fcb0098ad518da6289a0d12a56aafdae60930d567",
-    "docs/agents/parallel-work.md": "a3ca9a484304bfd175b628d1d6112355847f100ca25da723b8d5088e0bdf52c0",
-    "docs/agents/procedures.md": "87005b2c20ae21d25ae91d49b1f066ddadab70c4b6ea0f03de88d7c2d6648cc7",
+    "docs/agents/parallel-work.md": "cec9952e7064312361466f838a00090039bb565d695fd79f62fa05246283b6a2",
+    "docs/agents/procedures.md": "97bd21552f434c4557de4ac23cda28d9c11d09699e7da93430c2e6dde8b70891",
     "docs/agents/prompt-caching.md": "3b8962bd4f2f713d5730e999e65338ebdd90347ee09dffbd9c8da98e2405a21e",
-    "docs/agents/rule-review.md": "20edef109354858933477c5284ff91a16179a3aad85346fd1bb44b4e80bdb195",
+    "docs/agents/rule-review.md": "e6e554032dcf934aed5ffc609aa1c1e4bf43a46a9da598562c6c8374bafe09cd",
     "docs/agents/skills-discovery.md": "ad322a2b93f2dc1b8f27d0b052248d57c050ca852077589ba889447577357057",
     "docs/agents/skills.md": "7da9fc43bd0886b06580cc15b9a45e47d097c6fa7fca627bf7ed0f0202a409a1",
-    "docs/agents/solution-profile.md": "7ac865182577d6e145d0757dbc2f73ad096bb3f21578148ec48bda840791fdb8",
-    "docs/agents/task-context.md": "c689f02b9571ff747a4866d71690bb01afd7e6654dea640a1ce1c66e7c0fa204",
+    "docs/agents/solution-profile.md": "a817895f48345e60103937226c2702bbbd07aeac08193e45f03d8a9d1e832015",
+    "docs/agents/task-context.md": "ef77c0b5f751e848cb7046cd9a19207eec608e60b1ec5a0028251398b54fb8d5",
     "docs/agents/work-usage-launch.md": "3225858b8b840322d2bb073f30659c376826eea3d1f772df8582fb37eef74465",
     "docs/agents/work-usage.md": "9a4c574e6cd2b0af3ddd1cb5a70560dc84c962c991d42567b7829b9a25cae3be",
     "docs/backlog/closure.md": "621d7de170f1cf91b1fdbcbe5024f298a1c72f8fb754af8bae3a1c282d5a3ce1",
-    "docs/backlog/documentation.md": "f301481245444ee444299a360eb7636d129fbf8afc936c7bf50f0eda07cf9bcb",
+    "docs/backlog/documentation.md": "7d300bf244dcf0fdb60e4351dc29c50300f606c0f037aabb8910e8efd036a820",
     "docs/backlog/estimates.md": "464a51ccad0db3958a2afa36caa2ffd79e780c49fe66cab01d1a7d0793411912",
     "docs/backlog/evaluations.md": "7540bf69b6b5d40dc09dc9ce82138218525733c5f602945bdaa58d5c3a743f37",
     "docs/backlog/feature-plans.md": "f2377140ce4f2f38b449516498dd5ff6ba58ca04287aa92381a1029f7416f85b",
-    "docs/backlog/human-action.md": "8c1e2e47da82dae9b6b533988d73d10bbeaa06e0c613fbd4e6d0e58e939c66ae",
-    "docs/backlog/ledger-header.md": "933a71e153faf8ab36f52f416de956b38338dc5f1dfe0851244136ede3b61c4c",
-    "docs/backlog/ordering.md": "d8ce4bc274180852634c5cc33517346653c35c60aac4db669525358c74c43db2",
+    "docs/backlog/human-action.md": "b260512f54a80f0cda65e7b3ff9a45d3b8005de8653071d62b285bd57637c68a",
+    "docs/backlog/ledger-header.md": "fd567f899c50abc9980af3351d5f475db62df57c52299e2d2021dd08b7d48996",
+    "docs/backlog/ordering.md": "35ec769581d2b76853238f098133b7300ae9260cab518b3915aa5b451cf20c42",
     "docs/backlog/outcomes.md": "c6f1d8e4ac3afd85e6d90ac7cef8ae39fba765b13c821522fb005edd2b5b88e4",
-    "docs/backlog/ownership.md": "d2d39a4e2a56fb7a18c5cce2fe5490282a9c89c947574746bacd71f1040c457f",
-    "docs/backlog/records.md": "d7b02554622b29436241c941b42fcefb7b0ec1a104fb5eceb2ad9dadfc14b814",
-    "docs/backlog/review.md": "ef87c07f91c8bf43b56d200dc3ab5d32326fcc35d13733e99a0da2cf5c094d2a",
-    "docs/backlog/steps.md": "21fc9c5c872bb16ada649253b3317482e1531c14f116babfae4d87b29b7ee2a8",
-    "tools/task-claims.mjs": "f22fa98ed34d2914b3c5572353f8352a2a84a77b81e30316575f4b7d7aa17272",
+    "docs/backlog/ownership.md": "17680a87035d9324bcbeaf4d8f1fd6292ce2619fd9c791e2e9f7800108ed233a",
+    "docs/backlog/records.md": "3865e09fc51fa6fc16dad4f65307b744ccf024242570a2f983cec5026cd33a8d",
+    "docs/backlog/review.md": "31e5355b18733bd5b4dac6c3428cc3aceab03026b9ac306f955c29630dba9046",
+    "docs/backlog/steps.md": "0ecbaf2d05aa0e5a42d6404412e0f5b211c0f2913089e217b6ba0d3501a5e4ff",
+    "tools/task-claims.mjs": "31ca11a11fbc489fe041f5afb59b330d7855d3519098002707f14628e22715f7",
     "tools/usage-launch.mjs": "51dea30282a89f7efa8fa0291679447d8f25a1b4b2aeb805173db603d093d6f5",
-    "tools/work-items.mjs": "d19386997ae311e68b2044638be16878763cbfa2e8cd21ec28d3b1b130300595",
+    "tools/work-items.mjs": "e9c67aa1c8156c32f87ac961eef40527f78907a0ae2a545a50d5fdea71df0085",
     "tools/work-usage.mjs": "780c9ca35d2057e6ac86ca1f6168a8e315622919215dc317ae6238e875bcf023"
   },
   "measurements": {
-    "samples": 2,
-    "latestAt": "2026-12-01T08:31:53.862Z",
+    "samples": 3,
+    "latestAt": "2026-12-10T07:29:51.475Z",
     "operations": {
       "adoption": {
         "samples": 0,
@@ -69,66 +69,54 @@
         }
       },
       "reconciliation": {
-        "samples": 2,
+        "samples": 3,
         "durationMs": {
-          "observed": 2,
+          "observed": 3,
           "missing": 0,
-          "median": 102627
+          "median": 191653
         },
         "conflicts": {
-          "observed": 2,
+          "observed": 3,
           "missing": 0,
-          "median": 0.5
+          "median": 1
         },
         "unnecessaryPrompts": {
-          "observed": 1,
+          "observed": 2,
           "missing": 1,
           "median": 0
         },
         "repeatedContextLoads": {
-          "observed": 0,
+          "observed": 1,
           "missing": 2,
-          "median": null
+          "median": 0
         }
       }
     }
   },
   "outcomes": [
     {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "2026-12-10 (F-030-T01, PR #75, NERV Queue B batch 3 on the owner's queue order): reconcile v10.27.0 -> v12.7.0. 28 copied files updated from the tag and 8 tools added (check-conflict-markers, check-pr-record, install-deps, check-source-sizes, test-timing-reporter, dependency-audit, new, overlap) with their scripts and CI steps (deps:audit, check:overlap, check:pr-record, check:conflict-markers), dependabot.yml added; 13 adapted files three-way merged from the v10.27.0 base, 3 conflicts (AGENTS.md Work tracking, BACKLOG-RULES, ci.yml) resolved: the template's search-before-proposing line taken, the project's CI kept (no Playwright suite, so no e2e job). check-harness --strict matches v12.7.0."
+    },
+    {
       "kind": "tool",
       "disposition": "implemented",
       "target": "tools/work-items.mjs",
-      "evidence": "Reconcile to project-harness v10.21.4 (2026-11-26, F-102; F-006 v10.20.0 closed 2026-11-27): changed inputs (work-items.mjs, solution-profile.md) copied byte for byte from the tag; pull-requests.md adapted from the template diff; check-harness --strict matches v10.21.4; built views stay off."
+      "evidence": "Owner-approved options (2026-12-10): records migrated to JSON and prose (21 records; F-026 closed and archived first, as migrate requires); workItems.order queue and estimation set; docs/entities.json first pass held by check:conventions. Actions were already pinned; check:tooling fails unpinned ones by default since 12.0.0."
+    },
+    {
+      "kind": "none",
+      "disposition": "backlog",
+      "target": "F-030",
+      "evidence": "Built backlog views and the UI baseline wait for project-harness:F-140-T01 and F-139-T04 (both planned): F-030-T02. The axe pass per route needs a browser suite: F-020-T01 owns it, so tools/axe-routes.mjs was not copied."
     },
     {
       "kind": "none",
       "disposition": "no-change",
       "target": "",
-      "evidence": "Candidate 'observed manual conflicts' reviewed: this reconcile had no copied-file conflict and no fork; one adapted file was reconciled by hand from the template diff, as designed. No project tool change."
-    },
-    {
-      "kind": "rule",
-      "disposition": "implemented",
-      "target": "AGENTS.md",
-      "evidence": "2026-11-26: reconcile to project-harness v10.24.1: copied files byte-identical from the tag, behaviour-checks page registered, procedures table and agent-rule lines merged, project lines kept; owner authorised the reconcile in chat 2026-11-26 ('ok to all') although the template backlog is not empty."
-    },
-    {
-      "kind": "rule",
-      "disposition": "implemented",
-      "target": "AGENTS.md",
-      "evidence": "2026-11-26: reconcile to project-harness v10.24.2 (B-129): coordinator-only solution pages (and tools/solution.mjs where present) deleted and dropped from copied (the owner approved 2026-11-26, 'yep': coordinator-only harness files are not copied into ordinary projects); check-harness, reconcile-preview, maintenance, procedures and solution-profile copied byte-identical from the tag; AGENTS solution-profile row no longer promises the refresh page."
-    },
-    {
-      "kind": "tool",
-      "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-01: reconcile to project-harness v10.26.0 (from v10.24.2): copied tools/work-items.mjs, tools/behaviour.mjs, docs/agents/parallel-work.md and docs/agents/solution-profile.md byte-identically from tag v10.26.0; merged the optional step runner bullet into adapted docs/backlog/steps.md; coordinator-only files skipped as this repository is not a coordinator. Zero conflicts in this reconcile; check-harness --strict, check:fast, check:audits and check:maintenance pass."
-    },
-    {
-      "kind": "tool",
-      "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-02: reconcile to project-harness v10.27.0 (from v10.26.0): copied tools/work-items.mjs and docs/agents/parallel-work.md byte-identically from tag v10.27.0; merged the optional step areas bullet into adapted docs/backlog/steps.md; template-only backlog-index.mjs not used here. Zero conflicts; check-harness and check:fast pass."
+      "evidence": "Friction measured with tools/friction.mjs start/finish (wall-clock, including waits for the shared test lock and the parallel OpenBando reconcile): 3 conflicts, 0 unnecessary prompts. No rule or tool change is justified by it: the conflicts were older template wording, settled by taking the template side."
     }
   ]
 }
