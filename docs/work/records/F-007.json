@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-007",
+  "kind": "feature",
+  "title": "Upgrade Angular 21 → 22",
+  "priority": "P3",
+  "opened": "2026-11-25",
+  "reviewed": "2026-11-27"
+}

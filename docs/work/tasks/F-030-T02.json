@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-030-T02",
+  "parent": "F-030",
+  "title": "Built backlog views and the UI baseline",
+  "goal": "The project stops committing its ledger and its UI counts can only go down",
+  "status": "planned",
+  "acceptance": [
+    "NERV owner 2026-12-10: \"yes\" to built backlog views in every project (project-harness F-140)",
+    "Reconciled to the release that ships project-harness:F-140-T01 and F-139-T04 (APPLY.md, Reconciling): copied files updated, adapted files reconciled by hand, .harness.json version moved",
+    "docs/BACKLOG.md removed from git and ignored, workItems.views built, the backlog-views workflow publishing it; check:fast and the tests pass",
+    "The UI baseline (project-harness:F-139-T04, owner 2026-12-10 \"all projects! force in next reconcile, again and again!\"): docs/ui-baseline.json adopted at the counts of 2026-12-10 (7 buttons, 6 inputs, 0 Bricks elements); its check runs in CI, the counts can only go down, and every later reconcile lowers them",
+    "Bricks adopted where it is missing: hand-built buttons, inputs, selects, tabs and token maps move to @voidbrain/bricks parts as each screen is touched (bricks-first); new UI uses Bricks only"
+  ],
+  "dependsOn": [
+    "F-030-T01",
+    "project-harness:F-139-T04",
+    "project-harness:F-140-T01"
+  ],
+  "resources": [
+    ".harness.json",
+    "docs/BACKLOG.md",
+    ".gitignore",
+    ".github/workflows/ci.yml",
+    "docs/ui-baseline.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Harness documentation and settings only; no personal data.",
+  "validation": [
+    "npm run check:freshness",
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "A rule that conflicts with a project override, or a project-vs-template doubt, goes to the owner before editing"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5,
+    "ownerHours": 0
+  },
+  "prs": []
+}
