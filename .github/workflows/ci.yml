@@ -19,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0 # check:freshness compares the backlog's commit with main and lists merged branches
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -50,7 +50,7 @@ jobs:
 
       - name: Which backlog views
         id: views
-        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && w.views === 'built')")" >> "$GITHUB_OUTPUT"
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
 
       - name: Built backlog views, attached to the run (F-096)
         if: steps.views.outputs.built == 'true'
@@ -83,6 +83,12 @@ jobs:
 
       - name: No merge conflict markers in tracked files
         run: npm run check:conflict-markers
+
+      - name: Backlog dependency validation
+        run: npm run check:dependencies
+
+      - name: Backlog work-queue validation
+        run: npm run check:queue
 
       - name: Harness template, for the release check below
         # check-harness compares this project with the template's release tags; the template is public, so no token.
