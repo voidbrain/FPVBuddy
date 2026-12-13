@@ -45,5 +45,10 @@
     "estimateAgentHours": 1.5,
     "ownerHours": 0
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 80,
+      "note": "reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04"
+    }
+  ]
 }
