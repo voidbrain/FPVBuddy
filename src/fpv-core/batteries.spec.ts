@@ -293,6 +293,20 @@ describe('fpv-core battery registry and logs (F-005-T02)', () => {
     expect(formatBatteryStateLines([], 'en')).toBe('No batteries registered.');
   });
 
+  it('reads status and register phrases in linear time on long space or punctuation runs (B-008)', () => {
+    expect(parseBatteryStatusPhrase('stato batterie?!.?')).toBe('it');
+    const started = Date.now();
+    expect(parseBatteryStatusPhrase('stato batterie' + '!'.repeat(50000) + 'x')).toBeNull();
+    const registry = new BatteryRegistry();
+    expect(registry.applyChatPhrase('nuova batteria' + ' '.repeat(50000) + '!').status).not.toBe(
+      'registered',
+    );
+    expect(registry.applyChatPhrase('new battery' + ' '.repeat(50000) + '!').status).not.toBe(
+      'registered',
+    );
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+
   it('flags due resistance checks after 90 days or 30 cycles and deduplicates prompts until recorded', () => {
     const registry = new BatteryRegistry();
     const lipo = registry.register({
