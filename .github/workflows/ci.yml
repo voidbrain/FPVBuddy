@@ -45,6 +45,10 @@ jobs:
         run: npm run check:integrations
 
       - name: Source-owned records and explicit tasks
+        # B-167: gh lists the open PRs, so a record or step ID another open PR adds is refused (public repositories; a
+        # private one needs pull-requests: read, else the comparison is skipped)
+        env:
+          GH_TOKEN: ${{ github.token }}
         # Before every step that reads docs/BACKLOG.md: with workItems.views "built" it writes the fresh ledger (F-096).
         run: npm run check:work
 
