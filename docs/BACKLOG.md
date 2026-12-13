@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–#59, #62–#66 merged on green CI. #56: harness v10.27.0 reconcile; #57: F-012-T01; #58: F-026; #59: F-016-T01; #62: area tags (🚦 Coordinator:F-035-T03); #63: F-021; #64: F-027; #65: owner checks became agent steps; #66: F-012 owner cases.
+Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sweep #81: PRs #67–#80 (11) merged with no failing check; 1 implemented steps closed on green main CI. Harness reconcile not done here.
 
 ## Lifecycle
 
@@ -421,9 +421,9 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | ⏳ | — | — |
 
-💻 **→** Next: F-030-T01 — Reconcile to Harness 12.7.0 (Implemented; verification pending).
+💻 **→** Next: F-030-T02 — Built backlog views and the UI baseline (Planned).
 
 | | |
 |---|---|
@@ -435,9 +435,16 @@ Current work ledger, reviewed 5 December 2026 against main `d293ae6`. PRs #56–
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-030-t01"></a>F-030-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-030-T02](#f-030-t02) | [PR #75](https://github.com/voidbrain/FPVBuddy/pull/75) recorded; batch 3 |
-| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | [F-030-T01](#f-030-t01), `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | [PR #80](https://github.com/voidbrain/FPVBuddy/pull/80) reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 |
-| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | | |
+| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | [PR #80](https://github.com/voidbrain/FPVBuddy/pull/80) reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 |
+| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 1.5 h | 1 of 2 completed | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-030-t01"></a>F-030-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | Completed | [PR #75](https://github.com/voidbrain/FPVBuddy/pull/75) recorded; batch 3 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>

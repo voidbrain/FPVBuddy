@@ -64,3 +64,11 @@ PRs #56–#59, #62–#66 merged on green CI. #56: harness v10.27.0 reconcile; #5
 ## 2026-12-10 — merge train #78
 
 Merge train #78: #74, #60, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-13 — main `77172d7`
+
+Health sweep #81: PRs #67–#80 (11) merged with no failing check; 1 implemented steps closed on green main CI. Harness reconcile not done here.
+
+[#81](https://github.com/voidbrain/FPVBuddy/pull/81), records only, solution health sweep of 2026-12-13 on main `77172d7`: the CI of every PR merged since the previous entry was read (none failed); PRs named by no record until this entry, all records-only sweeps, reconciles, releases or dependency bumps: #72, #73 (closing and verify sweeps).
+
+Closed, each with its PRs and the green main run of its last PR's landing commit on the step: F-030-T01.
