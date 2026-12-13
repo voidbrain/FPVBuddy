@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-027-T01",
+  "parent": "F-027",
+  "title": "A drone names its blueprint; arms and motors named in Betaflight order",
+  "goal": "A drone's digital twin: its own state on its blueprint's drawing",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-03 in a 𖣂 NERV session (\"Blueprints only supplies the drawing. approve\"; \"broken arm is a crash\"; \"M1 use betaflight order\")",
+    "DroneRecord gains an optional blueprint reference (id and version), validated, with tests for invalid input; Smoke and Supernova can point at AOS 5 v5.1",
+    "Arm and motor positions follow Betaflight order (M1 rear right, M2 front right, M3 rear left, M4 front left); \"left front arm\", \"front-left arm\" and \"M4 arm\" resolve to the same part, in Italian and English; a crash on an arm marks that part damaged as today",
+    "Tests committed failing first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "tools/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Rough 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

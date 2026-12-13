@@ -1,0 +1,133 @@
+import { existsSync, fsyncSync, mkdirSync, openSync, readFileSync, truncateSync, writeSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { isAbsolute, join } from 'node:path';
+import {
+  BatteryRegistry,
+  createInMemoryBatteryStorage,
+  createInMemoryFleetStorage,
+  FleetStore,
+  type BatteryStorage,
+  type FleetStorage,
+} from '../src/fpv-core/index.js';
+
+// F-026: the MCP service's durable store. Every successful storage change is one JSON line appended
+// (and fsynced) to <dataDir>/fpvbuddy.jsonl; opening the store replays the journal into the core's
+// in-memory storages, so the service starts with the data it had.
+export const JOURNAL_FILE = 'fpvbuddy.jsonl';
+
+type Kind = 'battery' | 'fleet';
+type Entry = { t: Kind; m: string; a: unknown[] } | { t: 'request'; id: string; r: unknown };
+
+export interface RequestLog<T> {
+  get(id: string): T | undefined;
+  set(id: string, result: T): void;
+}
+
+export interface FpvBuddyStore<T = unknown> {
+  registry: BatteryRegistry;
+  fleet: FleetStore;
+  requests: RequestLog<T>;
+}
+
+export function resolveDataDir(env: Record<string, string | undefined>, home = homedir()): string {
+  const configured = env['FPVBUDDY_DATA_DIR'];
+  if (configured === undefined || configured === '') return join(home, '.fpvbuddy', 'data');
+  if (!isAbsolute(configured)) throw new Error('FPVBUDDY_DATA_DIR must be an absolute path.');
+  return configured;
+}
+
+const isMutator = (name: string) => name !== 'transaction' && !/^(get|list)/.test(name);
+
+function mutators(storage: object): Set<string> {
+  return new Set(Object.keys(storage).filter((key) => typeof (storage as Record<string, unknown>)[key] === 'function' && isMutator(key)));
+}
+
+function parseEntry(line: string, allowed: Record<Kind, Set<string>>): Entry {
+  const value: unknown = JSON.parse(line);
+  if (typeof value !== 'object' || value === null) throw new Error('not an object');
+  const entry = value as Record<string, unknown>;
+  if (entry['t'] === 'request') {
+    if (typeof entry['id'] !== 'string' || entry['id'] === '' || !('r' in entry)) throw new Error('bad request entry');
+    return { t: 'request', id: entry['id'], r: entry['r'] };
+  }
+  if (entry['t'] !== 'battery' && entry['t'] !== 'fleet') throw new Error('unknown kind');
+  if (typeof entry['m'] !== 'string' || !allowed[entry['t']].has(entry['m'])) throw new Error('unknown change');
+  if (!Array.isArray(entry['a'])) throw new Error('arguments are not a list');
+  return { t: entry['t'], m: entry['m'], a: entry['a'] };
+}
+
+export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T> {
+  mkdirSync(dataDir, { recursive: true, mode: 0o700 });
+  const path = join(dataDir, JOURNAL_FILE);
+  const raw = { battery: createInMemoryBatteryStorage(), fleet: createInMemoryFleetStorage() };
+  const allowed = { battery: mutators(raw.battery), fleet: mutators(raw.fleet) };
+  const requests = new Map<string, T>();
+
+  if (existsSync(path)) {
+    const text = readFileSync(path, 'utf8');
+    const lines = text.split('\n');
+    const last = lines.pop() ?? '';
+    // A crash mid-write leaves a last line without its newline: drop it before appending.
+    if (last !== '') truncateSync(path, Buffer.byteLength(text) - Buffer.byteLength(last));
+    lines.forEach((line, index) => {
+      if (line === '') return;
+      let entry: Entry;
+      try {
+        entry = parseEntry(line, allowed);
+      } catch (error) {
+        throw new Error(`${JOURNAL_FILE} line ${index + 1} is not a valid change: ${(error as Error).message}`);
+      }
+      if (entry.t === 'request') requests.set(entry.id, entry.r as T);
+      else (raw[entry.t] as unknown as Record<string, (...args: unknown[]) => unknown>)[entry.m]!(...entry.a);
+    });
+  }
+
+  const fd = openSync(path, 'a', 0o600);
+  let pending: Entry[] | undefined;
+  const write = (entries: Entry[]) => {
+    if (entries.length === 0) return;
+    writeSync(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+    fsyncSync(fd);
+  };
+  const record = (entry: Entry) => (pending ? pending.push(entry) : write([entry]));
+
+  function journaled<S extends object>(kind: Kind, storage: S): S {
+    return new Proxy(storage, {
+      get(target, key, receiver) {
+        const value = Reflect.get(target, key, receiver) as unknown;
+        if (typeof value !== 'function' || typeof key !== 'string') return value;
+        if (key === 'transaction') {
+          return (fn: () => unknown) => {
+            const outer = pending === undefined;
+            if (outer) pending = [];
+            try {
+              const result = (value as (fn: () => unknown) => unknown).call(target, fn);
+              if (outer) write(pending!);
+              return result;
+            } finally {
+              if (outer) pending = undefined;
+            }
+          };
+        }
+        if (!allowed[kind].has(key)) return value;
+        return (...args: unknown[]) => {
+          const result = (value as (...a: unknown[]) => unknown).apply(target, args);
+          record({ t: kind, m: key, a: args });
+          return result;
+        };
+      },
+    });
+  }
+
+  return {
+    registry: new BatteryRegistry(journaled<BatteryStorage>('battery', raw.battery)),
+    fleet: new FleetStore(journaled<FleetStorage>('fleet', raw.fleet)),
+    requests: {
+      get: (id) => requests.get(id),
+      set: (id, result) => {
+        record({ t: 'request', id, r: result });
+        requests.set(id, result);
+      },
+    },
+  };
+}

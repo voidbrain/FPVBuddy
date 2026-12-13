@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-017",
+  "kind": "feature",
+  "title": "Import NERV's FPV export",
+  "priority": "P2",
+  "opened": "2026-11-26",
+  "reviewed": "2026-11-26"
+}

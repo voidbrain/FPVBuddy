@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "F-007-T03",
+  "parent": "F-007",
+  "title": "CI and offline build check on 22",
+  "goal": "CI is green on Angular 22 and the PWA still builds and works offline",
+  "status": "closed",
+  "acceptance": [
+    "CI green on the PR and on main after merge, with the jobs that ran named",
+    "The production build serves the batteries page and the service worker in a headless browser, fonts local",
+    "docs/STYLE-GUIDE.md and README name Angular 22 where they named 21"
+  ],
+  "dependsOn": [
+    "F-007-T02"
+  ],
+  "resources": [
+    "package.json",
+    "package-lock.json",
+    "angular.json",
+    "src/**",
+    "eslint.config.mjs",
+    "docs/work/records/F-007.md"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test -- --watch=false",
+    "npm run core:test",
+    "npm run build"
+  ],
+  "escalation": [
+    "A dependency with no Angular 22 support, or a material effort increase, goes to the owner before the upgrade continues"
+  ],
+  "prs": [
+    {
+      "pr": 15,
+      "note": "headless PWA/font verification, Angular 22 docs and T04 procedure"
+    }
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Implemented 2026-11-25 in PR #15 (CI 45717571105 check job green, and post-merge main runs green): headless Chromium verified batteries page, /sw.js and local woff2 fonts. No actual: reconciled in a later session without job timing. Closed 2026-11-27.",
+    "reviewed": "2026-11-27",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 0.5
+  }
+}

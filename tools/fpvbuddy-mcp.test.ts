@@ -1,0 +1,679 @@
+import { createServer, type Server } from 'node:http';
+import { afterEach, describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { Client } from '@modelcontextprotocol/client';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
+import { createFpvBuddyMcpHandler, isAllowedMcpRequest } from './fpvbuddy-mcp.js';
+
+describe('FPVBuddy MCP HTTP server', () => {
+  let server: Server | undefined;
+
+  afterEach(async () => {
+    if (server?.listening) await new Promise<void>((resolve, reject) => server!.close((error) => error ? reject(error) : resolve()));
+    server = undefined;
+  });
+
+  it('serves read-only battery tools and the one charge-state write through the allowed host and origin', async () => {
+    const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
+    registry.register({
+      id: 'battery-7',
+      packNumber: 7,
+      brand: 'Example',
+      batteryType: 'LiPo',
+      cellCount: 6,
+      capacityMah: 1500,
+      purchaseDate: '2026-01-01',
+      initialResistanceMohm: [2, 2, 2, 2, 2, 2],
+      recordedAt: '2026-01-01T00:00:00.000Z',
+    });
+
+    const handler = createFpvBuddyMcpHandler({ registry, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => {
+      if (request.url !== '/fpvbuddy/mcp') {
+        response.writeHead(404).end();
+        return;
+      }
+      void handler(request, response);
+    });
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+
+    const endpoint = new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`);
+    const allowedFetch: typeof fetch = (input, init) => {
+      const headers = new Headers(init?.headers);
+      headers.set('origin', 'https://127.0.0.1');
+      return fetch(input, { ...init, headers });
+    };
+    const transport = new StreamableHTTPClientTransport(endpoint, { fetch: allowedFetch });
+    const client = new Client({ name: 'fpvbuddy-contract-test', version: '1.0.0' });
+
+    try {
+      await client.connect(transport);
+      const { tools } = await client.listTools();
+      assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+        'add_drone_like',
+        'add_drone_log',
+        'add_spares',
+        'fpv_preflight',
+        'get_battery',
+        'get_drone',
+        'list_batteries',
+        'list_crashes',
+        'list_drone_log',
+        'list_drones',
+        'list_spares',
+        'list_storage_alerts',
+        'set_battery_charge_state',
+        'set_drone_colour',
+        'take_spare',
+      ]);
+      // F-012: the write tools; every other tool stays read-only.
+      const writes = [
+        'set_battery_charge_state',
+        'add_spares',
+        'take_spare',
+        'add_drone_like',
+        'set_drone_colour',
+        'add_drone_log',
+      ];
+      assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
+
+      const list = await client.callTool({ name: 'list_batteries', arguments: {} });
+      assert.deepEqual(list.structuredContent, { batteries: [registry.get('battery-7')] });
+
+      const detail = await client.callTool({ name: 'get_battery', arguments: { batteryId: 'battery-7' } });
+      assert.deepEqual(detail.structuredContent, {
+        battery: registry.get('battery-7'),
+        usageHistory: [],
+        resistanceHistory: registry.resistanceHistory('battery-7'),
+        healthAdvice: registry.healthAdvice('battery-7'),
+      });
+      assert.equal(JSON.stringify(detail.structuredContent).includes('note'), false);
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('rejects foreign or missing hosts and foreign or null origins before MCP dispatch', async () => {
+    assert.equal(isAllowedMcpRequest(undefined, undefined, '127.0.0.1'), false);
+    assert.equal(isAllowedMcpRequest('attacker.example', undefined, '127.0.0.1'), false);
+    assert.equal(isAllowedMcpRequest('attacker@127.0.0.1', undefined, '127.0.0.1'), false);
+    assert.equal(isAllowedMcpRequest('127.0.0.1:8787', 'https://attacker.example', '127.0.0.1'), false);
+    assert.equal(isAllowedMcpRequest('127.0.0.1:8787', 'https://attacker@127.0.0.1', '127.0.0.1'), false);
+    assert.equal(isAllowedMcpRequest('127.0.0.1:8787', 'null', '127.0.0.1'), false);
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const endpoint = `http://127.0.0.1:${address.port}/fpvbuddy/mcp`;
+    const response = await fetch(endpoint, { headers: { origin: 'https://attacker.example' } });
+    assert.equal(response.status, 403);
+  });
+
+  it('accepts the Tailscale Serve mount path forwarded to the local service', async () => {
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+
+    const response = await fetch(`http://127.0.0.1:${address.port}/mcp`);
+    assert.equal(response.status, 405);
+  });
+
+  it('lists open storage alerts newest first, preserves key/since in the same stage, advances daily, and clears when stored (F-013-T03)', async () => {
+    const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
+    registry.register({
+      id: 'battery-7',
+      packNumber: 7,
+      series: 'Blu',
+      brand: 'VoltCraft',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1300,
+      purchaseDate: '2026-10-01',
+      initialResistanceMohm: [3.1, 3.2, 3.0, 3.3, 3.1, 3.2],
+      recordedAt: '2026-10-01T08:00:00.000Z',
+    });
+    registry.recordState('battery-7', 'charged', '2026-11-16T09:00:00.000Z');
+
+    let currentNow = new Date('2026-11-16T20:00:00.000Z');
+    const handler = createFpvBuddyMcpHandler({
+      registry,
+      allowedHost: '127.0.0.1',
+      now: () => currentNow,
+      timeZone: 'Europe/Rome',
+      language: 'it',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+
+    const endpoint = new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`);
+    const transport = new StreamableHTTPClientTransport(endpoint);
+    const client = new Client({ name: 'fpvbuddy-alerts-test', version: '1.0.0' });
+
+    try {
+      await client.connect(transport);
+
+      // Raised at 21:00 same day
+      const first = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.deepEqual(first.structuredContent, {
+        alerts: [
+          {
+            key: 'storage:battery-7',
+            batteryId: 'battery-7',
+            stage: 'same_day',
+            level: 'warn',
+            message: 'Metti in storage batteria #7 (Blu) (charged)',
+            since: Date.parse('2026-11-16T20:00:00.000Z'),
+          },
+        ],
+      });
+
+      // Re-poll within same stage -> identical key and since
+      currentNow = new Date('2026-11-17T10:00:00.000Z');
+      const repoll = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.deepEqual(repoll.structuredContent, first.structuredContent);
+
+      // Repeated daily stage (+6 days at 21:00 local) -> new since, level bad
+      currentNow = new Date('2026-11-22T20:00:00.000Z');
+      const daily = await client.callTool({ name: 'list_storage_alerts', arguments: { language: 'en' } });
+      assert.deepEqual(daily.structuredContent, {
+        alerts: [
+          {
+            key: 'storage:battery-7',
+            batteryId: 'battery-7',
+            stage: 'daily',
+            level: 'bad',
+            message: 'Store battery #7 (Blu) (charged)',
+            since: Date.parse('2026-11-22T20:00:00.000Z'),
+          },
+        ],
+      });
+
+      // Cleared once stored
+      registry.recordState('battery-7', 'stored', '2026-11-23T09:00:00.000Z');
+      currentNow = new Date('2026-11-23T20:00:00.000Z');
+      const cleared = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.deepEqual(cleared.structuredContent, { alerts: [] });
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('serves read-only fpv_preflight with bilingual labels, empty and populated fleets, and rejects unknown arguments (F-024-T03)', async () => {
+    const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
+    const fleet = new FleetStore(undefined, { createId: (prefix) => `${prefix}-fixture` });
+
+    const handler = createFpvBuddyMcpHandler({
+      registry,
+      fleet,
+      allowedHost: '127.0.0.1',
+      now: () => new Date('2026-12-01T10:00:00.000Z'),
+      timeZone: 'Europe/Rome',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+
+    const endpoint = new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`);
+    const transport = new StreamableHTTPClientTransport(endpoint);
+    const client = new Client({ name: 'fpvbuddy-preflight-test', version: '1.0.0' });
+
+    try {
+      await client.connect(transport);
+
+      const { tools } = await client.listTools();
+      const preflightTool = tools.find((t) => t.name === 'fpv_preflight');
+      assert.ok(preflightTool);
+      assert.equal(preflightTool.annotations?.readOnlyHint, true);
+      assert.match(preflightTool.description ?? '', /pre-flight/i);
+      assert.match(preflightTool.description ?? '', /Italiano:/);
+
+      // Empty fleet -> ok with empty sections
+      const emptyRes = await client.callTool({ name: 'fpv_preflight', arguments: {} });
+      const emptyData = emptyRes.structuredContent as Record<string, unknown>;
+      assert.equal(emptyData['overallVerdict'], 'ok');
+      assert.deepEqual(emptyData['batteries'], []);
+      assert.deepEqual(emptyData['drones'], []);
+      assert.deepEqual(emptyData['spares'], []);
+
+      // Populate fleet with ok, attenzione, and bloccante items
+      registry.register({
+        id: 'pack-ok',
+        packNumber: 1,
+        series: 'Blu',
+        brand: 'VoltCraft',
+        batteryType: 'LiPo 6S',
+        cellCount: 6,
+        capacityMah: 1300,
+        purchaseDate: '2026-11-01',
+        initialResistanceMohm: [2.1, 2.1, 2.2, 2.0, 2.1, 2.2],
+        initialState: 'charged',
+        recordedAt: '2026-12-01T08:00:00.000Z',
+      });
+      registry.register({
+        id: 'pack-low',
+        packNumber: 2,
+        series: 'Blu',
+        brand: 'VoltCraft',
+        batteryType: 'LiPo 6S',
+        cellCount: 6,
+        capacityMah: 1300,
+        purchaseDate: '2026-11-01',
+        initialResistanceMohm: [2.2, 2.2, 2.1, 2.1, 2.2, 2.2],
+        initialState: 'stored',
+        recordedAt: '2026-11-28T08:00:00.000Z',
+      });
+      fleet.addDrone({ name: 'Zephyr 5' });
+      fleet.setPart({
+        droneIdOrName: 'Zephyr 5',
+        category: 'arm',
+        position: 'rear-left',
+        componentModel: 'Nimbus 5 Arm 5mm',
+        installedAt: '2026-11-01T10:00:00.000Z',
+      });
+      fleet.recordCrash({
+        droneName: 'Zephyr 5',
+        category: 'arm',
+        position: 'rear-left',
+        damage: 'snapped arm',
+        crashedAt: '2026-11-30T15:00:00.000Z',
+      });
+      fleet.upsertSpare({
+        componentModel: 'TriBlade 5143',
+        category: 'prop',
+        places: { home: 4, fieldBag: 1 },
+        minimums: { home: 4, fieldBag: 2 },
+      });
+
+      const fullRes = await client.callTool({
+        name: 'fpv_preflight',
+        arguments: { date: '2026-12-01T10:00:00.000Z' },
+      });
+      const fullData = fullRes.structuredContent as {
+        overallVerdict: string;
+        batteries: Array<{ id: string; verdict: string }>;
+        drones: Array<{ name: string; verdict: string }>;
+        spares: Array<{ componentModel: string; verdict: string }>;
+      };
+      assert.equal(fullData.overallVerdict, 'bloccante');
+      assert.equal(fullData.batteries.find((b) => b.id === 'pack-ok')?.verdict, 'ok');
+      assert.equal(fullData.batteries.find((b) => b.id === 'pack-low')?.verdict, 'attenzione');
+      assert.equal(fullData.drones.find((d) => d.name === 'Zephyr 5')?.verdict, 'bloccante');
+      assert.equal(fullData.spares.find((s) => s.componentModel === 'TriBlade 5143')?.verdict, 'attenzione');
+
+      // Unknown argument is refused
+      let rejected = false;
+      try {
+        const bad = await client.callTool({
+          name: 'fpv_preflight',
+          arguments: { unknownField: 'nope' },
+        });
+        rejected = bad.isError === true;
+      } catch {
+        rejected = true;
+      }
+      assert.equal(rejected, true);
+    } finally {
+      await client.close();
+    }
+  });
+  it('serves read-only fleet tools: drones, drone detail, spares by category and recent crashes (F-011-T01, F-011-T02)', async () => {
+    let seq = 0;
+    const fleet = new FleetStore(undefined, { createId: (prefix) => `${prefix}-${++seq}` });
+    fleet.addDrone({ id: 'drone-a', name: 'Alpha', frame: 'Example 5in', notes: 'private note', createdAt: '2026-01-01T00:00:00.000Z' });
+    fleet.addDrone({ id: 'drone-b', name: 'Bravo', createdAt: '2026-01-02T00:00:00.000Z' });
+    fleet.setPart({ droneIdOrName: 'Alpha', category: 'motor', position: 'front-left', componentModel: 'Motor X1', installedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.upsertSpare({ componentModel: 'Motor X1', category: 'motor', newCount: 3, usedCount: 1, notes: 'private note', updatedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.upsertSpare({ componentModel: 'Motor Y2', category: 'motor', newCount: 2, usedCount: 2, updatedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.upsertSpare({ componentModel: 'Prop P5', category: 'props', newCount: 8, usedCount: 0, updatedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.recordCrash({ droneName: 'Alpha', category: 'motor', position: 'front-left', damage: 'bent shaft', spareUsed: 'new', crashedAt: '2026-02-01T00:00:00.000Z' });
+    fleet.recordCrash({ droneName: 'Bravo', category: 'frame', position: 'arm', damage: 'cracked arm', crashedAt: '2026-02-02T00:00:00.000Z' });
+
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-fleet-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      for (const name of ['list_drones', 'get_drone', 'list_spares', 'list_crashes']) {
+        const tool = tools.find((t) => t.name === name);
+        assert.ok(tool, name);
+        assert.equal(tool.annotations?.readOnlyHint, true);
+        assert.match(tool.description ?? '', /Italiano:/);
+      }
+
+      const drones = await client.callTool({ name: 'list_drones', arguments: {} });
+      assert.deepEqual(drones.structuredContent, {
+        drones: [
+          { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
+          { id: 'drone-b', name: 'Bravo', createdAt: '2026-01-02T00:00:00.000Z' },
+        ],
+      });
+
+      const detail = await client.callTool({ name: 'get_drone', arguments: { drone: 'Alpha' } });
+      assert.deepEqual(detail.structuredContent, {
+        drone: { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
+        parts: fleet.listParts('drone-a'),
+      });
+      assert.equal((detail.structuredContent as { parts: { status: string }[] }).parts[0]!.status, 'damaged');
+      const byId = await client.callTool({ name: 'get_drone', arguments: { drone: 'drone-b' } });
+      assert.equal((byId.structuredContent as { drone: { name: string } }).drone.name, 'Bravo');
+      const missing = await client.callTool({ name: 'get_drone', arguments: { drone: 'Nope' } });
+      assert.equal(missing.isError, true);
+
+      const motors = await client.callTool({ name: 'list_spares', arguments: { category: 'motor' } });
+      assert.deepEqual(motors.structuredContent, {
+        spares: [
+          { componentModel: 'Motor X1', category: 'motor', newCount: 2, usedCount: 1 },
+          { componentModel: 'Motor Y2', category: 'motor', newCount: 2, usedCount: 2 },
+        ],
+        totals: [{ category: 'motor', newCount: 4, usedCount: 3 }],
+      });
+      const all = await client.callTool({ name: 'list_spares', arguments: {} });
+      assert.equal((all.structuredContent as { totals: unknown[] }).totals.length, 2);
+      assert.equal(JSON.stringify(all.structuredContent).includes('private'), false);
+
+      const crashes = await client.callTool({ name: 'list_crashes', arguments: {} });
+      const list = (crashes.structuredContent as { crashes: { droneName: string; damage: string; spareUsed?: string; componentModel?: string }[] }).crashes;
+      assert.deepEqual(list.map((c) => [c.droneName, c.damage]), [['Bravo', 'cracked arm'], ['Alpha', 'bent shaft']]);
+      assert.equal(list[1]!.spareUsed, 'new');
+      assert.equal(list[1]!.componentModel, 'Motor X1');
+      const limited = await client.callTool({ name: 'list_crashes', arguments: { limit: 1 } });
+      assert.equal((limited.structuredContent as { crashes: unknown[] }).crashes.length, 1);
+      const alpha = await client.callTool({ name: 'list_crashes', arguments: { drone: 'Alpha' } });
+      assert.deepEqual((alpha.structuredContent as { crashes: { droneName: string }[] }).crashes.map((c) => c.droneName), ['Alpha']);
+    } finally {
+      await client.close();
+    }
+  });
+  it('sets a battery charge state as a write, applies a retried request id once and refuses invalid input (F-012-T01)', async () => {
+    const registry = new BatteryRegistry(undefined, { createId: (prefix) => `${prefix}-fixture` });
+    registry.register({
+      id: 'battery-7',
+      packNumber: 7,
+      brand: 'Example',
+      batteryType: 'LiPo',
+      cellCount: 6,
+      capacityMah: 1500,
+      purchaseDate: '2026-01-01',
+      initialResistanceMohm: [2, 2, 2, 2, 2, 2],
+      recordedAt: '2026-01-01T00:00:00.000Z',
+    });
+    const handler = createFpvBuddyMcpHandler({ registry, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const tool = tools.find((t) => t.name === 'set_battery_charge_state');
+      assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false });
+
+      const args = { batteryId: 'battery-7', state: 'charged', requestId: 'req-1', recordedAt: '2026-02-01T10:00:00.000Z' };
+      const first = await client.callTool({ name: 'set_battery_charge_state', arguments: args });
+      assert.equal(first.isError, undefined);
+      assert.equal((first.structuredContent as { battery: { currentState: string } }).battery.currentState, 'charged');
+      const retry = await client.callTool({ name: 'set_battery_charge_state', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.equal(registry.usageHistory('battery-7').length, 1);
+
+      await client.callTool({ name: 'set_battery_charge_state', arguments: { ...args, state: 'discharged', requestId: 'req-2' } });
+      assert.equal(registry.usageHistory('battery-7').length, 2);
+      assert.equal(registry.get('battery-7')!.currentState, 'discharged');
+
+      const missing = await client.callTool({ name: 'set_battery_charge_state', arguments: { ...args, batteryId: 'nope', requestId: 'req-3' } });
+      assert.equal(missing.isError, true);
+      assert.match(JSON.stringify(missing.content), /Battery not found: nope/);
+      const badState = await client.callTool({ name: 'set_battery_charge_state', arguments: { ...args, state: 'full', requestId: 'req-4' } });
+      assert.equal(badState.isError, true);
+      const noRequestId = await client.callTool({ name: 'set_battery_charge_state', arguments: { batteryId: 'battery-7', state: 'stored' } });
+      assert.equal(noRequestId.isError, true);
+      assert.equal(registry.usageHistory('battery-7').length, 2);
+    } finally {
+      await client.close();
+    }
+  });
+  it('adds spares by place, count, model and category words and takes one out, as writes applied once per request id (F-012-T03)', async () => {
+    const fleet = new FleetStore(undefined, { createId: (prefix) => `${prefix}-fixture-${Math.random()}` });
+    fleet.upsertSpare({ componentModel: 'Example Motor 2207', category: 'motor', places: { home: 1, fieldBag: 0 } });
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-spares-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      for (const name of ['add_spares', 'take_spare']) {
+        const tool = tools.find((t) => t.name === name);
+        assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }, name);
+        assert.match(tool?.description ?? '', /Italiano:/);
+      }
+
+      // The owner's sentence of 2026-12-05, as Misato would pass it (invented model names).
+      const args = {
+        requestId: 'req-add-1',
+        lines: [
+          { count: 4, model: 'example motor 2207', category: 'motors', place: 'warehouse' },
+          { count: 2, model: 'Lens Filter UV', category: 'accessory', place: 'bag' },
+          { count: 2, model: 'Lens Filter UV', category: 'accessorio', place: 'magazzino' },
+        ],
+      };
+      const first = await client.callTool({ name: 'add_spares', arguments: args });
+      assert.equal(first.isError, undefined);
+      assert.deepEqual((first.structuredContent as { added: unknown[] }).added, [
+        { componentModel: 'Example Motor 2207', category: 'motor', place: 'home', count: 4, newCount: 5, usedCount: 0, places: { home: 5, fieldBag: 0 } },
+        { componentModel: 'Lens Filter UV', category: 'accessory', place: 'field-bag', count: 2, newCount: 2, usedCount: 0, places: { home: 0, fieldBag: 2 } },
+        { componentModel: 'Lens Filter UV', category: 'accessory', place: 'home', count: 2, newCount: 4, usedCount: 0, places: { home: 2, fieldBag: 2 } },
+      ]);
+      const retry = await client.callTool({ name: 'add_spares', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.equal(fleet.getSpare('Example Motor 2207')!.newCount, 5);
+
+      const refused = await client.callTool({
+        name: 'add_spares',
+        arguments: { requestId: 'req-add-2', lines: [{ count: 1, model: 'Example Motor 2207', category: 'motor', place: 'home' }, { count: 1, model: 'Thing', category: 'teapot', place: 'home' }] },
+      });
+      assert.equal(refused.isError, true);
+      assert.match(JSON.stringify(refused.content), /Unknown spare category: teapot/);
+      assert.equal(fleet.getSpare('Example Motor 2207')!.newCount, 5);
+
+      const take = { requestId: 'req-take-1', model: 'Lens Filter UV', place: 'field bag', condition: 'new' };
+      const taken = await client.callTool({ name: 'take_spare', arguments: take });
+      assert.deepEqual(taken.structuredContent, {
+        taken: { componentModel: 'Lens Filter UV', category: 'accessory', place: 'field-bag', condition: 'new', newCount: 3, usedCount: 0, places: { home: 2, fieldBag: 1 } },
+      });
+      await client.callTool({ name: 'take_spare', arguments: take });
+      assert.equal(fleet.getSpare('Lens Filter UV')!.newCount, 3);
+      await client.callTool({ name: 'take_spare', arguments: { ...take, requestId: 'req-take-2' } });
+      const none = await client.callTool({ name: 'take_spare', arguments: { ...take, requestId: 'req-take-3' } });
+      assert.equal(none.isError, true);
+      assert.match(JSON.stringify(none.content), /No spare \\"Lens Filter UV\\" left in field-bag/);
+      const noRequestId = await client.callTool({ name: 'take_spare', arguments: { model: 'Lens Filter UV', place: 'home', condition: 'new' } });
+      assert.equal(noRequestId.isError, true);
+      assert.equal(fleet.getSpare('Lens Filter UV')!.places!.home, 2);
+    } finally {
+      await client.close();
+    }
+  });
+  it('adds a drone built like another with its colour, takes no spare, and sets a colour, as writes applied once (F-012-T05)', async () => {
+    const fleet = new FleetStore();
+    fleet.addDroneModel({ name: 'Example 5 V1' });
+    for (const name of ['Ember', 'Flint']) {
+      fleet.addDrone({ name, frame: 'Example 5in' });
+      fleet.linkDroneModel(name, 'Example 5 V1');
+      fleet.setPart({ droneIdOrName: name, category: 'motor', position: 'front-left', componentModel: 'Example Motor 2207' });
+      fleet.setPart({ droneIdOrName: name, category: 'fc', position: 'main', componentModel: 'Example FC' });
+    }
+    fleet.upsertSpare({ componentModel: 'Example Motor 2207', category: 'motor', places: { home: 3, fieldBag: 1 } });
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-drone-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      for (const name of ['add_drone_like', 'set_drone_colour']) {
+        const tool = tools.find((t) => t.name === name);
+        assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }, name);
+        assert.match(tool?.description ?? '', /Italiano:/);
+      }
+
+      // The owner's sentence of 2026-12-05 with invented names: a new Example 5 V1 named Pebble, built like Ember, teal, no spare used.
+      const args = { requestId: 'req-build-1', name: 'Pebble', like: 'Ember', model: 'Example 5 V1', colour: 'teal' };
+      const first = await client.callTool({ name: 'add_drone_like', arguments: args });
+      assert.equal(first.isError, undefined);
+      const built = first.structuredContent as { drone: { name: string; colour: string; frame: string }; model: string; parts: { category: string; position: string; componentModel: string }[]; partCount: number };
+      assert.equal(built.drone.name, 'Pebble');
+      assert.equal(built.drone.colour, 'teal');
+      assert.equal(built.drone.frame, 'Example 5in');
+      assert.equal(built.model, 'Example 5 V1');
+      assert.equal(built.partCount, 2);
+      assert.deepEqual(built.parts.map((p) => [p.category, p.position, p.componentModel]), [['fc', 'main', 'Example FC'], ['motor', 'front-left', 'Example Motor 2207']]);
+      const retry = await client.callTool({ name: 'add_drone_like', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.equal(fleet.listDrones().length, 3);
+      assert.deepEqual(fleet.getSpare('Example Motor 2207')!.places, { home: 3, fieldBag: 1 });
+
+      const unknown = await client.callTool({ name: 'add_drone_like', arguments: { ...args, requestId: 'req-build-2', name: 'Slate', like: 'Nobody' } });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Drone not found: Nobody/);
+      assert.equal(fleet.listDrones().length, 3);
+
+      const colour = await client.callTool({ name: 'set_drone_colour', arguments: { requestId: 'req-colour-1', drone: 'Ember', colour: 'orange' } });
+      assert.equal((colour.structuredContent as { drone: { colour: string } }).drone.colour, 'orange');
+      const listed = await client.callTool({ name: 'list_drones', arguments: {} });
+      assert.deepEqual((listed.structuredContent as { drones: { name: string; colour?: string }[] }).drones.map((d) => [d.name, d.colour]), [['Ember', 'orange'], ['Flint', undefined], ['Pebble', 'teal']]);
+    } finally {
+      await client.close();
+    }
+  });
+  it('adds buzzers compatible with another model and lists the compatibility (F-012-T04)', async () => {
+    const fleet = new FleetStore();
+    fleet.upsertSpare({ componentModel: 'Example Mini Buzzer', category: 'accessory', places: { home: 0, fieldBag: 0 } });
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-buzzer-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      // The owner's line of 2026-12-05 with invented names: "2 ... buzzers (this is compatible with ... mini buzzer)".
+      const line = { count: 2, model: 'Example Buzzer 20', category: 'buzzers', place: 'warehouse', compatibleWith: ['example mini buzzer'] };
+      const unknown = await client.callTool({ name: 'add_spares', arguments: { requestId: 'req-b-1', lines: [{ ...line, compatibleWith: ['Nobody Buzzer'] }] } });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Unknown model: Nobody Buzzer/);
+
+      const added = await client.callTool({ name: 'add_spares', arguments: { requestId: 'req-b-2', lines: [line] } });
+      assert.deepEqual((added.structuredContent as { added: unknown[] }).added, [
+        { componentModel: 'Example Buzzer 20', category: 'buzzer', place: 'home', count: 2, newCount: 2, usedCount: 0, places: { home: 2, fieldBag: 0 }, compatibleWith: ['Example Mini Buzzer'] },
+      ]);
+      const listed = await client.callTool({ name: 'list_spares', arguments: { category: 'cicalino' } });
+      assert.deepEqual((listed.structuredContent as { spares: unknown[] }).spares, [
+        { componentModel: 'Example Buzzer 20', category: 'buzzer', newCount: 2, usedCount: 0, compatibleWith: ['Example Mini Buzzer'] },
+      ]);
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('records and lists per-drone log entries with idempotent add_drone_log and read-only list_drone_log (F-029-T02)', async () => {
+    let seq = 0;
+    const fleet = new FleetStore(undefined, {
+      createId: (prefix) => `${prefix}-${++seq}`,
+      now: () => '2026-06-10T09:00:00.000Z',
+    });
+    fleet.addDrone({ id: 'drone-1', name: 'Comet 5' });
+    fleet.addDrone({ id: 'drone-2', name: 'Pulse 3' });
+
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-drone-log-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const addTool = tools.find((t) => t.name === 'add_drone_log');
+      const listTool = tools.find((t) => t.name === 'list_drone_log');
+      assert.ok(addTool);
+      assert.ok(listTool);
+      assert.equal(addTool.annotations?.readOnlyHint, false);
+      assert.equal(listTool.annotations?.readOnlyHint, true);
+      assert.match(addTool.description ?? '', /Italiano:/);
+      assert.match(listTool.description ?? '', /Italiano:/);
+
+      const args = {
+        drone: 'Comet 5',
+        kind: 'check',
+        part: 'front-left arm',
+        text: 'Check front-left arm screws',
+        date: '2026-06-09T08:00:00.000Z',
+        requestId: 'req-log-1',
+      };
+      const first = await client.callTool({ name: 'add_drone_log', arguments: args });
+      assert.equal(first.isError, undefined);
+      const retry = await client.callTool({ name: 'add_drone_log', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+
+      await client.callTool({
+        name: 'add_drone_log',
+        arguments: {
+          drone: 'Pulse 3',
+          kind: 'note',
+          text: 'Battery strap replaced',
+          requestId: 'req-log-2',
+        },
+      });
+
+      const unknown = await client.callTool({
+        name: 'add_drone_log',
+        arguments: { drone: 'Ghost', text: 'Check', requestId: 'req-log-3' },
+      });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Drone not found: Ghost/);
+
+      const all = await client.callTool({ name: 'list_drone_log', arguments: {} });
+      const allEntries = (all.structuredContent as { entries: Array<{ droneName: string; kind: string; part?: string; text: string }> }).entries;
+      assert.equal(allEntries.length, 2);
+      assert.equal(allEntries[0].droneName, 'Pulse 3');
+      assert.equal(allEntries[1].droneName, 'Comet 5');
+      assert.equal(allEntries[1].part, 'front-left arm');
+
+      const filtered = await client.callTool({
+        name: 'list_drone_log',
+        arguments: { drone: 'Comet 5', kind: 'check' },
+      });
+      const filteredEntries = (filtered.structuredContent as { entries: Array<{ droneName: string; kind: string }> }).entries;
+      assert.equal(filteredEntries.length, 1);
+      assert.equal(filteredEntries[0].droneName, 'Comet 5');
+      assert.equal(filteredEntries[0].kind, 'check');
+    } finally {
+      await client.close();
+    }
+  });
+});

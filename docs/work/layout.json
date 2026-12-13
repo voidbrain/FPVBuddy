@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "segments": [
+    {
+      "text": "# FPVBuddy Backlog\n\n"
+    },
+    {
+      "header": "docs/archive"
+    },
+    {
+      "text": "\n## Lifecycle\n\n| Signal | Status | Meaning |\n|:---:|---|---|\n| 🟡 | **Implemented** | Code & tests exist; awaiting CI or owner confirmation |\n| 🔵 | **Closed** | Verified and closed |\n| 🔴 | **Open** | Accepted work not yet started |\n\n## Open & active items\n\n---\n\n"
+    },
+    {
+      "records": "B"
+    },
+    {
+      "records": "F"
+    }
+  ]
+}

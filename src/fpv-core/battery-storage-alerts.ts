@@ -1,0 +1,220 @@
+import type { BatteryRecord, StoredBattery } from './storage.js';
+
+export const STORAGE_ALERT_TIME = '21:00';
+export const STORAGE_ALERT_FOLLOWUP_DAYS = 5;
+export const DEFAULT_STORAGE_ALERT_TIME_ZONE = 'Europe/Rome';
+
+export type StorageAlertStage = 'same_day' | 'five_days' | 'daily';
+export type StorageAlertLevel = 'warn' | 'bad';
+
+export interface BatteryStorageAlert {
+  key: string;
+  batteryId: string;
+  stage: StorageAlertStage;
+  level: StorageAlertLevel;
+  message: string;
+  since: number;
+}
+
+export interface StorageAlertOptions {
+  now?: Date;
+  timeZone?: string;
+  language?: 'it' | 'en';
+}
+
+interface LocalDateParts {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  dayKey: string;
+}
+
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+function localDateParts(date: Date, timeZone: string): LocalDateParts {
+  let parts: Intl.DateTimeFormatPart[];
+  try {
+    parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(date);
+  } catch {
+    parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'UTC',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(date);
+  }
+  const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  const year = get('year');
+  const month = get('month');
+  const day = get('day');
+  const rawHour = get('hour');
+  const hour = rawHour === 24 ? 0 : rawHour;
+  const minute = get('minute');
+  return {
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    dayKey: `${String(year).padStart(4, '0')}-${pad2(month)}-${pad2(day)}`,
+  };
+}
+
+function addCalendarDays(dayKey: string, days: number): string {
+  const year = Number(dayKey.slice(0, 4));
+  const month = Number(dayKey.slice(5, 7));
+  const day = Number(dayKey.slice(8, 10));
+  const dt = new Date(Date.UTC(year, month - 1, day + days));
+  return `${String(dt.getUTCFullYear()).padStart(4, '0')}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+}
+
+function daysBetweenDayKeys(fromDayKey: string, toDayKey: string): number {
+  const fromMs = Date.UTC(
+    Number(fromDayKey.slice(0, 4)),
+    Number(fromDayKey.slice(5, 7)) - 1,
+    Number(fromDayKey.slice(8, 10)),
+  );
+  const toMs = Date.UTC(
+    Number(toDayKey.slice(0, 4)),
+    Number(toDayKey.slice(5, 7)) - 1,
+    Number(toDayKey.slice(8, 10)),
+  );
+  return Math.round((toMs - fromMs) / 86_400_000);
+}
+
+function localDayTimeToUtc(dayKey: string, hhmm: string, timeZone: string): Date {
+  const year = Number(dayKey.slice(0, 4));
+  const month = Number(dayKey.slice(5, 7));
+  const day = Number(dayKey.slice(8, 10));
+  const hour = Number(hhmm.slice(0, 2));
+  const minute = Number(hhmm.slice(3, 5));
+  const targetAsUtc = Date.UTC(year, month - 1, day, hour, minute, 0, 0);
+  let guess = targetAsUtc;
+  for (let i = 0; i < 2; i += 1) {
+    const p = localDateParts(new Date(guess), timeZone);
+    const actualAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, 0, 0);
+    guess += targetAsUtc - actualAsUtc;
+  }
+  return new Date(guess);
+}
+
+/**
+ * Formats the storage reminder message in Italian or English, matching NERV's
+ * `src/battery-storage-reminders.ts` wording.
+ */
+export function formatStorageAlertMessage(
+  battery: Pick<BatteryRecord, 'packNumber' | 'series' | 'seriesColor' | 'currentState'>,
+  language: 'it' | 'en' = 'it',
+): string {
+  const series = battery.series
+    ? ` (${battery.series})`
+    : battery.seriesColor
+      ? ` (${battery.seriesColor})`
+      : '';
+  return language === 'it'
+    ? `Metti in storage batteria #${battery.packNumber}${series} (${battery.currentState})`
+    : `Store battery #${battery.packNumber}${series} (${battery.currentState})`;
+}
+
+/**
+ * Computes the currently open storage alert (if any) for one stored battery at `now`, following
+ * NERV's schedule: 21:00 local the same day (next day once 21:00 has passed), then +5 days at
+ * 21:00 local, then daily at 21:00 local until stored or retired.
+ */
+export function computeBatteryStorageAlert(
+  battery: StoredBattery,
+  options: StorageAlertOptions = {},
+): BatteryStorageAlert | undefined {
+  if (battery.currentState === 'stored' || battery.retiredAt) return undefined;
+  const anchorIso = battery.storageReminderAnchorAt ?? battery.createdAt;
+  const anchorMs = Date.parse(anchorIso);
+  if (!Number.isFinite(anchorMs)) return undefined;
+
+  const now = options.now ?? new Date();
+  const timeZone = options.timeZone?.trim() || DEFAULT_STORAGE_ALERT_TIME_ZONE;
+  const language = options.language ?? 'it';
+
+  const anchorDate = new Date(anchorMs);
+  const anchorDayKey = localDateParts(anchorDate, timeZone).dayKey;
+  const sameDayCandidate = localDayTimeToUtc(anchorDayKey, STORAGE_ALERT_TIME, timeZone);
+  const firstDayKey =
+    sameDayCandidate.getTime() <= anchorMs ? addCalendarDays(anchorDayKey, 1) : anchorDayKey;
+  const firstTriggerMs = localDayTimeToUtc(firstDayKey, STORAGE_ALERT_TIME, timeZone).getTime();
+
+  if (now.getTime() < firstTriggerMs) return undefined;
+
+  const fiveDaysKey = addCalendarDays(firstDayKey, STORAGE_ALERT_FOLLOWUP_DAYS);
+  const fiveDaysTriggerMs = localDayTimeToUtc(fiveDaysKey, STORAGE_ALERT_TIME, timeZone).getTime();
+
+  let stage: StorageAlertStage;
+  let level: StorageAlertLevel;
+  let since: number;
+
+  if (now.getTime() < fiveDaysTriggerMs) {
+    stage = 'same_day';
+    level = 'warn';
+    since = firstTriggerMs;
+  } else {
+    const firstDailyKey = addCalendarDays(fiveDaysKey, 1);
+    const firstDailyTriggerMs = localDayTimeToUtc(
+      firstDailyKey,
+      STORAGE_ALERT_TIME,
+      timeZone,
+    ).getTime();
+    if (now.getTime() < firstDailyTriggerMs) {
+      stage = 'five_days';
+      level = 'warn';
+      since = fiveDaysTriggerMs;
+    } else {
+      stage = 'daily';
+      level = 'bad';
+      const nowDayKey = localDateParts(now, timeZone).dayKey;
+      const todayTriggerMs = localDayTimeToUtc(nowDayKey, STORAGE_ALERT_TIME, timeZone).getTime();
+      const activeDayKey =
+        now.getTime() >= todayTriggerMs ? nowDayKey : addCalendarDays(nowDayKey, -1);
+      const safeDayKey =
+        daysBetweenDayKeys(firstDailyKey, activeDayKey) < 0 ? firstDailyKey : activeDayKey;
+      since = localDayTimeToUtc(safeDayKey, STORAGE_ALERT_TIME, timeZone).getTime();
+    }
+  }
+
+  return {
+    key: `storage:${battery.id}`,
+    batteryId: battery.id,
+    stage,
+    level,
+    message: formatStorageAlertMessage(battery, language),
+    since,
+  };
+}
+
+/**
+ * Computes all currently open storage alerts across a list of stored batteries, ordered newest
+ * `since` first (tie-broken by `key`).
+ */
+export function computeOpenStorageAlerts(
+  batteries: readonly StoredBattery[],
+  options: StorageAlertOptions = {},
+): BatteryStorageAlert[] {
+  const alerts: BatteryStorageAlert[] = [];
+  for (const battery of batteries) {
+    const alert = computeBatteryStorageAlert(battery, options);
+    if (alert) alerts.push(alert);
+  }
+  return alerts.sort((a, b) => b.since - a.since || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+}

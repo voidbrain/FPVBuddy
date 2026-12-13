@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-010",
+  "kind": "feature",
+  "title": "M2 core: fleet, spares and crashes",
+  "priority": "P2",
+  "opened": "2026-11-25",
+  "reviewed": "2026-12-01"
+}

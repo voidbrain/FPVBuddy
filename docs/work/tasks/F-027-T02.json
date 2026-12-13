@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-027-T02",
+  "parent": "F-027",
+  "title": "A drone view: the blueprint's drawing with the drone's state drawn on it",
+  "goal": "A drone's digital twin: its own state on its blueprint's drawing",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-03 in a 𖣂 NERV session (\"Blueprints only supplies the drawing. approve\"; \"broken arm is a crash\"; \"M1 use betaflight order\")",
+    "Loads the blueprint's drawing through 🏗️ Blueprints' read tools (wiring, top view, 3D) and draws the drone's state: damaged parts in red, replaced parts marked, with links to the crash and the spare; the blueprint stores no build state",
+    "Uses bricks surfaces (board surface bricks:F-021-T07 for wiring); axe clean; Italian and English",
+    "Tests committed failing first"
+  ],
+  "dependsOn": [
+    "F-027-T01",
+    "coordinator:F-027-T05"
+  ],
+  "resources": [
+    "tools/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "3 h agent",
+    "basis": "Rough 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 3,
+    "baselineAgentHours": 3,
+    "estimateAgentHours": 3
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

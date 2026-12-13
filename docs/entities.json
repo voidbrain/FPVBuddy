@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "read": "2026-12-10 at FPVBuddy 6740e30 by grep over src/fpv-core; a first pass, not exhaustive (F-030-T01); held by check:conventions",
+  "entities": [
+    {
+      "id": "battery",
+      "what": "A LiPo pack with its charge state, usage, internal resistance and notes",
+      "truth": "The battery store in the browser",
+      "module": "src/fpv-core/storage.ts (BatteryRecord, BatteryStorage)",
+      "repeats": [],
+      "proposal": "Keep: the one battery type; pages and the MCP tool import it from fpv-core.",
+      "file": "src/fpv-core/storage.ts",
+      "names": ["BatteryRecord", "StoredBattery", "BatteryStorage"]
+    },
+    {
+      "id": "battery-health",
+      "what": "A pack's health verdict from its resistance readings and its model profile",
+      "truth": "Derived from the battery records",
+      "module": "src/fpv-core/battery-health.ts (evaluateBatteryHealth)",
+      "repeats": [],
+      "proposal": "Keep: the one health rule set.",
+      "file": "src/fpv-core/battery-health.ts",
+      "names": ["BatteryHealthReport", "BatteryModelProfile", "evaluateBatteryHealth"]
+    },
+    {
+      "id": "fleet",
+      "what": "Drones, their parts, spares, crashes and drone log entries",
+      "truth": "The fleet store in the browser",
+      "module": "src/fpv-core/fleet-storage.ts (DroneRecord, SpareRecord, CrashRecord, FleetStorage)",
+      "repeats": [],
+      "proposal": "Keep: the one fleet model.",
+      "file": "src/fpv-core/fleet-storage.ts",
+      "names": ["DroneRecord", "DronePartRecord", "SpareRecord", "CrashRecord", "FleetStorage"]
+    },
+    {
+      "id": "preflight",
+      "what": "The go or no-go verdict before a session, from batteries, drones and spares",
+      "truth": "Derived from the battery and fleet stores",
+      "module": "src/fpv-core/preflight.ts (assessPreflight)",
+      "repeats": [],
+      "proposal": "Keep: the one preflight rule set.",
+      "file": "src/fpv-core/preflight.ts",
+      "names": ["PreflightAssessment", "assessPreflight"]
+    }
+  ]
+}

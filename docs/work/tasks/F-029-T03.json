@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-029-T03",
+  "parent": "F-029",
+  "title": "Show the per-drone log on the drone page",
+  "goal": "A drone's detail page displays its check, repair and note log entries newest first",
+  "status": "planned",
+  "acceptance": [
+    "The drone page lists the drone's log entries (date, kind badge, optional part, text) newest first",
+    "Empty state is shown when the drone has no log entries",
+    "Unit tests pass using invented data only"
+  ],
+  "dependsOn": [
+    "F-029-T01"
+  ],
+  "resources": [
+    "src/app/**"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular"
+  ],
+  "privacy": "Neutral, invented test data only; never read or commit the owner's FPVBuddy data store.",
+  "validation": [
+    "npm run check:fast",
+    "npm test -- --watch=false",
+    "npm run build"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Rough 2026-12-06 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-06",
+    "agentHours": 1,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

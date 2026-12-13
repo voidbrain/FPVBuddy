@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-028-T01",
+  "parent": "F-028",
+  "title": "The to-print list names the drone's colour",
+  "goal": "A printed part comes out in its drone's colour",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-05 in a NERV chat: \"butter preferred (not mandatory) color is teal, smoke orange, supernova golden\"",
+    "A to-print item for a printed part of a drone with a preferred colour names that colour when the spare names none; a spare's own colour wins",
+    "Specs committed failing first"
+  ],
+  "dependsOn": [
+    "F-012-T05"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test -- --watch=false",
+    "npm run core:test"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "Owner data, export files and ID maps never enter Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Rough 2026-12-05 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

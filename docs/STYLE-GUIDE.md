@@ -1,0 +1,60 @@
+# FPVBuddy Style Guide
+
+All visual tokens live in `src/styles.css` inside Tailwind CSS 4 `@theme` and local `@font-face` declarations for the Angular 22 offline PWA (no CDN links).
+
+## Colour tokens (`src/styles.css`)
+
+| Role | Token | Value |
+|---|---|---|
+| Background / Surface | `--color-background`, `--color-surface` | `#121416` |
+| Surface containers | `--color-surface-container-lowest` .. `highest` | `#0c0e10` .. `#333537` |
+| On surface / muted | `--color-on-surface`, `--color-on-surface-variant` | `#e2e2e5`, `#c0c7d5` |
+| Primary | `--color-primary`, `--color-primary-container` | `#a3c9ff`, `#1493ff` |
+| Secondary | `--color-secondary`, `--color-secondary-container` | `#78dc77`, `#00761f` |
+| Tertiary / Error | `--color-tertiary`, `--color-error` | `#ffb3ae`, `#ffb4ab` |
+| Outline | `--color-outline`, `--color-outline-variant` | `#8a919f`, `#404753` |
+
+## Typography
+
+- Headline (`--font-family-headline`): `Space Grotesk` (`src/assets/fonts/SpaceGrotesk-Variable.woff2`)
+- Body / Label (`--font-family-body`, `--font-family-label`): `Inter` (`src/assets/fonts/Inter-Variable.woff2`)
+- Icons: `Material Symbols Outlined` (`src/assets/fonts/MaterialSymbolsOutlined-Variable.woff2`)
+
+## Accessibility
+
+- Meet WCAG AA contrast minimums (`>= 4.5:1` normal text) and pass `angular-eslint` template accessibility checks.
+
+## Bricks mapping (`@voidbrain/bricks` `0.11.0`, `F-008-T01`)
+
+Checked on 2026-12-06 against the published `@voidbrain/bricks` `v0.11.0` public API (`@voidbrain/bricks/tokens`, `/themes`, `/components`, `/patterns`, `/foundations`). FPVBuddy adopts bricks tokens, components and patterns via an FPVBuddy theme (`F-008-T02`), never by overriding a bricks component locally.
+
+| FPVBuddy piece | Category | `@voidbrain/bricks` `0.11.0` target (exported name / token) | Notes / reason if FPVBuddy-only or missing |
+|---|---|---|---|
+| `--color-background`, `--color-surface` | Token | `--bx-surface` (`SEMANTIC_TOKENS`, `@voidbrain/bricks/tokens`) | Set in FPVBuddy theme; Tailwind `@theme` points at `--bx-*` |
+| `--color-surface-container-lowest` .. `highest` | Token | `--bx-surface-sunken`, `--bx-surface-raised` (`SEMANTIC_TOKENS`) | Three-tier surface mapping; intermediate M3 container steps map to these in the FPVBuddy theme |
+| `--color-on-surface`, `--color-on-surface-variant` | Token | `--bx-text`, `--bx-text-muted` (`SEMANTIC_TOKENS`) | — |
+| `--color-primary`, `--color-primary-container` | Token | `--bx-accent`, `--bx-on-accent`, `--bx-focus` (`SEMANTIC_TOKENS`) | — |
+| `--color-secondary`, `--color-secondary-container` | Token | `--bx-ok`, `--bx-on-status` (`SEMANTIC_TOKENS`) | — |
+| `--color-tertiary`, `--color-error` | Token | `--bx-warn`, `--bx-danger`, `--bx-on-status` (`SEMANTIC_TOKENS`) | — |
+| `--color-outline`, `--color-outline-variant` | Token | `--bx-border` (`SEMANTIC_TOKENS`) | — |
+| `--font-family-body`, `--font-family-label` (`Inter`) | Token | `--bx-font` (`--bx-font-sans`, `styles/tokens.css`) | Local woff2 preserved in FPVBuddy theme |
+| `--font-family-headline` (`Space Grotesk`) | Token | Missing in `0.11.0` (listed for `F-008-T06`) | Bricks exposes `--bx-font` / `--bx-font-sans` / `--bx-font-mono` only; keep as theme alias or propose display font token |
+| `--radius-*` | Token | `--bx-radius`, `--bx-radius-badge`, `--bx-radius-0`/`sm`/`md`/`lg` | Mapped in FPVBuddy theme |
+| Action-bar, vision and LLM buttons | Primitive | `BxButton` (`bx-button`, `@voidbrain/bricks/components`) | Variants `primary`, `secondary`, `danger`, `ghost`; sizes `md`, `sm` |
+| LLM text input | Primitive | `BxInput` (`bx-input`) + `BxFormField` (`bx-form-field`, `@voidbrain/bricks/components`) | — |
+| Filter checkboxes (Charged…) | Primitive | `BxToggle` (`bx-toggle`) or `BxTag` (`bx-tag`, `@voidbrain/bricks/components`) | — |
+| Battery state labels | Primitive | `BxBadge` (`bx-badge`, `@voidbrain/bricks/components`) | Tones `accent`, `ok`, `warn`, `danger`, `info`, `neutral` |
+| Header, LLM and vision panels | Component | `BxCard` (`bx-card`, `@voidbrain/bricks/components`) | — |
+| Bottom navigation bar (three route links) | Component | Missing in `0.11.0` (listed for `F-008-T06`) | `BxTabs` (`bx-tabs` + `BxTabPanel`) is an ARIA `role="tablist"` over in-page panels, not a `<nav>` route bar with `--bx-safe-bottom` |
+| Battery rows with status rail | Pattern | `BxStatusRow` (`bx-status-row`, `@voidbrain/bricks/patterns`) / `BxListRow` (`bx-list-row`, `@voidbrain/bricks/components`) | — |
+| Battery filters | Pattern | `BxFilterBar` (`bx-filter-bar`, `@voidbrain/bricks/patterns`) | Supports `FilterKind = 'text' \| 'select'`; multi-toggle chip filters listed for `F-008-T06` if `BxToggle`/`BxTag` composition is not enough |
+| Empty lists | Pattern | `BxEmptyState` (`bx-empty-state`, `@voidbrain/bricks/patterns`) | — |
+| Camera viewfinder and LIVE overlay (`vision-ui`) | FPVBuddy-only | — | Domain-specific live camera stream and overlay; stays in FPVBuddy |
+| `Material Symbols Outlined` local icon font | FPVBuddy-only | — | Offline PWA icon font; bricks `BxIcon` uses its own SVG icon registry |
+| Page layout / mobile PWA shell | FPVBuddy-only | — | App-specific responsive PWA layout; uses `--bx-space-*` and `--bx-safe-*` tokens |
+
+### Pieces `@voidbrain/bricks` `0.11.0` lacks (for `F-008-T06`)
+
+1. **Bottom navigation bar component:** a mobile `<nav>` bar with route links, icon + label slots, active-route state, and `--bx-safe-bottom` inset (`BxTabs` is an in-page tablist and does not fit).
+2. **Toggle / chip filter kind in `BxFilterBar`:** `BxFilterBar` currently supports `FilterKind = 'text' | 'select'`; add a toggle/chip kind if FPVBuddy's battery state filter bar needs it without a local wrapper.
+3. **Display / headline font token (optional):** bricks defines `--bx-font` (`--bx-font-sans`) and `--bx-font-mono`; a separate display/headline font token would let themes set `Space Grotesk` without a project-only token.

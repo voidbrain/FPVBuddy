@@ -1,0 +1,492 @@
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
+import { toNodeHandler } from '@modelcontextprotocol/node';
+import { z } from 'zod';
+import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
+import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
+import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
+import { openFpvBuddyStore, resolveDataDir, type RequestLog } from './fpvbuddy-store.js';
+
+const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+// F-012-T01: a write NERV gates as an action needing the owner's approval; a caller-supplied requestId applies it once.
+const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
+type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Record<string, unknown>; isError?: true };
+
+function failure(error: unknown): ToolResult {
+  return { content: [{ type: 'text', text: error instanceof Error ? error.message : String(error) }], isError: true };
+}
+
+function publicDrone({ notes: _notes, ...drone }: DroneRecord): Omit<DroneRecord, 'notes'> {
+  return drone;
+}
+
+function result<T extends Record<string, unknown>>(value: T) {
+  return { content: [{ type: 'text' as const, text: JSON.stringify(value) }], structuredContent: value };
+}
+
+export interface FpvBuddyMcpOptions {
+  registry: BatteryRegistry;
+  fleet?: FleetStore;
+  /** Results of applied writes by requestId (F-026: durable in the service). */
+  requests?: RequestLog<ToolResult>;
+  allowedHost: string;
+  now?: () => Date;
+  timeZone?: string;
+  language?: 'it' | 'en';
+}
+
+function normalizedHost(value: string | string[] | undefined): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  try {
+    const parsed = new URL(`http://${value}`);
+    if (parsed.username || parsed.password) return undefined;
+    return parsed.hostname.toLowerCase();
+  } catch {
+    return undefined;
+  }
+}
+
+function reject(response: ServerResponse, status: number, message: string): void {
+  response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
+  response.end(JSON.stringify({ error: message }));
+}
+
+export function isAllowedMcpRequest(hostHeader: string | string[] | undefined, origin: string | string[] | undefined, allowedHost: string): boolean {
+  const host = normalizedHost(hostHeader);
+  if (!host || host !== allowedHost.toLowerCase()) return false;
+
+  if (origin === undefined) return true;
+  if (typeof origin !== 'string') return false;
+  try {
+    const parsed = new URL(origin);
+    return (
+      !parsed.username &&
+      !parsed.password &&
+      parsed.protocol === 'https:' &&
+      parsed.hostname.toLowerCase() === allowedHost.toLowerCase() &&
+      parsed.port === ''
+    );
+  } catch {
+    return false;
+  }
+}
+
+function validRequest(request: IncomingMessage, allowedHost: string): boolean {
+  return isAllowedMcpRequest(request.headers.host, request.headers.origin, allowedHost);
+}
+
+export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
+  const allowedHost = options.allowedHost.trim().toLowerCase();
+  if (!/^[a-z0-9.-]+$/.test(allowedHost) || allowedHost.startsWith('.') || allowedHost.endsWith('.')) {
+    throw new Error('FPVBUDDY_MCP_HOST must be a DNS hostname without scheme, path, or port.');
+  }
+
+  const fleet = options.fleet ?? new FleetStore();
+  // Results of applied writes by requestId, shared by every request this handler serves (same lifetime as the registry).
+  const applied = options.requests ?? new Map<string, ToolResult>();
+  const once = (requestId: string, apply: () => ToolResult): ToolResult => {
+    const previous = applied.get(requestId);
+    if (previous) return previous;
+    const outcome = apply();
+    if (!outcome.isError) applied.set(requestId, outcome);
+    return outcome;
+  };
+
+  const createServerInstance = () => {
+    const server = new McpServer({ name: 'fpvbuddy', version: '1.0.0' });
+    server.registerTool(
+      'list_batteries',
+      {
+        title: 'List batteries',
+        description: 'List FPVBuddy batteries with their identifying and current-status fields. Italiano: elenca le batterie FPVBuddy e il loro stato attuale.',
+        inputSchema: z.object({}),
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      async () => ({
+        content: [{ type: 'text', text: JSON.stringify({ batteries: options.registry.list() }) }],
+        structuredContent: { batteries: options.registry.list() },
+      }),
+    );
+    server.registerTool(
+      'get_battery',
+      {
+        title: 'Get battery',
+        description: 'Read one FPVBuddy battery, its usage and resistance history, and health advice. Italiano: leggi una batteria FPVBuddy, lo storico di utilizzo e resistenza e i consigli sullo stato.',
+        inputSchema: { batteryId: z.string().min(1) },
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      async ({ batteryId }) => {
+        const battery = options.registry.get(batteryId);
+        if (!battery) {
+          return { content: [{ type: 'text', text: `Battery not found: ${batteryId}` }], isError: true };
+        }
+        const result = {
+          battery,
+          usageHistory: options.registry.usageHistory(batteryId),
+          resistanceHistory: options.registry.resistanceHistory(batteryId),
+          healthAdvice: options.registry.healthAdvice(batteryId),
+        };
+        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
+      },
+    );
+    server.registerTool(
+      'list_storage_alerts',
+      {
+        title: 'List storage alerts',
+        description:
+          'List open FPVBuddy battery storage reminder alerts (newest first) in the nerv:F-122 alert shape. Italiano: elenca gli allarmi aperti per mettere le batterie FPVBuddy in storage.',
+        inputSchema: {
+          language: z.enum(['it', 'en']).optional(),
+          timeZone: z.string().min(1).optional(),
+        },
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      async ({ language, timeZone }) => {
+        const alerts = options.registry.openStorageAlerts({
+          now: options.now ? options.now() : new Date(),
+          timeZone: timeZone ?? options.timeZone,
+          language: language ?? options.language ?? 'it',
+        });
+        const result = { alerts };
+        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
+      },
+    );
+    server.registerTool(
+      'fpv_preflight',
+      {
+        title: 'Pre-flight assessment / Controllo pre-volo',
+        description:
+          'Read-only deterministic pre-flight readiness assessment across batteries, drones, and spares (verdicts: ok, attenzione, bloccante) with English keys and Italian/English labels. Italiano: valutazione pre-volo in sola lettura per batterie, droni e ricambi (esiti: ok, attenzione, bloccante).',
+        inputSchema: z
+          .object({
+            date: z.string().min(1).optional(),
+            timeZone: z.string().min(1).optional(),
+          })
+          .strict(),
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      async ({ date, timeZone }) => {
+        let now: Date;
+        if (date !== undefined) {
+          const parsed = Date.parse(date);
+          if (!Number.isFinite(parsed)) {
+            return {
+              content: [{ type: 'text', text: `Invalid date: ${date}` }],
+              isError: true,
+            };
+          }
+          now = new Date(parsed);
+        } else {
+          now = options.now ? options.now() : new Date();
+        }
+        const assessment = assessPreflight(
+          { batteries: options.registry, fleet },
+          { now, timeZone: timeZone ?? options.timeZone },
+        );
+        return {
+          content: [{ type: 'text', text: JSON.stringify(assessment) }],
+          structuredContent: assessment as unknown as Record<string, unknown>,
+        };
+      },
+    );
+    server.registerTool(
+      'list_drones',
+      {
+        title: 'List drones',
+        description: 'List FPVBuddy drones with id, name and frame. Italiano: elenca i droni FPVBuddy con id, nome e telaio.',
+        inputSchema: z.object({}),
+        annotations: readOnly,
+      },
+      async () => result({ drones: fleet.listDrones().map(publicDrone) }),
+    );
+    server.registerTool(
+      'get_drone',
+      {
+        title: 'Get drone',
+        description:
+          'Read one FPVBuddy drone (by id or name) with its part slots: category, position, component model and status. Italiano: leggi un drone FPVBuddy (per id o nome) con i suoi componenti: categoria, posizione, modello e stato.',
+        inputSchema: { drone: z.string().min(1) },
+        annotations: readOnly,
+      },
+      async ({ drone: key }) => {
+        const drone = fleet.getDrone(key) ?? fleet.getDroneByName(key);
+        if (!drone) return { content: [{ type: 'text', text: `Drone not found: ${key}` }], isError: true };
+        return result({ drone: publicDrone(drone), parts: fleet.listParts(drone.id) });
+      },
+    );
+    server.registerTool(
+      'list_spares',
+      {
+        title: 'List spares',
+        description:
+          'List FPVBuddy spares for one category (for example motor) or all, with new and used counts per component model and per-category totals. Italiano: elenca i ricambi FPVBuddy di una categoria (per esempio motor) o tutti, con i pezzi nuovi e usati per modello e i totali per categoria.',
+        inputSchema: { category: z.string().min(1).optional() },
+        annotations: readOnly,
+      },
+      async ({ category }) => {
+        const spares = fleet
+          .listSpares(category)
+          .map(({ componentModel, category, newCount, usedCount, compatibleWith }) => ({
+            componentModel,
+            category,
+            newCount,
+            usedCount,
+            ...(compatibleWith ? { compatibleWith } : {}),
+          }));
+        const totals: { category: string; newCount: number; usedCount: number }[] = [];
+        for (const spare of spares) {
+          let total = totals.find((t) => t.category === spare.category);
+          if (!total) totals.push((total = { category: spare.category, newCount: 0, usedCount: 0 }));
+          total.newCount += spare.newCount;
+          total.usedCount += spare.usedCount;
+        }
+        return result({ spares, totals });
+      },
+    );
+    server.registerTool(
+      'list_crashes',
+      {
+        title: 'List crashes',
+        description:
+          'List recent FPVBuddy crashes, newest first (default 10, at most 50), optionally for one drone by name, with drone, part, damage and spare used. Italiano: elenca gli ultimi crash FPVBuddy, dal più recente (10 di default, massimo 50), anche per un solo drone, con drone, componente, danno e ricambio usato.',
+        inputSchema: { drone: z.string().min(1).optional(), limit: z.number().int().min(1).max(50).optional() },
+        annotations: readOnly,
+      },
+      async ({ drone, limit }) => {
+        const names = new Map(fleet.listDrones().map((d) => [d.id, d.name]));
+        const crashes = fleet
+          .listCrashes(drone ? { droneName: drone } : {})
+          .slice(0, limit ?? 10)
+          .map((crash) => ({ ...crash, droneName: names.get(crash.droneId) ?? crash.droneId }));
+        return result({ crashes });
+      },
+    );
+    server.registerTool(
+      'set_battery_charge_state',
+      {
+        title: 'Set battery charge state',
+        description:
+          'Record a battery as charged, stored or discharged. A write: retry with the same requestId and it applies once. Italiano: registra una batteria come carica, in storage o scarica.',
+        inputSchema: {
+          batteryId: z.string().min(1),
+          state: z.enum(['charged', 'stored', 'discharged']),
+          requestId: z.string().min(1).max(200),
+          recordedAt: z.iso.datetime().optional(),
+        },
+        annotations: write,
+      },
+      async ({ batteryId, state, requestId, recordedAt }) =>
+        once(requestId, () => {
+          try {
+            return result({ battery: options.registry.recordState(batteryId, state, recordedAt) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    const spareLine = <T extends { spare: SpareRecord }>({ spare, ...line }: T) => ({
+      ...line,
+      newCount: spare.newCount,
+      usedCount: spare.usedCount,
+      places: spare.places,
+      ...(spare.compatibleWith ? { compatibleWith: spare.compatibleWith } : {}),
+    });
+    server.registerTool(
+      'add_spares',
+      {
+        title: 'Add spares',
+        description:
+          'Add spares, one or more lines: a count, a model, a category (Italian or English word, for example motors, motori, buzzer, cicalino, accessory), a place (home or warehouse, or the field bag: "the bag" is the field bag) and optionally the known models it is compatible with (it can stand in for them). The reply lists what was added where. A write: retry with the same requestId and it applies once; a refused line refuses the whole request. Italiano: aggiungi ricambi, una o più righe: quantità, modello, categoria (per esempio cicalino), posto (casa/magazzino o borsa da campo) e i modelli compatibili; la risposta elenca cosa è stato aggiunto e dove.',
+        inputSchema: {
+          lines: z
+            .array(
+              z.object({
+                count: z.number().int().min(1),
+                model: z.string().min(1).max(200),
+                category: z.string().min(1).max(50),
+                place: z.string().min(1).max(50),
+                compatibleWith: z.array(z.string().min(1).max(200)).max(10).optional(),
+              }),
+            )
+            .min(1)
+            .max(50),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ lines, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ added: fleet.addSpares(lines).map(spareLine) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'take_spare',
+      {
+        title: 'Take a spare out',
+        description:
+          'Take one new or used spare out of home (warehouse) or the field bag; refused when none is left there. A crash with a spare used goes through the crash tool instead. A write: retry with the same requestId and it applies once. Italiano: togli un ricambio nuovo o usato da casa o dalla borsa da campo; rifiutato se non ne resta nessuno.',
+        inputSchema: {
+          model: z.string().min(1).max(200),
+          place: z.string().min(1).max(50),
+          condition: z.enum(['new', 'used']),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ model, place, condition, requestId }) =>
+        once(requestId, () => {
+          try {
+            const spare = fleet.takeSpare(model, place, condition);
+            return result({
+              taken: spareLine({ componentModel: spare.componentModel, category: spare.category, place: normalizeSparePlace(place), condition, spare }),
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'add_drone_like',
+      {
+        title: 'Add a drone built like another',
+        description:
+          'Add a new drone with a name, built like a named drone of the same model: its frame, model and current parts are copied and counted, with an optional preferred colour (used for its printed parts). No spare is taken from home or the field bag. When model is given it must be the source drone\'s. A write: retry with the same requestId and it applies once. Italiano: aggiungi un drone nuovo costruito come un altro dello stesso modello, con il suo colore; nessun ricambio viene preso.',
+        inputSchema: {
+          name: z.string().min(1).max(100),
+          like: z.string().min(1).max(100),
+          model: z.string().min(1).max(100).optional(),
+          colour: z.string().min(1).max(50).optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ name, like, model, colour, requestId }) =>
+        once(requestId, () => {
+          try {
+            const built = fleet.addDroneLike({ name, like, model, colour });
+            return result({
+              drone: publicDrone(built.drone),
+              model: built.model?.name,
+              parts: built.parts.map(({ category, position, componentModel }) => ({ category, position, componentModel })),
+              partCount: built.parts.length,
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'set_drone_colour',
+      {
+        title: 'Set a drone colour',
+        description:
+          'Set a drone\'s preferred colour (by id or name), used for its printed parts. A write: retry with the same requestId and it applies once. Italiano: imposta il colore preferito di un drone, usato per le sue parti stampate.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          colour: z.string().min(1).max(50),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, colour, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ drone: publicDrone(fleet.setDroneColour(drone, colour)) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'list_drone_log',
+      {
+        title: 'List drone log entries',
+        description:
+          'List per-drone maintenance and check log entries, newest first (default 20, at most 100), optionally filtered by drone (name or id) and kind (check, repair, note). Italiano: elenca le voci del log di manutenzione e controllo dei droni, dalla più recente (20 di default, massimo 100), filtrabili per drone e tipo (check, repair, note).',
+        inputSchema: {
+          drone: z.string().min(1).max(100).optional(),
+          kind: z.enum(['check', 'repair', 'note']).optional(),
+          limit: z.number().int().min(1).max(100).optional(),
+        },
+        annotations: readOnly,
+      },
+      async ({ drone, kind, limit }) => {
+        const names = new Map(fleet.listDrones().map((d) => [d.id, d.name]));
+        const entries = fleet
+          .listDroneLog({
+            ...(drone ? { drone } : {}),
+            ...(kind ? { kind } : {}),
+          })
+          .slice(0, limit ?? 20)
+          .map((entry) => ({ ...entry, droneName: names.get(entry.droneId) ?? entry.droneId }));
+        return result({ entries });
+      },
+    );
+    server.registerTool(
+      'add_drone_log',
+      {
+        title: 'Add a drone log entry',
+        description:
+          'Record a per-drone log entry (kind: check, repair or note) with text, optional part and optional date. A write: retry with the same requestId and it applies once. Italiano: aggiungi una voce al log di un drone (tipo: check per controllo, repair per riparazione, note per nota) con testo, componente opzionale e data opzionale.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          text: z.string().min(1).max(1000),
+          kind: z.enum(['check', 'repair', 'note']).optional(),
+          part: z.string().min(1).max(200).optional(),
+          date: z.string().min(1).max(40).optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, text, kind, part, date, requestId }) =>
+        once(requestId, () => {
+          try {
+            const entry = fleet.addDroneLog({ drone, text, kind, part, date });
+            const owner = fleet.getDrone(entry.droneId);
+            return result({
+              entry: { ...entry, droneName: owner?.name ?? entry.droneId },
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    return server;
+  };
+
+  const handler = toNodeHandler(createMcpHandler(() => createServerInstance(), { legacy: 'stateless' }));
+
+  return (request: IncomingMessage, response: ServerResponse): Promise<void> => {
+    if (request.url !== '/fpvbuddy/mcp' && request.url !== '/mcp') {
+      reject(response, 404, 'Not found');
+      return Promise.resolve();
+    }
+    if (!validRequest(request, allowedHost)) {
+      reject(response, 403, 'Host or Origin is not allowed');
+      return Promise.resolve();
+    }
+    return handler(request, response);
+  };
+}
+
+export function startFpvBuddyMcpServer(): void {
+  const allowedHost = process.env['FPVBUDDY_MCP_HOST'];
+  if (!allowedHost) throw new Error('Set FPVBUDDY_MCP_HOST to this Mac’s tailnet DNS name before starting.');
+  const portValue = process.env['FPVBUDDY_MCP_PORT'] ?? '8787';
+  const port = Number(portValue);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('FPVBUDDY_MCP_PORT must be a valid TCP port.');
+
+  const dataDir = resolveDataDir(process.env);
+  const store = openFpvBuddyStore<ToolResult>(dataDir);
+  const handler = createFpvBuddyMcpHandler({ ...store, allowedHost });
+  const server = createServer((request, response) => void handler(request, response));
+  server.listen(port, '127.0.0.1', () => {
+    process.stdout.write(`FPVBuddy MCP listening on 127.0.0.1:${port}/fpvbuddy/mcp for ${allowedHost}, data in ${dataDir}\n`);
+  });
+}
+
+if (process.argv[1]?.endsWith('/fpvbuddy-mcp.js')) startFpvBuddyMcpServer();

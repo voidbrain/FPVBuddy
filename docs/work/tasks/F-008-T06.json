@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-008-T06",
+  "parent": "F-008",
+  "title": "Contribute missing generic pieces to bricks",
+  "goal": "Generic pieces bricks lacked are bricks PRs FPVBuddy uses",
+  "status": "planned",
+  "acceptance": [
+    "Each missing generic piece (bottom navigation bar if tabs did not fit, any other from F-008-T01) is a merged PR in voidbrain/bricks under its own rules, named here by number, and FPVBuddy uses the release with it"
+  ],
+  "dependsOn": [
+    "F-008-T05"
+  ],
+  "resources": [
+    "package.json",
+    "package-lock.json",
+    "src/**",
+    "docs/STYLE-GUIDE.md",
+    "docs/work/records/F-008.md"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test -- --watch=false",
+    "npm run build"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A bricks component that cannot take FPVBuddy's look through the theme goes to bricks as a proposal, never a local override"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h",
+    "basis": "Re-estimated 2026-11-25 after the owner decision (F-008-T07): the comparison with NERV's battery tab is dropped, since the views stay FPVBuddy's own; one or two small bricks components with review and release waits remain. Not a measurement.",
+    "reviewed": "2026-11-25",
+    "agentHours": 3,
+    "ownerHours": 0,
+    "baselineAgentHours": 4,
+    "estimateAgentHours": 3
+  },
+  "areas": [
+    "bricks-adoption"
+  ]
+}

@@ -1,0 +1,66 @@
+# Reconciliation log 2026
+
+## 2026-11-26 — main `a315ba8`
+
+Header moved to main `a315ba8` (PRs #11 to #21 merged on green CI). Harness reconciled from v10.20.0 to v10.21.4 (F-102): six copied files byte-identical to the tag, pull-requests.md adapted, no forks.
+
+## 2026-11-26 — main `8816987`
+
+PRs #22 to #26 merged on green CI. #22: F-102 harness v10.21.4; #23: F-102 close (no other record); #24: F-009, F-014, F-018; #25: B-007, F-019; #26: F-020, F-021. F-005 closed in #30 (#10, #17, #20, #21 green).
+
+## 2026-11-26 — main `e669f73`
+
+PR #32 reconciles the harness to v10.24.1 (from 10.21.4); the owner authorised it in chat on 2026-11-26 ("ok to all") although the template backlog is not empty. CI pending at this entry.
+
+## 2026-11-26 — harness v10.24.2
+
+PR #35 reconciles the harness to v10.24.2 (from 10.24.1; project-harness B-129). The owner approved on 2026-11-26 ("yep") that coordinator-only harness files are not copied into ordinary projects: the copies of the solution dashboard, refresh and gaps pages are deleted and dropped from `.harness.json` `copied`; the procedures table and `solution-profile.md` name them as coordinator paths; AGENTS.md's solution-profile row no longer says "(refresh inside)". CI pending at this entry.
+
+## 2026-11-27 — main `d481ed1`
+
+PRs #22–#37 merged on green CI. Closed B-007 (#25), F-006 (#11) and F-018 (#24), plus steps F-007-T01–T03 (#15) and F-019-T01/T02 (#25); F-005 closed (#30), F-102 closed (#22, #23); #27–#29 Dependabot and #32, #35 harness reconciles (no record).
+
+## 2026-11-27 — main `4341407`
+
+PRs #38 and #39 merged on green CI. #38 reconciled #22–#37 and added fresh-context review evidence to F-009; #39 updated F-025.
+
+## 2026-11-27 — main `d3b1e44`
+
+PR #40 merged on green CI (46007127894). #40 documents F-009-T01's host/data/tool plan and completes F-019-T03's token and skills reviews.
+
+## 2026-11-27 — main `82addc8`
+
+PR #41 merged on green CI (46012379732); F-009-T02 provides the tailnet Streamable HTTP MCP service and F-009-T01 and F-019-T03 are verified.
+
+## 2026-11-27 — main `e90b934`
+
+PR #42 merged on green CI (46014008511); F-009 setup instructions now require an updated checkout, Node 24 and a working Tailscale CLI.
+
+## 2026-11-27 — main `84cdc12`
+
+PR #43 merged on green CI (46016470279); F-009 records the corrected NERV grant syntax and CLI listing command.
+
+## 2026-12-01 — main `3c370a6`
+
+PRs #44 (F-009 Tailscale MCP path), #45 (relative template path) and #46 (F-010 spares plan) merged on green CI. Reconciling `project-harness v10.26.0` (from v10.24.2) and adding the 2026-12-01 periodic full audit.
+
+## 2026-12-02 — main `a83f904`
+
+PRs #47–#54 merged on green CI: harness v10.26.0, F-009-T02 check, F-010-T01..T08, F-013-T01..T03, F-024-T01..T04, F-011-T01/T02 (code steps verified by CI; owner checks stay open) and F-011-T06 waiting on F-012-T01 (#55).
+
+## 2026-12-02 — main `f83d8ad`
+
+Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand (#56).
+
+## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
+
+PR [#62](https://github.com/voidbrain/FPVBuddy/pull/62) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
+- 2026-12-03: owner ("go with all", coordinator:F-035-T05): docs/ROADMAP.md archived as [docs/archive/roadmap-2026.md](roadmap-2026.md); M1 and M2 scope and acceptance moved into the fleet-and-mcp area of docs/areas.json; F-021 (roadmap status check) closed as superseded.
+
+## 2026-12-05 — main `d293ae6`
+
+PRs #56–#59, #62–#66 merged on green CI. #56: harness v10.27.0 reconcile; #57: F-012-T01; #58: F-026; #59: F-016-T01; #62: area tags (🚦 Coordinator:F-035-T03); #63: F-021; #64: F-027; #65: owner checks became agent steps; #66: F-012 owner cases.
+
+## 2026-12-10 — merge train #78
+
+Merge train #78: #74, #60, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.

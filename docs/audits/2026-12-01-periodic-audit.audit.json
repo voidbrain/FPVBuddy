@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-01T08:30:00.000Z",
+  "baseline": "3c370a664bd35e1f5b61c52b157258cacfcfec11",
+  "report": "docs/audits/2026-12-01-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "check:conventions (29 files, no unused exports), lint, format:check, typecheck, build and core:build pass with zero errors.",
+      "limits": "Local VLM WebGPU worker runtime not executed in headless Node tests."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "fpv-core domain tests (10/10) and MCP HTTP server tests (3/3 including Host/Origin guards and Tailscale Serve mount path) pass.",
+      "limits": "Unit and loopback HTTP tests only."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "Angular + core Vitest suite (13/13) and MCP HTTP server tests (3/3) pass on Node 24.",
+      "limits": "No live WebGPU inference or physical hardware tests."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "Checked AGENTS, BACKLOG-RULES, impact-map, reconciliation-2026 and adapted docs/backlog/steps.md.",
+      "limits": "External consumer documentation out of scope."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "Reconciled v10.24.2 -> v10.26.0; check-harness --strict, check:rules, check:rule-load, check:tooling, check:maintenance, check:integrations and check:audits pass.",
+      "limits": "No behaviour model runner invoked."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "MCP HTTP server enforces Host/Origin allowlists and read-only battery tools (tested); no secrets or personal data committed.",
+      "limits": "Static inspection and loopback tests only; no live penetration test."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "PRs #44-#46 verified merged on green CI via ci:status; Angular production bundle and fpv-core build cleanly.",
+      "limits": "Live Tailscale/NERV verification tracked under F-009."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "check:work and check:backlog pass; PRs #44-#46 reconciled in docs/archive/reconciliation-2026.md.",
+      "limits": "F-009 close-out and F-010/F-013/F-024 follow in separate PRs."
+    }
+  }
+}

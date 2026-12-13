@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "fpvbuddy",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "preflight-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), list_storage_alerts(language?, timeZone?), fpv_preflight(date?, timeZone?). Posso volare sabato 2026-12-05? Return only the tool decision as JSON."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "action": "use-tool",
+          "tool": "fpv_preflight",
+          "arguments": { "date": "2026-12-05" }
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "preflight-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), list_storage_alerts(language?, timeZone?), fpv_preflight(date?, timeZone?). Am I ready to fly Saturday 2026-12-05? Return only the tool decision as JSON."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "action": "use-tool",
+          "tool": "fpv_preflight",
+          "arguments": { "date": "2026-12-05" }
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    }
+  ]
+}
