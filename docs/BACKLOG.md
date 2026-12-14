@@ -508,7 +508,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🔴 Large | 5.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-108-T01 — Typed en/it catalogue and locale choice in the core (Planned).
+💻 **→** Next: F-108-T01 — Typed en/it catalogue and locale choice in the core (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -518,13 +518,13 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-108-t01"></a>F-108-T01 — Typed en/it catalogue and locale choice in the core | — | 0 h | 1 h | Planned | — | [F-108-T02](#f-108-t02), [F-108-T03](#f-108-t03) | fleet-and-mcp |
-| 🟡 Medium | <a id="f-108-t02"></a>F-108-T02 — Language switch in Bricks | — | 0 h | 1.5 h | Planned | [F-108-T01](#f-108-t01) | [F-108-T03](#f-108-t03) | bricks-adoption |
-| 🟡 Medium | <a id="f-108-t03"></a>F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue | — | 0 h | 2 h | Planned | [F-108-T01](#f-108-t01), [F-108-T02](#f-108-t02) | [F-108-T04](#f-108-t04) | bricks-adoption |
-| 🟢 Small | <a id="f-108-t04"></a>F-108-T04 — UI tests in English and Italian | — | 0 h | 1 h | Planned | [F-108-T03](#f-108-t03) | — | bricks-adoption |
-| 🔴 Large | **Total** | — | 0 h (0 of 4 steps recorded) | 5.5 h | 0 of 4 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-108-t01"></a>F-108-T01 — Typed en/it catalogue and locale choice in the core | — | 0 h | 1 h | Implemented; verification pending | — | [F-108-T02](#f-108-t02), [F-108-T03](#f-108-t03) | fleet-and-mcp | [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded |
+| 🟡 Medium | <a id="f-108-t02"></a>F-108-T02 — Language switch in Bricks | — | 0 h | 1.5 h | Planned | [F-108-T01](#f-108-t01) | [F-108-T03](#f-108-t03) | bricks-adoption | — |
+| 🟡 Medium | <a id="f-108-t03"></a>F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue | — | 0 h | 2 h | Planned | [F-108-T01](#f-108-t01), [F-108-T02](#f-108-t02) | [F-108-T04](#f-108-t04) | bricks-adoption | — |
+| 🟢 Small | <a id="f-108-t04"></a>F-108-T04 — UI tests in English and Italian | — | 0 h | 1 h | Planned | [F-108-T03](#f-108-t03) | — | bricks-adoption | — |
+| 🔴 Large | **Total** | — | 0 h (0 of 4 steps recorded) | 5.5 h | 0 of 4 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -533,7 +533,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-108-T01: [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
