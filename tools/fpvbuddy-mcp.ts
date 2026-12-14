@@ -317,19 +317,18 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       {
         title: 'Record battery charge cycle',
         description:
-          'Record one or more charge cycles on a battery without changing its current charge state (default 1 cycle). A write: retry with the same requestId and it applies once. Italiano: registra uno o più cicli di carica su una batteria senza cambiarne lo stato attuale.',
+          'Record one or more charge cycles on a battery without changing its current charge state (default 1 cycle). Only for cycles not logged as a flight: set_battery_charge_state already adds a cycle when a charged battery is set to discharged, so do not also call this for that flight. A write: retry with the same requestId and it applies once. Italiano: registra uno o più cicli di carica su una batteria senza cambiarne lo stato attuale; non usarlo per un volo già registrato con set_battery_charge_state (da carica a scarica aggiunge già un ciclo).',
         inputSchema: {
           batteryId: z.string().min(1),
           count: z.number().int().optional(),
           requestId: z.string().min(1).max(200),
-          recordedAt: z.iso.datetime().optional(),
         },
         annotations: write,
       },
-      async ({ batteryId, count, requestId, recordedAt }) =>
+      async ({ batteryId, count, requestId }) =>
         once(requestId, () => {
           try {
-            return result({ battery: options.registry.recordCycle(batteryId, count, recordedAt) });
+            return result({ battery: options.registry.recordCycle(batteryId, count) });
           } catch (error) {
             return failure(error);
           }

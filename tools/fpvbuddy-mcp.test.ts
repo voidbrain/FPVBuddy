@@ -731,7 +731,6 @@ describe('FPVBuddy MCP HTTP server', () => {
       const cycleArgs = {
         batteryId: 'battery-7',
         requestId: 'req-cycle-1',
-        recordedAt: '2026-02-01T10:00:00.000Z',
       };
       const firstCycle = await client.callTool({ name: 'record_battery_cycle', arguments: cycleArgs });
       assert.equal(firstCycle.isError, undefined);
@@ -745,7 +744,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       // Log multiple charge cycles
       const multiCycle = await client.callTool({
         name: 'record_battery_cycle',
-        arguments: { batteryId: 'battery-7', count: 2, requestId: 'req-cycle-2', recordedAt: '2026-02-02T10:00:00.000Z' },
+        arguments: { batteryId: 'battery-7', count: 2, requestId: 'req-cycle-2' },
       });
       assert.equal(multiCycle.isError, undefined);
       assert.equal((multiCycle.structuredContent as { battery: { cycles: number } }).battery.cycles, 3);

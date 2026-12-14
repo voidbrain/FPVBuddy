@@ -378,27 +378,18 @@ describe('fpv-core battery registry and logs (F-005-T02)', () => {
       recordedAt: '2026-10-01T10:00:00.000Z',
     });
 
-    const withCycles = registry as unknown as {
-      recordCycle(
-        batteryId: string,
-        count?: number,
-        recordedAt?: string,
-      ): { cycles: number; currentState: string };
-    };
-
-    const one = withCycles.recordCycle(pack.id, undefined, '2026-10-02T10:00:00.000Z');
+    const one = registry.recordCycle(pack.id);
     expect(one.cycles).toBe(1);
     expect(one.currentState).toBe('stored');
 
-    const three = withCycles.recordCycle(pack.id, 2, '2026-10-03T10:00:00.000Z');
+    const three = registry.recordCycle(pack.id, 2);
     expect(three.cycles).toBe(3);
     expect(three.currentState).toBe('stored');
 
-    expect(() => withCycles.recordCycle('missing-pack')).toThrow(/Battery not found: missing-pack/);
-    expect(() => withCycles.recordCycle(pack.id, 0)).toThrow(/positive integer/);
-    expect(() => withCycles.recordCycle(pack.id, -2)).toThrow(/positive integer/);
-    expect(() => withCycles.recordCycle(pack.id, 1.5)).toThrow(/positive integer/);
-    expect(() => withCycles.recordCycle(pack.id, 1, 'not-a-timestamp')).toThrow(/valid timestamp/);
+    expect(() => registry.recordCycle('missing-pack')).toThrow(/Battery not found: missing-pack/);
+    expect(() => registry.recordCycle(pack.id, 0)).toThrow(/positive integer/);
+    expect(() => registry.recordCycle(pack.id, -2)).toThrow(/positive integer/);
+    expect(() => registry.recordCycle(pack.id, 1.5)).toThrow(/positive integer/);
     expect(() =>
       registry.recordResistance(pack.id, [2.2, 2.3, 2.1, 2.4, 2.2, 2.3], 'not-a-timestamp'),
     ).toThrow(/valid timestamp/);
