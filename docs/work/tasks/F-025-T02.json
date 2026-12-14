@@ -10,7 +10,7 @@
     "Unit test for the weekly grouping"
   ],
   "dependsOn": [
-    "F-025-T01"
+    "F-025-T04"
   ],
   "resources": [
     "src/fpv-core/batteries.ts",
