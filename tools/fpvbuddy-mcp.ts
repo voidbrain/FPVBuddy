@@ -284,6 +284,56 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           }
         }),
     );
+    server.registerTool(
+      'record_battery_resistance',
+      {
+        title: 'Record battery internal resistance',
+        description:
+          'Record ordered per-cell internal resistance values in mΩ for a battery (as a list of numbers or a separated text string). A write: retry with the same requestId and it applies once. Italiano: registra i valori di resistenza interna per cella in mΩ di una batteria, in ordine.',
+        inputSchema: {
+          batteryId: z.string().min(1),
+          valuesMohm: z.union([z.array(z.number()), z.string().min(1).max(200)]),
+          requestId: z.string().min(1).max(200),
+          recordedAt: z.iso.datetime().optional(),
+        },
+        annotations: write,
+      },
+      async ({ batteryId, valuesMohm, requestId, recordedAt }) =>
+        once(requestId, () => {
+          try {
+            const entry = options.registry.recordResistance(batteryId, valuesMohm, recordedAt);
+            return result({
+              entry,
+              battery: options.registry.get(batteryId)!,
+              healthAdvice: options.registry.healthAdvice(batteryId),
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'record_battery_cycle',
+      {
+        title: 'Record battery charge cycle',
+        description:
+          'Record one or more charge cycles on a battery without changing its current charge state (default 1 cycle). Only for cycles not logged as a flight: set_battery_charge_state already adds a cycle when a charged battery is set to discharged, so do not also call this for that flight. A write: retry with the same requestId and it applies once. Italiano: registra uno o più cicli di carica su una batteria senza cambiarne lo stato attuale; non usarlo per un volo già registrato con set_battery_charge_state (da carica a scarica aggiunge già un ciclo).',
+        inputSchema: {
+          batteryId: z.string().min(1),
+          count: z.number().int().optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ batteryId, count, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ battery: options.registry.recordCycle(batteryId, count) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
     const spareLine = <T extends { spare: SpareRecord }>({ spare, ...line }: T) => ({
       ...line,
       newCount: spare.newCount,

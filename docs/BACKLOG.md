@@ -841,9 +841,9 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-012-T02 — Write tools: internal resistance and charge cycles (Planned).
+💻 **→** Next: F-012-T02 — Write tools: internal resistance and charge cycles (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -853,19 +853,19 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-012-t02"></a>F-012-T02 — Write tools: internal resistance and charge cycles | 1.5 h | 0 h | 1.5 h | Planned | fleet-and-mcp |
-| 🟡 Medium | **Total** | 7.5 h | 0 h (0 of 5 steps recorded) | 1.5 h | 4 of 5 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-012-t02"></a>F-012-T02 — Write tools: internal resistance and charge cycles | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | fleet-and-mcp | [PR #85](https://github.com/voidbrain/FPVBuddy/pull/85) implemented |
+| 🟡 Medium | **Total** | 7.5 h | 0 h (0 of 5 steps recorded) | 1.5 h | 4 of 5 completed | | |
 
 <details><summary>Done steps (4)</summary>
 
-| Effort | Step | Estimate | Actual | Status |
-|---|---|---|---|---|
-| — | <a id="f-012-t01"></a>F-012-T01 — Write-tool base and charge-state write over MCP | 2 h | 0 h | Completed |
-| — | <a id="f-012-t03"></a>F-012-T03 — Write tools: spares in and out | 1.5 h | 0 h | Completed |
-| — | <a id="f-012-t04"></a>F-012-T04 — Spares: a buzzer category and "compatible with" between models | 1 h | 0 h | Completed |
-| — | <a id="f-012-t05"></a>F-012-T05 — Write tool: add a drone built like another, with its colour, without taking spares | 1.5 h | 0 h | Completed |
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-012-t01"></a>F-012-T01 — Write-tool base and charge-state write over MCP | 2 h | 0 h | Completed | — |
+| — | <a id="f-012-t03"></a>F-012-T03 — Write tools: spares in and out | 1.5 h | 0 h | Completed | — |
+| — | <a id="f-012-t04"></a>F-012-T04 — Spares: a buzzer category and "compatible with" between models | 1 h | 0 h | Completed | — |
+| — | <a id="f-012-t05"></a>F-012-T05 — Write tool: add a drone built like another, with its colour, without taking spares | 1.5 h | 0 h | Completed | — |
 
 </details>
 
@@ -876,7 +876,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-012-T02: [PR #85](https://github.com/voidbrain/FPVBuddy/pull/85) implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

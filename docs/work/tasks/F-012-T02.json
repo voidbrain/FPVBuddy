@@ -4,9 +4,10 @@
   "parent": "F-012",
   "title": "Write tools: internal resistance and charge cycles",
   "goal": "NERV can log per-cell resistance and a charge cycle through FPVBuddy",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Write tools log per-cell internal resistance and a charge cycle through the F-005 core, with the F-012-T01 annotation and retry-once request id; specs cover each and a refused input"
+    "Write tools log per-cell internal resistance and a charge cycle through the F-005 core, with the F-012-T01 annotation and retry-once request id; specs cover each and a refused input",
+    "Implemented 2026-12-14 (Queue C batch 7, #85): added BatteryRegistry.recordCycle and MCP write tools record_battery_resistance and record_battery_cycle (readOnlyHint: false, idempotentHint: false, requestId retry-once, durable store replay), documented in docs/mcp-tools.md, with failing-first core and MCP specs."
   ],
   "dependsOn": [
     "F-012-T01"
@@ -40,5 +41,11 @@
   },
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 85,
+      "note": "implemented"
+    }
   ]
 }
