@@ -136,6 +136,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # project: the theme's fonts apply in a real browser on the built app (B-009); uses the runner's Chrome
+      - name: Fonts apply in the browser
+        run: npm run test:fonts
+
       # project: the framework-free FPV core package (F-005) builds, tests, packs and installs into a throwaway consumer without the Angular app
       - name: FPV core package builds, tests and installs on its own
         run: npm run core:build && npm run core:test && npm run core:pack-check

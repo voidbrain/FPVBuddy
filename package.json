@@ -59,7 +59,8 @@
     "check:pr-record": "node tools/check-pr-record.mjs",
     "check:conflict-markers": "node tools/check-conflict-markers.mjs",
     "check:overlap": "node tools/overlap.mjs",
-    "new": "node tools/new.mjs"
+    "new": "node tools/new.mjs",
+    "test:fonts": "node --test scripts/fonts.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.6.4",
@@ -70,11 +71,14 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/space-grotesk": "5.3.1",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
     "@runanywhere/web": "^0.1.0-beta.10",
     "@runanywhere/web-llamacpp": "^0.1.0-beta.10",
     "@runanywhere/web-onnx": "^0.1.0-beta.10",
+    "@voidbrain/bricks": "0.33.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zod": "4.6.7"
@@ -92,6 +96,7 @@
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "jsdom": "^31.0.0",
+    "playwright-core": "1.66.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.1.12",

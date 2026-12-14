@@ -55,15 +55,63 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 ---
 
+### <a id="b-009"></a>[🐞 B-009](#top)
+
+**The theme's font names never apply: the app shows the system font, not Inter and Space Grotesk**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | src/styles.css named its fonts --font-family-headline/body/label, a Tailwind v3 name; under Tailwind v4 the font-headline, font-body and font-label classes are never generated, so text falls back to the system sans and the local Inter and Space Grotesk woff2 files are used only where a template writes font-['Inter'] or font-['Space_Grotesk']. Found 2026-12-14 in F-008-T02, which keeps today's look (system sans as --bx-font) and drops the dead names. |
+| **Reproduce** | Open /batteries and inspect a battery title (class font-headline): its computed font-family is the system stack, not Space Grotesk; the built CSS has no .font-headline rule. |
+| **Check** | The owner decides the app's fonts (today's system sans, or Inter body and Space Grotesk headlines from the local woff2); the FPVBuddy theme sets --bx-font (and a headline token if kept) to that choice, the templates' font classes resolve, unused font files are dropped, and before/after screenshots of the batteries page are in the PR. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-009-t01"></a>B-009-T01 — Owner picks the app's fonts; the theme and font classes follow | — | 0 h | Completed | [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) fonts applied |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-009.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-009-T01: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) fonts applied. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
 ### <a id="f-008"></a>[✨ F-008](#top)
 
 **Adopt 🧱 bricks**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 11.5 h agent + 0.5 h owner | — | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04), [F-025-T01](#f-025-t01) | 🤖 | ⏳ 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 9 h agent + 0.5 h owner | — | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04), [F-025-T01](#f-025-t01) | 🤖 | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme (Planned).
+💻 **→** Next: F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -75,13 +123,13 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-008-t02"></a>F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme | 2.5 h | 0 h | 2.5 h | Planned | — | [F-008-T03](#f-008-t03), [F-009-T03](#f-009-t03), [F-025-T01](#f-025-t01) | bricks-adoption | 🤖 | — |
+| 🟢 Small | <a id="f-008-t02"></a>F-008-T02 — Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme | 2.5 h | 0 h | 0 h | Implemented; verification pending | — | [F-008-T03](#f-008-t03), [F-009-T03](#f-009-t03), [F-025-T01](#f-025-t01) | bricks-adoption | 🤖 | [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision |
 | 🟡 Medium | <a id="f-008-t03"></a>F-008-T03 — Primitives: buttons, input, filter toggles and badges | 2 h | 0 h | 2 h | Planned | [F-008-T02](#f-008-t02) | [F-008-T04](#f-008-t04) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t04"></a>F-008-T04 — Shell: header, panels and bottom navigation | 2 h | 0 h | 2 h | Planned | [F-008-T03](#f-008-t03) | [F-008-T05](#f-008-t05) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t05"></a>F-008-T05 — Batteries page: status rows, filters and empty state | 2 h | 0 h | 2 h | Planned | [F-008-T04](#f-008-t04) | [F-008-T06](#f-008-t06), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t06"></a>F-008-T06 — Contribute missing generic pieces to bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-008-T08](#f-008-t08) | bricks-adoption | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-008-T06](#f-008-t06) | — | bricks-adoption | ⏳ 🧑‍🔧 | — |
-| 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 8 steps recorded) | 11.5 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
+| 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 8 steps recorded) | 9 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -99,7 +147,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision. — |
+| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
