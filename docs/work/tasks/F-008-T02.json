@@ -4,7 +4,7 @@
   "parent": "F-008",
   "title": "Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme",
   "goal": "FPVBuddy takes bricks' tokens and foundations; its dark palette and local fonts are a theme and Tailwind utilities read bricks tokens",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "One @voidbrain/bricks release pinned",
     "An FPVBuddy theme sets bricks semantic tokens to today's palette, fonts (local woff2) and radii; Tailwind @theme maps its colour, font and radius names to bricks tokens instead of literals",
@@ -39,7 +39,7 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-11-25: about 45 colour tokens to map to fewer semantic ones, plus Tailwind wiring. Not a measurement.",
+    "basis": "Estimated 2026-11-25: about 45 colour tokens to map to fewer semantic ones, plus Tailwind wiring. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-11-25",
     "agentHours": 0,
     "ownerHours": 0,

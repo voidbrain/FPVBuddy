@@ -11,6 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 0 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 8 | 7 |
@@ -593,6 +594,189 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-02 |
 | Verification | automated-ci |
 | Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-14"></a>
+## Closed 2026-12-14
+
+### F-020
+
+**Axe accessibility pass per main route in the browser suite**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PRs #92 and #96 merged, green CI; npm run test:axe scans / and /batteries in CI.
+
+| | |
+|---|---|
+| **Issue** | NERV, bricks and openbando run axe in browser tests; FPVBuddy has no accessibility check beyond contrast, so a missing label, a keyboard trap or a bad ARIA role would pass CI. There is no browser suite at all (tests run with `ng test`), so this step also adds the runner. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 13; class A item A10; missing practice M12. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 17). |
+| **Reproduce** | Read the CI workflow and the test scripts of FPVBuddy: no axe run. Main routes: `/` and `batteries`. |
+| **Check** | One axe pass per main route (`/` and `batteries`) fails on serious and critical violations and reports moderate ones, proved by a seeded-violation fixture that fails first (F-020-T01); CI runs it on every PR (F-020-T02). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PRs #92 and #96 merged, green CI; npm run test:axe scans / and /batteries in CI. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. Source to port: nerv `test/*.browser.mjs` (four use axe), bricks and openbando as second examples; the Angular template helper arrives with project-harness F-109 and is adopted by a later reconcile and is independent of this record. Next: F-020-T01. 2026-12-14: F-020-T01 implemented. `npm run test:axe` runs the pass on the production build (system Chrome, like `test:fonts`); its one real finding, the retired battery card's contrast, is fixed in the same PR. Next: F-020-T02 (run it in CI). 2026-12-14: F-020-T02 implemented. CI's check job runs `npm run test:axe` after `test:fonts`, both in the runner's Chrome (no browser download). A throwaway PR with a deliberate violation proved the step fails. Next: close F-020 once main's run is green. PR / evidence: [#26](https://github.com/voidbrain/FPVBuddy/pull/26) (plan, green CI); [#96](https://github.com/voidbrain/FPVBuddy/pull/96) (axe pass in CI; failure proof [#95](https://github.com/voidbrain/FPVBuddy/pull/95), closed unmerged); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### F-106
+
+**Reconcile Harness 14.1.0 -> 14.2.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #89 merged, green CI; check-harness --strict matches v14.2.0.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.0 (2026-12-14) is a minor: the copied docs/agents/skills.md gains "Adopted external skills" (modern-web-guidance pinned to 1.0.4, telemetry off) and tools/behaviour.mjs a grader fix. This repository is on 14.1.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #89 merged, green CI; check-harness --strict matches v14.2.0. 2026-12-14: opened; first step F-106-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-103
+
+**Reconcile to 🦺 Harness 13.2.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #83 merged, green CI; check-harness matches v13.2.0.
+
+| | |
+|---|---|
+| **Issue** | Harness v13.2.0 (2026-12-14) changes copied tools (backlog-index tar from a file, merged-worktree warning, record-number clashes, work-items refusals) and three adapted backlog pages; this repository is on 13.1.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness matches v13.2.0; CI's work-items check step has GH_TOKEN; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #83 merged, green CI; check-harness matches v13.2.0. 2026-12-13: opened; first step F-103-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### F-104
+
+**Reconcile Harness v14.0.0 (archive check in CI)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #84 merged, green CI; check-harness matches v14.0.0.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.0.0 (2026-12-14, with 13.2.1) is a major: check:tooling fails while a project carrying tools/archive-recap.mjs has no check:archive-recap CI step; the archive check refuses interleaved record blocks; copied tools changed and adapted pages gain the UI-library bullet and UI families. This repository is on 13.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness matches v14.0.0; CI runs check:archive-recap; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #84 merged, green CI; check-harness matches v14.0.0. 2026-12-14: opened; first step F-104-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-012
+
+**MCP write tools for batteries and spares**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #85 merged, green CI.
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV's chat writes battery charge state, internal resistance, charge cycles and spares today; once its FPV code goes (nerv:F-101-T11) those writes need FPVBuddy MCP tools, each one gated in NERV as an action needing the owner's approval. Read-only tools are F-009 and F-011; the crash write is F-011-T06. This record is the FPVBuddy side of nerv:F-101-T10 ("writes (charge state, resistance, crashes) go through FPVBuddy write tools gated as actions needing approval"). F-009 and F-011 carry adopted upfront plans, so the new tools are a record of their own. |
+| **Reproduce** | List FPVBuddy's planned MCP tools (F-009, F-011): only F-011-T06 writes; nothing sets charge state, resistance, cycles or spares. |
+| **Check** | FPVBuddy's MCP server exposes write tools for charge state, per-cell resistance, a charge cycle, spares in and spares out, each annotated as a write so NERV gates it with approval, each applying once under a retried request id; specs, build and CI pass. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #85 merged, green CI. 2026-12-14: F-012-T02 implemented ([#85](https://github.com/voidbrain/FPVBuddy/pull/85)): `record_battery_resistance` (ordered per-cell mΩ values as a number array or separated string, returning `entry`, `battery` and `healthAdvice`) and `record_battery_cycle` (on `BatteryRegistry.recordCycle`, default 1 cycle or positive integer `count`) as MCP write tools (`readOnlyHint: false`, `idempotentHint: false`) with `requestId` retry-once handling, durable journal replay (`fpvbuddy.jsonl`), core + MCP specs committed failing first, and `docs/mcp-tools.md` updated. Assumption (cheap to undo): `record_battery_cycle` increments `cycles` without changing `currentState` and takes no `recordedAt` (it writes no usage row, so there is nowhere to store one), keeping charge-state transitions in `set_battery_charge_state`. `set_battery_charge_state` (core `recordState`) already adds a cycle on charged→discharged, so a caller does not also call `record_battery_cycle` for that flight; the tool description says so. Usage measurement: job recorded via `tools/work-usage.mjs` (provider token counters unexposed by Antigravity CLI, coverage `unavailable`). 2026-12-05: F-012-T04 implemented: a `buzzer` spare category (buzzer, cicalino) and `compatibleWith` on a spare, set through `add_spares` (each name must be a known spare or drone part model, else refused) and shown by `list_spares`; the refill and shopping lists count a compatible spare's count above its own minimum in the same place as covering the other model's need and name it in `coveredBy`. Assumption (cheap to undo): a need fully covered leaves the list; one spare never covers two needs. 2026-12-05: F-012-T05 implemented: `add_drone_like` (a new drone with its name and colour, its frame, model and current parts copied from a named drone of the same model, no spare taken) and `set_drone_colour` (for Smoke orange, Supernova golden), on the core's `FleetStore.addDroneLike` and `setDroneColour` and a new `updateDrone` storage change; core and MCP specs. Printed parts reading the drone colour is F-028. 2026-12-05: F-012-T03 implemented: `add_spares` (several lines, each a count, model, category word and place word; every line checked before any applies) and `take_spare` (one new or used spare out of a place, refused when none is left) on the core's new `FleetStore.addSpares` and `takeSpare`, with core specs and MCP specs for the owner's sentence, a retry and refused inputs. Assumption (cheap to undo): a known model is matched case-insensitively and keeps its category; adding an ordered spare clears its order, as an arrival does. 2026-12-05, owner in a NERV chat: the first real write cases (motors, buzzers, UV filters to the field bag and home) in F-012-T03; added F-012-T04 (buzzer category, compatible models) and F-012-T05 (add a drone built like another, with its colour, Butter). 2026-12-02: F-012-T01 implemented: `set_battery_charge_state` write tool with request-id retry-once handling in tools/fpvbuddy-mcp.ts, specs in tools/fpvbuddy-mcp.test.ts (run with `npm run mcp:test`, not in CI), docs/mcp-tools.md marks it as a write. 2026-11-26: planned up front from the owner decision above: F-012-T01 … F-012-T03. Waits on F-009-T02 (the server), F-005-T02 (battery core) and F-010-T02 (spares core). Unblocks nerv:F-101-T10 together with F-011-T06; NERV's approval gate and its use of these tools are NERV's work. PR / evidence: [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#57](https://github.com/voidbrain/FPVBuddy/pull/57) (F-012-T01); [#66](https://github.com/voidbrain/FPVBuddy/pull/66); [#67](https://github.com/voidbrain/FPVBuddy/pull/67); [#68](https://github.com/voidbrain/FPVBuddy/pull/68); [#69](https://github.com/voidbrain/FPVBuddy/pull/69); [#85](https://github.com/voidbrain/FPVBuddy/pull/85) (F-012-T02)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
 
 </details>
 
