@@ -4,10 +4,11 @@
   "parent": "F-008",
   "title": "Primitives: buttons, input, filter toggles and badges",
   "goal": "Buttons, the LLM input, the filter checkboxes and state labels use bricks primitives",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Action-bar, vision and LLM buttons use the bricks button; the LLM input uses input; filters use toggle or tag; state labels use badge",
-    "No local override of a bricks component; specs pass"
+    "No local override of a bricks component; specs pass",
+    "2026-12-14, implemented: the LLM and vision inputs are bx-input with a name; send, Start Camera, describe and Live are bx-button (primary, secondary, danger); the LIVE label is bx-badge (bricks 0.33.0, no local override). The action bar and the filter checkboxes were removed by F-023-T05 (#93) and the batteries page has no state labels (sections name the state), so nothing is left for toggle, tag or badge there. A browser test (scripts/primitives.test.mjs, CI step) sends typed text with Enter and with the button; axe clean in light and dark, before and after the panels load. The vision buttons size to their text until bricks has a full-width button: 🧱 Bricks:F-009-T03"
   ],
   "dependsOn": [
     "F-008-T02"
