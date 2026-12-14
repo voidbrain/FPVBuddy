@@ -76,3 +76,7 @@ Closed, each with its PRs and the green main run of its last PR's landing commit
 ## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
 
 [#88](https://github.com/voidbrain/FPVBuddy/pull/88), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 48 open steps: 40 code, 5 owner-check, 3 docs. 57 verified and closed steps: 44 code, 9 docs, 4 owner-check.
+
+## 2026-12-14 — main `ab7073a`
+
+Closing sweep, records only: PRs #81–#98 merged on green CI (every check green; none failed or retried). Closed F-012, F-020, F-103, F-104, F-106 and the steps F-008-T02, F-013-T04, F-015-T02, F-023-T05, F-025-T01, F-027-T01, F-105-T01. Kept implemented: B-008-T01 (Dependabot PR #77 is still open though the alerts read fixed and none are open).
