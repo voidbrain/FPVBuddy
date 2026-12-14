@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "Per-cell resistance series in fpv-core",
   "goal": "The chart's data: each cell's resistance against cycle count, with the retirement line",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner in chat 2026-12-14: \"ok split\": F-025-T01 is the fpv-core series mapping only; the wiring is F-025-T03 and the chart F-025-T04",
     "`buildCellResistanceSeries(battery, history)` in src/fpv-core/battery-health.ts: each cell's resistance against cycle count from the existing history, oldest first; the retirement line from `profile.retireMohm` or `defaultRetirementMohm`; `no_records` without a reading",
@@ -31,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "0.5 h agent",
-    "basis": "Re-estimated 2026-12-14 at the split: one pure mapping and its tests. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Re-estimated 2026-12-14 at the split: one pure mapping and its tests. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-12-14",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 0.5
   },
