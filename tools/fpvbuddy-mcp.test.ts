@@ -171,14 +171,16 @@ describe('FPVBuddy MCP HTTP server', () => {
       // Raised at 21:00 same day
       const first = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
       assert.deepEqual(first.structuredContent, {
+        contract: 'alerts/1',
+        producer: 'fpvbuddy',
         alerts: [
           {
-            key: 'storage:battery-7',
-            batteryId: 'battery-7',
-            stage: 'same_day',
+            key: 'battery:battery-7:storage',
             level: 'warn',
             message: 'Metti in storage batteria #7 (Blu) (charged)',
             since: Date.parse('2026-11-16T20:00:00.000Z'),
+            subject: { type: 'battery', id: 'battery-7' },
+            announceClear: false,
           },
         ],
       });
@@ -188,18 +190,21 @@ describe('FPVBuddy MCP HTTP server', () => {
       const repoll = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
       assert.deepEqual(repoll.structuredContent, first.structuredContent);
 
-      // Repeated daily stage (+6 days at 21:00 local) -> new since, level bad
+      // Repeated daily reminder (+6 days at 21:00 local) -> same since, repeat advances
       currentNow = new Date('2026-11-22T20:00:00.000Z');
       const daily = await client.callTool({ name: 'list_storage_alerts', arguments: { language: 'en' } });
       assert.deepEqual(daily.structuredContent, {
+        contract: 'alerts/1',
+        producer: 'fpvbuddy',
         alerts: [
           {
-            key: 'storage:battery-7',
-            batteryId: 'battery-7',
-            stage: 'daily',
-            level: 'bad',
+            key: 'battery:battery-7:storage',
+            level: 'warn',
             message: 'Store battery #7 (Blu) (charged)',
-            since: Date.parse('2026-11-22T20:00:00.000Z'),
+            since: Date.parse('2026-11-16T20:00:00.000Z'),
+            repeat: { n: 2, at: Date.parse('2026-11-22T20:00:00.000Z') },
+            subject: { type: 'battery', id: 'battery-7' },
+            announceClear: false,
           },
         ],
       });
@@ -208,7 +213,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       registry.recordState('battery-7', 'stored', '2026-11-23T09:00:00.000Z');
       currentNow = new Date('2026-11-23T20:00:00.000Z');
       const cleared = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
-      assert.deepEqual(cleared.structuredContent, { alerts: [] });
+      assert.deepEqual(cleared.structuredContent, { contract: 'alerts/1', producer: 'fpvbuddy', alerts: [] });
     } finally {
       await client.close();
     }

@@ -48,7 +48,7 @@ describe('Battery storage alerts (F-013-T02)', () => {
       }),
     ).toEqual([]);
 
-    // At 21:00 local -> same_day alert
+    // At 21:00 local -> the episode is raised
     const day1 = registry.openStorageAlerts({
       now: new Date('2026-11-16T20:00:00.000Z'),
       timeZone: 'Europe/Rome',
@@ -56,27 +56,27 @@ describe('Battery storage alerts (F-013-T02)', () => {
     });
     expect(day1).toEqual([
       {
-        key: 'storage:pack-7',
-        batteryId: 'pack-7',
-        stage: 'same_day',
+        key: 'battery:pack-7:storage',
         level: 'warn',
         message: 'Metti in storage batteria #7 (Blu) (charged)',
         since: Date.parse('2026-11-16T20:00:00.000Z'),
+        subject: { type: 'battery', id: 'pack-7' },
+        announceClear: false,
       },
     ]);
 
-    // Re-poll two days later (still in same_day stage) -> identical key and since; also persists across new registry instance
+    // Re-poll two days later (before the five-day reminder) -> identical key and since; also persists across new registry instance
     const restoredRegistry = new BatteryRegistry(storage);
     const day3 = restoredRegistry.openStorageAlerts({
       now: new Date('2026-11-18T12:00:00.000Z'),
       timeZone: 'Europe/Rome',
       language: 'it',
     });
-    expect(day3[0]?.key).toBe('storage:pack-7');
+    expect(day3[0]?.key).toBe('battery:pack-7:storage');
     expect(day3[0]?.since).toBe(Date.parse('2026-11-16T20:00:00.000Z'));
-    expect(day3[0]?.stage).toBe('same_day');
+    expect(day3[0]?.repeat).toBeUndefined();
 
-    // +5 days at 21:00 local -> five_days stage with new since
+    // +5 days at 21:00 local -> first reminder (repeat n 1), same since
     const day6 = restoredRegistry.openStorageAlerts({
       now: new Date('2026-11-21T20:00:00.000Z'),
       timeZone: 'Europe/Rome',
@@ -84,35 +84,37 @@ describe('Battery storage alerts (F-013-T02)', () => {
     });
     expect(day6).toEqual([
       {
-        key: 'storage:pack-7',
-        batteryId: 'pack-7',
-        stage: 'five_days',
+        key: 'battery:pack-7:storage',
         level: 'warn',
         message: 'Store battery #7 (Blu) (charged)',
-        since: Date.parse('2026-11-21T20:00:00.000Z'),
+        since: Date.parse('2026-11-16T20:00:00.000Z'),
+        repeat: { n: 1, at: Date.parse('2026-11-21T20:00:00.000Z') },
+        subject: { type: 'battery', id: 'pack-7' },
+        announceClear: false,
       },
     ]);
 
-    // +6 days at 21:00 local -> daily stage, level bad
+    // +6 days at 21:00 local -> first daily reminder, same episode
     const day7 = restoredRegistry.openStorageAlerts({
       now: new Date('2026-11-22T20:00:00.000Z'),
       timeZone: 'Europe/Rome',
       language: 'it',
     });
     expect(day7[0]).toMatchObject({
-      key: 'storage:pack-7',
-      stage: 'daily',
-      level: 'bad',
-      since: Date.parse('2026-11-22T20:00:00.000Z'),
+      key: 'battery:pack-7:storage',
+      level: 'warn',
+      since: Date.parse('2026-11-16T20:00:00.000Z'),
+      repeat: { n: 2, at: Date.parse('2026-11-22T20:00:00.000Z') },
     });
 
-    // +7 days at 21:00 local -> daily stage advances since by 1 day
+    // +7 days at 21:00 local -> the next daily reminder advances repeat, not since
     const day8 = restoredRegistry.openStorageAlerts({
       now: new Date('2026-11-23T20:00:00.000Z'),
       timeZone: 'Europe/Rome',
       language: 'it',
     });
-    expect(day8[0]?.since).toBe(Date.parse('2026-11-23T20:00:00.000Z'));
+    expect(day8[0]?.since).toBe(Date.parse('2026-11-16T20:00:00.000Z'));
+    expect(day8[0]?.repeat).toEqual({ n: 3, at: Date.parse('2026-11-23T20:00:00.000Z') });
 
     // Storing the battery clears the alert
     restoredRegistry.recordState(bat.id, 'stored', '2026-11-24T09:00:00.000Z');
@@ -157,7 +159,7 @@ describe('Battery storage alerts (F-013-T02)', () => {
       now: new Date('2026-10-23T19:00:00.000Z'),
       timeZone: 'Europe/Rome',
     });
-    expect(s1[0]?.stage).toBe('same_day');
+    expect(s1[0]?.repeat).toBeUndefined();
     expect(s1[0]?.since).toBe(Date.parse('2026-10-23T19:00:00.000Z'));
 
     // Stage 2: +5 days -> 2026-10-28 21:00 CET = 20:00Z (not 19:00Z!)
@@ -165,14 +167,14 @@ describe('Battery storage alerts (F-013-T02)', () => {
       now: new Date('2026-10-28T19:30:00.000Z'),
       timeZone: 'Europe/Rome',
     });
-    expect(beforeFiveDays[0]?.stage).toBe('same_day');
+    expect(beforeFiveDays[0]?.repeat).toBeUndefined();
 
     const atFiveDays = registry.openStorageAlerts({
       now: new Date('2026-10-28T20:00:00.000Z'),
       timeZone: 'Europe/Rome',
     });
-    expect(atFiveDays[0]?.stage).toBe('five_days');
-    expect(atFiveDays[0]?.since).toBe(Date.parse('2026-10-28T20:00:00.000Z'));
+    expect(atFiveDays[0]?.since).toBe(Date.parse('2026-10-23T19:00:00.000Z'));
+    expect(atFiveDays[0]?.repeat).toEqual({ n: 1, at: Date.parse('2026-10-28T20:00:00.000Z') });
   });
 
   it('clears alerts when retired, preserves anchor on charged->discharged, and orders newest first', () => {
@@ -190,16 +192,17 @@ describe('Battery storage alerts (F-013-T02)', () => {
       timeZone: 'Europe/Rome',
       language: 'en',
     });
-    expect(alerts.map((a) => a.batteryId)).toEqual(['pack-2', 'pack-1']);
+    expect(alerts.map((a) => a.subject.id)).toEqual(['pack-2', 'pack-1']);
     expect(alerts[1]?.message).toBe(
       formatStorageAlertMessage({ packNumber: 1, series: 'Blu', currentState: 'discharged' }, 'en'),
     );
+    expect(alerts[1]?.since).toBe(Date.parse('2026-11-10T20:00:00.000Z'));
 
     registry.retire(oldPack.id, '2026-11-13T08:00:00.000Z');
     const afterRetire = registry.openStorageAlerts({
       now: new Date('2026-11-13T20:30:00.000Z'),
       timeZone: 'Europe/Rome',
     });
-    expect(afterRetire.map((a) => a.batteryId)).toEqual(['pack-2']);
+    expect(afterRetire.map((a) => a.subject.id)).toEqual(['pack-2']);
   });
 });
