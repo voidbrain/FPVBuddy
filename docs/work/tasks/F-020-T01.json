@@ -4,12 +4,13 @@
   "parent": "F-020",
   "title": "Axe pass per main route with a seeded-violation fixture",
   "goal": "A browser test runs axe on each main route of FPVBuddy",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The browser test visits `/` and `batteries` and fails on serious or critical axe violations; moderate ones are listed in the output",
     "A seeded fixture (an unlabeled input on a test-only page) proves the test fails when it should; findings on the real routes are fixed in the same step or recorded as records with ids",
     "Fixture data is invented",
-    "Failing test committed first: the seeded-violation fixture expects a failure before the axe pass is wired; the change never edits that test to pass"
+    "Failing test committed first: the seeded-violation fixture expects a failure before the axe pass is wired; the change never edits that test to pass",
+    "2026-12-14, implemented: `npm run test:axe` (scripts/axe.test.mjs) scans `/` and `/batteries` in the light and dark scheme (identical pixels today: the theme is dark only); the seeded page scripts/fixtures/axe-seeded.html fails it (fixture test committed first with the scan unwired). One real finding fixed in the same step: the retired battery card dimmed its text with opacity-40 (serious color-contrast, 3.07:1 and 2.62:1); before/after in docs/acceptance/f-020-t01. No moderate findings. CI does not run it yet: F-020-T02."
   ],
   "dependsOn": [],
   "resources": [
@@ -42,6 +43,10 @@
     {
       "pr": 26,
       "note": "plan"
+    },
+    {
+      "pr": 92,
+      "note": "recorded"
     }
   ],
   "areas": [
