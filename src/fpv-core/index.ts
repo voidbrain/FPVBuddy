@@ -46,6 +46,7 @@ export {
   PACK_SPREAD_WARNING_PCT,
   TATTU_RLINE_V6_1480_6S_PROFILE,
   buildBatteryDashboardCards,
+  buildCellResistanceSeries,
   defaultRetirementMohm,
   evaluateBatteryHealth,
   matchBatteryModelProfile,
@@ -54,6 +55,8 @@ export {
   type BatteryHealthReport,
   type BatteryHealthSeverity,
   type BatteryModelProfile,
+  type BatteryResistanceSeries,
+  type CellResistanceSeries,
 } from './battery-health.js';
 
 export {
@@ -82,6 +85,7 @@ export {
   type DronePartRecord,
   type DroneRecord,
   type FleetStorage,
+  type BlueprintRef,
   type PartStatus,
   type PrintedPartSide,
   type PrintedSpareDetails,
@@ -107,6 +111,7 @@ export {
   normalizeSpareCategory,
   parseFleetImport,
   recordBatteryDamageNote,
+  resolvePartName,
   separateFleetImportPrintedFields,
   type BatteryDamageLinkInput,
   type BatteryDamageLinkResult,

@@ -3,6 +3,7 @@ import type { BatteryNoteEntry, BatteryRecord } from './storage.js';
 import {
   createInMemoryFleetStorage,
   DRONE_LOG_KINDS,
+  type BlueprintRef,
   type ConsumableLevel,
   type CrashRecord,
   type DroneLogEntry,
@@ -63,7 +64,8 @@ export const SPARE_CATEGORIES: readonly string[] = [
   ...EXTENDED_SPARE_CATEGORIES,
 ];
 
-const QUAD_POSITIONS: readonly string[] = ['front-left', 'front-right', 'rear-left', 'rear-right'];
+/** Betaflight motor order: M1 rear right, M2 front right, M3 rear left, M4 front left (F-027-T01). */
+const QUAD_POSITIONS: readonly string[] = ['rear-right', 'front-right', 'rear-left', 'front-left'];
 
 const CATEGORY_WORDS: Readonly<Record<string, string>> = {
   motore: 'motor',
@@ -177,38 +179,59 @@ export function formatPrintedSpareKey(details: PrintedSpareDetails): string {
   return extras.length ? `${model} ${part} (${extras.join(', ')})` : `${model} ${part}`;
 }
 
-/** Italian and English corner words to front-left, front-right, rear-left, rear-right. */
+/**
+ * Italian and English corner words, or a Betaflight motor number (M1 to M4), to front-left,
+ * front-right, rear-left, rear-right.
+ */
 export function normalizePosition(raw: string): string {
   const value = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+  const motor = /^m([1-4])$/.exec(value);
+  if (motor) return QUAD_POSITIONS[Number(motor[1]) - 1]!;
   if (
-    /sinistr[oa]\s+(?:inferiore|posteriore)|posteriore\s+sinistr[oa]|rear[- ]?left|bottom[- ]?left/.test(
+    /sinistr[oa]\s+(?:inferiore|posteriore)|posteriore\s+sinistr[oa]|rear[- ]?left|left[- ]?rear|bottom[- ]?left/.test(
       value,
     )
   ) {
     return 'rear-left';
   }
   if (
-    /destr[oa]\s+(?:inferiore|posteriore)|posteriore\s+destr[oa]|rear[- ]?right|bottom[- ]?right/.test(
+    /destr[oa]\s+(?:inferiore|posteriore)|posteriore\s+destr[oa]|rear[- ]?right|right[- ]?rear|bottom[- ]?right/.test(
       value,
     )
   ) {
     return 'rear-right';
   }
   if (
-    /sinistr[oa]\s+(?:superiore|anteriore)|anteriore\s+sinistr[oa]|front[- ]?left|top[- ]?left/.test(
+    /sinistr[oa]\s+(?:superiore|anteriore)|anteriore\s+sinistr[oa]|front[- ]?left|left[- ]?front|top[- ]?left/.test(
       value,
     )
   ) {
     return 'front-left';
   }
   if (
-    /destr[oa]\s+(?:superiore|anteriore)|anteriore\s+destr[oa]|front[- ]?right|top[- ]?right/.test(
+    /destr[oa]\s+(?:superiore|anteriore)|anteriore\s+destr[oa]|front[- ]?right|right[- ]?front|top[- ]?right/.test(
       value,
     )
   ) {
     return 'front-right';
   }
   return value;
+}
+
+/**
+ * One part from a spoken name such as "left front arm", "front-left arm", "M4 arm" or "braccio
+ * anteriore sinistro": its category and corner. Undefined without an arm, motor or prop word, or
+ * without a corner (F-027-T01).
+ */
+export function resolvePartName(raw: string): { category: string; position: string } | undefined {
+  const words = raw.trim().toLowerCase().split(/\s+/);
+  const at = words.findIndex((word) =>
+    ['arm', 'motor', 'prop'].includes(normalizePartCategory(word)),
+  );
+  if (at < 0) return undefined;
+  const position = normalizePosition(words.filter((_, i) => i !== at).join(' '));
+  if (!QUAD_POSITIONS.includes(position)) return undefined;
+  return { category: normalizePartCategory(words[at]!), position };
 }
 
 /** The slots a category fills on a quad: motors, props and arms at the four corners, the rest once. */
@@ -413,6 +436,18 @@ function optionalString(value: unknown, where: string): string | undefined {
   if (value === undefined) return undefined;
   if (typeof value !== 'string') throw new Error(`${where} must be a string when present.`);
   return value.trim() || undefined;
+}
+
+/** A blueprint id (lower-cased slug) and version ("5.1" or "v5.1"); refuses anything else (F-027-T01). */
+function validateBlueprint(raw: BlueprintRef): BlueprintRef {
+  const id = typeof raw?.id === 'string' ? raw.id.trim().toLowerCase() : '';
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) {
+    throw new Error('Blueprint id must be a slug of letters, digits and hyphens.');
+  }
+  const version =
+    typeof raw.version === 'string' ? /^v?(\d+(?:\.\d+)*)$/.exec(raw.version.trim()) : null;
+  if (!version) throw new Error('Blueprint version must be a number such as 5.1.');
+  return { id, version: version[1]! };
 }
 
 function parseImportModels(raw: unknown): FleetImportModel[] {
@@ -981,11 +1016,13 @@ export class FleetStore {
     name: string;
     frame?: string;
     colour?: string;
+    blueprint?: BlueprintRef;
     notes?: string;
     createdAt?: string;
   }): DroneRecord {
     const name = input.name.trim();
     if (!name) throw new Error('Drone name is required.');
+    const blueprint = input.blueprint ? validateBlueprint(input.blueprint) : undefined;
     const id = input.id ?? this.createId('drone');
     const createdAt = input.createdAt ?? new Date().toISOString();
     const record: DroneRecord = {
@@ -993,6 +1030,7 @@ export class FleetStore {
       name,
       ...(input.frame?.trim() ? { frame: input.frame.trim() } : {}),
       ...(input.colour?.trim() ? { colour: input.colour.trim() } : {}),
+      ...(blueprint ? { blueprint } : {}),
       ...(input.notes?.trim() ? { notes: input.notes.trim() } : {}),
       createdAt,
     };
@@ -1049,6 +1087,15 @@ export class FleetStore {
     const trimmed = colour.trim();
     if (!trimmed) throw new Error('Colour is required.');
     this.storage.updateDrone({ ...drone, colour: trimmed });
+    return this.storage.getDrone(drone.id)!;
+  }
+
+  /** Name the blueprint and version a drone is built from (F-027-T01). */
+  setDroneBlueprint(droneIdOrName: string, blueprint: BlueprintRef): DroneRecord {
+    const drone =
+      this.storage.getDroneByName(droneIdOrName) ?? this.storage.getDrone(droneIdOrName);
+    if (!drone) throw new Error(`Drone not found: ${droneIdOrName}`);
+    this.storage.updateDrone({ ...drone, blueprint: validateBlueprint(blueprint) });
     return this.storage.getDrone(drone.id)!;
   }
 

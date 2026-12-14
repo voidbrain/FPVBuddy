@@ -140,6 +140,11 @@ jobs:
       - name: Fonts apply in the browser
         run: npm run test:fonts
 
+      # project: axe pass on every main route, light and dark (F-020); fails on serious or critical violations. The same
+      # runner Chrome as the fonts test: no browser download, nothing to cache
+      - name: Accessibility (axe) in the browser
+        run: npm run test:axe
+
       # project: the LLM panel's 🧱 Bricks input and button reach the component in a real browser (F-008-T03)
       - name: Bricks primitives work in the browser
         run: npm run test:primitives
