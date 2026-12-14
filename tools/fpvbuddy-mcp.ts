@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { assessPreflight, BatteryRegistry, FleetStore, storageAlertsEnvelope } from '../src/fpv-core/index.js';
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
+import { batteryDetailSurface, batteryListSurface } from './fpvbuddy-surfaces.js';
 import { openFpvBuddyStore, resolveDataDir, type RequestLog } from './fpvbuddy-store.js';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -102,10 +103,10 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         inputSchema: z.object({}),
         annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       },
-      async () => ({
-        content: [{ type: 'text', text: JSON.stringify({ batteries: options.registry.list() }) }],
-        structuredContent: { batteries: options.registry.list() },
-      }),
+      async () => {
+        const batteries = options.registry.list();
+        return result({ batteries, surface: batteryListSurface(batteries) });
+      },
     );
     server.registerTool(
       'get_battery',
@@ -120,13 +121,14 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         if (!battery) {
           return { content: [{ type: 'text', text: `Battery not found: ${batteryId}` }], isError: true };
         }
-        const result = {
+        const healthAdvice = options.registry.healthAdvice(batteryId);
+        return result({
           battery,
           usageHistory: options.registry.usageHistory(batteryId),
           resistanceHistory: options.registry.resistanceHistory(batteryId),
-          healthAdvice: options.registry.healthAdvice(batteryId),
-        };
-        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
+          healthAdvice,
+          surface: batteryDetailSurface(battery, healthAdvice),
+        });
       },
     );
     server.registerTool(
@@ -226,12 +228,14 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       async ({ category }) => {
         const spares = fleet
           .listSpares(category)
-          .map(({ componentModel, category, newCount, usedCount, compatibleWith }) => ({
+          .map(({ componentModel, category, newCount, usedCount, compatibleWith, printed }) => ({
             componentModel,
             category,
             newCount,
             usedCount,
             ...(compatibleWith ? { compatibleWith } : {}),
+            // A printed spare's model, part, side, colour and 🏗️ Blueprints part (F-027-T03).
+            ...(printed ? { printed } : {}),
           }));
         const totals: { category: string; newCount: number; usedCount: number }[] = [];
         for (const spare of spares) {

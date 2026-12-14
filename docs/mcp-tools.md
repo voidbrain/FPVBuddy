@@ -119,8 +119,8 @@ Expected results: the first command confirms the endpoint was added; each grant 
 
 | Tool | Input | Output | Access |
 |---|---|---|---|
-| `list_batteries` | none | Battery records with identifiers and current status | Read-only |
-| `get_battery` | `batteryId` | One battery, usage history, resistance history and health advice | Read-only |
+| `list_batteries` | none | Battery records with identifiers and current status, and a `surface` (`nerv-status-card` summary) | Read-only |
+| `get_battery` | `batteryId` | One battery, usage history, resistance history and health advice, and a `surface` (`nerv-status-card`: status from the worst health level) | Read-only |
 | `list_drones` | none | Drones (`id`, `name`, optional `frame`, optional `colour`, `createdAt`); notes omitted | Read-only |
 | `get_drone` | `drone` (id or name) | One drone (notes omitted) and its `parts`: `category`, `position`, `componentModel`, `status` (`installed` \| `damaged` \| `removed`), `installedAt` | Read-only |
 | `list_spares` | optional `category` (for example `motor`) | `spares` (`componentModel`, `category`, `newCount`, `usedCount`, optional `compatibleWith`) and per-category `totals`; "spare motors left" is `{ "category": "motor" }` | Read-only |
