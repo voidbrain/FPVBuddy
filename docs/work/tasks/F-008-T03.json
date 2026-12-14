@@ -47,5 +47,11 @@
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 99,
+      "note": "implemented"
+    }
   ]
 }
