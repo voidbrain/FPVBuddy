@@ -2,12 +2,12 @@
   "version": 1,
   "id": "F-008-T05",
   "parent": "F-008",
-  "title": "Batteries page: status rows, filters and empty state",
-  "goal": "The batteries page uses bricks status row or list row, the filters pattern and empty state",
+  "title": "Batteries page: status rows and empty state",
+  "goal": "The batteries page uses bricks status row or list row and empty state",
   "status": "planned",
   "acceptance": [
     "Battery rows with the status rail use status row or list row with a tone per state; sections keep their headings",
-    "Filters use the filters pattern; an empty list shows the empty state",
+    "An empty list shows the empty state",
     "Specs pass"
   ],
   "dependsOn": [
@@ -15,7 +15,6 @@
   ],
   "resources": [
     "src/app/pages/batteries/**",
-    "src/app/shared/UI/batteries-filters/**",
     "docs/STYLE-GUIDE.md",
     "docs/work/records/F-008.md"
   ],
@@ -36,7 +35,7 @@
   "effort": {
     "size": "medium",
     "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: one 142-line page and one filter bar. Not a measurement.",
+    "basis": "Estimated 2026-11-25: one 142-line page (its filter bar was removed by F-023-T05). Not a measurement.",
     "reviewed": "2026-11-25",
     "agentHours": 2,
     "ownerHours": 0,
