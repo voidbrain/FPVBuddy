@@ -4,11 +4,12 @@
   "parent": "F-011",
   "title": "Write tool: log a crash, gated as an action needing approval",
   "goal": "NERV can log a crash through FPVBuddy only after the owner approves it",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "An MCP tool logs a crash through the F-010 core (drone, category, position, damage, optional new or used spare); it is annotated as a write (not read-only, not idempotent) so NERV gates it as an action needing approval; invalid input is refused with the core's errors",
     "Specs cover the annotation, a logged crash, a spent spare and a refused input; the tool table marks it as a write",
-    "Owner 2026-12-02: the first write tool waits for the write-tool base with request-id retry handling (F-012-T01)"
+    "Owner 2026-12-02: the first write tool waits for the write-tool base with request-id retry handling (F-012-T01)",
+    "2026-12-14, closed (closing sweep): #102 merged with every PR check green and no rerun or failed run on the final head; the PRs' files are still on main (1 test and 1 source files); main CI green on its first attempt in each of the last 30 runs since 2026-12-13 20:06"
   ],
   "dependsOn": [
     "F-011-T02",
@@ -34,10 +35,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: one write tool on the core's recordCrash; the approval annotation NERV reads carries the uncertainty. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: one write tool on the core's recordCrash; the approval annotation NERV reads carries the uncertainty. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

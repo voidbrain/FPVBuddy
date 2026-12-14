@@ -9,7 +9,8 @@
     "The owner restores the newest snapshot into a scratch location following the copy-paste procedure F-016-T03 writes, and the record counts match the live store"
   ],
   "dependsOn": [
-    "F-016-T03"
+    "F-016-T03",
+    "F-016-T05"
   ],
   "resources": [
     "docs/**"
