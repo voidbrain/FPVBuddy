@@ -43,5 +43,11 @@
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 121,
+      "note": "implemented in queue F"
+    }
   ]
 }

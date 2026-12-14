@@ -46,5 +46,11 @@
       "kind": "distinct",
       "why": "F-028-T01 names the colour on the to-print list; F-027-T03 adds the blueprint part id so the item resolves to a file"
     }
+  ],
+  "prs": [
+    {
+      "pr": 121,
+      "note": "implemented in queue F"
+    }
   ]
 }
