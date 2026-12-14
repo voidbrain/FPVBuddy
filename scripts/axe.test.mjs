@@ -9,7 +9,8 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { chromium } from 'playwright-core';
 import { serveDist } from './serve-dist.mjs';
 
-const ROUTES = ['/', '/batteries'];
+// Each main route and the page it lands on, so a changed redirect fails instead of scanning the wrong page.
+const ROUTES = { '/': '/batteries', '/batteries': '/batteries' };
 const SCHEMES = ['light', 'dark'];
 const FIXTURE = '/__test/axe-seeded';
 let server;
@@ -30,13 +31,14 @@ after(async () => {
 
 // Serious and critical violations block; moderate ones are listed. The app is dark only today, so both schemes are
 // scanned to catch one that renders differently.
-async function scan(path, scheme) {
+async function scan(path, scheme, landing = path) {
   const context = await browser.newContext({ colorScheme: scheme });
   try {
     const page = await context.newPage();
     await page.goto(`${origin}${path}`);
     await page.waitForSelector('main');
     await page.evaluate(() => document.fonts.ready);
+    assert.equal(new URL(page.url()).pathname, landing);
     const { violations } = await new AxeBuilder({ page }).analyze();
     return {
       blocking: violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
@@ -58,10 +60,10 @@ test('the seeded unlabeled input fails the pass', async () => {
   );
 });
 
-for (const route of ROUTES) {
+for (const [route, landing] of Object.entries(ROUTES)) {
   for (const scheme of SCHEMES) {
     test(`${route} has no serious or critical violation (${scheme})`, async (t) => {
-      const { blocking, moderate } = await scan(route, scheme);
+      const { blocking, moderate } = await scan(route, scheme, landing);
       for (const line of list(moderate)) t.diagnostic(line);
       assert.deepEqual(list(blocking), []);
     });
