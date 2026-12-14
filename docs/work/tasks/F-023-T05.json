@@ -51,6 +51,10 @@
     {
       "pr": 34,
       "note": "plan"
+    },
+    {
+      "pr": 93,
+      "note": "implemented; awaiting CI"
     }
   ],
   "areas": [
