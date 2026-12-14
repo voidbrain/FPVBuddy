@@ -6,8 +6,15 @@ export interface DroneRecord {
   frame?: string;
   /** Preferred colour, used for its printed parts (F-012-T05). */
   colour?: string;
+  /** The 🏗️ Blueprints design it is built from: its id and version (F-027-T01). */
+  blueprint?: BlueprintRef;
   notes?: string;
   createdAt: string;
+}
+
+export interface BlueprintRef {
+  id: string;
+  version: string;
 }
 
 export interface DronePartRecord {
@@ -155,6 +162,7 @@ function cloneDrone(d: DroneRecord): DroneRecord {
     name: d.name,
     ...(d.frame !== undefined ? { frame: d.frame } : {}),
     ...(d.colour !== undefined ? { colour: d.colour } : {}),
+    ...(d.blueprint !== undefined ? { blueprint: { ...d.blueprint } } : {}),
     ...(d.notes !== undefined ? { notes: d.notes } : {}),
     createdAt: d.createdAt,
   };
