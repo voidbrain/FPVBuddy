@@ -383,12 +383,12 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
 
     const spares = store.listSpares();
     expect(spares.find((s) => s.printed?.part === 'arm')?.printed?.blueprintPart).toBe(
-      'nimbus-arm@r2',
+      'nimbus-arm@2',
     );
     const toPrint = buildToPrintList(spares);
     expect(toPrint.map((item) => [item.part, item.blueprintPart])).toEqual([
       ['antenna back', undefined],
-      ['arm', 'nimbus-arm@r2'],
+      ['arm', 'nimbus-arm@2'],
     ]);
   });
 
@@ -400,7 +400,16 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
 
   it('refuses a blueprint part that is not id@revision', () => {
     const store = new FleetStore();
-    for (const blueprintPart of ['nimbus-arm', '@r2', 'nimbus-arm@', 'a@b@c', 'a b@r2']) {
+    for (const blueprintPart of [
+      'nimbus-arm',
+      '@r2',
+      'nimbus-arm@',
+      'a@b@c',
+      'a b@r2',
+      'nimbus-arm@0',
+      'nimbus-arm@r2.1',
+      'nimbus_arm@2',
+    ]) {
       expect(() =>
         store.upsertSpare({
           category: 'printed',
@@ -408,6 +417,37 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
           places: { home: 0, fieldBag: 0 },
         }),
       ).toThrow(/blueprintPart/);
+    }
+  });
+
+  it('normalises the blueprint part to id@N on upsert and import, whatever case and revision form (F-027-T04)', () => {
+    const store = new FleetStore();
+    for (const typed of [
+      'nimbus-arm@2',
+      'Nimbus-Arm@2',
+      'NIMBUS-ARM@R2',
+      'nimbus-arm@v2',
+      'nimbus-arm@Rev2',
+      ' nimbus-arm@r2 ',
+    ]) {
+      store.upsertSpare({
+        category: 'printed',
+        printed: { model: 'Nimbus 5', part: 'arm', blueprintPart: typed },
+      });
+      expect(store.listSpares()[0]?.printed?.blueprintPart).toBe('nimbus-arm@2');
+      const parsed = parseFleetImport({
+        version: 1,
+        models: [],
+        drones: [],
+        spares: [
+          {
+            category: 'printed',
+            printed: { model: 'Nimbus 5', part: 'arm', blueprintPart: typed },
+            places: { home: 0, fieldBag: 0 },
+          },
+        ],
+      });
+      expect(parsed.spares?.[0]?.printed?.blueprintPart).toBe('nimbus-arm@2');
     }
   });
 
@@ -424,7 +464,7 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
         },
       ],
     });
-    expect(parsed.spares?.[0]?.printed?.blueprintPart).toBe('nimbus-arm@r2');
+    expect(parsed.spares?.[0]?.printed?.blueprintPart).toBe('nimbus-arm@2');
   });
 
   it('keeps the blueprint part when counts change; new printed details replace it whole', () => {
@@ -433,9 +473,9 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
     const bp = () => store.listSpares()[0]?.printed?.blueprintPart;
     store.upsertSpare({ category: 'printed', printed: { ...arm, blueprintPart: 'nimbus-arm@r2' } });
     store.adjustSpare('Nimbus 5 arm', { newDelta: 1 });
-    expect(bp()).toBe('nimbus-arm@r2');
+    expect(bp()).toBe('nimbus-arm@2');
     store.upsertSpare({ category: 'printed', printed: { ...arm, blueprintPart: 'nimbus-arm@r3' } });
-    expect(bp()).toBe('nimbus-arm@r3');
+    expect(bp()).toBe('nimbus-arm@3');
     store.upsertSpare({ category: 'printed', printed: arm });
     expect(bp()).toBeUndefined();
     expect(() =>

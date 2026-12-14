@@ -4,7 +4,7 @@
   "parent": "F-027",
   "title": "One form for blueprintPart: id and revision normalised like BlueprintRef",
   "goal": "The same Blueprints part is one value however it is typed",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "blueprintPart is normalised on upsert and import the way F-027-T01's BlueprintRef is (lower-case id, one revision form), with tests for mixed case and the revision forms; the record states the convention"
   ],

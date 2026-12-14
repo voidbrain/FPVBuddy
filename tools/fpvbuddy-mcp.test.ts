@@ -415,7 +415,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.deepEqual((printed.structuredContent as { spares: { printed?: unknown }[] }).spares[0]!.printed, {
         model: 'Nimbus 5',
         part: 'arm',
-        blueprintPart: 'nimbus-arm@r2',
+        blueprintPart: 'nimbus-arm@2',
       });
       assert.equal(JSON.stringify(all.structuredContent).includes('private'), false);
 
