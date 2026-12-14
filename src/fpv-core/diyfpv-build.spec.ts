@@ -51,6 +51,13 @@ describe('parseDiyfpvBuild (F-015-T04)', () => {
     expect(build.notes).toMatch(/2026-11-23/);
   });
 
+  it('cites the build page without its query or fragment', () => {
+    const build = parseDiyfpvBuild(PAGE, `${LINK}?ref=share#top`);
+    expect(build.sourceRef).toBe(LINK);
+    expect(build.components[0]?.sourceRef).toBe(`${LINK}#parts-row-1`);
+    expect(build.wiring[0]?.sourceRef).toBe(`${LINK}#wiring-row-1`);
+  });
+
   it('falls back to the page title when no heading names the build', () => {
     expect(parseDiyfpvBuild({ ...PAGE, headings: [' '] }, LINK).name).toBe(
       'Sample Build | builder',
