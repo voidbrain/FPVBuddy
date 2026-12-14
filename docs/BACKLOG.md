@@ -694,56 +694,6 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 ---
 
-### <a id="f-013"></a>[✨ F-013](#top)
-
-**Battery storage reminders as FPVBuddy alerts**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV reminds the owner to put a charged battery into storage (`src/battery-storage-reminders.ts`: 21:00 the same day, then after 5 days, then daily at 21:00 until stored or retired). Once NERV's FPV code goes, FPVBuddy raises these as alerts and NERV delivers them through the alert contract it built for Grover ([nerv:F-122](https://github.com/voidbrain/nerv/blob/main/docs/BACKLOG.md#f-122): an MCP tool listing open alerts with `key`, `level`, `message` and `since`; NERV delivers each `(key, since)` episode once and a clear once). This record is the FPVBuddy side of nerv:F-101-T09. |
-| **Reproduce** | FPVBuddy has no schedule for storage reminders and no alerts tool. |
-| **Check** | The core computes open storage alerts with NERV's timing and wording; a read-only MCP tool lists them in nerv:F-122's shape, so each stage reaches the owner once and storing the battery clears it; specs, build and CI pass. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | **Total** | 4.5 h | 0 h (0 of 3 steps recorded) | 0 h | 3 of 3 completed | |
-
-<details><summary>Done steps (3)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-013-t01"></a>F-013-T01 — Plan storage alerts against NERV's alert contract | 1 h | 0 h | Verified | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI |
-| 🟢 Small | <a id="f-013-t02"></a>F-013-T02 — Storage alert rules in the core | 2 h | 0 h | Verified | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI |
-| 🟢 Small | <a id="f-013-t03"></a>F-013-T03 — MCP alerts tool for storage alerts | 1.5 h | 0 h | Verified | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-013.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-01 |
-
-</details>
-
----
-
 ### <a id="f-019"></a>[✨ F-019](#top)
 
 **Turn on the dormant procedure settings: reviews, coverage enforcement, work usage, behaviour runner**
@@ -882,6 +832,58 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### <a id="f-013"></a>[✨ F-013](#top)
+
+**Battery storage reminders as FPVBuddy alerts**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-013-T04 — Storage alerts in the alerts/1 shape (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV reminds the owner to put a charged battery into storage (`src/battery-storage-reminders.ts`: 21:00 the same day, then after 5 days, then daily at 21:00 until stored or retired). Once NERV's FPV code goes, FPVBuddy raises these as alerts and NERV delivers them through the alert contract it built for Grover ([nerv:F-122](https://github.com/voidbrain/nerv/blob/main/docs/BACKLOG.md#f-122): an MCP tool listing open alerts with `key`, `level`, `message` and `since`; NERV delivers each `(key, since)` episode once and a clear once). This record is the FPVBuddy side of nerv:F-101-T09. |
+| **Reproduce** | FPVBuddy has no schedule for storage reminders and no alerts tool. |
+| **Check** | The core computes open storage alerts with NERV's timing and wording; a read-only MCP tool lists them in nerv:F-122's shape, so each stage reaches the owner once and storing the battery clears it; specs, build and CI pass. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-013-t04"></a>F-013-T04 — Storage alerts in the alerts/1 shape | — | 0 h | 1.5 h | Planned | — | [F-013-T05](#f-013-t05) | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record |
+| 🟡 Medium | <a id="f-013-t05"></a>F-013-T05 — Show storage reminders when NERV stops reading them | — | 0 h | 2 h | Planned | [F-013-T04](#f-013-t04) | — | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record |
+| 🟡 Medium | **Total** | 4.5 h (3 of 5 steps) | 0 h (0 of 5 steps recorded) | 3.5 h | 3 of 5 completed | | | | |
+
+<details><summary>Done steps (3)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-013-t01"></a>F-013-T01 — Plan storage alerts against NERV's alert contract | 1 h | 0 h | Verified | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI |
+| 🟢 Small | <a id="f-013-t02"></a>F-013-T02 — Storage alert rules in the core | 2 h | 0 h | Verified | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI |
+| 🟢 Small | <a id="f-013-t03"></a>F-013-T03 — MCP alerts tool for storage alerts | 1.5 h | 0 h | Verified | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-013.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T04: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record · F-013-T05: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-12-01 |
 
 </details>
 
