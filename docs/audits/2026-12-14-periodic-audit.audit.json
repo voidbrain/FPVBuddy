@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-14T17:30:00.000Z",
+  "baseline": "03c6be09a2e7579105a989b1a73cc9a5b8f8c400",
+  "report": "docs/audits/2026-12-14-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "lint, format:check, typecheck, build, core:build, check:source-sizes, check:conflict-markers pass; check:conventions passes on a clean tree (31 files, no unused exports) but fails with 13 false entity redefinitions once core:build has written the git-ignored src/fpv-core/dist/ (finding 1, Harness B-176). No TODO or FIXME in src/. Read the core added since the last baseline: src/fpv-core/builds.ts (input checked before writing, re-import replaces), nerv-export.ts (pure validation), battery-health, fleet and storage-alert changes. UI: buttons, inputs and the LIVE label now use 🧱 Bricks (F-008-T03); panels, item rows and status marks are local until F-008, as the style guide lists.",
+      "limits": "Read by risk; no hand-built UI baseline yet (F-105-T02)."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Battery, health, fleet, preflight, builds and NERV-export validation run in their specs; the MCP tools (including the new log_crash write tool, F-011-T06) in theirs. Backlog logic: the vision and LLM panels are planned both for removal (F-023, owner decision A) and for a Bricks restyle (F-008-T04), finding 2.",
+      "limits": "Unit and loopback tests only; no device or NERV round trip."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "ng test: 12 files, 67 tests pass; core:test: 64 core tests (72 after the sweep merge added the export validator) plus 22 MCP tests pass; core:pack-check, test:axe (5), test:fonts (3), test:primitives (2) pass; no skipped tests seen.",
+      "limits": "No browser suite beyond the axe, fonts and primitives scripts; no WebGPU or phone check (owner steps F-007-T04, F-008-T08)."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/STYLE-GUIDE.md names Bricks 0.33.0, which package.json pins, and maps each UI family to its Bricks target; docs/architecture/nerv-export.md exists for the new export format.",
+      "limits": "User-facing docs outside this repository are out of scope."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": ".harness.json on 14.2.0; template is 14.2.1, reconcile in work on open PR #104 (F-107-T01). check:rules, check:rule-load, check:tooling, check:integrations, check:maintenance, check:archive-recap pass. The copied tools/check-conventions.mjs checks git-ignored files (finding 1).",
+      "limits": "Behaviour runner not invoked; template content not reviewed here."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "deps:audit reports none; no open code-scanning or Dependabot alert (B-008-T01 cleared them); every workflow action pinned (2026-12-10 evidence, no workflow change since except the reconciles). log_crash is annotated as a write so NERV gates it behind approval.",
+      "limits": "Static inspection and loopback tests; no penetration test."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "Main CI, Push on main and Backlog views green on the 2026-12-14 commits (two runs still in progress at review time). Dependabot PR #77 (css-what 8.1.0) is still open although the lockfile already has css-what 8.1.0 (finding 5).",
+      "limits": "No deployment is provisioned for this repository."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "After the closing sweep (#105): 22 records, 116 steps (45 open) read with their dependencies and PRs; check:work, check:backlog, check:overlap, check:dependencies, check:queue pass. Findings 2 to 4; F-008-T04 now depends on F-023-T02. The 2026-12-10 finding 2 (F-017 prose blocker) is settled: F-017-T01 depends on F-015-T02 and is implemented.",
+      "limits": "Owner steps (F-007-T04, F-008-T08, F-010-T09, F-016-T02, F-016-T04) not re-checked with the owner."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-14-1",
+      "text": "Confirmed defect (Harness tool): check-conventions walks git-ignored build output; after core:build it reports 13 false redefinitions in src/fpv-core/dist and exits 1. Owned by Harness B-176 (project-harness#534).",
+      "evidence": "tools/check-conventions.mjs"
+    },
+    {
+      "id": "audit-2026-12-14-2",
+      "text": "Contradiction (backlog): F-023 retires the LLM and vision panels (owner decision A), while F-008-T04 would restyle them as Bricks cards. Fixed here: F-008-T04 depends on F-023-T02.",
+      "evidence": "docs/work/tasks/F-008-T04.json"
+    },
+    {
+      "id": "audit-2026-12-14-3",
+      "text": "Overlap (backlog): F-030-T02 built views are done and its UI-baseline half repeats F-105-T02; close F-030-T02 at the next sweep.",
+      "evidence": "docs/work/records/F-030.md"
+    },
+    {
+      "id": "audit-2026-12-14-4",
+      "text": "Annotation (stale state): B-008-T01 (#82), F-008-T03 (#99), F-011-T06 (#102) and F-017-T01 (#100) are implemented and merged; close at the next sweep after reading their CI.",
+      "evidence": "docs/work/tasks/F-017-T01.json"
+    },
+    {
+      "id": "audit-2026-12-14-5",
+      "text": "Annotation (delivery): Dependabot PR #77 bumps css-what to 8.1.0, which the lockfile already has; it can be closed.",
+      "evidence": "package-lock.json"
+    }
+  ]
+}
