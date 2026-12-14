@@ -226,12 +226,14 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       async ({ category }) => {
         const spares = fleet
           .listSpares(category)
-          .map(({ componentModel, category, newCount, usedCount, compatibleWith }) => ({
+          .map(({ componentModel, category, newCount, usedCount, compatibleWith, printed }) => ({
             componentModel,
             category,
             newCount,
             usedCount,
             ...(compatibleWith ? { compatibleWith } : {}),
+            // A printed spare's model, part, side, colour and 🏗️ Blueprints part (F-027-T03).
+            ...(printed ? { printed } : {}),
           }));
         const totals: { category: string; newCount: number; usedCount: number }[] = [];
         for (const spare of spares) {
