@@ -43,5 +43,11 @@
   "category": "owner-check",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 113,
+      "note": "recorded"
+    }
   ]
 }
