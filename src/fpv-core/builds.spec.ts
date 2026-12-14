@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BuildStore, createInMemoryBuildStorage } from './index.js';
 
 // F-015-T02: carried over from NERV's test/fpv-builds.test.ts (store half) with invented data.
 function store() {
   let n = 0;
-  return new BuildStore(createInMemoryBuildStorage(), { createId: (p) => `${p}-${++n}` });
+  return new BuildStore(createInMemoryBuildStorage(), { createId: (p) => `${p}_${++n}` });
 }
 
 const kestrel = {
@@ -38,7 +38,7 @@ describe('BuildStore (F-015-T02)', () => {
     const builds = store();
     const result = builds.importBuild(kestrel, new Date('2026-12-01T10:00:00.000Z'));
     expect(result).toEqual({
-      buildId: 'build-1',
+      buildId: 'bld_1',
       name: 'Kestrel-5',
       shareable: false,
       componentCount: 2,
@@ -69,7 +69,7 @@ describe('BuildStore (F-015-T02)', () => {
       },
       new Date('2026-12-02T10:00:00.000Z'),
     );
-    expect(again.buildId).toBe('build-1');
+    expect(again.buildId).toBe('bld_1');
     const saved = builds.getBuild('Kestrel-5')!;
     expect(saved.build).toMatchObject({
       name: 'KESTREL-5',
@@ -88,7 +88,7 @@ describe('BuildStore (F-015-T02)', () => {
     builds.importBuild({ ...kestrel, name: 'Zulu' }, new Date('2026-12-02T10:00:00.000Z'));
     expect(builds.listBuilds().map((b) => b.name)).toEqual(['Zulu', 'Alpha', 'Bravo']);
     expect(builds.listBuilds()[0]).toEqual({
-      id: expect.stringMatching(/^build-/),
+      id: expect.stringMatching(/^bld_/),
       name: 'Zulu',
       sourceRef: 'build-note:Kestrel-5',
       shareable: false,
@@ -113,13 +113,41 @@ describe('BuildStore (F-015-T02)', () => {
     expect(builds.listBuilds()).toEqual([]);
   });
 
-  it('a failed re-import keeps the saved build unchanged', () => {
-    const builds = store();
+  it('a failed re-import never writes, so the saved build stays unchanged', () => {
+    const storage = createInMemoryBuildStorage();
+    const builds = new BuildStore(storage);
     builds.importBuild(kestrel);
+    const save = vi.spyOn(storage, 'saveBuild');
     expect(() =>
       builds.importBuild({ ...kestrel, components: [{ role: '', model: 'X' }] }),
     ).toThrow();
+    expect(save).not.toHaveBeenCalled();
     expect(builds.getBuild('Kestrel-5')!.components).toHaveLength(2);
+  });
+
+  it("ids follow NERV's bld_, cmp_ and wir_ prefixes", () => {
+    const builds = new BuildStore(createInMemoryBuildStorage());
+    const uuid = '[0-9a-f-]{36}';
+    expect(builds.importBuild(kestrel).buildId).toMatch(new RegExp(`^bld_${uuid}$`));
+    const saved = builds.getBuild('Kestrel-5')!;
+    expect(saved.components[0]!.id).toMatch(new RegExp(`^cmp_${uuid}$`));
+    expect(saved.wiring[0]!.id).toMatch(new RegExp(`^wir_${uuid}$`));
+  });
+
+  it('trims notes (empty by default), keeps component notes and stays private across a re-import', () => {
+    const builds = store();
+    builds.importBuild({
+      ...kestrel,
+      notes: '  maiden flight done ',
+      components: [{ role: 'fc', model: 'AeroFC-M7', notes: ' soft-mounted ' }],
+    });
+    let saved = builds.getBuild('Kestrel-5')!;
+    expect(saved.build.notes).toBe('maiden flight done');
+    expect(saved.components[0]!.notes).toBe('soft-mounted');
+    builds.importBuild(kestrel);
+    saved = builds.getBuild('Kestrel-5')!;
+    expect(saved.build.notes).toBe('');
+    expect(saved.build.shareable).toBe(false);
   });
 
   it('returns undefined for an unknown build', () => {

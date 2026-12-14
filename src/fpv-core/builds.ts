@@ -108,7 +108,7 @@ function compareText(a: string, b: string): number {
 }
 
 function defaultCreateId(prefix: string): string {
-  return `${prefix}-${globalThis.crypto.randomUUID()}`;
+  return `${prefix}_${globalThis.crypto.randomUUID()}`;
 }
 
 export class BuildStore {
@@ -153,7 +153,7 @@ export class BuildStore {
     const nowIso = now.toISOString();
     const normalizedName = normalizeBuildText(name);
     const existing = this.storage.findBuildByNormalizedName(normalizedName);
-    const buildId = existing?.build.id ?? this.createId('build');
+    const buildId = existing?.build.id ?? this.createId('bld');
     const wiringInput = input.wiring ?? [];
 
     this.storage.saveBuild({
@@ -168,7 +168,7 @@ export class BuildStore {
         updated: nowIso,
       },
       components: input.components.map((comp) => ({
-        id: this.createId('component'),
+        id: this.createId('cmp'),
         buildId,
         role: comp.role.trim(),
         model: comp.model.trim(),
@@ -177,7 +177,7 @@ export class BuildStore {
         notes: (comp.notes ?? '').trim(),
       })),
       wiring: wiringInput.map((w) => ({
-        id: this.createId('wiring'),
+        id: this.createId('wir'),
         buildId,
         fromComponent: w.fromComponent.trim(),
         fromPad: w.fromPad.trim(),
