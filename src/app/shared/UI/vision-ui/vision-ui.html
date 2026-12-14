@@ -28,44 +28,40 @@
     </div>
 
     <!-- Prompt input -->
-    <input
-      class="w-full p-3 bg-surface-container-low rounded-lg border border-outline-variant text-on-surface placeholder:text-on-surface-variant"
-      type="text"
+    <bx-input
+      class="block"
+      ariaLabel="Question about the image"
       placeholder="What do you want to know about the image?"
-      [value]="prompt()"
-      (input)="updatePrompt($event)"
+      [(value)]="prompt"
       [disabled]="liveMode()"
     />
 
     <!-- Action buttons -->
     <div class="vision-actions flex gap-2">
       @if (!cameraActive()) {
-        <button
-          class="flex-1 py-4 bg-primary text-on-primary font-headline font-bold uppercase tracking-tighter rounded-lg active:scale-95 transition-transform"
-          (click)="startCamera()"
-        >
+        <bx-button class="flex-1" variant="primary" (pressed)="startCamera()">
           Start Camera
-        </button>
+        </bx-button>
       } @else {
-        <button
-          class="flex-1 py-4 bg-primary text-on-primary font-headline font-bold uppercase tracking-tighter rounded-lg active:scale-95 transition-transform disabled:opacity-50"
-          (click)="describeSingle()"
+        <bx-button
+          class="flex-1"
+          variant="primary"
+          [ariaLabel]="processing() && !liveMode() ? '' : 'Describe the image'"
+          (pressed)="describeSingle()"
           [disabled]="processing() || liveMode()"
         >
           @if (processing() && !liveMode()) {
-            <span class="material-symbols-outlined animate-spin">progress_activity</span>
+            <span class="material-symbols-outlined animate-spin" aria-hidden="true"
+              >progress_activity</span
+            >
             Analyzing...
           } @else {
-            <span class="material-symbols-outlined">photo_camera</span>
+            <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
           }
-        </button>
-        <button
-          class="py-4 px-6 rounded-lg active:scale-95 transition-transform font-headline font-bold uppercase tracking-tighter"
-          [class.bg-error]="liveMode()"
-          [class.text-on-error]="liveMode()"
-          [class.bg-surface-container-high]="!liveMode()"
-          [class.text-on-surface]="!liveMode()"
-          (click)="toggleLive()"
+        </bx-button>
+        <bx-button
+          [variant]="liveMode() ? 'danger' : 'secondary'"
+          (pressed)="toggleLive()"
           [disabled]="processing() && !liveMode()"
         >
           @if (liveMode()) {
@@ -73,7 +69,7 @@
           } @else {
             ▶ Live
           }
-        </button>
+        </bx-button>
       }
     </div>
 
@@ -88,9 +84,7 @@
     @if (result()) {
       <div class="vision-result glass-panel p-4 rounded-xl">
         @if (liveMode()) {
-          <span class="inline-block px-2 py-1 bg-error text-on-error text-xs font-bold rounded mb-2"
-            >LIVE</span
-          >
+          <bx-badge class="mb-2" tone="danger">LIVE</bx-badge>
         }
         <h4 class="font-bold mb-2">Result</h4>
         <p class="text-sm text-on-surface whitespace-pre-wrap">{{ result()?.text }}</p>

@@ -8,32 +8,33 @@
 
   <!-- Input area -->
   <div class="glass-panel flex items-center gap-2 p-2 rounded-xl">
-    <input
-      class="flex-grow bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder:text-on-surface-variant/50 px-4"
+    <bx-input
+      class="flex-grow"
+      ariaLabel="Instructions for the LLM"
       [placeholder]="isModelLoading() ? 'Loading model...' : 'Send instructions to the LLM...'"
-      type="text"
-      [value]="inputText()"
-      (input)="inputText.set($any($event.target).value)"
+      [(value)]="inputText"
       (keyup.enter)="handleGenerate()"
       [disabled]="isGenerating() || isModelLoading()"
     />
-    <button
-      class="w-10 h-10 flex items-center justify-center bg-primary text-on-primary rounded-lg active:opacity-80 transition-opacity disabled:opacity-50"
-      (click)="handleGenerate()"
+    <bx-button
+      variant="primary"
+      ariaLabel="Send"
+      (pressed)="handleGenerate()"
       [disabled]="isGenerating() || isModelLoading()"
     >
-      @if (isModelLoading()) {
-        <span class="material-symbols-outlined animate-spin">progress_activity</span>
-      } @else if (isGenerating()) {
-        <span class="material-symbols-outlined animate-spin">progress_activity</span>
+      @if (isModelLoading() || isGenerating()) {
+        <span class="material-symbols-outlined animate-spin" aria-hidden="true"
+          >progress_activity</span
+        >
       } @else {
         <span
           class="material-symbols-outlined"
+          aria-hidden="true"
           data-icon="send"
           style="font-variation-settings: 'FILL' 1"
           >send</span
         >
       }
-    </button>
+    </bx-button>
   </div>
 </div>
