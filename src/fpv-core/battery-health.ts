@@ -384,3 +384,40 @@ export function buildBatteryDashboardCards(
       };
     });
 }
+
+/** One cell's resistance readings against the pack's cycle count (F-025-T01). */
+export interface CellResistanceSeries {
+  cellNumber: number;
+  points: { cycles: number; mohm: number }[];
+}
+
+export type BatteryResistanceSeries =
+  | { state: 'no_records' }
+  | { state: 'ok'; retireMohm: number; cells: CellResistanceSeries[] };
+
+/**
+ * Each cell's resistance against cycle count, oldest reading first (same cycle count: by date), with
+ * the retirement line from the model profile or the type's default; the chart data for a battery.
+ */
+export function buildCellResistanceSeries(
+  battery: BatteryRecord,
+  history: readonly BatteryResistanceEntry[],
+): BatteryResistanceSeries {
+  if (history.length === 0) return { state: 'no_records' };
+  const readings = [...history].sort(
+    (a, b) => a.cyclesAtRecord - b.cyclesAtRecord || a.recordedAt.localeCompare(b.recordedAt),
+  );
+  const cellCount = Math.max(battery.cellCount, ...readings.map((r) => r.valuesMohm.length));
+  const cells: CellResistanceSeries[] = Array.from({ length: cellCount }, (_, i) => ({
+    cellNumber: i + 1,
+    points: readings
+      .filter((r) => i < r.valuesMohm.length)
+      .map((r) => ({ cycles: r.cyclesAtRecord, mohm: r.valuesMohm[i]! })),
+  }));
+  const profile = matchBatteryModelProfile(battery);
+  return {
+    state: 'ok',
+    retireMohm: profile ? profile.retireMohm : defaultRetirementMohm(battery),
+    cells,
+  };
+}

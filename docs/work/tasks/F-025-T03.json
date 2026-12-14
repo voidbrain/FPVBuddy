@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-025-T03",
+  "parent": "F-025",
+  "title": "Battery detail route with its resistance series",
+  "goal": "The app reaches one battery and its chart data",
+  "status": "planned",
+  "acceptance": [
+    "Owner in chat 2026-12-14: \"ok split\": the registry-to-app wiring plus a detail route, split from F-025-T01",
+    "A battery detail route in src/app reads the battery and its resistance history from the registry and computes `buildCellResistanceSeries`; a link from the battery list opens it",
+    "Specs for the route and the wiring, including a battery with no reading"
+  ],
+  "dependsOn": [
+    "F-025-T01",
+    "F-008-T02"
+  ],
+  "resources": [
+    "src/app/**",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Split 2026-12-14 from F-025-T01 (owner \"ok split\"). Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "bricks-adoption"
+  ]
+}
