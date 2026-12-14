@@ -177,4 +177,11 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
 - `getBuild(name)`: the build with its components and wiring, or `undefined`.
 - `listBuilds()`: `{ id, name, sourceRef, shareable }`, newest `updated` first, then by name.
 
-Manufacturer docs and wiring answers are F-015-T05; MCP tools are F-015-T03.
+## Manufacturer docs and wiring answers (`F-015-T03`)
+
+`ManufacturerDocStore` (`src/fpv-core/build-docs.ts`) keeps manufacturer docs behind the portable `ManufacturerDocStorage` adapter (`createInMemoryManufacturerDocStorage()` for tests). The shapes are NERV's (`src/fpv-builds.ts`).
+
+- `registerManufacturerDoc({ model, title, sourceRef, pinouts }, now?)`: model, title and `sourceRef` are required; each pinout entry is `{ pad, signal, uart?, notes? }` with `signal` one of `tx`, `rx`, `power_5v`, `power_vbat`, `gnd`, `boot`, `sbus`, `video`, `other`. A doc is keyed by its normalized model: registering it again keeps its id and `created`. `getDoc(model)` reads one.
+- `answerWiring(builds, docs, { buildName?, fromModel, toModel })` returns `{ known, connections, citations, reason }`. A named build's wiring between the two models comes first, each connection citing its row; any unverified row makes the answer unknown. Otherwise two docs pair TX to RX, RX to TX, 5 V and ground. A missing doc or no matching pad gives `known: false`: it never guesses a pad.
+
+Both stores are in-memory only so far; durable storage needs a step of its own. MCP tools are F-015-T05.

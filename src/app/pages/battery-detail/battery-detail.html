@@ -1,0 +1,45 @@
+<app-header title="Battery Detail" subtitle="Cell resistance over charge cycles"></app-header>
+
+<main class="pt-20 pb-64 px-4 max-w-2xl mx-auto">
+  <a
+    routerLink="/batteries"
+    class="inline-block py-3 font-body text-xs text-on-surface-variant underline"
+  >
+    Back to batteries
+  </a>
+
+  @if (battery(); as b) {
+    <h2 class="font-headline text-lg font-bold text-on-surface mt-4">
+      Battery #{{ b.packNumber }}
+    </h2>
+    <p class="font-body text-xs text-on-surface-variant">
+      {{ b.brand }} {{ b.batteryType }} {{ b.capacityMah }}mAh, {{ b.cycles }} cycles
+    </p>
+
+    @if (series(); as s) {
+      @if (s.state === 'ok') {
+        <p class="font-body text-xs text-on-surface-variant mt-4">
+          Retire above {{ s.retireMohm }} mΩ per cell
+        </p>
+        <ul class="mt-2 space-y-1" aria-label="Resistance readings per cell">
+          @for (cell of s.cells; track cell.cellNumber) {
+            <li class="font-body text-sm text-on-surface">
+              Cell {{ cell.cellNumber }}:
+              @for (point of cell.points; track point.cycles; let last = $last) {
+                {{ point.mohm }} mΩ at {{ point.cycles }} cycles{{ last ? '' : ', ' }}
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="font-body text-sm text-on-surface-variant mt-4">
+          No resistance reading yet for this battery.
+        </p>
+      }
+    }
+  } @else {
+    <p class="font-body text-sm text-on-surface-variant mt-4">Battery not found.</p>
+  }
+
+  <app-footer></app-footer>
+</main>

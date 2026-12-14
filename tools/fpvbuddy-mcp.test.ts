@@ -6,6 +6,7 @@ import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { validateSurfaceResult } from '@voidbrain/bricks/contract';
 import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
 import { createFpvBuddyMcpHandler, isAllowedMcpRequest } from './fpvbuddy-mcp.js';
 import { openFpvBuddyStore } from './fpvbuddy-store.js';
@@ -91,15 +92,26 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
 
       const list = await client.callTool({ name: 'list_batteries', arguments: {} });
-      assert.deepEqual(list.structuredContent, { batteries: [registry.get('battery-7')] });
+      const listed = list.structuredContent as { batteries: unknown[]; surface: unknown };
+      assert.deepEqual(listed.batteries, [registry.get('battery-7')]);
 
       const detail = await client.callTool({ name: 'get_battery', arguments: { batteryId: 'battery-7' } });
-      assert.deepEqual(detail.structuredContent, {
+      const detailed = detail.structuredContent as { surface: unknown };
+      assert.deepEqual(detailed, {
         battery: registry.get('battery-7'),
         usageHistory: [],
         resistanceHistory: registry.resistanceHistory('battery-7'),
         healthAdvice: registry.healthAdvice('battery-7'),
+        surface: detailed.surface,
       });
+
+      // F-009-T03: the chat tools' surfaces validate against the bricks genUI contract, not a local copy.
+      for (const surface of [listed.surface, detailed.surface]) {
+        const checked = validateSurfaceResult(surface);
+        assert.equal(checked.ok, true, JSON.stringify(checked));
+        assert.equal((surface as { component: string }).component, 'nerv-status-card');
+      }
+      assert.deepEqual(validateSurfaceResult({ ...(listed.surface as object), component: 'fpv-battery-card' }).ok, false);
       assert.equal(JSON.stringify(detail.structuredContent).includes('note'), false);
     } finally {
       await client.close();
@@ -349,6 +361,7 @@ describe('FPVBuddy MCP HTTP server', () => {
     fleet.upsertSpare({ componentModel: 'Motor X1', category: 'motor', newCount: 3, usedCount: 1, notes: 'private note', updatedAt: '2026-01-01T00:00:00.000Z' });
     fleet.upsertSpare({ componentModel: 'Motor Y2', category: 'motor', newCount: 2, usedCount: 2, updatedAt: '2026-01-01T00:00:00.000Z' });
     fleet.upsertSpare({ componentModel: 'Prop P5', category: 'props', newCount: 8, usedCount: 0, updatedAt: '2026-01-01T00:00:00.000Z' });
+    fleet.upsertSpare({ category: 'printed', printed: { model: 'Nimbus 5', part: 'arm', blueprintPart: 'nimbus-arm@r2' }, newCount: 1, usedCount: 0, updatedAt: '2026-01-01T00:00:00.000Z' });
     fleet.recordCrash({ droneName: 'Alpha', category: 'motor', position: 'front-left', damage: 'bent shaft', spareUsed: 'new', crashedAt: '2026-02-01T00:00:00.000Z' });
     fleet.recordCrash({ droneName: 'Bravo', category: 'frame', position: 'arm', damage: 'cracked arm', crashedAt: '2026-02-02T00:00:00.000Z' });
 
@@ -397,7 +410,13 @@ describe('FPVBuddy MCP HTTP server', () => {
         totals: [{ category: 'motor', newCount: 4, usedCount: 3 }],
       });
       const all = await client.callTool({ name: 'list_spares', arguments: {} });
-      assert.equal((all.structuredContent as { totals: unknown[] }).totals.length, 2);
+      assert.equal((all.structuredContent as { totals: unknown[] }).totals.length, 3);
+      const printed = await client.callTool({ name: 'list_spares', arguments: { category: 'printed' } });
+      assert.deepEqual((printed.structuredContent as { spares: { printed?: unknown }[] }).spares[0]!.printed, {
+        model: 'Nimbus 5',
+        part: 'arm',
+        blueprintPart: 'nimbus-arm@r2',
+      });
       assert.equal(JSON.stringify(all.structuredContent).includes('private'), false);
 
       const crashes = await client.callTool({ name: 'list_crashes', arguments: {} });

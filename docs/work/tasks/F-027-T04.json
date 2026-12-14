@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-027-T04",
+  "parent": "F-027",
+  "title": "One form for blueprintPart: id and revision normalised like BlueprintRef",
+  "goal": "The same Blueprints part is one value however it is typed",
+  "status": "planned",
+  "acceptance": [
+    "blueprintPart is normalised on upsert and import the way F-027-T01's BlueprintRef is (lower-case id, one revision form), with tests for mixed case and the revision forms; the record states the convention"
+  ],
+  "dependsOn": [
+    "F-027-T03"
+  ],
+  "resources": [
+    "tools/**",
+    "docs/**",
+    "docs/work/records/F-027.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented parts only; owner data, export files and ID maps never enter Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run core:test"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Found in the F-027-T03 review 2026-12-14. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "fleet-and-mcp"
+  ],
+  "relates": [
+    {
+      "step": "F-028-T01",
+      "kind": "distinct",
+      "why": "F-028-T01 names the colour on the to-print list; F-027-T03 adds the blueprint part id so the item resolves to a file"
+    }
+  ]
+}

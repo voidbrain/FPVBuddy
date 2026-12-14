@@ -135,6 +135,18 @@ export {
 } from './fleet.js';
 
 export {
+  NERV_EXPORT_FORMAT,
+  NERV_EXPORT_VERSION,
+  NERV_PHOTO_SUBJECTS,
+  NERV_TABLES,
+  parseNervExport,
+  type NervExport,
+  type NervPinout,
+  type NervRow,
+  type NervTable,
+} from './nerv-export.js';
+
+export {
   assessPreflight,
   type PreflightAssessment,
   type PreflightBatteryFlag,
@@ -169,3 +181,13 @@ export {
   type DiyfpvBuildRead,
   type PageTables,
 } from './diyfpv-build.js';
+
+export {
+  ManufacturerDocStore,
+  answerWiring,
+  createInMemoryManufacturerDocStorage,
+  type ManufacturerDocRecord,
+  type ManufacturerDocStorage,
+  type PinoutEntry,
+  type WiringAnswer,
+} from './build-docs.js';
