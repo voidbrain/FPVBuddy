@@ -827,6 +827,47 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 ---
 
+### <a id="f-106"></a>[✨ F-106](#top)
+
+**Reconcile Harness 14.1.0 -> 14.2.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-106-T01 — Copy the changed files from v14.2.0 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.0 (2026-12-14) is a minor: the copied docs/agents/skills.md gains "Adopted external skills" (modern-web-guidance pinned to 1.0.4, telemetry off) and tools/behaviour.mjs a grader fix. This repository is on 14.1.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.0; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-106-t01"></a>F-106-T01 — Copy the changed files from v14.2.0 and move the stamp | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #89](https://github.com/voidbrain/FPVBuddy/pull/89) Harness v14.2.0 reconcile |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-106.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-106-T01: [PR #89](https://github.com/voidbrain/FPVBuddy/pull/89) Harness v14.2.0 reconcile. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
 ### <a id="f-012"></a>[✨ F-012](#top)
 
 **MCP write tools for batteries and spares**
