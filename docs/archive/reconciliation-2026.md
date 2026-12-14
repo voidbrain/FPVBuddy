@@ -79,4 +79,6 @@ Closed, each with its PRs and the green main run of its last PR's landing commit
 
 ## 2026-12-14 — main `ab7073a`
 
-Closing sweep, records only: PRs #81–#98 merged on green CI (every check green; none failed or retried). Closed F-012, F-020, F-103, F-104, F-106 and the steps F-008-T02, F-013-T04, F-015-T02, F-023-T05, F-025-T01, F-027-T01, F-105-T01. Kept implemented: B-008-T01 (Dependabot PR #77 is still open though the alerts read fixed and none are open).
+Closing sweep, records only ([#105](https://github.com/voidbrain/FPVBuddy/pull/105)): PRs #81–#98 merged on green CI. Closed F-012, F-020, F-103, F-104, F-106 and steps F-008-T02, F-013-T04, F-015-T02, F-023-T05, F-025-T01, F-027-T01, F-105-T01.
+
+Kept implemented: B-008-T01 (Dependabot PR #77 is still open though the alerts read fixed and none are open).
