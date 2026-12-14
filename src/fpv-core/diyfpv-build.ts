@@ -40,7 +40,6 @@ export interface DiyfpvBuildRead {
 interface Link {
   readonly origin: string;
   readonly pathname: string;
-  readonly href: string;
 }
 const { URL: LinkUrl } = globalThis as unknown as { URL: new (url: string) => Link };
 
@@ -77,6 +76,7 @@ export function parseDiyfpvBuild(
   readAt = new Date(),
 ): DiyfpvBuildRead {
   const source = assertDiyfpvBuildLink(link);
+  const ref = `${source.origin}${source.pathname}`;
   const partsTable = page.tables.find(
     (t) => column(t.headers, ROLE_HEADERS) >= 0 && column(t.headers, PART_HEADERS) >= 0,
   );
@@ -89,7 +89,7 @@ export function parseDiyfpvBuild(
     const role = row[roleCol]?.trim() ?? '';
     const model = row[partCol]?.trim() ?? '';
     if (!role || !model) throw changed(`parts row ${i + 1} has an empty category or part`);
-    return { role, model, sourceRef: `${source.href}#parts-row-${i + 1}` };
+    return { role, model, sourceRef: `${ref}#parts-row-${i + 1}` };
   });
 
   const wiring: BuildWiringInput[] = [];
@@ -125,7 +125,7 @@ export function parseDiyfpvBuild(
         toComponent,
         toPad: toPadValue,
         ...(uartValue ? { uart: uartValue } : {}),
-        sourceRef: `${source.href}#wiring-row-${i + 1}`,
+        sourceRef: `${ref}#wiring-row-${i + 1}`,
         verified: false,
       });
     });
@@ -135,8 +135,8 @@ export function parseDiyfpvBuild(
   if (!name) throw changed('the page has no build name');
   return {
     name,
-    sourceRef: source.href,
-    notes: `Read from ${source.href} on ${readAt.toISOString().slice(0, 10)} (page structure v${DIYFPV_STRUCTURE_VERSION}); wiring not verified against a manufacturer document.`,
+    sourceRef: ref,
+    notes: `Read from ${ref} on ${readAt.toISOString().slice(0, 10)} (page structure v${DIYFPV_STRUCTURE_VERSION}); wiring not verified against a manufacturer document.`,
     components,
     wiring,
   };
