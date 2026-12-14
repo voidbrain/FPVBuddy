@@ -76,3 +76,7 @@ Closed, each with its PRs and the green main run of its last PR's landing commit
 ## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
 
 [#88](https://github.com/voidbrain/FPVBuddy/pull/88), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 48 open steps: 40 code, 5 owner-check, 3 docs. 57 verified and closed steps: 44 code, 9 docs, 4 owner-check.
+
+## 2026-12-14 — merge train #110
+
+Merge train #110: #100, #103, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
