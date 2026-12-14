@@ -2,6 +2,8 @@
 
 Decision date: 2026-12-01. Scope: how `@fpvbuddy/fpv-core` and FPVBuddy's read-only MCP service expose battery storage reminders as open alerts aligned with NERV's alert-delivery contract (`nerv:F-122`, `nerv:F-101-T09`).
 
+> **Superseded 2026-12-14 (`F-013-T04`)**: the tool answers the shared `alerts/1` envelope `{schema, producer: "fpvbuddy", alerts}`. Each alert is `key: "battery:<batteryId>:storage"`, `level: "warn"`, `message`, one `since` (the first 21:00 trigger) for the whole episode, `repeat: {n, at}` from the five-day reminder on (`n` reminders since the first, the latest at `at`), `subject: {type: "battery", id}` and `announceClear: false`. There is no `stage`, `batteryId` or `bad` level, and the NERV-side "superseded episode" work below no longer applies. The sections below are the original 2026-12-01 plan.
+
 ## Alert shape
 
 Each open storage alert returned by `list_storage_alerts` follows `nerv:F-122`'s core fields (`key`, `level`, `message`, numeric `since`), with FPV-specific identifiers replacing Grover's `roomId`/`potId`:

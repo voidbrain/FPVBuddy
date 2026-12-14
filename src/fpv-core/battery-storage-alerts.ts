@@ -4,16 +4,25 @@ export const STORAGE_ALERT_TIME = '21:00';
 export const STORAGE_ALERT_FOLLOWUP_DAYS = 5;
 export const DEFAULT_STORAGE_ALERT_TIME_ZONE = 'Europe/Rome';
 
-export type StorageAlertStage = 'same_day' | 'five_days' | 'daily';
-export type StorageAlertLevel = 'warn' | 'bad';
+const STORAGE_ALERT_PRODUCER = 'fpvbuddy';
+const STORAGE_ALERT_SCHEMA = 'alerts/1';
 
+/** One open storage alert in the shared `alerts/1` shape. `since` is the whole episode's start. */
 export interface BatteryStorageAlert {
   key: string;
-  batteryId: string;
-  stage: StorageAlertStage;
-  level: StorageAlertLevel;
+  level: 'warn';
   message: string;
   since: number;
+  /** The reminders since the first one: `n` of them, the latest at `at`. Absent before the first repeat. */
+  repeat?: { n: number; at: number };
+  subject: { type: 'battery'; id: string };
+  announceClear: false;
+}
+
+export interface StorageAlertsEnvelope {
+  schema: typeof STORAGE_ALERT_SCHEMA;
+  producer: typeof STORAGE_ALERT_PRODUCER;
+  alerts: BatteryStorageAlert[];
 }
 
 export interface StorageAlertOptions {
@@ -161,15 +170,9 @@ export function computeBatteryStorageAlert(
   const fiveDaysKey = addCalendarDays(firstDayKey, STORAGE_ALERT_FOLLOWUP_DAYS);
   const fiveDaysTriggerMs = localDayTimeToUtc(fiveDaysKey, STORAGE_ALERT_TIME, timeZone).getTime();
 
-  let stage: StorageAlertStage;
-  let level: StorageAlertLevel;
-  let since: number;
+  let repeat: BatteryStorageAlert['repeat'];
 
-  if (now.getTime() < fiveDaysTriggerMs) {
-    stage = 'same_day';
-    level = 'warn';
-    since = firstTriggerMs;
-  } else {
+  if (now.getTime() >= fiveDaysTriggerMs) {
     const firstDailyKey = addCalendarDays(fiveDaysKey, 1);
     const firstDailyTriggerMs = localDayTimeToUtc(
       firstDailyKey,
@@ -177,29 +180,29 @@ export function computeBatteryStorageAlert(
       timeZone,
     ).getTime();
     if (now.getTime() < firstDailyTriggerMs) {
-      stage = 'five_days';
-      level = 'warn';
-      since = fiveDaysTriggerMs;
+      repeat = { n: 1, at: fiveDaysTriggerMs };
     } else {
-      stage = 'daily';
-      level = 'bad';
       const nowDayKey = localDateParts(now, timeZone).dayKey;
       const todayTriggerMs = localDayTimeToUtc(nowDayKey, STORAGE_ALERT_TIME, timeZone).getTime();
       const activeDayKey =
         now.getTime() >= todayTriggerMs ? nowDayKey : addCalendarDays(nowDayKey, -1);
       const safeDayKey =
         daysBetweenDayKeys(firstDailyKey, activeDayKey) < 0 ? firstDailyKey : activeDayKey;
-      since = localDayTimeToUtc(safeDayKey, STORAGE_ALERT_TIME, timeZone).getTime();
+      repeat = {
+        n: 1 + daysBetweenDayKeys(fiveDaysKey, safeDayKey),
+        at: localDayTimeToUtc(safeDayKey, STORAGE_ALERT_TIME, timeZone).getTime(),
+      };
     }
   }
 
   return {
-    key: `storage:${battery.id}`,
-    batteryId: battery.id,
-    stage,
-    level,
+    key: `battery:${battery.id}:storage`,
+    level: 'warn',
     message: formatStorageAlertMessage(battery, language),
-    since,
+    since: firstTriggerMs,
+    ...(repeat ? { repeat } : {}),
+    subject: { type: 'battery', id: battery.id },
+    announceClear: false,
   };
 }
 
@@ -217,4 +220,9 @@ export function computeOpenStorageAlerts(
     if (alert) alerts.push(alert);
   }
   return alerts.sort((a, b) => b.since - a.since || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+}
+
+/** The open storage alerts wrapped in the `alerts/1` envelope. */
+export function storageAlertsEnvelope(alerts: BatteryStorageAlert[]): StorageAlertsEnvelope {
+  return { schema: STORAGE_ALERT_SCHEMA, producer: STORAGE_ALERT_PRODUCER, alerts };
 }
