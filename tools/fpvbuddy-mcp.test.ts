@@ -171,7 +171,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       // Raised at 21:00 same day
       const first = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
       assert.deepEqual(first.structuredContent, {
-        schema: 'alerts/1',
+        contract: 'alerts/1',
         producer: 'fpvbuddy',
         alerts: [
           {
@@ -194,7 +194,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       currentNow = new Date('2026-11-22T20:00:00.000Z');
       const daily = await client.callTool({ name: 'list_storage_alerts', arguments: { language: 'en' } });
       assert.deepEqual(daily.structuredContent, {
-        schema: 'alerts/1',
+        contract: 'alerts/1',
         producer: 'fpvbuddy',
         alerts: [
           {
@@ -213,7 +213,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       registry.recordState('battery-7', 'stored', '2026-11-23T09:00:00.000Z');
       currentNow = new Date('2026-11-23T20:00:00.000Z');
       const cleared = await client.callTool({ name: 'list_storage_alerts', arguments: {} });
-      assert.deepEqual(cleared.structuredContent, { schema: 'alerts/1', producer: 'fpvbuddy', alerts: [] });
+      assert.deepEqual(cleared.structuredContent, { contract: 'alerts/1', producer: 'fpvbuddy', alerts: [] });
     } finally {
       await client.close();
     }

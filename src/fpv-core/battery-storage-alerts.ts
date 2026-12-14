@@ -5,7 +5,7 @@ export const STORAGE_ALERT_FOLLOWUP_DAYS = 5;
 export const DEFAULT_STORAGE_ALERT_TIME_ZONE = 'Europe/Rome';
 
 const STORAGE_ALERT_PRODUCER = 'fpvbuddy';
-const STORAGE_ALERT_SCHEMA = 'alerts/1';
+const STORAGE_ALERT_CONTRACT = 'alerts/1';
 
 /** One open storage alert in the shared `alerts/1` shape. `since` is the whole episode's start. */
 export interface BatteryStorageAlert {
@@ -20,7 +20,7 @@ export interface BatteryStorageAlert {
 }
 
 export interface StorageAlertsEnvelope {
-  schema: typeof STORAGE_ALERT_SCHEMA;
+  contract: typeof STORAGE_ALERT_CONTRACT;
   producer: typeof STORAGE_ALERT_PRODUCER;
   alerts: BatteryStorageAlert[];
 }
@@ -224,5 +224,5 @@ export function computeOpenStorageAlerts(
 
 /** The open storage alerts wrapped in the `alerts/1` envelope. */
 export function storageAlertsEnvelope(alerts: BatteryStorageAlert[]): StorageAlertsEnvelope {
-  return { schema: STORAGE_ALERT_SCHEMA, producer: STORAGE_ALERT_PRODUCER, alerts };
+  return { contract: STORAGE_ALERT_CONTRACT, producer: STORAGE_ALERT_PRODUCER, alerts };
 }
