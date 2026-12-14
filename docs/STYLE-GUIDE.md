@@ -32,12 +32,11 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 
 | Family | Shared part | Sizes or variants | Local exceptions (reason) |
 |---|---|---|---|
-| Panel (header, LLM, vision) | `shared/UI/header`, `llm-ui`, `vision-ui` | — | Local until F-008 adopts the Bricks target `BxCard` |
+| Panel (header) | `shared/UI/header` | — | Local until F-008 adopts the Bricks target `BxCard` |
 | Item row (battery with status rail) | `pages/batteries` | — | Local until F-008 adopts the Bricks target `BxStatusRow` / `BxListRow` |
 | Status mark (battery state) | `pages/batteries` state labels | — | Local until F-008 adopts the Bricks target `BxBadge` |
 | Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). The vision buttons size to their text until Bricks has a full-width button (🧱 Bricks:F-009-T03) |
 | Bottom navigation | `nav` | three route links | Missing in Bricks 0.11.0 (F-008-T06) |
-| Camera viewfinder and LIVE overlay | `vision-ui` | — | Domain-specific live camera stream |
 
 ## Accessibility
 
@@ -66,7 +65,6 @@ Checked on 2026-12-06 against the published `@voidbrain/bricks` `v0.11.0` public
 | Bottom navigation bar (three route links) | Component | Missing in `0.11.0` (listed for `F-008-T06`) | `BxTabs` (`bx-tabs` + `BxTabPanel`) is an ARIA `role="tablist"` over in-page panels, not a `<nav>` route bar with `--bx-safe-bottom` |
 | Battery rows with status rail | Pattern | `BxStatusRow` (`bx-status-row`, `@voidbrain/bricks/patterns`) / `BxListRow` (`bx-list-row`, `@voidbrain/bricks/components`) | — |
 | Empty lists | Pattern | `BxEmptyState` (`bx-empty-state`, `@voidbrain/bricks/patterns`) | — |
-| Camera viewfinder and LIVE overlay (`vision-ui`) | FPVBuddy-only | — | Domain-specific live camera stream and overlay; stays in FPVBuddy |
 | `Material Symbols Outlined` local icon font | FPVBuddy-only | — | Offline PWA icon font; bricks `BxIcon` uses its own SVG icon registry |
 | Page layout / mobile PWA shell | FPVBuddy-only | — | App-specific responsive PWA layout; uses `--bx-space-*` and `--bx-safe-*` tokens |
 
