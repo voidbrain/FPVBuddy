@@ -1207,7 +1207,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🔴 Large | 5.5 h | `coordinator:F-027-T05` | — | 🤖 | — | — |
 
-💻 **→** Next: F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order (Planned).
+💻 **→** Next: F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1219,7 +1219,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-027-t01"></a>F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order | 1.5 h | 0 h | 1.5 h | Planned | — | [F-027-T02](#f-027-t02) | fleet-and-mcp | — |
+| 🟡 Medium | <a id="f-027-t01"></a>F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-027-T02](#f-027-t02) | fleet-and-mcp | [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job |
 | 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file | 1 h | 0 h | 1 h | Planned | — | — | fleet-and-mcp | [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned |
 | 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | [F-027-T01](#f-027-t01), `coordinator:F-027-T05` | — | fleet-and-mcp | — |
 | 🔴 Large | **Total** | 5.5 h | 0 h (0 of 3 steps recorded) | 5.5 h | 0 of 3 completed | | | | |
@@ -1231,7 +1231,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned. — |
+| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |

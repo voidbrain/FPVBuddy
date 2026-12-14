@@ -116,7 +116,7 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
 - Custom backends (SQLite, IndexedDB, JSON files) implement `FleetStorage`: `transaction`, `insertDrone` / `getDrone` / `getDroneByName` / `listDrones`, `insertPart` / `updatePart` / `getPart` / `getCurrentPart` / `listParts`, `insertDroneModel` / `getDroneModel` / `listDroneModels` / `linkDroneModel` / `getDroneModelForDrone`, `insertSpare` / `updateSpare` / `getSpare` / `listSpares`, and `insertCrash` / `getCrash` / `listCrashes`.
 - Record types:
   - `PartStatus`: `'installed' | 'damaged' | 'removed'`.
-  - `DroneRecord`: `{ id, name, frame?, notes?, createdAt }`.
+  - `DroneRecord`: `{ id, name, frame?, blueprint?: { id, version }, notes?, createdAt }`. Arm, motor and prop corners follow Betaflight order (M1 rear right, M2 front right, M3 rear left, M4 front left); `resolvePartName` maps "left front arm", "front-left arm" and "M4 arm" to one part.
   - `DronePartRecord`: `{ id, droneId, category, position, componentModel, status, installedAt }`.
   - `DroneModelRecord`: `{ id, name, notes?, createdAt }`.
   - `ConsumableLevel`: `'plenty' | 'enough' | 'reorder'`.
