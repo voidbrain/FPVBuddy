@@ -9,6 +9,7 @@ import {
   normalizePartCategory,
   normalizePosition,
   recordBatteryDamageNote,
+  resolvePartName,
 } from './index.js';
 
 describe('FleetStore — drones, parts, models (F-010-T01)', () => {
@@ -26,12 +27,98 @@ describe('FleetStore — drones, parts, models (F-010-T01)', () => {
     expect(normalizePosition('anteriore sinistro')).toBe('front-left');
     expect(normalizePosition('top right')).toBe('front-right');
     expect(defaultPartPositions('motori')).toEqual([
-      'front-left',
+      'rear-right',
       'front-right',
       'rear-left',
-      'rear-right',
+      'front-left',
     ]);
     expect(defaultPartPositions('fc')).toEqual(['main']);
+  });
+
+  it('names arms and motors in Betaflight order, M1 to M4 (F-027-T01)', () => {
+    expect(defaultPartPositions('arm')).toEqual([
+      'rear-right',
+      'front-right',
+      'rear-left',
+      'front-left',
+    ]);
+    expect(normalizePosition('M1')).toBe('rear-right');
+    expect(normalizePosition('m2')).toBe('front-right');
+    expect(normalizePosition('M3')).toBe('rear-left');
+    expect(normalizePosition('M4')).toBe('front-left');
+    expect(normalizePosition('M5')).toBe('m5');
+    expect(normalizePosition('left front')).toBe('front-left');
+    expect(normalizePosition('right rear')).toBe('rear-right');
+  });
+
+  it('resolves one arm by any of its names, in Italian and English (F-027-T01)', () => {
+    const want = { category: 'arm', position: 'front-left' };
+    for (const name of [
+      'left front arm',
+      'front-left arm',
+      'M4 arm',
+      'braccio anteriore sinistro',
+      'braccio sinistro anteriore',
+      'braccio M4',
+    ]) {
+      expect(resolvePartName(name), name).toEqual(want);
+    }
+    expect(resolvePartName('M1 motor')).toEqual({ category: 'motor', position: 'rear-right' });
+    expect(resolvePartName('motore posteriore destro')).toEqual({
+      category: 'motor',
+      position: 'rear-right',
+    });
+    expect(resolvePartName('left front')).toBeUndefined();
+  });
+
+  it('marks the arm damaged when a crash names it by M number (F-027-T01)', () => {
+    const store = new FleetStore(createInMemoryFleetStorage());
+    store.addDrone({ name: 'Smoke' });
+    store.setPart({
+      droneIdOrName: 'Smoke',
+      category: 'arm',
+      position: 'front-left',
+      componentModel: 'AOS 5 arm',
+    });
+    const { category, position } = resolvePartName('M4 arm')!;
+    store.recordCrash({ droneName: 'Smoke', category, position, damage: 'broken arm' });
+    expect(store.listParts('Smoke').find((p) => p.category === 'arm')?.status).toBe('damaged');
+  });
+
+  it('lets a drone name its blueprint and version (F-027-T01)', () => {
+    const store = new FleetStore(createInMemoryFleetStorage());
+    store.addDrone({ name: 'Smoke', blueprint: { id: 'aos-5', version: 'v5.1' } });
+    store.addDrone({ name: 'Supernova' });
+    expect(store.getDroneByName('Smoke')?.blueprint).toEqual({ id: 'aos-5', version: '5.1' });
+    expect(store.getDroneByName('Supernova')?.blueprint).toBeUndefined();
+
+    expect(store.setDroneBlueprint('Supernova', { id: 'AOS-5', version: '5.1' }).blueprint).toEqual(
+      { id: 'aos-5', version: '5.1' },
+    );
+    expect(store.getDroneByName('Supernova')?.blueprint).toEqual({ id: 'aos-5', version: '5.1' });
+  });
+
+  it('refuses an invalid blueprint reference (F-027-T01)', () => {
+    const store = new FleetStore(createInMemoryFleetStorage());
+    store.addDrone({ name: 'Smoke' });
+    expect(() => store.setDroneBlueprint('Nobody', { id: 'aos-5', version: '5.1' })).toThrow(
+      /Drone not found/,
+    );
+    for (const bad of [
+      { id: '', version: '5.1' },
+      { id: '   ', version: '5.1' },
+      { id: 'aos 5', version: '5.1' },
+      { id: 'aos-5', version: '' },
+      { id: 'aos-5', version: 'latest' },
+      { id: 'aos-5', version: '5.' },
+    ]) {
+      expect(() => store.setDroneBlueprint('Smoke', bad), JSON.stringify(bad)).toThrow(
+        /blueprint/i,
+      );
+      expect(() => store.addDrone({ name: 'X', blueprint: bad })).toThrow(/blueprint/i);
+    }
+    expect(store.getDroneByName('Smoke')?.blueprint).toBeUndefined();
+    expect(store.getDroneByName('X')).toBeUndefined();
   });
 
   it('adds, looks up and lists drones and parts with one live part per slot', () => {
