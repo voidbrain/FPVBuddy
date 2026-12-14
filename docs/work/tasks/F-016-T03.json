@@ -43,5 +43,11 @@
   "category": "code",
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 112,
+      "note": "owner answer 2026-12-14 recorded"
+    }
   ]
 }

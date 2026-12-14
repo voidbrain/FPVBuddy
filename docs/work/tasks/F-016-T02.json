@@ -43,5 +43,11 @@
   "areas": [
     "fleet-and-mcp"
   ],
-  "ownerLink": "docs/work/records/F-016.md"
+  "ownerLink": "docs/work/records/F-016.md",
+  "prs": [
+    {
+      "pr": 112,
+      "note": "owner answer 2026-12-14 recorded"
+    }
+  ]
 }

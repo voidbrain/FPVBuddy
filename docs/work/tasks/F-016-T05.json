@@ -43,5 +43,11 @@
   "areas": [
     "fleet-and-mcp"
   ],
-  "ownerLink": "docs/decisions/data-backup.md"
+  "ownerLink": "docs/decisions/data-backup.md",
+  "prs": [
+    {
+      "pr": 112,
+      "note": "owner answer 2026-12-14 recorded"
+    }
+  ]
 }
