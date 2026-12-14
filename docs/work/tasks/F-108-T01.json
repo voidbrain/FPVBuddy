@@ -4,9 +4,10 @@
   "parent": "F-108",
   "title": "Typed en/it catalogue and locale choice in the core",
   "goal": "Typed en/it catalogue and locale choice in the core",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A typed en and it message catalogue in src/fpv-core (same keys, a test that fails when one is missing); a language switch built in Bricks and used by the header; the choice is kept and the UI shows Italian when chosen; UI tests render the main pages in both languages."
+    "A typed en and it message catalogue in src/fpv-core (same keys, a test that fails when one is missing) and the kept locale choice (en default, invalid or blocked storage falls back to en). The switch, the header wiring and the page tests are F-108-T02 to T04.",
+    "2026-12-14, implemented: src/fpv-core/messages.ts with src/fpv-core/messages.spec.ts (committed failing first: same keys and placeholders in en and it, the choice kept and read back, invalid and blocked storage). Pattern: NERV web/src/i18n.ts (messages per language, a keys test), with the keys typed here. No screenshot: no UI changes until F-108-T03."
   ],
   "dependsOn": [],
   "resources": [
@@ -24,13 +25,18 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
     "agentHours": 1
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 118,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "fleet-and-mcp"
   ]

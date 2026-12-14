@@ -191,3 +191,17 @@ export {
   type PinoutEntry,
   type WiringAnswer,
 } from './build-docs.js';
+
+export {
+  DEFAULT_LOCALE,
+  LOCALES,
+  LOCALE_STORAGE_KEY,
+  loadLocale,
+  messages,
+  parseLocale,
+  saveLocale,
+  translate,
+  type Locale,
+  type LocaleStore,
+  type MessageKey,
+} from './messages.js';
