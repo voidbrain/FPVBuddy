@@ -4,7 +4,7 @@
   "parent": "F-027",
   "title": "A drone names its blueprint; arms and motors named in Betaflight order",
   "goal": "A drone's digital twin: its own state on its blueprint's drawing",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-03 in a 𖣂 NERV session (\"Blueprints only supplies the drawing. approve\"; \"broken arm is a crash\"; \"M1 use betaflight order\")",
     "DroneRecord gains an optional blueprint reference (id and version), validated, with tests for invalid input; Smoke and Supernova can point at AOS 5 v5.1",
@@ -30,7 +30,7 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Rough 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
     "agentHours": 1.5,
