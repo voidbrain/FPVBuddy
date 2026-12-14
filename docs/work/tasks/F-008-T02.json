@@ -8,7 +8,8 @@
   "acceptance": [
     "One @voidbrain/bricks release pinned",
     "An FPVBuddy theme sets bricks semantic tokens to today's palette, fonts (local woff2) and radii; Tailwind @theme maps its colour, font and radius names to bricks tokens instead of literals",
-    "Screens look unchanged: before/after screenshots of the batteries page in the PR; offline build still has no CDN link"
+    "Screens look unchanged: before/after screenshots of the batteries page in the PR; offline build still has no CDN link",
+    "2026-12-14, PR open (#PR): bricks 0.33.0 pinned; FPVBuddy theme sets the palette and radii; Tailwind @theme reads bricks tokens; batteries page pixel-identical in light and dark OS mode; offline build has no CDN link. Deviation awaiting the owner: the theme keeps today's system sans instead of the local woff2 fonts, because the font names never applied under Tailwind 4 and applying them would change every screen (B-009)."
   ],
   "dependsOn": [
     "F-008-T01"

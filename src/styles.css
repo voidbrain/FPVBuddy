@@ -99,3 +99,10 @@ body[data-bx-theme] {
 .animate-spin {
   animation: spin 1s linear infinite;
 }
+
+/* Bricks foundations stop animations under reduced motion; a loading spinner keeps turning, slowly, so a wait still reads as one. */
+@media (prefers-reduced-motion: reduce) {
+  [data-bx-theme] .animate-spin {
+    animation-duration: 2s !important;
+  }
+}
