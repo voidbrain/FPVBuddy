@@ -426,6 +426,22 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
     });
     expect(parsed.spares[0]?.printed?.blueprintPart).toBe('nimbus-arm@r2');
   });
+
+  it('refuses an import whose two rows differ only in the blueprint part', () => {
+    const row = (blueprintPart: string) => ({
+      category: 'printed',
+      printed: { model: 'Nimbus 5', part: 'arm', blueprintPart },
+      places: { home: 0, fieldBag: 0 },
+    });
+    expect(() =>
+      parseFleetImport({
+        version: 1,
+        models: [],
+        drones: [],
+        spares: [row('nimbus-arm@r2'), row('nimbus-arm@r3')],
+      }),
+    ).toThrow(/duplicate spare "Nimbus 5 arm"/);
+  });
 });
 
 describe('Spares in and out in one call (F-012-T03)', () => {
