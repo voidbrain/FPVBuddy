@@ -1,9 +1,11 @@
 // Accessibility (F-020-T01): an axe pass on every main route, in the light and the dark colour scheme, fails on serious
 // and critical violations and lists moderate ones. A seeded test-only page (an unlabeled input) proves the pass fails
 // when a violation exists. Runs on the production build (`npm run build` first): npm run test:axe. Uses the system Chrome.
+/* global document -- page.evaluate callbacks run in the browser */
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { URL } from 'node:url';
+import { AxeBuilder } from '@axe-core/playwright';
 import { chromium } from 'playwright-core';
 import { serveDist } from './serve-dist.mjs';
 
@@ -11,7 +13,6 @@ const ROUTES = ['/', '/batteries'];
 const SCHEMES = ['light', 'dark'];
 const FIXTURE = '/__test/axe-seeded';
 let server;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- read by scan() once it is wired
 let origin;
 let browser;
 
@@ -27,9 +28,23 @@ after(async () => {
   server?.close();
 });
 
-// Not wired yet: the seeded fixture below must fail first (F-020-T01 acceptance).
-async function scan() {
-  return { blocking: [], moderate: [] };
+// Serious and critical violations block; moderate ones are listed. The app is dark only today, so both schemes are
+// scanned to catch one that renders differently.
+async function scan(path, scheme) {
+  const context = await browser.newContext({ colorScheme: scheme });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${origin}${path}`);
+    await page.waitForSelector('main');
+    await page.evaluate(() => document.fonts.ready);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    return {
+      blocking: violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+      moderate: violations.filter((v) => v.impact === 'moderate'),
+    };
+  } finally {
+    await context.close();
+  }
 }
 
 const list = (violations) =>
