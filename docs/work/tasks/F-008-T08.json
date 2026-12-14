@@ -40,6 +40,7 @@
     "estimateAgentHours": 0,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "areas": [
     "bricks-adoption"
   ]

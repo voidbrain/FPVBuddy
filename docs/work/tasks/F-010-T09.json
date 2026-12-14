@@ -36,6 +36,7 @@
     "ownerHours": 0.25,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/acceptance/spares-import.md",
   "prs": [
     {
