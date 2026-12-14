@@ -20,6 +20,21 @@ All visual tokens live in `src/styles.css` inside Tailwind CSS 4 `@theme` and lo
 - Body / Label (`--font-family-body`, `--font-family-label`): `Inter` (`src/assets/fonts/Inter-Variable.woff2`)
 - Icons: `Material Symbols Outlined` (`src/assets/fonts/MaterialSymbolsOutlined-Variable.woff2`)
 
+## UI families
+
+<!-- harness: a project with UI. One row per family of drawn things: a step or item, a group of them, a panel, a side panel or dialog, a table, a chart, a status mark. Name the one shared part that draws it (the shared library's part first, else this project's), its sizes or variants, and any project-local exception with its reason (also in the work's record). The audit's code area reads this list; a shared library keeps its own list, which consuming projects point at. A project without UI deletes this section. -->
+
+The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one's 🧱 Bricks target (F-008), which keeps its own family list.
+
+| Family | Shared part | Sizes or variants | Local exceptions (reason) |
+|---|---|---|---|
+| Panel (header, LLM, vision) | `header`, `llm-ui`, `vision-ui` (Bricks target `BxCard`) | — | — |
+| Item row (battery with status rail) | Bricks target `BxStatusRow` / `BxListRow` | — | — |
+| Status mark (battery state) | Bricks target `BxBadge` | tones accent, ok, warn, danger, info, neutral | — |
+| Filter bar | `batteries-filters` (Bricks target `BxFilterBar`) | — | Toggle or chip kind missing in Bricks 0.11.0 (F-008-T06) |
+| Bottom navigation | `nav` | three route links | Missing in Bricks 0.11.0 (F-008-T06) |
+| Camera viewfinder and LIVE overlay | `vision-ui` | — | Domain-specific live camera stream |
+
 ## Accessibility
 
 - Meet WCAG AA contrast minimums (`>= 4.5:1` normal text) and pass `angular-eslint` template accessibility checks.
