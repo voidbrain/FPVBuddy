@@ -145,10 +145,6 @@ jobs:
       - name: Accessibility (axe) in the browser
         run: npm run test:axe
 
-      # project: the LLM panel's 🧱 Bricks input and button reach the component in a real browser (F-008-T03)
-      - name: Bricks primitives work in the browser
-        run: npm run test:primitives
-
       # project: the framework-free FPV core package (F-005) builds, tests, packs and installs into a throwaway consumer without the Angular app
       - name: FPV core package builds, tests and installs on its own
         run: npm run core:build && npm run core:test && npm run core:pack-check

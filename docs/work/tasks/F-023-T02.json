@@ -4,7 +4,7 @@
   "parent": "F-023",
   "title": "Remove the footer assistant and the vision demo from the UI",
   "goal": "The footer no longer shows the assistant or the camera demo",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"A\" (retire the on-device assistant and the vision demo), with \"vision capabilities ideally on nerv too\".",
     "src/app/shared/UI/llm-ui/ and src/app/shared/UI/vision-ui/ are deleted with their templates; footer.ts and footer.html no longer import or render them",
@@ -49,6 +49,10 @@
     {
       "pr": 33,
       "note": "decision A and removal plan"
+    },
+    {
+      "pr": 108,
+      "note": "implemented; started by a NERV API job, stewarded; before and after screenshots"
     }
   ],
   "areas": [
