@@ -72,3 +72,7 @@ Health sweep #81: PRs #67–#80 (11) merged with no failing check; 1 implemented
 [#81](https://github.com/voidbrain/FPVBuddy/pull/81), records only, solution health sweep of 2026-12-13 on main `77172d7`: the CI of every PR merged since the previous entry was read (none failed); PRs named by no record until this entry, all records-only sweeps, reconciles, releases or dependency bumps: #72, #73 (closing and verify sweeps).
 
 Closed, each with its PRs and the green main run of its last PR's landing commit on the step: F-030-T01.
+
+## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
+
+[#88](https://github.com/voidbrain/FPVBuddy/pull/88), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 48 open steps: 40 code, 5 owner-check, 3 docs. 57 verified and closed steps: 44 code, 9 docs, 4 owner-check.
