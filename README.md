@@ -69,7 +69,7 @@ npm run core:test
 
 See the [FPV core public API reference](docs/architecture/fpv-core.md) for exported types, `BatteryRegistry` methods, storage adapter invariants, and usage examples.
 
-The [FPVBuddy MCP service](docs/mcp-tools.md) provides read-only battery tools over tailnet HTTPS.
+The [FPVBuddy MCP service](docs/mcp-tools.md) provides read-only battery tools over tailnet HTTPS. It snapshots its data nightly and copies each snapshot to iCloud Drive, `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/` ([backups](docs/mcp-tools.md)).
 
 ## Working on it
 

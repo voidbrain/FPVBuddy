@@ -14,6 +14,7 @@ import {
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
 import { batteryDetailSurface, batteryListSurface } from './fpvbuddy-surfaces.js';
+import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
 import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -599,7 +600,12 @@ export function startFpvBuddyMcpServer(): void {
   // F-013-T05: the fallback's lines go to the service log (assumption recorded in F-013).
   const options: FpvBuddyMcpOptions = { ...store, allowedHost, showLine: (line) => process.stdout.write(`storage reminder: ${line}\n`) };
   const handler = createFpvBuddyMcpHandler(options);
-  setInterval(() => tickStorageReminderFallback(options), 60_000).unref();
+  // F-016-T03: the nightly checked snapshot and its off-host copies.
+  const snapshot = createSnapshotSchedule({ dataDir, backupDirs: resolveBackupDirs(process.env), log: (line) => process.stderr.write(`${line}\n`) });
+  setInterval(() => {
+    tickStorageReminderFallback(options);
+    snapshot(new Date());
+  }, 60_000).unref();
   const server = createServer((request, response) => void handler(request, response));
   server.listen(port, '127.0.0.1', () => {
     process.stdout.write(`FPVBuddy MCP listening on 127.0.0.1:${port}/fpvbuddy/mcp for ${allowedHost}, data in ${dataDir}\n`);

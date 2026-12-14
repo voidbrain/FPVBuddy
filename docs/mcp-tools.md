@@ -80,6 +80,8 @@ launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
 
 Expected: the import prints how many drones and spares it created or found present; a file that is not JSON or not a fleet file stops with the reason and stores nothing. Importing the same file again creates nothing new.
 
+**Backups (F-016-T03, plan in [decisions/data-backup.md](decisions/data-backup.md)).** From 03:30 local each night the service copies the journal (whole lines only), checks the copy by replaying it into a throwaway store, and only then writes it to `<data dir>/snapshots/fpvbuddy-<date>.jsonl`, keeping the newest 7. The same file goes to each folder in `FPVBUDDY_BACKUP_DIRS` (absolute paths separated by `:`, newest 7 kept there too). `tools/install-mcp-service.mjs` writes `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/` (iCloud Drive, owner 2026-12-14) into the service plist. A backup folder whose parent is missing (iCloud Drive off) is not created; a failure is logged once with its reason in `~/Library/Logs/fpvbuddy-mcp-error.log` and retried every hour until that night's snapshot succeeds. Restore: stop the service, copy a snapshot over `fpvbuddy.jsonl`, start it.
+
 To move the service to another base later, install the same checkout there, set that host's `FPVBUDDY_MCP_HOST`, install and start its LaunchAgent, configure its Tailscale Serve path, then update the consumer URL. The tool names and schemas remain unchanged.
 
 ## NERV client setup and owner check
