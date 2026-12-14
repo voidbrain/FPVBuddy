@@ -11,7 +11,8 @@
     "Specs pass"
   ],
   "dependsOn": [
-    "F-008-T03"
+    "F-008-T03",
+    "F-023-T02"
   ],
   "resources": [
     "package.json",
