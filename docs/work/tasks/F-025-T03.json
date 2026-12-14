@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "Battery detail route with its resistance series",
   "goal": "The app reaches one battery and its chart data",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner in chat 2026-12-14: \"ok split\": the registry-to-app wiring plus a detail route, split from F-025-T01",
     "A battery detail route in src/app reads the battery and its resistance history from the registry and computes `buildCellResistanceSeries`; a link from the battery list opens it",
@@ -44,5 +44,11 @@
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 109,
+      "note": "implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03"
+    }
   ]
 }

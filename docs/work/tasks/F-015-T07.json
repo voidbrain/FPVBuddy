@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-015-T07",
+  "parent": "F-015",
+  "title": "Builds and manufacturer docs survive a restart",
+  "goal": "BuildStore and ManufacturerDocStore keep their data in the journal store (F-026) like the fleet",
+  "status": "planned",
+  "acceptance": [
+    "Specs on a temporary directory, committed failing first: an imported build (components, wiring) and a registered doc are there after a restart; a re-import replaces the build in one journal entry; a failed import writes nothing"
+  ],
+  "dependsOn": [
+    "F-015-T03"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

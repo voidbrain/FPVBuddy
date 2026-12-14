@@ -166,7 +166,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🔴 Large | 4.5 h | [F-008-T05](#f-008-t05) | [F-011-T03](#f-011-t03), [F-011-T05](#f-011-t05) | 🤖 | — | — |
 
-💻 **→** Next: F-009-T03 — Battery tools return surface-typed data for bricks surface cards (Planned).
+💻 **→** Next: F-009-T03 — Battery tools return surface-typed data for bricks surface cards (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -178,7 +178,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-009-t03"></a>F-009-T03 — Battery tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Planned | — | [F-009-T05](#f-009-t05), [F-011-T03](#f-011-t03) | fleet-and-mcp | — |
+| 🟡 Medium | <a id="f-009-t03"></a>F-009-T03 — Battery tools return surface-typed data for bricks surface cards | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-009-T05](#f-009-t05), [F-011-T03](#f-011-t03) | fleet-and-mcp | [PR #101](https://github.com/voidbrain/FPVBuddy/pull/101) |
 | 🟡 Medium | <a id="f-009-t04"></a>F-009-T04 — Full battery screen for NERV: MCP Apps page or link | 2 h | 0 h | 2 h | Planned | [F-008-T05](#f-008-t05) | [F-009-T05](#f-009-t05), [F-011-T05](#f-011-t05) | fleet-and-mcp | — |
 | 🟢 Small | <a id="f-009-t05"></a>F-009-T05 — Agent check: see FPVBuddy's battery card and full screen in NERV | 0.5 h | 0 h | 0.5 h | Planned | [F-009-T03](#f-009-t03), [F-009-T04](#f-009-t04) | — | fleet-and-mcp | [PR #65](https://github.com/voidbrain/FPVBuddy/pull/65) owner check became agent work |
 | 🔴 Large | **Total** | 8.5 h | 0 h (0 of 5 steps recorded) | 4.5 h | 2 of 5 completed | | | | |
@@ -199,7 +199,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-009-T01: [PR #40](https://github.com/voidbrain/FPVBuddy/pull/40) · F-009-T02: [PR #41](https://github.com/voidbrain/FPVBuddy/pull/41) MCP server; [PR #42](https://github.com/voidbrain/FPVBuddy/pull/42) setup docs; [PR #43](https://github.com/voidbrain/FPVBuddy/pull/43) NERV grants; [PR #44](https://github.com/voidbrain/FPVBuddy/pull/44) Tailscale Serve route · F-009-T05: [PR #65](https://github.com/voidbrain/FPVBuddy/pull/65) owner check became agent work. — |
+| PR / evidence | Steps: F-009-T01: [PR #40](https://github.com/voidbrain/FPVBuddy/pull/40) · F-009-T02: [PR #41](https://github.com/voidbrain/FPVBuddy/pull/41) MCP server; [PR #42](https://github.com/voidbrain/FPVBuddy/pull/42) setup docs; [PR #43](https://github.com/voidbrain/FPVBuddy/pull/43) NERV grants; [PR #44](https://github.com/voidbrain/FPVBuddy/pull/44) Tailscale Serve route · F-009-T03: [PR #101](https://github.com/voidbrain/FPVBuddy/pull/101) · F-009-T05: [PR #65](https://github.com/voidbrain/FPVBuddy/pull/65) owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
@@ -509,7 +509,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-023-T02 — Remove the footer assistant and the vision demo from the UI (Planned).
+💻 **→** Next: F-023-T02 — Remove the footer assistant and the vision demo from the UI (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -521,7 +521,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Remove the footer assistant and the vision demo from the UI | 0.5 h | 0 h | 0.5 h | Planned | — | [F-023-T03](#f-023-t03) | maintenance | 🤖 | [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan |
+| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Remove the footer assistant and the vision demo from the UI | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [F-023-T03](#f-023-t03) | maintenance | 🤖 | [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan; [PR #108](https://github.com/voidbrain/FPVBuddy/pull/108) implemented; started by a NERV API job, stewarded; before and after screenshots |
 | 🟢 Small | <a id="f-023-t03"></a>F-023-T03 — Remove the model runtime, worker, dependencies and their state | 0.75 h | 0 h | 0.75 h | Planned | [F-023-T02](#f-023-t02) | [F-023-T04](#f-023-t04) | maintenance | ⏳ 🤖 | [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan |
 | 🟢 Small | <a id="f-023-t04"></a>F-023-T04 — Update the docs and check the app in the browser | 0.5 h | 0 h | 0.5 h | Planned | [F-023-T03](#f-023-t03) | — | maintenance | ⏳ 🤖 | [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan |
 | 🟡 Medium | **Total** | 2.25 h | 0 h (0 of 5 steps recorded) | 1.75 h | 2 of 5 completed | | | | | |
@@ -542,7 +542,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-023-T01: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan · F-023-T02: [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan · F-023-T03: [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan · F-023-T04: [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan · F-023-T05: [PR #34](https://github.com/voidbrain/FPVBuddy/pull/34) plan; [PR #93](https://github.com/voidbrain/FPVBuddy/pull/93) implemented; awaiting CI. — |
+| PR / evidence | Steps: F-023-T01: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan · F-023-T02: [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan; [PR #108](https://github.com/voidbrain/FPVBuddy/pull/108) implemented; started by a NERV API job, stewarded; before and after screenshots · F-023-T03: [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan · F-023-T04: [PR #33](https://github.com/voidbrain/FPVBuddy/pull/33) decision A and removal plan · F-023-T05: [PR #34](https://github.com/voidbrain/FPVBuddy/pull/34) plan; [PR #93](https://github.com/voidbrain/FPVBuddy/pull/93) implemented; awaiting CI. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -943,7 +943,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-025-T03 — Battery detail route with its resistance series (Planned).
+💻 **→** Next: F-025-T03 — Battery detail route with its resistance series (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -955,7 +955,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-025-t03"></a>F-025-T03 — Battery detail route with its resistance series | 1 h | 0 h | 1 h | Planned | — | [F-025-T04](#f-025-t04) | bricks-adoption | — |
+| 🟢 Small | <a id="f-025-t03"></a>F-025-T03 — Battery detail route with its resistance series | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-025-T04](#f-025-t04) | bricks-adoption | [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03 |
 | 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Per-cell resistance line chart with the retirement band | 1 h | 0 h | 1 h | Planned | [F-025-T03](#f-025-t03) | [F-025-T02](#f-025-t02) | bricks-adoption | — |
 | 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Cycles per week (and flights, once recorded) as a bricks bar chart | 1 h | 0 h | 1 h | Planned | [F-025-T04](#f-025-t04) | — | bricks-adoption | [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan |
 | 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 4 steps recorded) | 3 h | 1 of 4 completed | | | | |
@@ -975,7 +975,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-025-T01: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 · F-025-T02: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan. — |
+| PR / evidence | Steps: F-025-T01: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 · F-025-T02: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan · F-025-T03: [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -992,9 +992,9 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 6 h | [F-022-T01](#f-022-t01) | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | [F-022-T01](#f-022-t01) | — | 🤖 | — | — |
 
-💻 **→** Next: F-015-T03 — Manufacturer docs and wiring answers in the core (Planned).
+💻 **→** Next: F-015-T03 — Manufacturer docs and wiring answers in the core (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1006,11 +1006,12 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-015-t03"></a>F-015-T03 — Manufacturer docs and wiring answers in the core | 1.5 h | 0 h | 1.5 h | Planned | — | [F-015-T05](#f-015-t05), [F-015-T06](#f-015-t06) | fleet-and-mcp | 🤖 | — |
+| 🟡 Medium | <a id="f-015-t03"></a>F-015-T03 — Manufacturer docs and wiring answers in the core | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-015-T05](#f-015-t05), [F-015-T06](#f-015-t06), [F-015-T07](#f-015-t07) | fleet-and-mcp | 🤖 | [PR #106](https://github.com/voidbrain/FPVBuddy/pull/106) NERV's shapes; started by NERV API job coding-f-015-t03-591b7085 |
 | 🟡 Medium | <a id="f-015-t04"></a>F-015-T04 — DIYFPV build import in the core | 1.5 h | 0 h | 1.5 h | Planned | — | [F-015-T05](#f-015-t05) | fleet-and-mcp | 🤖 | — |
-| 🟡 Medium | <a id="f-015-t05"></a>F-015-T05 — MCP tools: import build, add doc, wiring answer | 2 h | 0 h | 2 h | Planned | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04) | — | fleet-and-mcp | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-015-t06"></a>F-015-T06 — Wiring-answer cases from cited sources, Italian and English | 1 h | 0 h | 1 h | Planned | [F-015-T03](#f-015-t03), [F-022-T01](#f-022-t01) | — | fleet-and-mcp | ⏳ 🤖 | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
-| 🔴 Large | **Total** | 8 h | 0 h (0 of 6 steps recorded) | 6 h | 2 of 6 completed | | | | | |
+| 🟡 Medium | <a id="f-015-t07"></a>F-015-T07 — Builds and manufacturer docs survive a restart | — | 0 h | 2 h | Planned | [F-015-T03](#f-015-t03) | [F-015-T05](#f-015-t05) | fleet-and-mcp | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-015-t05"></a>F-015-T05 — MCP tools: import build, add doc, wiring answer | 2 h | 0 h | 2 h | Planned | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04), [F-015-T07](#f-015-t07) | — | fleet-and-mcp | ⏳ 🤖 | — |
+| 🔴 Large | **Total** | 8 h (6 of 7 steps) | 0 h (0 of 7 steps recorded) | 8 h | 2 of 7 completed | | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -1028,7 +1029,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-015-T01: [PR #19](https://github.com/voidbrain/FPVBuddy/pull/19) · F-015-T02: [PR #94](https://github.com/voidbrain/FPVBuddy/pull/94) implemented; a NERV API job was started for it · F-015-T06: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan. — |
+| PR / evidence | Steps: F-015-T01: [PR #19](https://github.com/voidbrain/FPVBuddy/pull/19) · F-015-T02: [PR #94](https://github.com/voidbrain/FPVBuddy/pull/94) implemented; a NERV API job was started for it · F-015-T03: [PR #106](https://github.com/voidbrain/FPVBuddy/pull/106) NERV's shapes; started by NERV API job coding-f-015-t03-591b7085 · F-015-T06: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

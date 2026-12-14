@@ -11,4 +11,9 @@ export const routes: Routes = [
     path: 'batteries',
     component: Batteries,
   },
+  {
+    path: 'batteries/:id',
+    loadComponent: () =>
+      import('./pages/battery-detail/battery-detail').then((m) => m.BatteryDetail),
+  },
 ];
