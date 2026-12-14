@@ -16,27 +16,19 @@
       {{ b.brand }} {{ b.batteryType }} {{ b.capacityMah }}mAh, {{ b.cycles }} cycles
     </p>
 
-    @if (series(); as s) {
-      @if (s.state === 'ok') {
-        <p class="font-body text-xs text-on-surface-variant mt-4">
-          Retire above {{ s.retireMohm }} mΩ per cell
-        </p>
-        <ul class="mt-2 space-y-1" aria-label="Resistance readings per cell">
-          @for (cell of s.cells; track cell.cellNumber) {
-            <li class="font-body text-sm text-on-surface">
-              Cell {{ cell.cellNumber }}:
-              @for (point of cell.points; track point.cycles; let last = $last) {
-                {{ point.mohm }} mΩ at {{ point.cycles }} cycles{{ last ? '' : ', ' }}
-              }
-            </li>
-          }
-        </ul>
-      } @else {
-        <p class="font-body text-sm text-on-surface-variant mt-4">
-          No resistance reading yet for this battery.
-        </p>
-      }
-    }
+    <div class="mt-4">
+      <bx-line-chart
+        label="Cell resistance over charge cycles"
+        unit="mΩ"
+        xHeader="Cycles"
+        yHeader="Resistance"
+        legendLabel="Cells"
+        tableLabel="Resistance readings per cell"
+        emptyText="No resistance reading yet for this battery."
+        [series]="chart().series"
+        [bands]="chart().bands"
+      />
+    </div>
   } @else {
     <p class="font-body text-sm text-on-surface-variant mt-4">Battery not found.</p>
   }

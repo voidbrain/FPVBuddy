@@ -23,13 +23,27 @@ describe('battery list and detail route (F-025-T03)', () => {
     expect(hrefs).not.toContain('/batteries/bat-6');
   });
 
-  it('shows the per-cell series and retirement line of a battery with readings', async () => {
+  it('draws each cell as a line chart series with the retirement band (F-025-T04)', async () => {
     const el = await open('/batteries/bat-1');
     const text = (el.textContent ?? '').replace(/\s+/g, ' ');
     expect(text).toContain('Battery #1');
-    expect(text).toContain('Retire above');
-    expect(text).toContain('Cell 1: 4.1 mΩ at 0 cycles, 4.6 mΩ at 12 cycles');
-    expect(el.querySelectorAll('li')).toHaveLength(4);
+    const chart = el.querySelector('bx-line-chart');
+    expect(chart).toBeTruthy();
+    const legend = Array.from(chart!.querySelectorAll('li')).map((li) => li.textContent?.trim());
+    expect(legend).toEqual([
+      'Cell 14.6 mΩ',
+      'Cell 24.7 mΩ',
+      'Cell 34.5 mΩ',
+      'Cell 44.9 mΩ',
+      'Retire above 12 mΩ',
+    ]);
+    const cell1 = Array.from(chart!.querySelectorAll('tr'))
+      .filter((tr) => tr.querySelector('th')?.textContent?.trim() === 'Cell 1')
+      .map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.textContent?.trim()));
+    expect(cell1).toEqual([
+      ['0', '4.1'],
+      ['12', '4.6'],
+    ]);
   });
 
   it('says so for a battery with no reading', async () => {

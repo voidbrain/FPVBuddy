@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "Per-cell resistance line chart with the retirement band",
   "goal": "The owner sees a pack's cells drift apart before it must retire",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner in chat 2026-12-14: \"ok split\": the chart view, split from F-025-T01",
     "The battery detail view shows each cell's resistance against cycle count as a 🧱 Bricks `bx-line-chart`, the retirement line as its target band; the empty state for `no_records`",
