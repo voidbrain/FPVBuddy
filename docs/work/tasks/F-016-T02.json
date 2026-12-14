@@ -2,14 +2,14 @@
   "version": 1,
   "id": "F-016-T02",
   "parent": "F-016",
-  "title": "Owner: accept the backup plan (no NERV-02 copy, up to 24 h lost) or ask for more",
+  "title": "Owner: accept the backup plan or the recorded gap",
   "goal": "The owner accepts FPVBuddy's durability before the import",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner accepts the F-016-T01 plan, or accepts the named gap with its date; with a gap accepted, F-016-T03 and F-016-T04 are cancelled with that reason",
     "Owner 2026-12-14 in chat, asked where the off-host backup copies go: \"iCloud Drive\". This answers decision 2 of docs/decisions/data-backup.md: the off-host folder is `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/` (shared pattern `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/<repo>/`, also blueprints:F-003 and grover:F-026). It does not answer decision 1",
     "Not encrypted (agent proposal 2026-12-14, the owner can ask for it in decision 1): the journal holds batteries, fleet, spares, crashes and drone log notes, no secrets or tokens; iCloud Drive encrypts in transit and at rest",
-    "Still open, decision 1, in plain words: \"Nightly copies to iCloud Drive, 7 kept, no second copy on NERV-02, no encryption, and at most one day of changes lost if the Mac dies: is that enough?\" Paste in an FPVBuddy session one of: `F-016-T02: accept the plan`, `F-016-T02: also encrypt` or `F-016-T02: also copy to NERV-02`. Expected: the agent records the answer with the date here and in docs/decisions/data-backup.md, and grows F-016-T03 for the last two"
+    "Owner 2026-12-14 in chat, asked decision 1 (\"Nightly copies to iCloud Drive, 7 kept, no second copy on NERV-02, no encryption, at most one day lost if the Mac dies: is that enough?\"): \"2 ok\". Decision 1 closed: the plan is accepted as written, no NERV-02 copy, not encrypted, up to 24 h lost"
   ],
   "dependsOn": [
     "F-016-T01"
@@ -22,7 +22,7 @@
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
   "validation": [
-    "npm run check:fast"
+    "Both decisions recorded 2026-12-14 on F-016 and in docs/decisions/data-backup.md"
   ],
   "escalation": [
     "A material scope or effort increase goes to the owner",
@@ -30,11 +30,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-11-26: one decision; its page is the record section F-016-T01 writes. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26: one decision; its page is the record section F-016-T01 writes. Not a measurement. Closed 2026-12-14: the owner answered both decisions.",
     "reviewed": "2026-12-14",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
     "ownerKind": "decision"
