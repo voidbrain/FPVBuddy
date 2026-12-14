@@ -26,3 +26,8 @@ Since F-026 the MCP service keeps all its data (batteries, fleet, spares, crashe
 
 1. Accept the plan as above, or ask for encryption or a NERV-02 copy (larger, F-016-T03 grows).
 2. Which off-host folder(s) to list in `FPVBUDDY_BACKUP_DIRS` (for example a folder on an external disk).
+
+## Owner answers
+
+- 2026-12-14, decision 2, owner in chat: "iCloud Drive". `FPVBUDDY_BACKUP_DIRS` lists `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/` (the shared pattern `NERV-backups/<repo>/`, also used by Blueprints and Grover). Not encrypted: the journal holds batteries, fleet, spares, crashes and drone notes, no secrets or tokens; iCloud Drive encrypts in transit and at rest. The owner turns on iCloud Drive and reloads the service in F-016-T05.
+- Decision 1 is still open (F-016-T02).
