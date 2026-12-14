@@ -427,6 +427,25 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
     expect(parsed.spares?.[0]?.printed?.blueprintPart).toBe('nimbus-arm@r2');
   });
 
+  it('keeps the blueprint part when counts change; new printed details replace it whole', () => {
+    const store = new FleetStore();
+    const arm = { model: 'Nimbus 5', part: 'arm' };
+    const bp = () => store.listSpares()[0]?.printed?.blueprintPart;
+    store.upsertSpare({ category: 'printed', printed: { ...arm, blueprintPart: 'nimbus-arm@r2' } });
+    store.adjustSpare('Nimbus 5 arm', { newDelta: 1 });
+    expect(bp()).toBe('nimbus-arm@r2');
+    store.upsertSpare({ category: 'printed', printed: { ...arm, blueprintPart: 'nimbus-arm@r3' } });
+    expect(bp()).toBe('nimbus-arm@r3');
+    store.upsertSpare({ category: 'printed', printed: arm });
+    expect(bp()).toBeUndefined();
+    expect(() =>
+      store.upsertSpare({
+        category: 'printed',
+        printed: { ...arm, blueprintPart: 5 as unknown as string },
+      }),
+    ).toThrow(/blueprintPart/);
+  });
+
   it('refuses an import whose two rows differ only in the blueprint part', () => {
     const row = (blueprintPart: string) => ({
       category: 'printed',
