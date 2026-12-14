@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
-import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
+import { assessPreflight, BatteryRegistry, FleetStore, storageAlertsEnvelope } from '../src/fpv-core/index.js';
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
 import { openFpvBuddyStore, resolveDataDir, type RequestLog } from './fpvbuddy-store.js';
@@ -134,7 +134,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       {
         title: 'List storage alerts',
         description:
-          'List open FPVBuddy battery storage reminder alerts (newest first) in the nerv:F-122 alert shape. Italiano: elenca gli allarmi aperti per mettere le batterie FPVBuddy in storage.',
+          'List open FPVBuddy battery storage reminder alerts (newest first) in the alerts/1 envelope (producer fpvbuddy). Italiano: elenca gli allarmi aperti per mettere le batterie FPVBuddy in storage.',
         inputSchema: {
           language: z.enum(['it', 'en']).optional(),
           timeZone: z.string().min(1).optional(),
@@ -147,8 +147,8 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           timeZone: timeZone ?? options.timeZone,
           language: language ?? options.language ?? 'it',
         });
-        const result = { alerts };
-        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
+        const result = storageAlertsEnvelope(alerts);
+        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: { ...result } };
       },
     );
     server.registerTool(

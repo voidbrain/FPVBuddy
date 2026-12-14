@@ -151,7 +151,7 @@ export function assessPreflight(
   const storageAlertsById = new Map(
     input.batteries
       .openStorageAlerts({ now, timeZone, language: 'it' })
-      .map((a) => [a.batteryId, a]),
+      .map((a) => [a.subject.id, a]),
   );
 
   const batteryItems: PreflightBatteryItem[] = [];
