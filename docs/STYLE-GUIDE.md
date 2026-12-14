@@ -35,7 +35,6 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Panel (header, LLM, vision) | `shared/UI/header`, `llm-ui`, `vision-ui` | — | Local until F-008 adopts the Bricks target `BxCard` |
 | Item row (battery with status rail) | `pages/batteries` | — | Local until F-008 adopts the Bricks target `BxStatusRow` / `BxListRow` |
 | Status mark (battery state) | `pages/batteries` state labels | — | Local until F-008 adopts the Bricks target `BxBadge` |
-| Filter bar | `shared/UI/batteries-filters` | — | Local until F-008 adopts the Bricks target `BxFilterBar`; its toggle or chip kind is missing in Bricks 0.11.0 (F-008-T06) |
 | Bottom navigation | `nav` | three route links | Missing in Bricks 0.11.0 (F-008-T06) |
 | Camera viewfinder and LIVE overlay | `vision-ui` | — | Domain-specific live camera stream |
 
@@ -59,14 +58,12 @@ Checked on 2026-12-06 against the published `@voidbrain/bricks` `v0.11.0` public
 | `--font-family-body`, `--font-family-label` (`Inter`) | Token | `--bx-font` (`styles/tokens.css`) | FPVBuddy theme sets it to `Inter Variable` (local, `@fontsource-variable/inter`); Tailwind `--font-body` reads it |
 | `--font-family-headline` (`Space Grotesk`) | Token | Missing in `0.11.0` (listed for `F-008-T06`) | Theme alias `--fb-font-headline` (`Space Grotesk Variable`, local); Tailwind `--font-headline` reads it; a bricks display font token is still listed for `F-008-T06` |
 | `--radius-*` | Token | `--bx-radius`, `--bx-radius-badge`, `--bx-radius-0`/`sm`/`md`/`lg` | Mapped in FPVBuddy theme |
-| Action-bar, vision and LLM buttons | Primitive | `BxButton` (`bx-button`, `@voidbrain/bricks/components`) | Variants `primary`, `secondary`, `danger`, `ghost`; sizes `md`, `sm` |
+| Vision and LLM buttons | Primitive | `BxButton` (`bx-button`, `@voidbrain/bricks/components`) | Variants `primary`, `secondary`, `danger`, `ghost`; sizes `md`, `sm` |
 | LLM text input | Primitive | `BxInput` (`bx-input`) + `BxFormField` (`bx-form-field`, `@voidbrain/bricks/components`) | — |
-| Filter checkboxes (Charged…) | Primitive | `BxToggle` (`bx-toggle`) or `BxTag` (`bx-tag`, `@voidbrain/bricks/components`) | — |
 | Battery state labels | Primitive | `BxBadge` (`bx-badge`, `@voidbrain/bricks/components`) | Tones `accent`, `ok`, `warn`, `danger`, `info`, `neutral` |
 | Header, LLM and vision panels | Component | `BxCard` (`bx-card`, `@voidbrain/bricks/components`) | — |
 | Bottom navigation bar (three route links) | Component | Missing in `0.11.0` (listed for `F-008-T06`) | `BxTabs` (`bx-tabs` + `BxTabPanel`) is an ARIA `role="tablist"` over in-page panels, not a `<nav>` route bar with `--bx-safe-bottom` |
 | Battery rows with status rail | Pattern | `BxStatusRow` (`bx-status-row`, `@voidbrain/bricks/patterns`) / `BxListRow` (`bx-list-row`, `@voidbrain/bricks/components`) | — |
-| Battery filters | Pattern | `BxFilterBar` (`bx-filter-bar`, `@voidbrain/bricks/patterns`) | Supports `FilterKind = 'text' \| 'select'`; multi-toggle chip filters listed for `F-008-T06` if `BxToggle`/`BxTag` composition is not enough |
 | Empty lists | Pattern | `BxEmptyState` (`bx-empty-state`, `@voidbrain/bricks/patterns`) | — |
 | Camera viewfinder and LIVE overlay (`vision-ui`) | FPVBuddy-only | — | Domain-specific live camera stream and overlay; stays in FPVBuddy |
 | `Material Symbols Outlined` local icon font | FPVBuddy-only | — | Offline PWA icon font; bricks `BxIcon` uses its own SVG icon registry |
@@ -75,5 +72,4 @@ Checked on 2026-12-06 against the published `@voidbrain/bricks` `v0.11.0` public
 ### Pieces `@voidbrain/bricks` `0.11.0` lacks (for `F-008-T06`)
 
 1. **Bottom navigation bar component:** a mobile `<nav>` bar with route links, icon + label slots, active-route state, and `--bx-safe-bottom` inset (`BxTabs` is an in-page tablist and does not fit).
-2. **Toggle / chip filter kind in `BxFilterBar`:** `BxFilterBar` currently supports `FilterKind = 'text' | 'select'`; add a toggle/chip kind if FPVBuddy's battery state filter bar needs it without a local wrapper.
-3. **Display / headline font token (optional):** bricks defines `--bx-font` (`--bx-font-sans`) and `--bx-font-mono`; a separate display/headline font token would let themes set `Space Grotesk` without a project-only token.
+2. **Display / headline font token (optional):** bricks defines `--bx-font` (`--bx-font-sans`) and `--bx-font-mono`; a separate display/headline font token would let themes set `Space Grotesk` without a project-only token.

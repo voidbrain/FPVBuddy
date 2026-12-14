@@ -4,7 +4,7 @@
   "parent": "F-023",
   "title": "Remove the inert scaffold controls: actions-bar and batteries-filters",
   "goal": "No control in the app does nothing: the footer Scan QR and camera buttons and the header battery-filter checkboxes are gone",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat on the hidden-code sweep (coordinator docs/reviews/2026-11-26-hidden-code.md): \"1 remove\".",
     "src/app/shared/UI/actions-bar/ (Scan QR and camera buttons, no handler) and src/app/shared/UI/batteries-filters/ (Charged, Stored, Discharged and Hide Dismissed checkboxes, no binding), both added in commit 6b75548, are deleted with their templates, state and any tests; footer.ts/footer.html and header.ts/header.html no longer import or render them",
@@ -39,7 +39,7 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Two empty-class components (14 and 78 template lines), two parent edits and one coverage row. Estimated 2026-11-26 at agent speed. Not a measurement.",
     "reviewed": "2026-11-26",
     "agentHours": 0.5,
@@ -51,6 +51,10 @@
     {
       "pr": 34,
       "note": "plan"
+    },
+    {
+      "pr": 93,
+      "note": "implemented; awaiting CI"
     }
   ],
   "areas": [
