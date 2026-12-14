@@ -362,4 +362,46 @@ describe('fpv-core battery registry and logs (F-005-T02)', () => {
     registry.recordResistance(lihv.id, [3.2, 3.6, 4.3], '2026-11-05T12:10:00Z');
     expect(registry.dueResistanceChecks(new Date('2026-11-05T12:15:00Z'))).toHaveLength(0);
   });
+
+  it('logs charge cycles directly without altering charge state and validates resistance/cycle inputs (F-012-T02)', () => {
+    const registry = new BatteryRegistry();
+    const pack = registry.register({
+      id: 'battery-9',
+      packNumber: 9,
+      series: 'Blu',
+      brand: 'VoltCraft',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1300,
+      purchaseDate: '2026-10-01',
+      initialResistanceMohm: [2.1, 2.2, 2.0, 2.3, 2.1, 2.2],
+      recordedAt: '2026-10-01T10:00:00.000Z',
+    });
+
+    const withCycles = registry as unknown as {
+      recordCycle(
+        batteryId: string,
+        count?: number,
+        recordedAt?: string,
+      ): { cycles: number; currentState: string };
+    };
+
+    const one = withCycles.recordCycle(pack.id, undefined, '2026-10-02T10:00:00.000Z');
+    expect(one.cycles).toBe(1);
+    expect(one.currentState).toBe('stored');
+
+    const three = withCycles.recordCycle(pack.id, 2, '2026-10-03T10:00:00.000Z');
+    expect(three.cycles).toBe(3);
+    expect(three.currentState).toBe('stored');
+
+    expect(() => withCycles.recordCycle('missing-pack')).toThrow(/Battery not found: missing-pack/);
+    expect(() => withCycles.recordCycle(pack.id, 0)).toThrow(/positive integer/);
+    expect(() => withCycles.recordCycle(pack.id, -2)).toThrow(/positive integer/);
+    expect(() => withCycles.recordCycle(pack.id, 1.5)).toThrow(/positive integer/);
+    expect(() => withCycles.recordCycle(pack.id, 1, 'not-a-timestamp')).toThrow(/valid timestamp/);
+    expect(() =>
+      registry.recordResistance(pack.id, [2.2, 2.3, 2.1, 2.4, 2.2, 2.3], 'not-a-timestamp'),
+    ).toThrow(/valid timestamp/);
+    expect(registry.get(pack.id)?.cycles).toBe(3);
+  });
 });

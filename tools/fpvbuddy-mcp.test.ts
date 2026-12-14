@@ -1,10 +1,14 @@
 import { createServer, type Server } from 'node:http';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
 import { createFpvBuddyMcpHandler, isAllowedMcpRequest } from './fpvbuddy-mcp.js';
+import { openFpvBuddyStore } from './fpvbuddy-store.js';
 
 describe('FPVBuddy MCP HTTP server', () => {
   let server: Server | undefined;
@@ -65,6 +69,8 @@ describe('FPVBuddy MCP HTTP server', () => {
         'list_drones',
         'list_spares',
         'list_storage_alerts',
+        'record_battery_cycle',
+        'record_battery_resistance',
         'set_battery_charge_state',
         'set_drone_colour',
         'take_spare',
@@ -72,6 +78,8 @@ describe('FPVBuddy MCP HTTP server', () => {
       // F-012: the write tools; every other tool stays read-only.
       const writes = [
         'set_battery_charge_state',
+        'record_battery_resistance',
+        'record_battery_cycle',
         'add_spares',
         'take_spare',
         'add_drone_like',
@@ -674,6 +682,170 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.equal(filteredEntries[0].kind, 'check');
     } finally {
       await client.close();
+    }
+  });
+
+  it('logs per-cell internal resistance and charge cycles as durable writes, applies retried request ids once and refuses invalid inputs (F-012-T02)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-f012-t02-'));
+    const store = openFpvBuddyStore(dir);
+    store.registry.register({
+      id: 'battery-7',
+      packNumber: 7,
+      series: 'Blu',
+      brand: 'Example',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1500,
+      purchaseDate: '2026-01-01',
+      initialResistanceMohm: [2, 2, 2, 2, 2, 2],
+      recordedAt: '2026-01-01T00:00:00.000Z',
+    });
+
+    const handler = createFpvBuddyMcpHandler({
+      registry: store.registry,
+      fleet: store.fleet,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-ir-cycle-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      for (const name of ['record_battery_resistance', 'record_battery_cycle']) {
+        const tool = tools.find((t) => t.name === name);
+        assert.ok(tool, name);
+        assert.deepEqual(
+          tool.annotations,
+          { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+          name,
+        );
+        assert.match(tool.description ?? '', /Italiano:/, name);
+      }
+
+      // Log 1 charge cycle and retry with the same requestId
+      const cycleArgs = {
+        batteryId: 'battery-7',
+        requestId: 'req-cycle-1',
+        recordedAt: '2026-02-01T10:00:00.000Z',
+      };
+      const firstCycle = await client.callTool({ name: 'record_battery_cycle', arguments: cycleArgs });
+      assert.equal(firstCycle.isError, undefined);
+      assert.equal((firstCycle.structuredContent as { battery: { cycles: number; currentState: string } }).battery.cycles, 1);
+      assert.equal((firstCycle.structuredContent as { battery: { currentState: string } }).battery.currentState, 'stored');
+
+      const retryCycle = await client.callTool({ name: 'record_battery_cycle', arguments: cycleArgs });
+      assert.deepEqual(retryCycle.structuredContent, firstCycle.structuredContent);
+      assert.equal(store.registry.get('battery-7')!.cycles, 1);
+
+      // Log multiple charge cycles
+      const multiCycle = await client.callTool({
+        name: 'record_battery_cycle',
+        arguments: { batteryId: 'battery-7', count: 2, requestId: 'req-cycle-2', recordedAt: '2026-02-02T10:00:00.000Z' },
+      });
+      assert.equal(multiCycle.isError, undefined);
+      assert.equal((multiCycle.structuredContent as { battery: { cycles: number } }).battery.cycles, 3);
+
+      // Refused cycle inputs
+      const missingCycle = await client.callTool({
+        name: 'record_battery_cycle',
+        arguments: { batteryId: 'nope', requestId: 'req-cycle-3' },
+      });
+      assert.equal(missingCycle.isError, true);
+      assert.match(JSON.stringify(missingCycle.content), /Battery not found: nope/);
+
+      const zeroCycle = await client.callTool({
+        name: 'record_battery_cycle',
+        arguments: { batteryId: 'battery-7', count: 0, requestId: 'req-cycle-4' },
+      });
+      assert.equal(zeroCycle.isError, true);
+      assert.match(JSON.stringify(zeroCycle.content), /positive integer/);
+
+      const noReqCycle = await client.callTool({
+        name: 'record_battery_cycle',
+        arguments: { batteryId: 'battery-7' },
+      });
+      assert.equal(noReqCycle.isError, true);
+      assert.equal(store.registry.get('battery-7')!.cycles, 3);
+
+      // Log per-cell internal resistance (array) and retry with the same requestId
+      const irArgs = {
+        batteryId: 'battery-7',
+        valuesMohm: [2.4, 2.5, 2.3, 2.6, 2.4, 2.5],
+        requestId: 'req-ir-1',
+        recordedAt: '2026-02-03T10:00:00.000Z',
+      };
+      const firstIr = await client.callTool({ name: 'record_battery_resistance', arguments: irArgs });
+      assert.equal(firstIr.isError, undefined);
+      const irBody = firstIr.structuredContent as {
+        entry: { valuesMohm: number[]; cyclesAtRecord: number; recordedAt: string };
+        battery: { id: string; cycles: number };
+        healthAdvice: unknown[];
+      };
+      assert.deepEqual(irBody.entry.valuesMohm, [2.4, 2.5, 2.3, 2.6, 2.4, 2.5]);
+      assert.equal(irBody.entry.cyclesAtRecord, 3);
+      assert.equal(irBody.battery.cycles, 3);
+      assert.equal(irBody.healthAdvice.length, 1);
+
+      const retryIr = await client.callTool({ name: 'record_battery_resistance', arguments: irArgs });
+      assert.deepEqual(retryIr.structuredContent, firstIr.structuredContent);
+      assert.equal(store.registry.resistanceHistory('battery-7').length, 2);
+
+      // String representation of per-cell resistance values
+      const stringIr = await client.callTool({
+        name: 'record_battery_resistance',
+        arguments: {
+          batteryId: 'battery-7',
+          valuesMohm: '2.6, 2.7mΩ; 2.5, 2.8, 2.6, 2.7',
+          requestId: 'req-ir-2',
+          recordedAt: '2026-02-04T10:00:00.000Z',
+        },
+      });
+      assert.equal(stringIr.isError, undefined);
+      assert.equal(store.registry.resistanceHistory('battery-7').length, 3);
+
+      // Refused resistance inputs
+      const wrongCells = await client.callTool({
+        name: 'record_battery_resistance',
+        arguments: { batteryId: 'battery-7', valuesMohm: [2.4, 2.5], requestId: 'req-ir-3' },
+      });
+      assert.equal(wrongCells.isError, true);
+      assert.match(JSON.stringify(wrongCells.content), /exactly 6 per-cell value/);
+
+      const negativeCell = await client.callTool({
+        name: 'record_battery_resistance',
+        arguments: { batteryId: 'battery-7', valuesMohm: [2.4, 0, 2.3, 2.6, 2.4, 2.5], requestId: 'req-ir-4' },
+      });
+      assert.equal(negativeCell.isError, true);
+      assert.match(JSON.stringify(negativeCell.content), /positive finite number/);
+
+      const missingIr = await client.callTool({
+        name: 'record_battery_resistance',
+        arguments: { batteryId: 'nope', valuesMohm: [2.4, 2.5, 2.3, 2.6, 2.4, 2.5], requestId: 'req-ir-5' },
+      });
+      assert.equal(missingIr.isError, true);
+      assert.match(JSON.stringify(missingIr.content), /Battery not found: nope/);
+
+      const noReqIr = await client.callTool({
+        name: 'record_battery_resistance',
+        arguments: { batteryId: 'battery-7', valuesMohm: [2.4, 2.5, 2.3, 2.6, 2.4, 2.5] },
+      });
+      assert.equal(noReqIr.isError, true);
+      assert.equal(store.registry.resistanceHistory('battery-7').length, 3);
+
+      // Durable store reopen join: cycles, resistance history and applied requestIds survive restart
+      const reopened = openFpvBuddyStore(dir);
+      assert.equal(reopened.registry.get('battery-7')?.cycles, 3);
+      assert.equal(reopened.registry.resistanceHistory('battery-7').length, 3);
+      assert.ok(reopened.requests.get('req-cycle-1'));
+      assert.ok(reopened.requests.get('req-ir-1'));
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });
