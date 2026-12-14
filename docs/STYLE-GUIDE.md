@@ -19,8 +19,9 @@ Radii: `rounded-lg` reads `--bx-radius` (0.25rem), `rounded-xl` `--bx-radius-lg`
 
 ## Typography
 
-- Text: the system sans (`--bx-font` = `--bx-font-sans`), as the app has shown it. The `font-headline` / `font-body` names never applied under Tailwind 4; the owner picks the fonts in B-009.
-- Local fonts, used where a template names them (`font-['Space_Grotesk']`, `font-['Inter']`): `Space Grotesk` (`src/assets/fonts/SpaceGrotesk-Variable.woff2`), `Inter` (`src/assets/fonts/Inter-Variable.woff2`)
+- Text: `Inter` (`font-body`, and the body through bricks foundations): `--bx-font` = `'Inter Variable', var(--bx-font-sans)` in the FPVBuddy theme.
+- Headings and display text: `Space Grotesk` (`font-headline`): `--fb-font-headline` = `'Space Grotesk Variable', var(--bx-font-sans)`.
+- Both are local files from `@fontsource-variable/inter` and `@fontsource-variable/space-grotesk` (OFL-1.1, imported in `src/styles.css`), never a CDN, so the PWA works offline. Owner decision 2026-12-14 (B-009); `npm run test:fonts` checks them in the browser.
 - Icons: `Material Symbols Outlined` (`src/assets/fonts/MaterialSymbolsOutlined-Variable.woff2`)
 
 ## UI families
@@ -55,8 +56,8 @@ Checked on 2026-12-06 against the published `@voidbrain/bricks` `v0.11.0` public
 | `--color-secondary`, `--color-secondary-container` | Token | `--bx-ok`, `--bx-on-status` (`SEMANTIC_TOKENS`) | — |
 | `--color-tertiary`, `--color-error` | Token | `--bx-warn`, `--bx-danger`, `--bx-on-status` (`SEMANTIC_TOKENS`) | — |
 | `--color-outline`, `--color-outline-variant` | Token | `--bx-border` (`SEMANTIC_TOKENS`) | — |
-| `--font-family-body`, `--font-family-label` (`Inter`) | Token | `--bx-font` (`--bx-font-sans`, `styles/tokens.css`) | Local woff2 preserved in FPVBuddy theme |
-| `--font-family-headline` (`Space Grotesk`) | Token | Missing in `0.11.0` (listed for `F-008-T06`) | Bricks exposes `--bx-font` / `--bx-font-sans` / `--bx-font-mono` only; keep as theme alias or propose display font token |
+| `--font-family-body`, `--font-family-label` (`Inter`) | Token | `--bx-font` (`styles/tokens.css`) | FPVBuddy theme sets it to `Inter Variable` (local, `@fontsource-variable/inter`); Tailwind `--font-body` reads it |
+| `--font-family-headline` (`Space Grotesk`) | Token | Missing in `0.11.0` (listed for `F-008-T06`) | Theme alias `--fb-font-headline` (`Space Grotesk Variable`, local); Tailwind `--font-headline` reads it; a bricks display font token is still listed for `F-008-T06` |
 | `--radius-*` | Token | `--bx-radius`, `--bx-radius-badge`, `--bx-radius-0`/`sm`/`md`/`lg` | Mapped in FPVBuddy theme |
 | Action-bar, vision and LLM buttons | Primitive | `BxButton` (`bx-button`, `@voidbrain/bricks/components`) | Variants `primary`, `secondary`, `danger`, `ghost`; sizes `md`, `sm` |
 | LLM text input | Primitive | `BxInput` (`bx-input`) + `BxFormField` (`bx-form-field`, `@voidbrain/bricks/components`) | — |

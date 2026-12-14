@@ -3,6 +3,8 @@
  * (base type, focus ring, reduced motion). Tailwind utilities read the theme through @theme below.
  */
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
 @import '@voidbrain/bricks/styles/tokens.css';
 @import './fpvbuddy-theme.css';
 @import '@voidbrain/bricks/styles/foundations.css';
@@ -27,28 +29,15 @@
   --color-outline: var(--fb-outline);
   --color-outline-variant: var(--bx-border);
 
+  --font-body: var(--bx-font);
+  --font-headline: var(--fb-font-headline);
+
   --radius-lg: var(--bx-radius);
   --radius-xl: var(--bx-radius-lg);
   --radius-full: var(--fb-radius-full);
 }
 
-/* Local font declarations - no CDN for PWA */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url('./assets/fonts/SpaceGrotesk-Variable.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('./assets/fonts/Inter-Variable.woff2') format('woff2');
-}
-
+/* Local font files only, no CDN, so the PWA works offline. Inter and Space Grotesk come from @fontsource-variable (OFL-1.1). */
 @font-face {
   font-family: 'Material Symbols Outlined';
   font-style: normal;

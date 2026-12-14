@@ -1,5 +1,5 @@
 /*
- * FPVBuddy theme for 🧱 bricks (F-008-T02): today's dark palette, text font and radii as bricks semantic tokens.
+ * FPVBuddy theme for 🧱 bricks (F-008-T02): today's dark palette, fonts and radii as bricks semantic tokens.
  * Dark only, as the app has always been. Declared on :root too, so the page outside <body data-bx-theme="fpvbuddy">
  * (overscroll, html background) has it. Tailwind's @theme in styles.css reads these tokens, never a literal.
  * The --fb-* tokens are FPVBuddy-only steps bricks has no semantic token for (docs/STYLE-GUIDE.md, "Bricks mapping").
@@ -27,8 +27,8 @@
   --bx-series-orange: #ffb3ae;
   --bx-series-blue: #1493ff;
   --bx-series-violet: #a78bfa;
-  /* Today's text is the system sans (Tailwind's default): the theme's font names never applied (F-008 notes). */
-  --bx-font: var(--bx-font-sans);
+  /* Inter for text, Space Grotesk for headings (owner, 2026-12-14, B-009); local files from @fontsource-variable. */
+  --bx-font: 'Inter Variable', var(--bx-font-sans);
   --bx-radius: 0.25rem;
   --bx-radius-badge: 0.125rem;
 
@@ -39,6 +39,7 @@
   --fb-primary-container: #1493ff;
   --fb-on-primary-container: #002a51;
   --fb-on-error: #690005;
+  --fb-font-headline: 'Space Grotesk Variable', var(--bx-font-sans);
   --fb-outline: #8a919f;
   --fb-radius-full: 0.75rem;
 }
