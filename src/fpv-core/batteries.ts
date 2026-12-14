@@ -330,11 +330,27 @@ export class BatteryRegistry {
     return computeOpenStorageAlerts(this.storage.listBatteries(), options);
   }
 
+  recordCycle(batteryId: string, count = 1, recordedAt = new Date().toISOString()): BatteryRecord {
+    if (!Number.isInteger(count) || count < 1) {
+      throw new Error('Charge cycle count must be a positive integer.');
+    }
+    if (!Number.isFinite(Date.parse(recordedAt))) {
+      throw new Error('recordedAt must be a valid timestamp.');
+    }
+    const stored = this.storage.getBattery(batteryId);
+    if (!stored) throw new Error(`Battery not found: ${batteryId}`);
+    this.storage.updateBatteryState(batteryId, stored.currentState, count);
+    return this.get(batteryId)!;
+  }
+
   recordResistance(
     batteryId: string,
     valuesMohm: string | readonly number[],
     recordedAt = new Date().toISOString(),
   ): BatteryResistanceEntry {
+    if (!Number.isFinite(Date.parse(recordedAt))) {
+      throw new Error('recordedAt must be a valid timestamp.');
+    }
     const existing = this.get(batteryId);
     if (!existing) throw new Error(`Battery not found: ${batteryId}`);
     const validated = parseResistanceValues(valuesMohm, existing.cellCount);
