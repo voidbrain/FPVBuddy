@@ -70,6 +70,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'list_drones',
         'list_spares',
         'list_storage_alerts',
+        'log_crash',
         'record_battery_cycle',
         'record_battery_resistance',
         'set_battery_charge_state',
@@ -86,6 +87,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'add_drone_like',
         'set_drone_colour',
         'add_drone_log',
+        'log_crash',
       ];
       assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
 
@@ -619,6 +621,82 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.deepEqual((listed.structuredContent as { spares: unknown[] }).spares, [
         { componentModel: 'Example Buzzer 20', category: 'buzzer', newCount: 2, usedCount: 0, compatibleWith: ['Example Mini Buzzer'] },
       ]);
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('logs a crash as a write, counts a spent spare, applies a retried request id once and refuses invalid input (F-011-T06)', async () => {
+    const fleet = new FleetStore();
+    fleet.addDrone({ name: 'Ember', frame: 'Example 5in' });
+    fleet.setPart({ droneIdOrName: 'Ember', category: 'motor', position: 'front-left', componentModel: 'Example Motor 2207' });
+    fleet.upsertSpare({ componentModel: 'Example Motor 2207', category: 'motor', newCount: 2, usedCount: 1 });
+
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-crash-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const tool = tools.find((t) => t.name === 'log_crash');
+      assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false });
+      assert.match(tool?.description ?? '', /Italiano:/);
+
+      const plain = await client.callTool({
+        name: 'log_crash',
+        arguments: { requestId: 'req-crash-1', drone: 'Ember', category: 'motor', position: 'front-left', damage: 'bent shaft' },
+      });
+      assert.equal(plain.isError, undefined);
+      const crash = (plain.structuredContent as { crash: Record<string, unknown> }).crash;
+      assert.equal(crash['droneName'], 'Ember');
+      assert.equal(crash['damage'], 'bent shaft');
+      assert.equal(crash['spareUsed'], undefined);
+      assert.equal(fleet.listCrashes().length, 1);
+
+      const spent = {
+        requestId: 'req-crash-2',
+        drone: 'Ember',
+        category: 'motor',
+        position: 'front-left',
+        damage: 'cracked bell',
+        spareUsed: 'new',
+      };
+      const first = await client.callTool({ name: 'log_crash', arguments: spent });
+      assert.equal(first.isError, undefined);
+      assert.equal((first.structuredContent as { crash: { spareUsed: string } }).crash.spareUsed, 'new');
+      assert.equal(fleet.getSpare('Example Motor 2207')!.newCount, 1);
+      const retry = await client.callTool({ name: 'log_crash', arguments: spent });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.equal(fleet.getSpare('Example Motor 2207')!.newCount, 1);
+      assert.equal(fleet.listCrashes().length, 2);
+
+      const unknown = await client.callTool({
+        name: 'log_crash',
+        arguments: { requestId: 'req-crash-3', drone: 'Nobody', category: 'motor', position: 'front-left', damage: 'x' },
+      });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Drone not found: Nobody/);
+      const noSpare = await client.callTool({
+        name: 'log_crash',
+        arguments: { requestId: 'req-crash-4', drone: 'Ember', category: 'fc', position: 'main', damage: 'x', spareUsed: 'used' },
+      });
+      assert.equal(noSpare.isError, true);
+      assert.match(JSON.stringify(noSpare.content), /Part not found for Ember/);
+      const badSpare = await client.callTool({
+        name: 'log_crash',
+        arguments: { requestId: 'req-crash-5', drone: 'Ember', category: 'motor', position: 'front-left', damage: 'x', spareUsed: 'broken' },
+      });
+      assert.equal(badSpare.isError, true);
+      const noRequestId = await client.callTool({
+        name: 'log_crash',
+        arguments: { drone: 'Ember', category: 'motor', position: 'front-left', damage: 'x' },
+      });
+      assert.equal(noRequestId.isError, true);
+      assert.equal(fleet.listCrashes().length, 2);
     } finally {
       await client.close();
     }
