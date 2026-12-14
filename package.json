@@ -61,7 +61,8 @@
     "check:overlap": "node tools/overlap.mjs",
     "new": "node tools/new.mjs",
     "test:fonts": "node --test scripts/fonts.test.mjs",
-    "test:axe": "node --test scripts/axe.test.mjs"
+    "test:axe": "node --test scripts/axe.test.mjs",
+    "test:primitives": "node --test scripts/primitives.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.6.4",
