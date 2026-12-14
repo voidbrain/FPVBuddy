@@ -1070,7 +1070,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-020-T01 — Axe pass per main route with a seeded-violation fixture (Planned).
+💻 **→** Next: F-020-T01 — Axe pass per main route with a seeded-violation fixture (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1082,8 +1082,8 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-020-t01"></a>F-020-T01 — Axe pass per main route with a seeded-violation fixture | 2.5 h | 0 h | 2.5 h | Planned | — | [F-020-T02](#f-020-t02) | maintenance | [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan |
-| 🟢 Small | <a id="f-020-t02"></a>F-020-T02 — Run the axe pass in CI | 1 h | 0 h | 1 h | Planned | [F-020-T01](#f-020-t01) | — | maintenance | [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan |
+| 🟡 Medium | <a id="f-020-t01"></a>F-020-T01 — Axe pass per main route with a seeded-violation fixture | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-020-T02](#f-020-t02) | maintenance | [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded |
+| 🟢 Small | <a id="f-020-t02"></a>F-020-T02 — Run the axe pass in CI | 1 h | 0 h | 1 h | Planned | [F-020-T01](#f-020-t01) | — | maintenance | [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded |
 | 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | | | |
 
 <details>
@@ -1093,7 +1093,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-020-T01: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan · F-020-T02: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan. — |
+| PR / evidence | Steps: F-020-T01: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded · F-020-T02: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

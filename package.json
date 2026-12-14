@@ -60,7 +60,8 @@
     "check:conflict-markers": "node tools/check-conflict-markers.mjs",
     "check:overlap": "node tools/overlap.mjs",
     "new": "node tools/new.mjs",
-    "test:fonts": "node --test scripts/fonts.test.mjs"
+    "test:fonts": "node --test scripts/fonts.test.mjs",
+    "test:axe": "node --test scripts/axe.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.6.4",
@@ -87,6 +88,7 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "^10.0.1",
     "@modelcontextprotocol/client": "2.4.0",
     "@tailwindcss/postcss": "^4.1.12",
