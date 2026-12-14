@@ -33,6 +33,8 @@ Every row has a string `id`, unique in its table: NERV's own id. Dates are ISO s
 | `manufacturerDocs` | `model`, `title`, `sourceRef`, `pinouts`: array of `{ pad, signal (tx/rx/power_5v/power_vbat/gnd/boot/sbus/video/other), uart?, notes? }`, `created`, `updated` |
 | `photos`             | `subjectTable` (batteries, drones, droneParts, spares, crashes, builds, manufacturerDocs), `subjectId` → that table, `caption`?, `takenAt`?                                           |
 
+An optional text field may be absent or `''` (NERV stores an unset text column as `''`); both read as unset.
+
 ## Mapping into FPVBuddy
 
 - Batteries, resistance readings, cycles (usage) and notes map onto `BatteryRecord`, `BatteryResistanceEntry`, `BatteryUsageEntry` and `BatteryNoteEntry`; drones, parts, models, model links, spares and crashes onto the `FleetStorage` records of the same names. Field names match, so the importer copies a row and assigns FPVBuddy's own id.

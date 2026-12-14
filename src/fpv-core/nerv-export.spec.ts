@@ -275,6 +275,26 @@ describe('parseNervExport (F-017-T01)', () => {
       { pad: '5V', signal: 'power_5v', notes: 'Shared with the receiver' },
     ]);
 
+    // NERV writes '' for unset notes and uart: read as unset, not refused.
+    const empty = fixture();
+    Object.assign(empty.tables.buildWiring[0]!, { notes: '', uart: '' });
+    Object.assign(empty.tables.builds[0]!, { notes: '' });
+    const parsedEmpty = parseNervExport(empty);
+    expect(parsedEmpty.tables.buildWiring[0]).not.toHaveProperty('uart');
+    expect(parsedEmpty.tables.builds[0]).not.toHaveProperty('notes');
+
+    const pinouts = fixture();
+    (pinouts.tables.manufacturerDocs[0] as Record<string, unknown>)['pinouts'] = 'R1';
+    expect(() => parseNervExport(pinouts)).toThrow(
+      /manufacturerDocs\[0\]\.pinouts must be an array/,
+    );
+
+    const pad = fixture();
+    delete (pad.tables.manufacturerDocs[0]!['pinouts'] as unknown as Record<string, string>[])[0]![
+      'pad'
+    ];
+    expect(() => parseNervExport(pad)).toThrow(/pinouts\[0\]\.pad is required/);
+
     const verified = fixture();
     (verified.tables.buildWiring[0] as Record<string, unknown>)['verified'] = 'yes';
     expect(() => parseNervExport(verified)).toThrow(

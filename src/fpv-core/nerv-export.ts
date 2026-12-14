@@ -222,6 +222,8 @@ function parseValue(value: unknown, field: FieldKind, where: string): NervRow[st
   }
   switch (field.kind) {
     case 'string':
+      // NERV stores an unset text column as '' (TEXT NOT NULL DEFAULT ''): an optional one reads as unset.
+      if (field.optional && value === '') return undefined;
       if (typeof value !== 'string' || value.trim() === '') {
         throw new Error(`${where} must be a non-empty string.`);
       }
