@@ -35,7 +35,6 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Panel (header, LLM, vision) | `shared/UI/header`, `llm-ui`, `vision-ui` | — | Local until F-008 adopts the Bricks target `BxCard` |
 | Item row (battery with status rail) | `pages/batteries` | — | Local until F-008 adopts the Bricks target `BxStatusRow` / `BxListRow` |
 | Status mark (battery state) | `pages/batteries` state labels | — | Local until F-008 adopts the Bricks target `BxBadge` |
-| Filter bar | `shared/UI/batteries-filters` | — | Local until F-008 adopts the Bricks target `BxFilterBar`; its toggle or chip kind is missing in Bricks 0.11.0 (F-008-T06) |
 | Bottom navigation | `nav` | three route links | Missing in Bricks 0.11.0 (F-008-T06) |
 | Camera viewfinder and LIVE overlay | `vision-ui` | — | Domain-specific live camera stream |
 
