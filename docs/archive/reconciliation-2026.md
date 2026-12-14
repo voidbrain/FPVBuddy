@@ -90,3 +90,7 @@ Merge train #115: #101, #106, #108, #109, merged together from main and tested b
 ## 2026-12-14 — merge train #117
 
 Merge train #117: #107, #111, #112, #114, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-14 — merge train #122
+
+Merge train #122: #121, #120, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
