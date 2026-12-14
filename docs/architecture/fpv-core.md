@@ -165,6 +165,10 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
 - `separateFleetImportPrintedFields(raw): SeparatedFleetImport` — strips `printedParts`, `printJobs`, and `models[].parts` from a raw export object so `fleet` passes `parseFleetImport`, and returns normalized `printedParts: ImportedPrintedPart[]` ready to pass into `buildToPrintList`.
 - `assessPreflight({ batteries, fleet }, options?): PreflightAssessment` — deterministic, read-only pre-flight assessment (`F-024`) returning `assessedAt`, `overallVerdict` (`'ok' | 'attenzione' | 'bloccante'`), bilingual `labels` (English + Italian), and itemised `batteries`, `drones`, and `spares` verdicts with `flags`, `reasonIt`, and `reasonEn`. Empty fleets return empty sections with `overallVerdict: 'ok'`.
 
+## DIYFPV build pages (`F-015-T04`)
+
+`parseDiyfpvBuild(page, link, readAt?)` (`src/fpv-core/diyfpv-build.ts`, NERV's `src/diyfpv-build.ts`) turns a DIYFPV builder page into `importBuild`'s input. The link must be `https://builder.diyfpv.com/build/<id>`. `page` is the page's table data (`{ title, headings, tables: [{ headers, rows }] }`): the core never fetches. The MCP layer reads the page and passes its tables (F-015-T05). The parts table needs a Category, Type or Role column and a Part, Name, Product or Model column. The optional wiring table needs From, From pad, To and To pad (UART is optional). Each part and wire cites its row (`<link>#parts-row-1`), and wiring is unverified. A missing table, an unknown header, an empty cell or a wire to an unlisted part fails the whole read with "Nothing was saved": no part or wire is guessed.
+
 ## Builds, components and wiring (`F-015-T02`)
 
 `BuildStore` (`src/fpv-core/builds.ts`) keeps FPV builds with NERV's `FpvBuildStore` behaviour, behind the portable `BuildStorage` adapter (`createInMemoryBuildStorage()` for tests).
