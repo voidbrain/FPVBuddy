@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-108-T04",
+  "parent": "F-108",
+  "title": "UI tests in English and Italian",
+  "goal": "A test fails when a screen shows a missing or untranslated label in either language",
+  "status": "planned",
+  "acceptance": [
+    "component tests render the main pages in en and it and assert the labels; a test across the switch and the page (choose it, see Italian); app.spec.ts passes"
+  ],
+  "dependsOn": [
+    "F-108-T03"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "bricks-adoption"
+  ]
+}
