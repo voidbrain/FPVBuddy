@@ -39,6 +39,7 @@
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
+  "category": "code",
   "review": "independent design review (coordinator session, 2026-11-24), clean to land; minors fixed",
   "prs": [
     {

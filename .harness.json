@@ -258,7 +258,8 @@
     "order": "queue",
     "estimation": {
       "since": "2026-12-10"
-    }
+    },
+    "categoryRequired": true
   },
   "workUsage": {
     "enabled": true,
