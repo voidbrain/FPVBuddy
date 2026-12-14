@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 0 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 8 | 7 |
@@ -777,6 +777,42 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### B-008
+
+**Open Dependabot and code-scanning alerts of 2026-12-13**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closing sweep 2026-12-14: #82 merged 2026-12-13 on green checks; 0 open Dependabot alerts, code-scanning #1-#4 fixed, issue #77 closed (read live from GitHub 2026-12-14); src/fpv-core/batteries.spec.ts in the CI suite; main CI green on every run since (latest 2026-12-14 19:53).
+
+| | |
+|---|---|
+| **Issue** | The coordinator's security-alerts entry on 2026-12-13 reads 41 Dependabot alerts and 4 code-scanning alerts. 40 Dependabot alerts (lodash, moment, express, body-parser, jsonwebtoken, ws, qs and others) all come from the direct dependency 'tailwind' ^4.0.0, an unrelated CQRS framework added with the VLM work on 2026-04-13 and imported nowhere (the styles use tailwindcss and @tailwindcss/postcss); #51 is css-what < 8.1.0 (dev, transitive; Dependabot PR #77). Code scanning: #1-#3 js/polynomial-redos in src/fpv-core/batteries.ts (chat phrase parsers), #4 js/regex-injection in the copied tools/work-usage.mjs:975 (project-harness:B-142). |
+| **Reproduce** | gh api repos/voidbrain/FPVBuddy/dependabot/alerts?state=open; npm audit; gh api repos/voidbrain/FPVBuddy/code-scanning/alerts?state=open |
+| **Check** | After the fix PR merges, npm audit reports 0, the 41 Dependabot alerts and code-scanning #1-#3 read fixed, #77 closes; #4 closes with the reconcile that carries project-harness:B-142. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Closing sweep 2026-12-14: #82 merged 2026-12-13 on green checks; 0 open Dependabot alerts, code-scanning #1-#4 fixed, issue #77 closed (read live from GitHub 2026-12-14); src/fpv-core/batteries.spec.ts in the CI suite; main CI green on every run since (latest 2026-12-14 19:53). 2026-12-13: opened; B-008-T01 implemented in [#82](https://github.com/voidbrain/FPVBuddy/pull/82): unused tailwind package removed, css-what 8.1.0 (supersedes #77), battery phrase parsers linear with a long-input spec; npm audit 0. Code-scanning #4 waits for the harness release with project-harness:B-142. No alert dismissed.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
 
 </details>
 
