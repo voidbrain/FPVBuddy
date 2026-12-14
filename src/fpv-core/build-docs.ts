@@ -100,8 +100,10 @@ export class ManufacturerDocStore {
     const sourceRef = input.sourceRef.trim();
     if (!model || !title || !sourceRef)
       throw new Error('model, title, and sourceRef are required.');
+    if (!Array.isArray(input.pinouts)) throw new Error('pinouts must be a list.');
     for (const p of input.pinouts) {
-      if (!p.pad.trim()) throw new Error('Every pinout entry needs a pad.');
+      if (typeof p?.pad !== 'string' || !p.pad.trim())
+        throw new Error('Every pinout entry needs a pad.');
       if (!PINOUT_SIGNALS.includes(p.signal)) {
         throw new Error(
           `Unknown pinout signal "${p.signal}"; use one of ${PINOUT_SIGNALS.join(', ')}.`,

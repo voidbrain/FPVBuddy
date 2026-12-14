@@ -70,6 +70,12 @@ describe('ManufacturerDocStore (F-015-T03)', () => {
     expect(() =>
       docs.registerManufacturerDoc({ ...fcDoc, pinouts: [{ pad: ' ', signal: 'tx' }] }),
     ).toThrow(/pad/);
+    expect(() =>
+      docs.registerManufacturerDoc({ ...fcDoc, pinouts: undefined as unknown as PinoutEntry[] }),
+    ).toThrow(/list/);
+    expect(() =>
+      docs.registerManufacturerDoc({ ...fcDoc, pinouts: [null as unknown as PinoutEntry] }),
+    ).toThrow(/pad/);
     expect(docs.getDoc('AeroFC-M7')).toBeUndefined();
   });
 });
@@ -126,7 +132,11 @@ describe('answerWiring (F-015-T03)', () => {
     const { builds, docs } = stores();
     docs.registerManufacturerDoc(fcDoc);
     docs.registerManufacturerDoc(rxDoc);
-    const ans = answerWiring(builds, docs, { fromModel: 'AeroFC-M7', toModel: 'BeaconRX-24' });
+    const ans = answerWiring(builds, docs, {
+      buildName: 'No-Such-Build',
+      fromModel: 'AeroFC-M7',
+      toModel: 'BeaconRX-24',
+    });
     expect(ans.known).toBe(true);
     expect(ans.citations).toEqual([fcDoc.sourceRef, rxDoc.sourceRef]);
     expect(ans.connections.map((c) => `${c.fromPad}>${c.toPad}`)).toEqual([
