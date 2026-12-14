@@ -8,7 +8,7 @@ import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { validateSurfaceResult } from '@voidbrain/bricks/contract';
 import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
-import { createFpvBuddyMcpHandler, isAllowedMcpRequest } from './fpvbuddy-mcp.js';
+import { createFpvBuddyMcpHandler, isAllowedMcpRequest, tickStorageReminderFallback, type FpvBuddyMcpOptions } from './fpvbuddy-mcp.js';
 import { openFpvBuddyStore } from './fpvbuddy-store.js';
 
 describe('FPVBuddy MCP HTTP server', () => {
@@ -944,6 +944,66 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.equal(reopened.registry.resistanceHistory('battery-7').length, 3);
       assert.ok(reopened.requests.get('req-cycle-1'));
       assert.ok(reopened.requests.get('req-ir-1'));
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('stores the last storage-alert read durably and shows undelivered reminders at 21:00 once NERV stops reading (F-013-T05)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-f013-t05-'));
+    const store = openFpvBuddyStore(dir);
+    store.registry.register({
+      id: 'battery-7',
+      packNumber: 7,
+      series: 'Blu',
+      brand: 'Example',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1500,
+      purchaseDate: '2026-10-01',
+      initialResistanceMohm: [2, 2, 2, 2, 2, 2],
+      recordedAt: '2026-10-01T08:00:00.000Z',
+    });
+    let currentNow = new Date('2026-11-16T19:30:00.000Z');
+    const shown: string[] = [];
+    const options: FpvBuddyMcpOptions = {
+      registry: store.registry,
+      fallback: store.fallback,
+      allowedHost: '127.0.0.1',
+      now: () => currentNow,
+      timeZone: 'Europe/Rome',
+      language: 'it',
+      showLine: (line) => void shown.push(line),
+    };
+    const handler = createFpvBuddyMcpHandler(options);
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-fallback-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      // NERV reads at 20:30 local, before the battery is charged: nothing open, the read is stored.
+      await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.equal(openFpvBuddyStore(dir).fallback.get()?.lastReadAt, Date.parse('2026-11-16T19:30:00.000Z'));
+
+      // The battery is charged; NERV stops reading. The 21:00 reminder is shown once by FPVBuddy.
+      store.registry.recordState('battery-7', 'charged', '2026-11-16T19:40:00.000Z');
+      currentNow = new Date('2026-11-16T20:00:00.000Z');
+      tickStorageReminderFallback(options);
+      currentNow = new Date('2026-11-16T20:01:00.000Z');
+      tickStorageReminderFallback(options);
+      assert.deepEqual(shown, ['Metti in storage batteria #7 (Blu) (charged)']);
+
+      // A restart keeps what was shown; NERV reads again: one line says so.
+      const restarted: FpvBuddyMcpOptions = { ...options, fallback: openFpvBuddyStore(dir).fallback };
+      tickStorageReminderFallback(restarted);
+      assert.equal(shown.length, 1);
+      currentNow = new Date('2026-11-16T20:30:00.000Z');
+      await client.callTool({ name: 'list_storage_alerts', arguments: {} });
+      assert.deepEqual(shown.slice(1), ['NERV legge di nuovo i promemoria di storage.']);
     } finally {
       await client.close();
       rmSync(dir, { recursive: true, force: true });

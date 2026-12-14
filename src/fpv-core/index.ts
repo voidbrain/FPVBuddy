@@ -205,3 +205,12 @@ export {
   type LocaleStore,
   type MessageKey,
 } from './messages.js';
+
+export {
+  STORAGE_READ_STALE_MS,
+  initialStorageReminderFallback,
+  recordStorageAlertsRead,
+  storageReminderFallbackTick,
+  type StorageReminderFallbackResult,
+  type StorageReminderFallbackState,
+} from './storage-reminder-fallback.js';

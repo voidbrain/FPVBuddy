@@ -7,6 +7,7 @@ import {
   createInMemoryFleetStorage,
   FleetStore,
   type BatteryStorage,
+  type StorageReminderFallbackState,
   type FleetStorage,
 } from '../src/fpv-core/index.js';
 
@@ -16,17 +17,27 @@ import {
 export const JOURNAL_FILE = 'fpvbuddy.jsonl';
 
 type Kind = 'battery' | 'fleet';
-type Entry = { t: Kind; m: string; a: unknown[] } | { t: 'request'; id: string; r: unknown };
+type Entry =
+  | { t: Kind; m: string; a: unknown[] }
+  | { t: 'request'; id: string; r: unknown }
+  | { t: 'fallback'; s: StorageReminderFallbackState };
 
 export interface RequestLog<T> {
   get(id: string): T | undefined;
   set(id: string, result: T): void;
 }
 
+/** F-013-T05: the storage reminder fallback's state, kept across restarts. */
+export interface FallbackLog {
+  get(): StorageReminderFallbackState | undefined;
+  set(state: StorageReminderFallbackState): void;
+}
+
 export interface FpvBuddyStore<T = unknown> {
   registry: BatteryRegistry;
   fleet: FleetStore;
   requests: RequestLog<T>;
+  fallback: FallbackLog;
 }
 
 export function resolveDataDir(env: Record<string, string | undefined>, home = homedir()): string {
@@ -50,6 +61,13 @@ function parseEntry(line: string, allowed: Record<Kind, Set<string>>): Entry {
     if (typeof entry['id'] !== 'string' || entry['id'] === '' || !('r' in entry)) throw new Error('bad request entry');
     return { t: 'request', id: entry['id'], r: entry['r'] };
   }
+  if (entry['t'] === 'fallback') {
+    const state = entry['s'] as Record<string, unknown> | null;
+    if (typeof state !== 'object' || state === null || typeof state['lastReadAt'] !== 'number' || !Array.isArray(state['delivered']) || typeof state['active'] !== 'boolean') {
+      throw new Error('bad fallback entry');
+    }
+    return { t: 'fallback', s: entry['s'] as StorageReminderFallbackState };
+  }
   if (entry['t'] !== 'battery' && entry['t'] !== 'fleet') throw new Error('unknown kind');
   if (typeof entry['m'] !== 'string' || !allowed[entry['t']].has(entry['m'])) throw new Error('unknown change');
   if (!Array.isArray(entry['a'])) throw new Error('arguments are not a list');
@@ -62,6 +80,7 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
   const raw = { battery: createInMemoryBatteryStorage(), fleet: createInMemoryFleetStorage() };
   const allowed = { battery: mutators(raw.battery), fleet: mutators(raw.fleet) };
   const requests = new Map<string, T>();
+  let fallback: StorageReminderFallbackState | undefined;
 
   if (existsSync(path)) {
     const text = readFileSync(path, 'utf8');
@@ -78,6 +97,7 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
         throw new Error(`${JOURNAL_FILE} line ${index + 1} is not a valid change: ${(error as Error).message}`);
       }
       if (entry.t === 'request') requests.set(entry.id, entry.r as T);
+      else if (entry.t === 'fallback') fallback = entry.s;
       else (raw[entry.t] as unknown as Record<string, (...args: unknown[]) => unknown>)[entry.m]!(...entry.a);
     });
   }
@@ -127,6 +147,13 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
       set: (id, result) => {
         record({ t: 'request', id, r: result });
         requests.set(id, result);
+      },
+    },
+    fallback: {
+      get: () => fallback,
+      set: (state) => {
+        record({ t: 'fallback', s: state });
+        fallback = state;
       },
     },
   };

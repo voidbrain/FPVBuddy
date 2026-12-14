@@ -138,6 +138,10 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `set_drone_colour` | `drone` (name or id), `colour`, `requestId` | `drone` with its preferred colour (used for its printed parts) | **Write**, as above |
 | `add_drone_log` | `drone` (name or id), `text`, optional `kind` (`check` \| `repair` \| `note`, default `note`), optional `part`, optional `date`, `requestId` | `entry` with `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text`; retry with the same `requestId` applies once | **Write**, as above |
 
+### Storage reminders when NERV stops reading (F-013-T05)
+
+Each successful `list_storage_alerts` call is stored durably in the journal (the time of the read and the reminders it returned). When no call has come for 30 minutes, the service shows each open storage reminder NERV has not delivered once, during the 21:00 local hour (never at night), as a `storage reminder: …` line in the service log; when reads return after that, one line says so. A reminder is never dropped: one still open waits for the next evening.
+
 ### `fpv_preflight` examples
 
 - **Italiano**: `"Posso volare sabato?"` → chiama `fpv_preflight` (`{ "date": "2026-12-05" }`), legge `overallVerdict` e le sezioni `batteries` (*Batterie*), `drones` (*Droni*) e `spares` (*Ricambi*) con `verdict` (`ok` / `attenzione` / `bloccante`) e `reasonIt`.
