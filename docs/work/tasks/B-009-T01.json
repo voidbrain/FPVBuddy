@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-009-T01",
+  "parent": "B-009",
+  "title": "Owner picks the app's fonts; the theme and font classes follow",
+  "goal": "Owner picks the app's fonts; the theme and font classes follow",
+  "status": "planned",
+  "acceptance": [
+    "The owner decides the app's fonts (today's system sans, or Inter body and Space Grotesk headlines from the local woff2); the FPVBuddy theme sets --bx-font (and a headline token if kept) to that choice, the templates' font classes resolve, unused font files are dropped, and before/after screenshots of the batteries page are in the PR."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

@@ -1,23 +1,26 @@
 # FPVBuddy Style Guide
 
-All visual tokens live in `src/styles.css` inside Tailwind CSS 4 `@theme` and local `@font-face` declarations for the Angular 22 offline PWA (no CDN links).
+Colours, the text font and radii are 🧱 bricks tokens (`@voidbrain/bricks` `0.33.0`, pinned): `src/fpvbuddy-theme.css` is the FPVBuddy theme (`<body data-bx-theme="fpvbuddy">`, dark only) and sets bricks semantic tokens (`--bx-*`) to the palette below, plus `--fb-*` tokens for the steps bricks has no semantic token for. `src/styles.css` loads bricks tokens, the theme and bricks foundations, and its Tailwind CSS 4 `@theme` maps each colour and radius name the templates use to those tokens, never a literal. A new colour is a theme token first. Local `@font-face` declarations keep the offline PWA free of CDN links.
 
-## Colour tokens (`src/styles.css`)
+## Colour tokens (`src/fpvbuddy-theme.css`)
 
-| Role | Token | Value |
-|---|---|---|
-| Background / Surface | `--color-background`, `--color-surface` | `#121416` |
-| Surface containers | `--color-surface-container-lowest` .. `highest` | `#0c0e10` .. `#333537` |
-| On surface / muted | `--color-on-surface`, `--color-on-surface-variant` | `#e2e2e5`, `#c0c7d5` |
-| Primary | `--color-primary`, `--color-primary-container` | `#a3c9ff`, `#1493ff` |
-| Secondary | `--color-secondary`, `--color-secondary-container` | `#78dc77`, `#00761f` |
-| Tertiary / Error | `--color-tertiary`, `--color-error` | `#ffb3ae`, `#ffb4ab` |
-| Outline | `--color-outline`, `--color-outline-variant` | `#8a919f`, `#404753` |
+| Role | Tailwind name | Theme token | Value |
+|---|---|---|---|
+| Background | `background` | `--bx-surface` | `#121416` |
+| Surface containers | `surface-container-low`, `surface-container`, `-high`, `-highest` | `--fb-surface-container-low`, `--bx-surface-raised`, `--fb-surface-container-high`, `--fb-surface-container-highest` | `#1a1c1e`, `#1e2022`, `#282a2c`, `#333537` |
+| On surface / muted | `on-surface`, `on-surface-variant` | `--bx-text`, `--bx-text-muted` | `#e2e2e5`, `#c0c7d5` |
+| Primary | `primary`, `on-primary` | `--bx-accent` (and `--bx-focus`), `--bx-on-accent` | `#a3c9ff`, `#00315d` |
+| Primary container | `primary-container`, `on-primary-container` | `--fb-primary-container`, `--fb-on-primary-container` | `#1493ff`, `#002a51` |
+| Secondary (charged) | `secondary` | `--bx-ok` | `#78dc77` |
+| Tertiary / Error | `tertiary`, `error`, `on-error` | `--bx-warn`, `--bx-danger`, `--fb-on-error` | `#ffb3ae`, `#ffb4ab`, `#690005` |
+| Outline | `outline`, `outline-variant` | `--fb-outline`, `--bx-border` | `#8a919f`, `#404753` |
+
+Radii: `rounded-lg` reads `--bx-radius` (0.25rem), `rounded-xl` `--bx-radius-lg` (8px), `rounded-full` `--fb-radius-full` (0.75rem); `--bx-radius-badge` is 0.125rem.
 
 ## Typography
 
-- Headline (`--font-family-headline`): `Space Grotesk` (`src/assets/fonts/SpaceGrotesk-Variable.woff2`)
-- Body / Label (`--font-family-body`, `--font-family-label`): `Inter` (`src/assets/fonts/Inter-Variable.woff2`)
+- Text: the system sans (`--bx-font` = `--bx-font-sans`), as the app has shown it. The `font-headline` / `font-body` names never applied under Tailwind 4; the owner picks the fonts in B-009.
+- Local fonts, used where a template names them (`font-['Space_Grotesk']`, `font-['Inter']`): `Space Grotesk` (`src/assets/fonts/SpaceGrotesk-Variable.woff2`), `Inter` (`src/assets/fonts/Inter-Variable.woff2`)
 - Icons: `Material Symbols Outlined` (`src/assets/fonts/MaterialSymbolsOutlined-Variable.woff2`)
 
 ## UI families

@@ -75,6 +75,7 @@
     "@runanywhere/web": "^0.1.0-beta.10",
     "@runanywhere/web-llamacpp": "^0.1.0-beta.10",
     "@runanywhere/web-onnx": "^0.1.0-beta.10",
+    "@voidbrain/bricks": "0.33.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zod": "4.6.7"
