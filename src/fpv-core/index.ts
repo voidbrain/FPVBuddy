@@ -205,3 +205,30 @@ export {
   type LocaleStore,
   type MessageKey,
 } from './messages.js';
+
+export {
+  STORAGE_READ_STALE_MS,
+  initialStorageReminderFallback,
+  recordStorageAlertsRead,
+  storageReminderFallbackTick,
+  type StorageReminderFallbackResult,
+  type StorageReminderFallbackState,
+} from './storage-reminder-fallback.js';
+
+export {
+  analyzeBlackboxVibration,
+  parseBlackboxCsv,
+  type AxisSpectrumSummary,
+  type BlackboxSample,
+  type MotorSummary,
+  type VibrationCandidate,
+  type VibrationReport,
+} from './blackbox.js';
+
+export {
+  NERV_TABLES_NOT_IMPORTED,
+  planNervImport,
+  type NervImportExisting,
+  type NervImportPlan,
+  type NervImportWrites,
+} from './nerv-import.js';

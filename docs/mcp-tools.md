@@ -80,6 +80,8 @@ launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
 
 Expected: the import prints how many drones and spares it created or found present; a file that is not JSON or not a fleet file stops with the reason and stores nothing. Importing the same file again creates nothing new.
 
+**Backups (F-016-T03, plan in [decisions/data-backup.md](decisions/data-backup.md)).** From 03:30 local each night the service copies the journal (whole lines only), checks the copy by replaying it into a throwaway store, and only then writes it to `<data dir>/snapshots/fpvbuddy-<date>.jsonl`, keeping the newest 7. The same file goes to each folder in `FPVBUDDY_BACKUP_DIRS` (absolute paths separated by `:`, newest 7 kept there too). `tools/install-mcp-service.mjs` writes `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/` (iCloud Drive, owner 2026-12-14) into the service plist. A backup folder whose parent is missing (iCloud Drive off) is not created; a failure is logged once with its reason in `~/Library/Logs/fpvbuddy-mcp-error.log` and retried every hour until that night's snapshot succeeds. Restore: stop the service, copy a snapshot over `fpvbuddy.jsonl`, start it.
+
 To move the service to another base later, install the same checkout there, set that host's `FPVBUDDY_MCP_HOST`, install and start its LaunchAgent, configure its Tailscale Serve path, then update the consumer URL. The tool names and schemas remain unchanged.
 
 ## NERV client setup and owner check
@@ -137,6 +139,10 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `add_drone_like` | `name`, `like` (the drone it is built like, by name or id), optional `model` (must be that drone's), optional `colour`, `requestId` | `drone` (with `colour`), `model`, `parts` (`category`, `position`, `componentModel`) copied from the source's current parts and `partCount`; no spare is taken from home or the field bag; an unknown source drone, another model or a name already taken is refused and changes nothing | **Write**, as above |
 | `set_drone_colour` | `drone` (name or id), `colour`, `requestId` | `drone` with its preferred colour (used for its printed parts) | **Write**, as above |
 | `add_drone_log` | `drone` (name or id), `text`, optional `kind` (`check` \| `repair` \| `note`, default `note`), optional `part`, optional `date`, `requestId` | `entry` with `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text`; retry with the same `requestId` applies once | **Write**, as above |
+
+### Storage reminders when NERV stops reading (F-013-T05)
+
+Each successful `list_storage_alerts` call is stored durably in the journal (the time of the read and the reminders it returned). When no call has come for 30 minutes, the service shows each open storage reminder NERV has not delivered once, during the 21:00 local hour (never at night), as a `storage reminder: …` line in the service log; when reads return after that, one line says so. A reminder is never dropped: one still open waits for the next evening.
 
 ### `fpv_preflight` examples
 
