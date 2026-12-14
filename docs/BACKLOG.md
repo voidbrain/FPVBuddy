@@ -1154,7 +1154,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | [F-022-T01](#f-022-t01) | — | 🤖 | — | — |
 
-💻 **→** Next: F-015-T02 — Builds, components and wiring in the core (Planned).
+💻 **→** Next: F-015-T02 — Builds, components and wiring in the core (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1166,7 +1166,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-015-t02"></a>F-015-T02 — Builds, components and wiring in the core | 2 h | 0 h | 2 h | Planned | — | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04) | fleet-and-mcp | 🤖 | — |
+| 🟡 Medium | <a id="f-015-t02"></a>F-015-T02 — Builds, components and wiring in the core | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04) | fleet-and-mcp | 🤖 | [PR #94](https://github.com/voidbrain/FPVBuddy/pull/94) implemented; a NERV API job was started for it |
 | 🟡 Medium | <a id="f-015-t03"></a>F-015-T03 — Manufacturer docs and wiring answers in the core | 1.5 h | 0 h | 1.5 h | Planned | [F-015-T02](#f-015-t02) | [F-015-T05](#f-015-t05), [F-015-T06](#f-015-t06) | fleet-and-mcp | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-015-t04"></a>F-015-T04 — DIYFPV build import in the core | 1.5 h | 0 h | 1.5 h | Planned | [F-015-T02](#f-015-t02) | [F-015-T05](#f-015-t05) | fleet-and-mcp | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-015-t05"></a>F-015-T05 — MCP tools: import build, add doc, wiring answer | 2 h | 0 h | 2 h | Planned | [F-015-T03](#f-015-t03), [F-015-T04](#f-015-t04) | — | fleet-and-mcp | ⏳ 🤖 | — |
@@ -1188,7 +1188,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-015-T01: [PR #19](https://github.com/voidbrain/FPVBuddy/pull/19) · F-015-T06: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan. — |
+| PR / evidence | Steps: F-015-T01: [PR #19](https://github.com/voidbrain/FPVBuddy/pull/19) · F-015-T02: [PR #94](https://github.com/voidbrain/FPVBuddy/pull/94) implemented; a NERV API job was started for it · F-015-T06: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
