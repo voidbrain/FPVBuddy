@@ -117,19 +117,21 @@
             >
           </div>
         </div>
-        <!-- Dismissed State -->
+        <!-- Dismissed State: lower surface, muted text, dimmed rail and icon; dimming the text would fail contrast (F-020-T01) -->
         <div
-          class="relative bg-surface-container opacity-40 overflow-hidden rounded-lg group grayscale pointer-events-none"
+          class="relative bg-surface-container-low overflow-hidden rounded-lg group grayscale pointer-events-none"
         >
-          <div class="status-rail bg-outline"></div>
+          <div class="status-rail bg-outline opacity-40"></div>
           <div class="p-4 pl-6 flex justify-between items-center">
             <div>
-              <p class="font-headline text-lg font-bold text-on-surface leading-tight">
+              <p class="font-headline text-lg font-bold text-on-surface-variant leading-tight">
                 Battery #6
               </p>
               <p class="font-body text-xs text-on-surface-variant">Puff-Pack 3S (Retired)</p>
             </div>
-            <span class="material-symbols-outlined text-on-surface-variant" data-icon="block"
+            <span
+              class="material-symbols-outlined text-on-surface-variant opacity-40"
+              data-icon="block"
               >block</span
             >
           </div>
