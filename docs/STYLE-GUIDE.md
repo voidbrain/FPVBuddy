@@ -35,6 +35,7 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Panel (header) | `shared/UI/header` | — | Local until F-008 adopts the Bricks target `BxCard` |
 | Item row (battery with status rail) | `pages/batteries` | — | Local until F-008 adopts the Bricks target `BxStatusRow` / `BxListRow` |
 | Status mark (battery state) | `pages/batteries` state labels | — | Local until F-008 adopts the Bricks target `BxBadge` |
+| Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). The vision buttons size to their text until Bricks has a full-width button (🧱 Bricks:F-009-T03) |
 | Bottom navigation | `nav` | three route links | Missing in Bricks 0.11.0 (F-008-T06) |
 
 ## Accessibility
