@@ -308,6 +308,7 @@ export interface ToPrintItem {
   part: string;
   side?: PrintedPartSide;
   colour?: string;
+  blueprintPart?: string;
   file?: string;
   material?: string;
   notes?: string;
@@ -522,7 +523,7 @@ function validatePrintedDetails(
     throw new Error(`${where}: printed details are only valid for printed spares.`);
   }
   if (!isPlainObject(raw)) throw new Error(`${where} must be an object.`);
-  rejectUnknownFields(raw, ['model', 'part', 'side', 'colour'], where);
+  rejectUnknownFields(raw, ['model', 'part', 'side', 'colour', 'blueprintPart'], where);
   const model = requiredString(raw['model'], `${where}.model`);
   const part = requiredString(raw['part'], `${where}.part`);
   let side: PrintedPartSide | undefined;
@@ -533,11 +534,16 @@ function validatePrintedDetails(
     side = raw['side'];
   }
   const colour = optionalString(raw['colour'], `${where}.colour`);
+  const blueprintPart = optionalString(raw['blueprintPart'], `${where}.blueprintPart`);
+  if (blueprintPart !== undefined && !/^[^@\s]+@[^@\s]+$/.test(blueprintPart)) {
+    throw new Error(`${where}.blueprintPart must be id@revision.`);
+  }
   return {
     model,
     part,
     ...(side !== undefined ? { side } : {}),
     ...(colour !== undefined ? { colour } : {}),
+    ...(blueprintPart !== undefined ? { blueprintPart } : {}),
   };
 }
 
@@ -912,6 +918,9 @@ export function buildToPrintList(
       part: spare.printed.part,
       ...(spare.printed.side !== undefined ? { side: spare.printed.side } : {}),
       ...(spare.printed.colour !== undefined ? { colour: spare.printed.colour } : {}),
+      ...(spare.printed.blueprintPart !== undefined
+        ? { blueprintPart: spare.printed.blueprintPart }
+        : {}),
       ...(joined?.file !== undefined ? { file: joined.file } : {}),
       ...(joined?.material !== undefined ? { material: joined.material } : {}),
       ...(joined?.notes !== undefined ? { notes: joined.notes } : {}),

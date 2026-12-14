@@ -400,7 +400,7 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
 
   it('refuses a blueprint part that is not id@revision', () => {
     const store = new FleetStore();
-    for (const blueprintPart of ['nimbus-arm', '@r2', 'nimbus-arm@', 'a@b@c', ' ']) {
+    for (const blueprintPart of ['nimbus-arm', '@r2', 'nimbus-arm@', 'a@b@c', 'a b@r2']) {
       expect(() =>
         store.upsertSpare({
           category: 'printed',

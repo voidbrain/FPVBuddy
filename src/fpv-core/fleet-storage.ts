@@ -54,6 +54,8 @@ export interface PrintedSpareDetails {
   part: string;
   side?: PrintedPartSide;
   colour?: string;
+  /** 🏗️ Blueprints part, `id@revision` (F-027-T03); resolves the item to a file. */
+  blueprintPart?: string;
 }
 
 export interface SpareRecord {
