@@ -11,6 +11,7 @@ import {
 import { initSDK } from '../../../services/runanywhere';
 import { ModelService } from '../../../services/model.service';
 import { VLMWorkerBridge } from '@runanywhere/web-llamacpp';
+import { BxBadge, BxButton, BxInput } from '@voidbrain/bricks/components';
 
 const LIVE_INTERVAL_MS = 2500;
 const LIVE_MAX_TOKENS = 30;
@@ -31,7 +32,7 @@ interface CaptureHandle {
 
 @Component({
   selector: 'app-vision-ui',
-  imports: [],
+  imports: [BxBadge, BxButton, BxInput],
   templateUrl: './vision-ui.html',
 })
 export class VisionUi implements OnInit, OnDestroy, AfterViewInit {
@@ -274,10 +275,5 @@ export class VisionUi implements OnInit, OnDestroy, AfterViewInit {
     } else {
       this.startLive();
     }
-  }
-
-  updatePrompt(event: Event) {
-    const input = event.target as HTMLInputElement;
-    this.prompt.set(input.value);
   }
 }
