@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-108-T03",
+  "parent": "F-108",
+  "title": "Header uses the switch; pages, nav and footer read the catalogue",
+  "goal": "Choosing Italian shows every label in Italian and the choice is kept",
+  "status": "planned",
+  "acceptance": [
+    "header renders the Bricks switch; every user-facing string in header, nav, footer and the pages comes from the catalogue; the choice persists across reloads; screenshots of both languages in the PR for the owner"
+  ],
+  "dependsOn": [
+    "F-108-T01",
+    "F-108-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

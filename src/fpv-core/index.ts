@@ -176,6 +176,13 @@ export {
 } from './builds.js';
 
 export {
+  DIYFPV_BUILDER_ORIGIN,
+  parseDiyfpvBuild,
+  type DiyfpvBuildRead,
+  type PageTables,
+} from './diyfpv-build.js';
+
+export {
   ManufacturerDocStore,
   answerWiring,
   createInMemoryManufacturerDocStorage,

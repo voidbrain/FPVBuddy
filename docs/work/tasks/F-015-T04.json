@@ -4,7 +4,7 @@
   "parent": "F-015",
   "title": "DIYFPV build import in the core",
   "goal": "A DIYFPV builder link becomes a stored build in FPVBuddy",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The core checks a DIYFPV builder link and parses its page tables into a build as NERV's src/diyfpv-build.ts does; how the server reads the page (NERV uses a browser read) is named in the record; specs carried over from test/diyfpv-build.test.ts"
   ],
@@ -41,5 +41,11 @@
   "category": "code",
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 107,
+      "note": "ported from NERV's src/diyfpv-build.ts; the core takes table data"
+    }
   ]
 }
