@@ -4,7 +4,7 @@
   "parent": "F-015",
   "title": "Builds, components and wiring in the core",
   "goal": "The core stores FPV builds with their components and wiring",
-  "status": "implemented",
+  "status": "planned",
   "acceptance": [
     "The F-005 core stores builds, their components and wiring with behaviour identical to NERV's FpvBuildStore (src/fpv-builds.ts); specs carried over from test/fpv-builds.test.ts with invented data"
   ],
@@ -39,9 +39,8 @@
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
-  "prs": [
-    {
-      "pr": 0
-    }
+  "category": "code",
+  "areas": [
+    "fleet-and-mcp"
   ]
 }

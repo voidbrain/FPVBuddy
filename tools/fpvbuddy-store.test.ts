@@ -95,6 +95,26 @@ describe('FPVBuddy durable store (F-026)', () => {
     assert.equal(resolveDataDir({}, '/home/pilot'), '/home/pilot/.fpvbuddy/data');
     assert.throws(() => resolveDataDir({ FPVBUDDY_DATA_DIR: 'relative/dir' }, '/home/pilot'), /absolute/);
   });
+
+  it('replays per-drone log entries across store reopens (F-029-T01)', () => {
+    const dir = tempDir();
+    const first = openFpvBuddyStore(dir);
+    first.fleet.addDrone({ id: 'drone-1', name: 'Comet 5' });
+    first.fleet.addDroneLog({
+      drone: 'Comet 5',
+      kind: 'check',
+      part: 'front-left arm',
+      text: 'Inspect arm screws',
+      date: '2026-06-09T08:00:00.000Z',
+    });
+
+    const reopened = openFpvBuddyStore(dir);
+    const entries = reopened.fleet.listDroneLog({ drone: 'Comet 5' });
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0].kind, 'check');
+    assert.equal(entries[0].part, 'front-left arm');
+    assert.equal(entries[0].text, 'Inspect arm screws');
+  });
 });
 
 describe('FPVBuddy fleet import into the durable store (F-026)', () => {

@@ -51,3 +51,28 @@ PRs #47–#54 merged on green CI: harness v10.26.0, F-009-T02 check, F-010-T01..
 ## 2026-12-02 — main `f83d8ad`
 
 Reconciling `project-harness v10.27.0` (from v10.26.0): optional step areas field; copied work-items.mjs and parallel-work.md, steps.md merged by hand (#56).
+
+## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
+
+PR [#62](https://github.com/voidbrain/FPVBuddy/pull/62) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
+- 2026-12-03: owner ("go with all", coordinator:F-035-T05): docs/ROADMAP.md archived as [docs/archive/roadmap-2026.md](roadmap-2026.md); M1 and M2 scope and acceptance moved into the fleet-and-mcp area of docs/areas.json; F-021 (roadmap status check) closed as superseded.
+
+## 2026-12-05 — main `d293ae6`
+
+PRs #56–#59, #62–#66 merged on green CI. #56: harness v10.27.0 reconcile; #57: F-012-T01; #58: F-026; #59: F-016-T01; #62: area tags (🚦 Coordinator:F-035-T03); #63: F-021; #64: F-027; #65: owner checks became agent steps; #66: F-012 owner cases.
+
+## 2026-12-10 — merge train #78
+
+Merge train #78: #74, #60, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-13 — main `77172d7`
+
+Health sweep #81: PRs #67–#80 (11) merged with no failing check; 1 implemented steps closed on green main CI. Harness reconcile not done here.
+
+[#81](https://github.com/voidbrain/FPVBuddy/pull/81), records only, solution health sweep of 2026-12-13 on main `77172d7`: the CI of every PR merged since the previous entry was read (none failed); PRs named by no record until this entry, all records-only sweeps, reconciles, releases or dependency bumps: #72, #73 (closing and verify sweeps).
+
+Closed, each with its PRs and the green main run of its last PR's landing commit on the step: F-030-T01.
+
+## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
+
+[#88](https://github.com/voidbrain/FPVBuddy/pull/88), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 48 open steps: 40 code, 5 owner-check, 3 docs. 57 verified and closed steps: 44 code, 9 docs, 4 owner-check.

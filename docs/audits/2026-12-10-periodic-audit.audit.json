@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-10T07:29:32.000Z",
+  "baseline": "46ec55d0dc34fbf3be02c5b09a1aee8c2ddf9746",
+  "report": "docs/audits/2026-12-10-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "check:conventions (33 files, no unused exports, entity registry held), lint, format:check, typecheck, build and core:build pass.",
+      "limits": "VLM WebGPU worker not run headless; entity registry is a first pass."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "fpv-core battery, health, fleet, preflight and drone-log specs (20/20) and the app suite pass.",
+      "limits": "Unit and loopback tests only."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "npm test 48/48 in 10 files; core:test 20/20; core:pack-check passes.",
+      "limits": "No browser suite yet (F-020-T01); no device test."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "AGENTS, BACKLOG-RULES and adapted docs/backlog pages after the three-way merge to v12.7.0.",
+      "limits": "External docs out of scope."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "Reconciled v10.27.0 -> v12.7.0 (#75); check-harness --strict at v12.7.0, check:rules, check:rule-load, check:tooling, check:integrations pass; maintenance review recorded.",
+      "limits": "No behaviour model run."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "deps:audit clean at high; no committed secrets by grep; MCP Host/Origin guards tested; all actions pinned.",
+      "limits": "No live penetration test."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "main CI green 2026-12-06 (46ec55d); Maintenance freshness failed 2026-12-08 and 2026-12-09 on the stale review, fixed in #75.",
+      "limits": "No deployment provisioned."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "check:work, check:backlog, check:overlap pass; records migrated to JSON; F-026 archived; F-030 split.",
+      "limits": "Prose blocker F-017 -> F-016 stays a warning."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-10-1",
+      "text": "The weekly maintenance review went stale on 2026-12-08 and the daily workflow failed twice before it was renewed (fixed in #75).",
+      "evidence": "docs/agents/maintenance-review.json"
+    },
+    {
+      "id": "audit-2026-12-10-2",
+      "text": "F-017 names F-016 as a blocker that no step dependsOn carries.",
+      "evidence": "docs/work/records/F-017.md"
+    }
+  ]
+}

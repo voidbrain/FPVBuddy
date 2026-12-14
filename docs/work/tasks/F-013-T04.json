@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-013-T04",
+  "parent": "F-013",
+  "title": "Storage alerts in the alerts/1 shape",
+  "goal": "list_storage_alerts answers the shared alert contract, so NERV reads FPVBuddy like any producer",
+  "status": "implemented",
+  "acceptance": [
+    "Proposal 9 of 🚦 Coordinator:F-018-T03 (docs/proposals/alert-contract-side-changes.md), accepted. Owner 2026-12-14 in 🚦 Coordinator:F-018-T03: \"alert-contract ok\" (to \"ok alerts = all the recommendations, with yes on 4 and 5\"). Issue: under the contract a new since is a new episode, so each daily stage would deliver a clear and a new raise; the key and level differ from SOLUTION's fpvbuddy rows.",
+    "Check: the tool answers the envelope with producer \"fpvbuddy\", key battery:<batteryId>:storage, level warn, one since for the whole episode, repeat {n, at} for the five-day and daily reminders, subject {battery, <id>} and announceClear: false; the existing specs for a raised, a repeated-daily and a cleared alert move to the new shape"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 86,
+      "note": "record"
+    },
+    {
+      "pr": 91,
+      "note": "implemented; awaiting CI"
+    }
+  ],
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

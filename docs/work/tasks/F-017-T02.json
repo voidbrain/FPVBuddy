@@ -39,5 +39,9 @@
     "ownerHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
-  }
+  },
+  "category": "code",
+  "areas": [
+    "fleet-and-mcp"
+  ]
 }

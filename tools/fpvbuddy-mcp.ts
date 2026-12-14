@@ -2,8 +2,9 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
-import { assessPreflight, BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
-import type { DroneRecord } from '../src/fpv-core/fleet-storage.js';
+import { assessPreflight, BatteryRegistry, FleetStore, storageAlertsEnvelope } from '../src/fpv-core/index.js';
+import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
+import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
 import { openFpvBuddyStore, resolveDataDir, type RequestLog } from './fpvbuddy-store.js';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -133,7 +134,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       {
         title: 'List storage alerts',
         description:
-          'List open FPVBuddy battery storage reminder alerts (newest first) in the nerv:F-122 alert shape. Italiano: elenca gli allarmi aperti per mettere le batterie FPVBuddy in storage.',
+          'List open FPVBuddy battery storage reminder alerts (newest first) in the alerts/1 envelope (producer fpvbuddy). Italiano: elenca gli allarmi aperti per mettere le batterie FPVBuddy in storage.',
         inputSchema: {
           language: z.enum(['it', 'en']).optional(),
           timeZone: z.string().min(1).optional(),
@@ -146,8 +147,8 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           timeZone: timeZone ?? options.timeZone,
           language: language ?? options.language ?? 'it',
         });
-        const result = { alerts };
-        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
+        const result = storageAlertsEnvelope(alerts);
+        return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: { ...result } };
       },
     );
     server.registerTool(
@@ -225,7 +226,13 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       async ({ category }) => {
         const spares = fleet
           .listSpares(category)
-          .map(({ componentModel, category, newCount, usedCount }) => ({ componentModel, category, newCount, usedCount }));
+          .map(({ componentModel, category, newCount, usedCount, compatibleWith }) => ({
+            componentModel,
+            category,
+            newCount,
+            usedCount,
+            ...(compatibleWith ? { compatibleWith } : {}),
+          }));
         const totals: { category: string; newCount: number; usedCount: number }[] = [];
         for (const spare of spares) {
           let total = totals.find((t) => t.category === spare.category);
@@ -272,6 +279,227 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         once(requestId, () => {
           try {
             return result({ battery: options.registry.recordState(batteryId, state, recordedAt) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'record_battery_resistance',
+      {
+        title: 'Record battery internal resistance',
+        description:
+          'Record ordered per-cell internal resistance values in mΩ for a battery (as a list of numbers or a separated text string). A write: retry with the same requestId and it applies once. Italiano: registra i valori di resistenza interna per cella in mΩ di una batteria, in ordine.',
+        inputSchema: {
+          batteryId: z.string().min(1),
+          valuesMohm: z.union([z.array(z.number()), z.string().min(1).max(200)]),
+          requestId: z.string().min(1).max(200),
+          recordedAt: z.iso.datetime().optional(),
+        },
+        annotations: write,
+      },
+      async ({ batteryId, valuesMohm, requestId, recordedAt }) =>
+        once(requestId, () => {
+          try {
+            const entry = options.registry.recordResistance(batteryId, valuesMohm, recordedAt);
+            return result({
+              entry,
+              battery: options.registry.get(batteryId)!,
+              healthAdvice: options.registry.healthAdvice(batteryId),
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'record_battery_cycle',
+      {
+        title: 'Record battery charge cycle',
+        description:
+          'Record one or more charge cycles on a battery without changing its current charge state (default 1 cycle). Only for cycles not logged as a flight: set_battery_charge_state already adds a cycle when a charged battery is set to discharged, so do not also call this for that flight. A write: retry with the same requestId and it applies once. Italiano: registra uno o più cicli di carica su una batteria senza cambiarne lo stato attuale; non usarlo per un volo già registrato con set_battery_charge_state (da carica a scarica aggiunge già un ciclo).',
+        inputSchema: {
+          batteryId: z.string().min(1),
+          count: z.number().int().optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ batteryId, count, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ battery: options.registry.recordCycle(batteryId, count) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    const spareLine = <T extends { spare: SpareRecord }>({ spare, ...line }: T) => ({
+      ...line,
+      newCount: spare.newCount,
+      usedCount: spare.usedCount,
+      places: spare.places,
+      ...(spare.compatibleWith ? { compatibleWith: spare.compatibleWith } : {}),
+    });
+    server.registerTool(
+      'add_spares',
+      {
+        title: 'Add spares',
+        description:
+          'Add spares, one or more lines: a count, a model, a category (Italian or English word, for example motors, motori, buzzer, cicalino, accessory), a place (home or warehouse, or the field bag: "the bag" is the field bag) and optionally the known models it is compatible with (it can stand in for them). The reply lists what was added where. A write: retry with the same requestId and it applies once; a refused line refuses the whole request. Italiano: aggiungi ricambi, una o più righe: quantità, modello, categoria (per esempio cicalino), posto (casa/magazzino o borsa da campo) e i modelli compatibili; la risposta elenca cosa è stato aggiunto e dove.',
+        inputSchema: {
+          lines: z
+            .array(
+              z.object({
+                count: z.number().int().min(1),
+                model: z.string().min(1).max(200),
+                category: z.string().min(1).max(50),
+                place: z.string().min(1).max(50),
+                compatibleWith: z.array(z.string().min(1).max(200)).max(10).optional(),
+              }),
+            )
+            .min(1)
+            .max(50),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ lines, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ added: fleet.addSpares(lines).map(spareLine) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'take_spare',
+      {
+        title: 'Take a spare out',
+        description:
+          'Take one new or used spare out of home (warehouse) or the field bag; refused when none is left there. A crash with a spare used goes through the crash tool instead. A write: retry with the same requestId and it applies once. Italiano: togli un ricambio nuovo o usato da casa o dalla borsa da campo; rifiutato se non ne resta nessuno.',
+        inputSchema: {
+          model: z.string().min(1).max(200),
+          place: z.string().min(1).max(50),
+          condition: z.enum(['new', 'used']),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ model, place, condition, requestId }) =>
+        once(requestId, () => {
+          try {
+            const spare = fleet.takeSpare(model, place, condition);
+            return result({
+              taken: spareLine({ componentModel: spare.componentModel, category: spare.category, place: normalizeSparePlace(place), condition, spare }),
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'add_drone_like',
+      {
+        title: 'Add a drone built like another',
+        description:
+          'Add a new drone with a name, built like a named drone of the same model: its frame, model and current parts are copied and counted, with an optional preferred colour (used for its printed parts). No spare is taken from home or the field bag. When model is given it must be the source drone\'s. A write: retry with the same requestId and it applies once. Italiano: aggiungi un drone nuovo costruito come un altro dello stesso modello, con il suo colore; nessun ricambio viene preso.',
+        inputSchema: {
+          name: z.string().min(1).max(100),
+          like: z.string().min(1).max(100),
+          model: z.string().min(1).max(100).optional(),
+          colour: z.string().min(1).max(50).optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ name, like, model, colour, requestId }) =>
+        once(requestId, () => {
+          try {
+            const built = fleet.addDroneLike({ name, like, model, colour });
+            return result({
+              drone: publicDrone(built.drone),
+              model: built.model?.name,
+              parts: built.parts.map(({ category, position, componentModel }) => ({ category, position, componentModel })),
+              partCount: built.parts.length,
+            });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'set_drone_colour',
+      {
+        title: 'Set a drone colour',
+        description:
+          'Set a drone\'s preferred colour (by id or name), used for its printed parts. A write: retry with the same requestId and it applies once. Italiano: imposta il colore preferito di un drone, usato per le sue parti stampate.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          colour: z.string().min(1).max(50),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, colour, requestId }) =>
+        once(requestId, () => {
+          try {
+            return result({ drone: publicDrone(fleet.setDroneColour(drone, colour)) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'list_drone_log',
+      {
+        title: 'List drone log entries',
+        description:
+          'List per-drone maintenance and check log entries, newest first (default 20, at most 100), optionally filtered by drone (name or id) and kind (check, repair, note). Italiano: elenca le voci del log di manutenzione e controllo dei droni, dalla più recente (20 di default, massimo 100), filtrabili per drone e tipo (check, repair, note).',
+        inputSchema: {
+          drone: z.string().min(1).max(100).optional(),
+          kind: z.enum(['check', 'repair', 'note']).optional(),
+          limit: z.number().int().min(1).max(100).optional(),
+        },
+        annotations: readOnly,
+      },
+      async ({ drone, kind, limit }) => {
+        const names = new Map(fleet.listDrones().map((d) => [d.id, d.name]));
+        const entries = fleet
+          .listDroneLog({
+            ...(drone ? { drone } : {}),
+            ...(kind ? { kind } : {}),
+          })
+          .slice(0, limit ?? 20)
+          .map((entry) => ({ ...entry, droneName: names.get(entry.droneId) ?? entry.droneId }));
+        return result({ entries });
+      },
+    );
+    server.registerTool(
+      'add_drone_log',
+      {
+        title: 'Add a drone log entry',
+        description:
+          'Record a per-drone log entry (kind: check, repair or note) with text, optional part and optional date. A write: retry with the same requestId and it applies once. Italiano: aggiungi una voce al log di un drone (tipo: check per controllo, repair per riparazione, note per nota) con testo, componente opzionale e data opzionale.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          text: z.string().min(1).max(1000),
+          kind: z.enum(['check', 'repair', 'note']).optional(),
+          part: z.string().min(1).max(200).optional(),
+          date: z.string().min(1).max(40).optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, text, kind, part, date, requestId }) =>
+        once(requestId, () => {
+          try {
+            const entry = fleet.addDroneLog({ drone, text, kind, part, date });
+            const owner = fleet.getDrone(entry.droneId);
+            return result({
+              entry: { ...entry, droneName: owner?.name ?? entry.droneId },
+            });
           } catch (error) {
             return failure(error);
           }

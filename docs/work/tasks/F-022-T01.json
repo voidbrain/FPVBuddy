@@ -39,10 +39,14 @@
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
+  "category": "code",
   "prs": [
     {
       "pr": 31,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "maintenance"
   ]
 }

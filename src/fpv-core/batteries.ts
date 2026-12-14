@@ -330,11 +330,25 @@ export class BatteryRegistry {
     return computeOpenStorageAlerts(this.storage.listBatteries(), options);
   }
 
+  /** Adds charge cycles without a usage row; `recordState` already adds one on charged→discharged. */
+  recordCycle(batteryId: string, count = 1): BatteryRecord {
+    if (!Number.isInteger(count) || count < 1) {
+      throw new Error('Charge cycle count must be a positive integer.');
+    }
+    const stored = this.storage.getBattery(batteryId);
+    if (!stored) throw new Error(`Battery not found: ${batteryId}`);
+    this.storage.updateBatteryState(batteryId, stored.currentState, count);
+    return this.get(batteryId)!;
+  }
+
   recordResistance(
     batteryId: string,
     valuesMohm: string | readonly number[],
     recordedAt = new Date().toISOString(),
   ): BatteryResistanceEntry {
+    if (!Number.isFinite(Date.parse(recordedAt))) {
+      throw new Error('recordedAt must be a valid timestamp.');
+    }
     const existing = this.get(batteryId);
     if (!existing) throw new Error(`Battery not found: ${batteryId}`);
     const validated = parseResistanceValues(valuesMohm, existing.cellCount);
@@ -612,8 +626,8 @@ interface ParsedBatteryRegisterPhrase {
 
 function parseBatteryRegisterPhrase(text: string): ParsedBatteryRegisterPhrase | null {
   const trimmed = text.trim();
-  const itMatch = /^(?:nuova|registra|aggiungi)\s+(?:la\s+)?batteria\s+(.+)$/i.exec(trimmed);
-  const enMatch = /^(?:new|register|add)\s+battery\s+(.+)$/i.exec(trimmed);
+  const itMatch = /^(?:nuova|registra|aggiungi)\s+(?:la\s+)?batteria\s+(\S.*)$/i.exec(trimmed);
+  const enMatch = /^(?:new|register|add)\s+battery\s+(\S.*)$/i.exec(trimmed);
   const body = (itMatch?.[1] ?? enMatch?.[1])?.trim();
   if (!body) return null;
   const language: 'it' | 'en' = itMatch ? 'it' : 'en';
@@ -756,13 +770,10 @@ export type BatteryStateSummaryRow = Pick<
 
 /** Recognizes Italian/English phrases asking for the full battery status list without a model call. */
 export function parseBatteryStatusPhrase(text: string): 'it' | 'en' | null {
-  const normalized = text
-    .trim()
-    .toLowerCase()
-    .replace(/^\/+/, '')
-    .replace(/[?!.]+$/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  let normalized = text.trim().toLowerCase().replace(/^\/+/, '');
+  // Trailing punctuation removed one character at a time: a pattern anchored at the end is slow on long runs.
+  while (/[?!.]$/.test(normalized)) normalized = normalized.slice(0, -1);
+  normalized = normalized.replace(/\s+/g, ' ').trim();
   if (
     normalized === 'stato batterie' ||
     normalized === 'stato delle batterie' ||

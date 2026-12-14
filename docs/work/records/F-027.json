@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-027",
+  "kind": "feature",
+  "title": "A drone points at its blueprint; its state is drawn on the blueprint's views",
+  "priority": "P3",
+  "opened": "2026-12-03",
+  "reviewed": "2026-12-03"
+}

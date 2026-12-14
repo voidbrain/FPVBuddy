@@ -4,11 +4,13 @@
   "parent": "F-008",
   "title": "Pin @voidbrain/bricks and adopt its tokens with an FPVBuddy theme",
   "goal": "FPVBuddy takes bricks' tokens and foundations; its dark palette and local fonts are a theme and Tailwind utilities read bricks tokens",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "One @voidbrain/bricks release pinned",
     "An FPVBuddy theme sets bricks semantic tokens to today's palette, fonts (local woff2) and radii; Tailwind @theme maps its colour, font and radius names to bricks tokens instead of literals",
-    "Screens look unchanged: before/after screenshots of the batteries page in the PR; offline build still has no CDN link"
+    "Screens look unchanged: before/after screenshots of the batteries page in the PR; offline build still has no CDN link",
+    "2026-12-14, PR open (#90): bricks 0.33.0 pinned; FPVBuddy theme sets the palette and radii; Tailwind @theme reads bricks tokens; batteries page pixel-identical in light and dark OS mode; offline build has no CDN link.",
+    "2026-12-14, owner decision (B-009): \"fonts Inter + Space Grotesk. not yet human tested so there is no 'before' to strictly keep\". #90 applies Inter (body) and Space Grotesk (headings) from local @fontsource-variable files; npm run test:fonts checks them in Chrome; new screenshots (412 px light and dark OS mode, 320 px, 1440 px, scrolled list) show no page overflow."
   ],
   "dependsOn": [
     "F-008-T01"
@@ -36,12 +38,22 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2.5 h",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-25: about 45 colour tokens to map to fewer semantic ones, plus Tailwind wiring. Not a measurement.",
     "reviewed": "2026-11-25",
-    "agentHours": 2.5,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2.5,
     "estimateAgentHours": 2.5
-  }
+  },
+  "category": "code",
+  "areas": [
+    "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 90,
+      "note": "implemented; fonts per the owner's B-009 decision"
+    }
+  ]
 }

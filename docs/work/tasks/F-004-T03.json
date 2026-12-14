@@ -36,5 +36,6 @@
     "ownerKind": "decision",
     "ownerHours": 0
   },
-  "ownerLink": "docs/ROADMAP.md#proposed-next-milestone-owner-to-confirm"
+  "category": "owner-check",
+  "ownerLink": "docs/archive/roadmap-2026.md"
 }

@@ -11,4 +11,4 @@ How much of the code the unit tests run, per folder. It says what ran, not that 
 
 ## Files no unit test runs
 
-- `src/app/`: `app.config.ts`, `app.routes.ts`, `pages/batteries/batteries.ts`, `services/model.service.ts`, `services/runanywhere.ts`, `shared/UI/actions-bar/actions-bar.ts`, `shared/UI/batteries-filters/batteries-filters.ts`, `shared/UI/footer/footer.ts`, `shared/UI/header/header.ts`, `shared/UI/llm-ui/llm-ui.ts`, `shared/UI/nav/nav.ts`, `shared/UI/vision-ui/vision-ui.ts`
+- `src/app/`: `app.config.ts`, `app.routes.ts`, `pages/batteries/batteries.ts`, `services/model.service.ts`, `services/runanywhere.ts`, `shared/UI/footer/footer.ts`, `shared/UI/header/header.ts`, `shared/UI/llm-ui/llm-ui.ts`, `shared/UI/nav/nav.ts`, `shared/UI/vision-ui/vision-ui.ts`

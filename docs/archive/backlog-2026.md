@@ -11,6 +11,8 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
+| [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 8 | 7 |
 <!-- archive-recap:end -->
 
@@ -517,6 +519,80 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-11-26 |
 | Verification | Unit/integration · 2026-11-27 · #24 CI 45791229262 green; check:audits enforced and passing |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-11-30"></a>
+## Closed 2026-12-03
+
+### F-021
+
+**Roadmap status check**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-03: Superseded 2026-12-03 by docs/areas.json (owner, coordinator:F-035-T05), PR #63; no work done.
+
+| | |
+|---|---|
+| **Issue** | FPVBuddy keeps `docs/ROADMAP.md` by hand; nerv generates milestone status from the records (`tools/roadmap-status.mjs`, BACKLOG-RULES "Roadmap"), so a milestone cannot say "done" while its steps are open. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 15; class B item B3. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 21). |
+| **Reproduce** | Read `docs/ROADMAP.md` of FPVBuddy and compare each milestone's status with its records: nothing checks them. |
+| **Check** | A roadmap status tool generates milestone status from the records and `--check` in `check:fast` and CI fails when `docs/ROADMAP.md` is stale (F-021-T01). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-03: Superseded 2026-12-03 by docs/areas.json (owner, coordinator:F-035-T05), PR #63; no work done. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. Source to port: nerv `tools/roadmap-status.mjs` and its test (read only). Project-harness F-107-T03 ships an optional template version; this record copies nerv's now and switches to the template at a later reconcile. Next: F-021-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#26](https://github.com/voidbrain/FPVBuddy/pull/26) (plan, green CI); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26 |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-07"></a>
+## Closed 2026-12-10
+
+### F-026
+
+**Durable local store for the MCP service**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): F-026-T01 to T03 closed (#58, green main CI run 47691243797).
+
+| | |
+|---|---|
+| **Issue** | Coordinator request 2026-12-02 with the owner's approval ("can add one for fpvbuddy?"): the live MCP service (`startFpvBuddyMcpServer`) starts with an empty in-memory battery registry, fleet, spares and crash store, and keeps write `requestId`s in memory; the read tools answer with nothing and the spares import (F-010-T09) has nowhere durable to land. No step covered it: F-016 backs up server data that did not exist. Assumption (cheap to undo, an environment variable): data lives in `FPVBUDDY_DATA_DIR`, default `~/.fpvbuddy/data`, outside the repository. |
+| **Reproduce** | Restart the service: `list_spares`, `list_drones` and `list_crashes` return empty lists. |
+| **Check** | The service loads batteries, fleet, spares, crashes and applied request ids from a journal in the data directory at start and appends each change before answering; a torn last line is dropped, an invalid line stops the start with its line number; a fleet file imports into the store; specs on temporary directories cover restart, failed transaction, torn line, invalid lines, data directory and import; build and CI pass; the owner imports the spares list and sees it from NERV (F-010-T09). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): F-026-T01 to T03 closed (#58, green main CI run 47691243797). Closed 2026-12-06 (Batch #4 verify sweep): F-026-T01, F-026-T02 and F-026-T03 all closed (#58, green main CI run 47691243797). 2026-12-02: `tools/fpvbuddy-store.ts` (journal `fpvbuddy.jsonl`, replay, fsync per change, failed transactions dropped), `tools/fpvbuddy-import.ts`, service wiring in `tools/fpvbuddy-mcp.ts`, docs in `docs/mcp-tools.md` ("Data") and `docs/acceptance/spares-import.md`. Failing tests committed first. The owner's verification is F-010-T09 after updating the service. Backup of this journal is F-016.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#58](https://github.com/voidbrain/FPVBuddy/pull/58) |
+| Opened | 2026-12-02 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
 
 </details>
 

@@ -293,6 +293,20 @@ describe('fpv-core battery registry and logs (F-005-T02)', () => {
     expect(formatBatteryStateLines([], 'en')).toBe('No batteries registered.');
   });
 
+  it('reads status and register phrases in linear time on long space or punctuation runs (B-008)', () => {
+    expect(parseBatteryStatusPhrase('stato batterie?!.?')).toBe('it');
+    const started = Date.now();
+    expect(parseBatteryStatusPhrase('stato batterie' + '!'.repeat(50000) + 'x')).toBeNull();
+    const registry = new BatteryRegistry();
+    expect(registry.applyChatPhrase('nuova batteria' + ' '.repeat(50000) + '!').status).not.toBe(
+      'registered',
+    );
+    expect(registry.applyChatPhrase('new battery' + ' '.repeat(50000) + '!').status).not.toBe(
+      'registered',
+    );
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+
   it('flags due resistance checks after 90 days or 30 cycles and deduplicates prompts until recorded', () => {
     const registry = new BatteryRegistry();
     const lipo = registry.register({
@@ -347,5 +361,38 @@ describe('fpv-core battery registry and logs (F-005-T02)', () => {
     registry.recordResistance(lipo.id, [2.2, 2.3, 2.1, 2.4, 2.2, 2.3], '2026-11-05T12:10:00Z');
     registry.recordResistance(lihv.id, [3.2, 3.6, 4.3], '2026-11-05T12:10:00Z');
     expect(registry.dueResistanceChecks(new Date('2026-11-05T12:15:00Z'))).toHaveLength(0);
+  });
+
+  it('logs charge cycles directly without altering charge state and validates resistance/cycle inputs (F-012-T02)', () => {
+    const registry = new BatteryRegistry();
+    const pack = registry.register({
+      id: 'battery-9',
+      packNumber: 9,
+      series: 'Blu',
+      brand: 'VoltCraft',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1300,
+      purchaseDate: '2026-10-01',
+      initialResistanceMohm: [2.1, 2.2, 2.0, 2.3, 2.1, 2.2],
+      recordedAt: '2026-10-01T10:00:00.000Z',
+    });
+
+    const one = registry.recordCycle(pack.id);
+    expect(one.cycles).toBe(1);
+    expect(one.currentState).toBe('stored');
+
+    const three = registry.recordCycle(pack.id, 2);
+    expect(three.cycles).toBe(3);
+    expect(three.currentState).toBe('stored');
+
+    expect(() => registry.recordCycle('missing-pack')).toThrow(/Battery not found: missing-pack/);
+    expect(() => registry.recordCycle(pack.id, 0)).toThrow(/positive integer/);
+    expect(() => registry.recordCycle(pack.id, -2)).toThrow(/positive integer/);
+    expect(() => registry.recordCycle(pack.id, 1.5)).toThrow(/positive integer/);
+    expect(() =>
+      registry.recordResistance(pack.id, [2.2, 2.3, 2.1, 2.4, 2.2, 2.3], 'not-a-timestamp'),
+    ).toThrow(/valid timestamp/);
+    expect(registry.get(pack.id)?.cycles).toBe(3);
   });
 });

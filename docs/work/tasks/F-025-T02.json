@@ -40,10 +40,14 @@
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
+  "category": "code",
   "prs": [
     {
       "pr": 37,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "bricks-adoption"
   ]
 }

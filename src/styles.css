@@ -1,83 +1,43 @@
-/* You can add global styles to this file, and also import other style files */
-
+/*
+ * Tokens come from 🧱 bricks (F-008-T02): its primitives, the FPVBuddy theme (semantic tokens) and its foundations
+ * (base type, focus ring, reduced motion). Tailwind utilities read the theme through @theme below.
+ */
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@voidbrain/bricks/styles/tokens.css';
+@import './fpvbuddy-theme.css';
+@import '@voidbrain/bricks/styles/foundations.css';
 
 @theme {
-  --color-inverse-surface: #e2e2e5;
-  --color-surface: #121416;
-  --color-primary-fixed: #d3e3ff;
-  --color-primary-fixed-dim: #a3c9ff;
-  --color-on-error-container: #ffdad6;
-  --color-on-primary-container: #002a51;
-  --color-secondary: #78dc77;
-  --color-on-secondary-container: #95fb92;
-  --color-on-primary: #00315d;
-  --color-background: #121416;
-  --color-surface-variant: #333537;
-  --color-inverse-on-surface: #2f3133;
-  --color-on-primary-fixed: #001c39;
-  --color-tertiary-fixed-dim: #ffb3ae;
-  --color-on-surface-variant: #c0c7d5;
-  --color-primary-container: #1493ff;
-  --color-secondary-fixed-dim: #78dc77;
-  --color-surface-bright: #37393b;
-  --color-error: #ffb4ab;
-  --color-surface-container: #1e2022;
-  --color-on-surface: #e2e2e5;
-  --color-on-error: #690005;
-  --color-primary: #a3c9ff;
-  --color-on-secondary: #00390a;
-  --color-surface-container-lowest: #0c0e10;
-  --color-on-secondary-fixed: #002204;
-  --color-on-tertiary-container: #5c0009;
-  --color-on-secondary-fixed-variant: #005313;
-  --color-on-primary-fixed-variant: #004883;
-  --color-surface-dim: #121416;
-  --color-surface-tint: #a3c9ff;
-  --color-surface-container-high: #282a2c;
-  --color-outline: #8a919f;
-  --color-tertiary-fixed: #ffdad7;
-  --color-tertiary-container: #ff5353;
-  --color-on-tertiary-fixed: #410004;
-  --color-surface-container-highest: #333537;
-  --color-tertiary: #ffb3ae;
-  --color-on-tertiary: #68000c;
-  --color-on-background: #e2e2e5;
-  --color-surface-container-low: #1a1c1e;
-  --color-error-container: #93000a;
-  --color-on-tertiary-fixed-variant: #930015;
-  --color-secondary-container: #00761f;
-  --color-inverse-primary: #0060ab;
-  --color-outline-variant: #404753;
-  --color-secondary-fixed: #94f990;
+  /* Only the names the templates use; each reads the FPVBuddy theme (fpvbuddy-theme.css). */
+  --color-background: var(--bx-surface);
+  --color-surface-container-low: var(--fb-surface-container-low);
+  --color-surface-container: var(--bx-surface-raised);
+  --color-surface-container-high: var(--fb-surface-container-high);
+  --color-surface-container-highest: var(--fb-surface-container-highest);
+  --color-on-surface: var(--bx-text);
+  --color-on-surface-variant: var(--bx-text-muted);
+  --color-primary: var(--bx-accent);
+  --color-on-primary: var(--bx-on-accent);
+  --color-primary-container: var(--fb-primary-container);
+  --color-on-primary-container: var(--fb-on-primary-container);
+  --color-secondary: var(--bx-ok);
+  --color-tertiary: var(--bx-warn);
+  --color-error: var(--bx-danger);
+  --color-on-error: var(--fb-on-error);
+  --color-outline: var(--fb-outline);
+  --color-outline-variant: var(--bx-border);
 
-  --font-family-headline: 'Space Grotesk';
-  --font-family-body: 'Inter';
-  --font-family-label: 'Inter';
+  --font-body: var(--bx-font);
+  --font-headline: var(--fb-font-headline);
 
-  --radius-DEFAULT: 0.125rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.5rem;
-  --radius-full: 0.75rem;
+  --radius-lg: var(--bx-radius);
+  --radius-xl: var(--bx-radius-lg);
+  --radius-full: var(--fb-radius-full);
 }
 
-/* Local font declarations - no CDN for PWA */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url('./assets/fonts/SpaceGrotesk-Variable.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('./assets/fonts/Inter-Variable.woff2') format('woff2');
-}
-
+/* Local font files only, no CDN, so the PWA works offline. Inter and Space Grotesk come from @fontsource-variable (OFL-1.1). */
 @font-face {
   font-family: 'Material Symbols Outlined';
   font-style: normal;
@@ -88,6 +48,11 @@
 
 body {
   min-height: max(884px, 100dvh);
+}
+
+/* Bricks foundations set 14 px body text; FPVBuddy keeps 16 px. */
+body[data-bx-theme] {
+  font-size: 1rem;
 }
 
 .material-symbols-outlined {
@@ -122,4 +87,11 @@ body {
 
 .animate-spin {
   animation: spin 1s linear infinite;
+}
+
+/* Bricks foundations stop animations under reduced motion; a loading spinner keeps turning, slowly, so a wait still reads as one. */
+@media (prefers-reduced-motion: reduce) {
+  [data-bx-theme] .animate-spin {
+    animation-duration: 2s !important;
+  }
 }

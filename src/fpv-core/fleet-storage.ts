@@ -4,6 +4,8 @@ export interface DroneRecord {
   id: string;
   name: string;
   frame?: string;
+  /** Preferred colour, used for its printed parts (F-012-T05). */
+  colour?: string;
   notes?: string;
   createdAt: string;
 }
@@ -67,6 +69,8 @@ export interface SpareRecord {
   minimums?: SpareMinimums;
   ordered?: SpareOrder;
   printed?: PrintedSpareDetails;
+  /** Models this spare can stand in for (F-012-T04). */
+  compatibleWith?: string[];
   notes?: string;
   updatedAt: string;
 }
@@ -89,6 +93,23 @@ export interface CrashFilter {
   position?: string;
 }
 
+export const DRONE_LOG_KINDS = ['check', 'repair', 'note'] as const;
+export type DroneLogKind = (typeof DRONE_LOG_KINDS)[number];
+
+export interface DroneLogEntry {
+  id: string;
+  droneId: string;
+  date: string;
+  text: string;
+  kind: DroneLogKind;
+  part?: string;
+}
+
+export interface DroneLogFilter {
+  droneId?: string;
+  kind?: DroneLogKind;
+}
+
 /**
  * Portable storage adapter for `FleetStore`, matching `BatteryStorage` so SQLite, IndexedDB,
  * JSON-file, or in-memory backends share identical domain and transactional invariants without
@@ -98,6 +119,7 @@ export interface FleetStorage {
   transaction<T>(fn: () => T): T;
 
   insertDrone(drone: DroneRecord): void;
+  updateDrone(drone: DroneRecord): void;
   getDrone(id: string): DroneRecord | undefined;
   getDroneByName(name: string): DroneRecord | undefined;
   listDrones(): DroneRecord[];
@@ -122,6 +144,9 @@ export interface FleetStorage {
   insertCrash(crash: CrashRecord): void;
   getCrash(id: string): CrashRecord | undefined;
   listCrashes(filter?: CrashFilter): CrashRecord[];
+
+  insertDroneLog(entry: DroneLogEntry): void;
+  listDroneLog(filter?: DroneLogFilter): DroneLogEntry[];
 }
 
 function cloneDrone(d: DroneRecord): DroneRecord {
@@ -129,6 +154,7 @@ function cloneDrone(d: DroneRecord): DroneRecord {
     id: d.id,
     name: d.name,
     ...(d.frame !== undefined ? { frame: d.frame } : {}),
+    ...(d.colour !== undefined ? { colour: d.colour } : {}),
     ...(d.notes !== undefined ? { notes: d.notes } : {}),
     createdAt: d.createdAt,
   };
@@ -169,6 +195,7 @@ function cloneSpare(s: SpareRecord): SpareRecord {
     ...(s.minimums !== undefined ? { minimums: { ...s.minimums } } : {}),
     ...(s.ordered !== undefined ? { ordered: { ...s.ordered } } : {}),
     ...(s.printed !== undefined ? { printed: { ...s.printed } } : {}),
+    ...(s.compatibleWith !== undefined ? { compatibleWith: [...s.compatibleWith] } : {}),
     ...(s.notes !== undefined ? { notes: s.notes } : {}),
     updatedAt: s.updatedAt,
   };
@@ -188,6 +215,17 @@ function cloneCrash(c: CrashRecord): CrashRecord {
   };
 }
 
+function cloneDroneLog(entry: DroneLogEntry): DroneLogEntry {
+  return {
+    id: entry.id,
+    droneId: entry.droneId,
+    date: entry.date,
+    text: entry.text,
+    kind: entry.kind,
+    ...(entry.part !== undefined ? { part: entry.part } : {}),
+  };
+}
+
 function compareAsc(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
@@ -203,6 +241,7 @@ interface InMemoryState {
   modelLinks: Map<string, { modelId: string; linkedAt: string }>;
   spares: Map<string, SpareRecord>;
   crashes: Array<{ seq: number; crash: CrashRecord }>;
+  droneLogs: Array<{ seq: number; entry: DroneLogEntry }>;
   seq: number;
 }
 
@@ -214,6 +253,7 @@ function cloneState(s: InMemoryState): InMemoryState {
     modelLinks: new Map([...s.modelLinks.entries()].map(([k, v]) => [k, { ...v }])),
     spares: new Map([...s.spares.entries()].map(([k, v]) => [k, cloneSpare(v)])),
     crashes: s.crashes.map((entry) => ({ seq: entry.seq, crash: cloneCrash(entry.crash) })),
+    droneLogs: s.droneLogs.map((item) => ({ seq: item.seq, entry: cloneDroneLog(item.entry) })),
     seq: s.seq,
   };
 }
@@ -227,6 +267,7 @@ export function createInMemoryFleetStorage(): FleetStorage {
     modelLinks: new Map(),
     spares: new Map(),
     crashes: [],
+    droneLogs: [],
     seq: 0,
   };
   let txDepth = 0;
@@ -269,6 +310,11 @@ export function createInMemoryFleetStorage(): FleetStorage {
           throw new Error(`Drone already exists: ${drone.name}`);
         }
       }
+      state.drones.set(drone.id, cloneDrone(drone));
+    },
+
+    updateDrone(drone) {
+      if (!state.drones.has(drone.id)) throw new Error(`Drone not found: ${drone.id}`);
       state.drones.set(drone.id, cloneDrone(drone));
     },
 
@@ -443,6 +489,25 @@ export function createInMemoryFleetStorage(): FleetStorage {
         })
         .sort((a, b) => compareAsc(b.crash.crashedAt, a.crash.crashedAt) || b.seq - a.seq)
         .map((entry) => cloneCrash(entry.crash));
+    },
+
+    insertDroneLog(entry) {
+      if (!state.drones.has(entry.droneId)) {
+        throw new Error(`Drone not found: ${entry.droneId}`);
+      }
+      state.droneLogs.push({ seq: ++state.seq, entry: cloneDroneLog(entry) });
+    },
+
+    listDroneLog(filter = {}) {
+      return state.droneLogs
+        .filter((item) => {
+          const e = item.entry;
+          if (filter.droneId && e.droneId !== filter.droneId) return false;
+          if (filter.kind && e.kind !== filter.kind) return false;
+          return true;
+        })
+        .sort((a, b) => compareAsc(b.entry.date, a.entry.date) || b.seq - a.seq)
+        .map((item) => cloneDroneLog(item.entry));
     },
   };
 }

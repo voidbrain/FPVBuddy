@@ -36,11 +36,15 @@
     "ownerHours": 0.25,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/acceptance/spares-import.md",
   "prs": [
     {
       "pr": 46,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "fleet-and-mcp"
   ]
 }

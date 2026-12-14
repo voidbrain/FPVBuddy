@@ -19,13 +19,17 @@ jobs:
         with:
           fetch-depth: 0 # check:freshness compares the backlog's commit with main and lists merged branches
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
 
       - run: npm ci
 
+      # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
+      - run: npm run deps:audit
+
+      # SBOM for every stack: docs/apply/write-ci.md, "SBOM" (F-108-T06).
       - name: Generate CycloneDX SBOM
         run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
 
@@ -41,12 +45,16 @@ jobs:
         run: npm run check:integrations
 
       - name: Source-owned records and explicit tasks
+        # B-167: gh lists the open PRs, so a record or step ID another open PR adds is refused (public repositories; a
+        # private one needs pull-requests: read, else the comparison is skipped)
+        env:
+          GH_TOKEN: ${{ github.token }}
         # Before every step that reads docs/BACKLOG.md: with workItems.views "built" it writes the fresh ledger (F-096).
         run: npm run check:work
 
       - name: Which backlog views
         id: views
-        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && w.views === 'built')")" >> "$GITHUB_OUTPUT"
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
 
       - name: Built backlog views, attached to the run (F-096)
         if: steps.views.outputs.built == 'true'
@@ -70,6 +78,24 @@ jobs:
 
       - name: Backlog records and layout
         run: npm run check:backlog
+
+      - name: Steps added or reworded are not near-copies of open steps (F-129)
+        run: npm run check:overlap
+
+      - name: The PR names itself in a record (skips pushes and bots)
+        run: npm run check:pr-record
+
+      - name: No merge conflict markers in tracked files
+        run: npm run check:conflict-markers
+
+      - name: Archive blocks and closure index (F-135, B-160)
+        run: npm run check:archive-recap
+
+      - name: Backlog dependency validation
+        run: npm run check:dependencies
+
+      - name: Backlog work-queue validation
+        run: npm run check:queue
 
       - name: Harness template, for the release check below
         # check-harness compares this project with the template's release tags; the template is public, so no token.
@@ -109,6 +135,10 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # project: the theme's fonts apply in a real browser on the built app (B-009); uses the runner's Chrome
+      - name: Fonts apply in the browser
+        run: npm run test:fonts
 
       # project: the framework-free FPV core package (F-005) builds, tests, packs and installs into a throwaway consumer without the Angular app
       - name: FPV core package builds, tests and installs on its own

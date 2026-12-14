@@ -95,7 +95,21 @@ nerv tools grant fpvbuddy/list_drones --effect read
 nerv tools grant fpvbuddy/get_drone --effect read
 nerv tools grant fpvbuddy/list_spares --effect read
 nerv tools grant fpvbuddy/list_crashes --effect read
+nerv tools grant fpvbuddy/list_drone_log --effect read
 nerv tools
+```
+
+The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour", "fpvbuddy.record_battery_resistance", "fpvbuddy.record_battery_cycle"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
+
+```sh
+nerv tools grant fpvbuddy/set_battery_charge_state --effect write-external
+nerv tools grant fpvbuddy/record_battery_resistance --effect write-external
+nerv tools grant fpvbuddy/record_battery_cycle --effect write-external
+nerv tools grant fpvbuddy/add_spares --effect write-external
+nerv tools grant fpvbuddy/take_spare --effect write-external
+nerv tools grant fpvbuddy/add_drone_like --effect write-external
+nerv tools grant fpvbuddy/set_drone_colour --effect write-external
+nerv tools grant fpvbuddy/add_drone_log --effect write-external
 ```
 
 Expected results: the first command confirms the endpoint was added; each grant confirms only the named read tool; the final `nerv tools` listing shows `list_batteries`, `get_battery`, `list_drones`, `get_drone`, `list_spares` and `list_crashes`, with no write tools. Call `list_batteries` and expect an empty battery list until FPVBuddy connects this service to durable storage. For the later owner-data check, expect battery summaries; call `get_battery` with an existing battery ID and expect its record, usage history, resistance history and health advice, with notes omitted.
@@ -106,13 +120,21 @@ Expected results: the first command confirms the endpoint was added; each grant 
 |---|---|---|---|
 | `list_batteries` | none | Battery records with identifiers and current status | Read-only |
 | `get_battery` | `batteryId` | One battery, usage history, resistance history and health advice | Read-only |
-| `list_drones` | none | Drones (`id`, `name`, optional `frame`, `createdAt`); notes omitted | Read-only |
+| `list_drones` | none | Drones (`id`, `name`, optional `frame`, optional `colour`, `createdAt`); notes omitted | Read-only |
 | `get_drone` | `drone` (id or name) | One drone (notes omitted) and its `parts`: `category`, `position`, `componentModel`, `status` (`installed` \| `damaged` \| `removed`), `installedAt` | Read-only |
-| `list_spares` | optional `category` (for example `motor`) | `spares` (`componentModel`, `category`, `newCount`, `usedCount`) and per-category `totals`; "spare motors left" is `{ "category": "motor" }` | Read-only |
+| `list_spares` | optional `category` (for example `motor`) | `spares` (`componentModel`, `category`, `newCount`, `usedCount`, optional `compatibleWith`) and per-category `totals`; "spare motors left" is `{ "category": "motor" }` | Read-only |
 | `list_crashes` | optional `drone` (name), `limit` (1–50, default 10) | `crashes` newest first: `droneId`, `droneName`, `category`, `position`, optional `componentModel`, `damage`, optional `spareUsed` (`new` \| `used`), `crashedAt` | Read-only |
-| `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in `nerv:F-122` shape (`key`, `batteryId`, `stage`, `level`, `message`, `since`), newest first | Read-only |
+| `list_drone_log` | optional `drone` (name or id), `kind` (`check` \| `repair` \| `note`), `limit` (1–100, default 20) | `entries` newest first: `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text` | Read-only |
+| `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in the `alerts/1` envelope (`producer: "fpvbuddy"`; each alert `key` `battery:<id>:storage`, `level: "warn"`, `message`, one `since` per episode, `repeat {n, at}` from the five-day reminder on, `subject {type: "battery", id}`, `announceClear: false`), newest first | Read-only |
 | `fpv_preflight` | optional `date` (ISO date/timestamp), `timeZone` (strict; unknown arguments refused) | Deterministic pre-flight assessment (`assessedAt`, `overallVerdict`, bilingual `labels`, `batteries`, `drones`, `spares`) with `ok` / `attenzione` / `bloccante` verdicts and Italian + English reasons | Read-only |
 | `set_battery_charge_state` | `batteryId`, `state` (`charged` \| `stored` \| `discharged`), `requestId`, optional `recordedAt` (ISO timestamp) | `battery` after the change; a retry with the same `requestId` returns the first result and applies once (per service run); core errors such as an unknown battery come back as tool errors | **Write** (`readOnlyHint: false`, not idempotent): NERV gates it as an action needing approval |
+| `record_battery_resistance` | `batteryId`, `valuesMohm` (ordered per-cell numbers in mΩ, or a separated string such as `"3.1, 3.2 mΩ, …"`), `requestId`, optional `recordedAt` (ISO timestamp) | `entry` (`id`, `batteryId`, `valuesMohm`, `cyclesAtRecord`, `recordedAt`), `battery` and `healthAdvice`; retry with the same `requestId` applies once; wrong cell count, non-positive readings or an unknown battery come back as tool errors | **Write**, as above |
+| `record_battery_cycle` | `batteryId`, optional `count` (positive integer, default `1`), `requestId` | `battery` with incremented `cycles` and unchanged `currentState` (no usage row is written); `set_battery_charge_state` already adds a cycle when a charged battery goes to discharged, so do not also call this for that flight; retry with the same `requestId` applies once; non-positive counts or an unknown battery come back as tool errors | **Write**, as above |
+| `add_spares` | `lines` (1–50 of `count`, `model`, `category` as an Italian or English word, `place`: `home`/`warehouse`/`casa`/`magazzino` or `bag`/`field bag`/`borsa`, optional `compatibleWith`: known models it can stand in for), `requestId` | `added`: per line `componentModel` (a known model matched case-insensitively), `category`, `place` (`home` \| `field-bag`), `count` and the spare's `newCount`, `usedCount`, `places` and `compatibleWith` after the change; every line is checked first, so one refused line (unknown category or place) changes nothing | **Write**, as above |
+| `take_spare` | `model`, `place`, `condition` (`new` \| `used`), `requestId` | `taken`: the spare after one is taken out; refused when none is left in that place or condition. A crash that used a spare goes through the crash write instead | **Write**, as above |
+| `add_drone_like` | `name`, `like` (the drone it is built like, by name or id), optional `model` (must be that drone's), optional `colour`, `requestId` | `drone` (with `colour`), `model`, `parts` (`category`, `position`, `componentModel`) copied from the source's current parts and `partCount`; no spare is taken from home or the field bag; an unknown source drone, another model or a name already taken is refused and changes nothing | **Write**, as above |
+| `set_drone_colour` | `drone` (name or id), `colour`, `requestId` | `drone` with its preferred colour (used for its printed parts) | **Write**, as above |
+| `add_drone_log` | `drone` (name or id), `text`, optional `kind` (`check` \| `repair` \| `note`, default `note`), optional `part`, optional `date`, `requestId` | `entry` with `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text`; retry with the same `requestId` applies once | **Write**, as above |
 
 ### `fpv_preflight` examples
 

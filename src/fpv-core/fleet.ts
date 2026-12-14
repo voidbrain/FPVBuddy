@@ -2,8 +2,11 @@ import type { BatteryRegistry } from './batteries.js';
 import type { BatteryNoteEntry, BatteryRecord } from './storage.js';
 import {
   createInMemoryFleetStorage,
+  DRONE_LOG_KINDS,
   type ConsumableLevel,
   type CrashRecord,
+  type DroneLogEntry,
+  type DroneLogKind,
   type DroneModelRecord,
   type DronePartRecord,
   type DroneRecord,
@@ -17,6 +20,14 @@ import {
   type SparePlaces,
   type SpareRecord,
 } from './fleet-storage.js';
+
+export interface AddDroneLogInput {
+  drone: string;
+  text: string;
+  kind?: DroneLogKind;
+  part?: string;
+  date?: string;
+}
 
 const DEFAULT_PART_POSITION = 'main';
 
@@ -43,6 +54,7 @@ export const EXTENDED_SPARE_CATEGORIES: readonly string[] = [
   'consumable',
   'accessory',
   'printed',
+  'buzzer',
 ];
 
 /** All known spare categories (the 11 drone part categories plus extended spare categories). */
@@ -110,7 +122,31 @@ const SPARE_CATEGORY_WORDS: Readonly<Record<string, string>> = {
   'printed parts': 'printed',
   stampato: 'printed',
   stampati: 'printed',
+  buzzer: 'buzzer',
+  buzzers: 'buzzer',
+  cicalino: 'buzzer',
+  cicalini: 'buzzer',
 };
+
+const PLACE_WORDS: Readonly<Record<string, SparePlace>> = {
+  home: 'home',
+  warehouse: 'home',
+  casa: 'home',
+  magazzino: 'home',
+  'field-bag': 'field-bag',
+  'field bag': 'field-bag',
+  bag: 'field-bag',
+  'the bag': 'field-bag',
+  borsa: 'field-bag',
+  zaino: 'field-bag',
+};
+
+/** Italian and English place words to a spare place: home (warehouse) or the field bag (F-012-T03). */
+export function normalizeSparePlace(raw: string): SparePlace {
+  const place = PLACE_WORDS[raw.trim().toLowerCase().replace(/\s+/g, ' ')];
+  if (!place) throw new Error(`Unknown place: ${raw}`);
+  return place;
+}
 
 const CONSUMABLE_LEVELS: ReadonlySet<string> = new Set<ConsumableLevel>([
   'plenty',
@@ -246,6 +282,13 @@ export interface RefillFromStockItem {
   needed: number;
   availableAtHome: number;
   canRefill: number;
+  coveredBy?: CompatibleCover[];
+}
+
+/** Compatible spares counted as covering another model's need, and how many of each (F-012-T04). */
+export interface CompatibleCover {
+  componentModel: string;
+  count: number;
 }
 
 export type ShoppingListReason = 'below_minimum' | 'consumable_reorder';
@@ -256,6 +299,7 @@ export interface ShoppingListItem {
   needed?: number;
   currentHome?: number;
   minimumHome?: number;
+  coveredBy?: CompatibleCover[];
 }
 
 export interface ToPrintItem {
@@ -285,6 +329,23 @@ export interface UpsertSpareInput {
   updatedAt?: string;
 }
 
+export interface AddSpareLine {
+  count: number;
+  model: string;
+  category: string;
+  place: string;
+  /** Known models this spare can stand in for (F-012-T04). */
+  compatibleWith?: readonly string[];
+}
+
+export interface AddedSpareLine {
+  componentModel: string;
+  category: string;
+  place: SparePlace;
+  count: number;
+  spare: SpareRecord;
+}
+
 export interface FleetImportReport {
   drones: { created: string[]; present: string[] };
   parts: { created: number; present: number };
@@ -295,6 +356,7 @@ export interface FleetImportReport {
 
 export interface FleetStoreOptions {
   createId?: (prefix: string) => string;
+  now?: () => string;
 }
 
 export interface BatteryDamageLinkInput {
@@ -700,17 +762,57 @@ function effectivePlaces(spare: SpareRecord): SparePlaces {
 }
 
 /**
+ * Cover up to `needed` of a spare's shortfall in one place with spares compatible with it (each one's
+ * count there above its own minimum), spending from `spent` so one spare never covers twice (F-012-T04).
+ */
+function coverFromCompatible(
+  spare: SpareRecord,
+  spares: readonly SpareRecord[],
+  place: SparePlace,
+  needed: number,
+  spent: Map<string, number>,
+): CompatibleCover[] {
+  const model = spare.componentModel.toLowerCase();
+  const covers: CompatibleCover[] = [];
+  for (const other of spares) {
+    if (needed <= 0) break;
+    if (!other.compatibleWith?.some((name) => name.toLowerCase() === model)) continue;
+    const places = effectivePlaces(other);
+    const own = place === 'home' ? places.home : places.fieldBag;
+    const minimum = (place === 'home' ? other.minimums?.home : other.minimums?.fieldBag) ?? 0;
+    const free = own - minimum - (spent.get(other.componentModel) ?? 0);
+    if (free <= 0) continue;
+    const count = Math.min(free, needed);
+    spent.set(other.componentModel, (spent.get(other.componentModel) ?? 0) + count);
+    covers.push({ componentModel: other.componentModel, count });
+    needed -= count;
+  }
+  return covers;
+}
+
+const covered = (covers: CompatibleCover[]) => covers.reduce((sum, cover) => sum + cover.count, 0);
+
+/**
  * Pure list of spares whose field-bag count is below its field-bag minimum and can be refilled from
  * home stock (F-010-T07).
  */
 export function buildRefillFromStockList(spares: readonly SpareRecord[]): RefillFromStockItem[] {
   const items: RefillFromStockItem[] = [];
+  const spent = new Map<string, number>();
   for (const spare of spares) {
     const minBag = spare.minimums?.fieldBag;
     if (minBag === undefined || minBag <= 0) continue;
     const places = effectivePlaces(spare);
     if (places.fieldBag >= minBag || places.home <= 0) continue;
-    const needed = minBag - places.fieldBag;
+    const coveredBy = coverFromCompatible(
+      spare,
+      spares,
+      'field-bag',
+      minBag - places.fieldBag,
+      spent,
+    );
+    const needed = minBag - places.fieldBag - covered(coveredBy);
+    if (needed <= 0) continue;
     items.push({
       spare,
       currentFieldBag: places.fieldBag,
@@ -718,6 +820,7 @@ export function buildRefillFromStockList(spares: readonly SpareRecord[]): Refill
       needed,
       availableAtHome: places.home,
       canRefill: Math.min(needed, places.home),
+      ...(coveredBy.length ? { coveredBy } : {}),
     });
   }
   return items.sort((a, b) => compareTextAsc(a.spare.componentModel, b.spare.componentModel));
@@ -729,6 +832,7 @@ export function buildRefillFromStockList(spares: readonly SpareRecord[]): Refill
  */
 export function buildShoppingList(spares: readonly SpareRecord[]): ShoppingListItem[] {
   const items: ShoppingListItem[] = [];
+  const spent = new Map<string, number>();
   for (const spare of spares) {
     if (spare.ordered) continue;
     if (normalizeSpareCategory(spare.category) === 'printed') continue;
@@ -739,13 +843,18 @@ export function buildShoppingList(spares: readonly SpareRecord[]): ShoppingListI
     const places = effectivePlaces(spare);
     const minHome = spare.minimums?.home;
     if (minHome !== undefined && places.home < minHome) {
-      items.push({
-        spare,
-        reason: 'below_minimum',
-        needed: minHome - places.home,
-        currentHome: places.home,
-        minimumHome: minHome,
-      });
+      const coveredBy = coverFromCompatible(spare, spares, 'home', minHome - places.home, spent);
+      const needed = minHome - places.home - covered(coveredBy);
+      if (needed > 0) {
+        items.push({
+          spare,
+          reason: 'below_minimum',
+          needed,
+          currentHome: places.home,
+          minimumHome: minHome,
+          ...(coveredBy.length ? { coveredBy } : {}),
+        });
+      }
       continue;
     }
     const minBag = spare.minimums?.fieldBag;
@@ -856,6 +965,7 @@ export function recordBatteryDamageNote(
 export class FleetStore {
   private readonly storage: FleetStorage;
   private readonly createId: (prefix: string) => string;
+  private readonly now: () => string;
 
   constructor(
     storage: FleetStorage = createInMemoryFleetStorage(),
@@ -863,12 +973,14 @@ export class FleetStore {
   ) {
     this.storage = storage;
     this.createId = options.createId ?? defaultCreateId;
+    this.now = options.now ?? (() => new Date().toISOString());
   }
 
   addDrone(input: {
     id?: string;
     name: string;
     frame?: string;
+    colour?: string;
     notes?: string;
     createdAt?: string;
   }): DroneRecord {
@@ -880,11 +992,64 @@ export class FleetStore {
       id,
       name,
       ...(input.frame?.trim() ? { frame: input.frame.trim() } : {}),
+      ...(input.colour?.trim() ? { colour: input.colour.trim() } : {}),
       ...(input.notes?.trim() ? { notes: input.notes.trim() } : {}),
       createdAt,
     };
     this.storage.insertDrone(record);
     return this.storage.getDrone(id)!;
+  }
+
+  /**
+   * Add a drone built like another (F-012-T05): its frame, model and current parts copied from the
+   * named drone, installed, with its own colour; no spare is taken from home or the field bag. When a
+   * model is named it must be the source drone's.
+   */
+  addDroneLike(input: {
+    name: string;
+    like: string;
+    model?: string;
+    colour?: string;
+    createdAt?: string;
+  }): { drone: DroneRecord; model?: DroneModelRecord; parts: DronePartRecord[] } {
+    const source = this.storage.getDroneByName(input.like) ?? this.storage.getDrone(input.like);
+    if (!source) throw new Error(`Drone not found: ${input.like}`);
+    const model = this.storage.getDroneModelForDrone(source.id);
+    if (input.model && model?.name.toLowerCase() !== input.model.trim().toLowerCase()) {
+      throw new Error(`${source.name} is not a ${input.model.trim()}.`);
+    }
+    const createdAt = input.createdAt ?? new Date().toISOString();
+    return this.storage.transaction(() => {
+      const drone = this.addDrone({
+        name: input.name,
+        frame: source.frame,
+        colour: input.colour,
+        createdAt,
+      });
+      if (model) this.storage.linkDroneModel(drone.id, model.id, createdAt);
+      for (const part of this.storage.listParts(source.id)) {
+        if (part.status === 'removed') continue;
+        this.setPart({
+          droneIdOrName: drone.id,
+          category: part.category,
+          position: part.position,
+          componentModel: part.componentModel,
+          installedAt: createdAt,
+        });
+      }
+      return { drone, ...(model ? { model } : {}), parts: this.storage.listParts(drone.id) };
+    });
+  }
+
+  /** Set a drone's preferred colour, used for its printed parts (F-012-T05). */
+  setDroneColour(droneIdOrName: string, colour: string): DroneRecord {
+    const drone =
+      this.storage.getDroneByName(droneIdOrName) ?? this.storage.getDrone(droneIdOrName);
+    if (!drone) throw new Error(`Drone not found: ${droneIdOrName}`);
+    const trimmed = colour.trim();
+    if (!trimmed) throw new Error('Colour is required.');
+    this.storage.updateDrone({ ...drone, colour: trimmed });
+    return this.storage.getDrone(drone.id)!;
   }
 
   getDrone(id: string): DroneRecord | undefined {
@@ -1297,6 +1462,109 @@ export class FleetStore {
     return this.storage.getSpare(componentModel)!;
   }
 
+  /**
+   * Add spares, several lines in one change (F-012-T03): each names a count, a model (a known one
+   * matched case-insensitively, else a new spare), a category and a place in Italian or English words.
+   * Every line is checked before any is applied, so a refused request changes nothing.
+   */
+  addSpares(
+    lines: readonly AddSpareLine[],
+    updatedAt = new Date().toISOString(),
+  ): AddedSpareLine[] {
+    const checked = lines.map((line) => {
+      const model = line.model.trim();
+      if (!model) throw new Error('Spare model is required.');
+      const category = normalizeSpareCategory(line.category);
+      if (!SPARE_CATEGORIES.includes(category))
+        throw new Error(`Unknown spare category: ${line.category}`);
+      if (!Number.isInteger(line.count) || line.count < 1) {
+        throw new Error('Spare count must be a positive integer.');
+      }
+      const compatibleWith = (line.compatibleWith ?? []).map((name) => {
+        const known =
+          this.knownModel(name) ??
+          lines
+            .find((other) => other.model.trim().toLowerCase() === name.trim().toLowerCase())
+            ?.model.trim();
+        if (!known) throw new Error(`Unknown model: ${name}`);
+        return known;
+      });
+      return {
+        model,
+        category,
+        count: line.count,
+        place: normalizeSparePlace(line.place),
+        compatibleWith,
+      };
+    });
+    return this.storage.transaction(() =>
+      checked.map(({ model, category, count, place, compatibleWith }) => {
+        const known = this.findSpares(model).find(
+          (spare) => spare.componentModel.toLowerCase() === model.toLowerCase(),
+        );
+        const componentModel =
+          known?.componentModel ??
+          this.upsertSpare({
+            componentModel: model,
+            category,
+            places: { home: 0, fieldBag: 0 },
+            updatedAt,
+          }).componentModel;
+        let spare = this.markSpareArrived(componentModel, { count, place, arrivedAt: updatedAt });
+        const merged = [...new Set([...(spare.compatibleWith ?? []), ...compatibleWith])];
+        if (merged.length > (spare.compatibleWith?.length ?? 0)) {
+          this.storage.updateSpare({ ...spare, compatibleWith: merged });
+          spare = this.storage.getSpare(componentModel)!;
+        }
+        return { componentModel, category: spare.category, place, count, spare };
+      }),
+    );
+  }
+
+  /** A spare's or a drone part's model by its name, case-insensitively, as it is written there. */
+  private knownModel(name: string): string | undefined {
+    const wanted = name.trim().toLowerCase();
+    const models = [
+      ...this.storage.listSpares().map((spare) => spare.componentModel),
+      ...this.storage
+        .listDrones()
+        .flatMap((drone) => this.storage.listParts(drone.id).map((part) => part.componentModel)),
+    ];
+    return models.find((model) => model.toLowerCase() === wanted);
+  }
+
+  /** Take one new or used spare out of a place (F-012-T03); refused when none is left there. */
+  takeSpare(
+    model: string,
+    placeWord: string,
+    condition: 'new' | 'used',
+    updatedAt = new Date().toISOString(),
+  ): SpareRecord {
+    const place = normalizeSparePlace(placeWord);
+    const existing = this.findSpares(model).find(
+      (spare) => spare.componentModel.toLowerCase() === model.trim().toLowerCase(),
+    );
+    if (!existing) throw new Error(`Spare not found: ${model}`);
+    const current = effectivePlaces(existing);
+    if ((place === 'home' ? current.home : current.fieldBag) < 1) {
+      throw new Error(`No spare "${existing.componentModel}" left in ${place}.`);
+    }
+    if ((condition === 'new' ? existing.newCount : existing.usedCount) < 1) {
+      throw new Error(`No ${condition} spare "${existing.componentModel}" left.`);
+    }
+    this.storage.updateSpare({
+      ...existing,
+      newCount: existing.newCount - (condition === 'new' ? 1 : 0),
+      usedCount: existing.usedCount - (condition === 'used' ? 1 : 0),
+      places: {
+        home: current.home - (place === 'home' ? 1 : 0),
+        fieldBag: current.fieldBag - (place === 'field-bag' ? 1 : 0),
+      },
+      updatedAt,
+    });
+    return this.storage.getSpare(existing.componentModel)!;
+  }
+
   refillFromStockList(): RefillFromStockItem[] {
     return buildRefillFromStockList(this.listSpares());
   }
@@ -1500,6 +1768,43 @@ export class FleetStore {
     droneName?: string,
   ): CrashRecord | undefined {
     return this.listCrashes({ category, position, droneName })[0];
+  }
+
+  addDroneLog(input: AddDroneLogInput): DroneLogEntry {
+    const drone = this.storage.getDroneByName(input.drone) ?? this.storage.getDrone(input.drone);
+    if (!drone) throw new Error(`Drone not found: ${input.drone}`);
+    const text = input.text.trim();
+    if (!text) throw new Error('Log text is required.');
+    const kind = input.kind ?? 'note';
+    if (!DRONE_LOG_KINDS.includes(kind)) {
+      throw new Error(`Unknown log kind: ${String(kind)}`);
+    }
+    const part = input.part?.trim() || undefined;
+    const date = input.date?.trim() || this.now();
+    const entry: DroneLogEntry = {
+      id: this.createId('log'),
+      droneId: drone.id,
+      date,
+      text,
+      kind,
+      ...(part !== undefined ? { part } : {}),
+    };
+    this.storage.insertDroneLog(entry);
+    return entry;
+  }
+
+  listDroneLog(filter: { drone?: string; kind?: DroneLogKind } = {}): DroneLogEntry[] {
+    let droneId: string | undefined;
+    if (filter.drone) {
+      const drone =
+        this.storage.getDroneByName(filter.drone) ?? this.storage.getDrone(filter.drone);
+      if (!drone) return [];
+      droneId = drone.id;
+    }
+    return this.storage.listDroneLog({
+      ...(droneId ? { droneId } : {}),
+      ...(filter.kind ? { kind: filter.kind } : {}),
+    });
   }
 
   /**
