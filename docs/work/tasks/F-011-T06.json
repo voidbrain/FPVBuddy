@@ -4,7 +4,7 @@
   "parent": "F-011",
   "title": "Write tool: log a crash, gated as an action needing approval",
   "goal": "NERV can log a crash through FPVBuddy only after the owner approves it",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "An MCP tool logs a crash through the F-010 core (drone, category, position, damage, optional new or used spare); it is annotated as a write (not read-only, not idempotent) so NERV gates it as an action needing approval; invalid input is refused with the core's errors",
     "Specs cover the annotation, a logged crash, a spent spare and a refused input; the tool table marks it as a write",
