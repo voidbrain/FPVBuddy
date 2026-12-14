@@ -108,7 +108,8 @@ function compareText(a: string, b: string): number {
 }
 
 function defaultCreateId(prefix: string): string {
-  return `${prefix}_${globalThis.crypto.randomUUID()}`;
+  const { crypto } = globalThis as unknown as { crypto: { randomUUID(): string } };
+  return `${prefix}_${crypto.randomUUID()}`;
 }
 
 export class BuildStore {
