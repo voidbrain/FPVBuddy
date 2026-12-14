@@ -2,11 +2,20 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
-import { assessPreflight, BatteryRegistry, FleetStore, storageAlertsEnvelope } from '../src/fpv-core/index.js';
+import {
+  assessPreflight,
+  BatteryRegistry,
+  FleetStore,
+  initialStorageReminderFallback,
+  recordStorageAlertsRead,
+  storageAlertsEnvelope,
+  storageReminderFallbackTick,
+} from '../src/fpv-core/index.js';
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
 import { batteryDetailSurface, batteryListSurface } from './fpvbuddy-surfaces.js';
-import { openFpvBuddyStore, resolveDataDir, type RequestLog } from './fpvbuddy-store.js';
+import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
+import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 // F-012-T01: a write NERV gates as an action needing the owner's approval; a caller-supplied requestId applies it once.
@@ -34,6 +43,23 @@ export interface FpvBuddyMcpOptions {
   now?: () => Date;
   timeZone?: string;
   language?: 'it' | 'en';
+  /** F-013-T05: the storage reminder fallback's durable state and where its lines go. */
+  fallback?: FallbackLog;
+  showLine?: (line: string) => void;
+}
+
+/**
+ * F-013-T05: one clock tick of the storage reminder fallback. When NERV has not read the storage
+ * alerts for 30 minutes, the open reminders it has not delivered are shown during the 21:00 hour.
+ */
+export function tickStorageReminderFallback(options: FpvBuddyMcpOptions): void {
+  if (!options.fallback || !options.showLine) return;
+  const now = options.now ? options.now() : new Date();
+  const state = options.fallback.get() ?? initialStorageReminderFallback(now);
+  const alerts = options.registry.openStorageAlerts({ now, timeZone: options.timeZone, language: options.language ?? 'it' });
+  const { state: next, lines } = storageReminderFallbackTick(state, alerts, now, options.timeZone);
+  if (next !== state || !options.fallback.get()) options.fallback.set(next);
+  lines.forEach(options.showLine);
 }
 
 function normalizedHost(value: string | string[] | undefined): string | undefined {
@@ -149,6 +175,13 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           timeZone: timeZone ?? options.timeZone,
           language: language ?? options.language ?? 'it',
         });
+        if (options.fallback) {
+          const now = options.now ? options.now() : new Date();
+          const state = options.fallback.get() ?? initialStorageReminderFallback(now);
+          const read = recordStorageAlertsRead(state, alerts, now, language ?? options.language ?? 'it');
+          options.fallback.set(read.state);
+          read.lines.forEach((line) => options.showLine?.(line));
+        }
         const result = storageAlertsEnvelope(alerts);
         return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: { ...result } };
       },
@@ -564,7 +597,15 @@ export function startFpvBuddyMcpServer(): void {
 
   const dataDir = resolveDataDir(process.env);
   const store = openFpvBuddyStore<ToolResult>(dataDir);
-  const handler = createFpvBuddyMcpHandler({ ...store, allowedHost });
+  // F-013-T05: the fallback's lines go to the service log (assumption recorded in F-013).
+  const options: FpvBuddyMcpOptions = { ...store, allowedHost, showLine: (line) => process.stdout.write(`storage reminder: ${line}\n`) };
+  const handler = createFpvBuddyMcpHandler(options);
+  // F-016-T03: the nightly checked snapshot and its off-host copies.
+  const snapshot = createSnapshotSchedule({ dataDir, backupDirs: resolveBackupDirs(process.env), log: (line) => process.stderr.write(`${line}\n`) });
+  setInterval(() => {
+    tickStorageReminderFallback(options);
+    snapshot(new Date());
+  }, 60_000).unref();
   const server = createServer((request, response) => void handler(request, response));
   server.listen(port, '127.0.0.1', () => {
     process.stdout.write(`FPVBuddy MCP listening on 127.0.0.1:${port}/fpvbuddy/mcp for ${allowedHost}, data in ${dataDir}\n`);

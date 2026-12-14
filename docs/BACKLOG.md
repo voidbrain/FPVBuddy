@@ -165,7 +165,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🔴 Large | 4.5 h | — | [F-024-T05](#f-024-t05) | 🤖 | — | — |
 
-💻 **→** Next: F-017-T02 — Import command with dry run, run-once guard and ID map (Planned).
+💻 **→** Next: F-017-T02 — Import command with dry run, run-once guard and ID map (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -177,7 +177,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-017-t02"></a>F-017-T02 — Import command with dry run, run-once guard and ID map | 3 h | 0 h | 3 h | Planned | — | [F-017-T03](#f-017-t03) | fleet-and-mcp | — |
+| 🟡 Medium | <a id="f-017-t02"></a>F-017-T02 — Import command with dry run, run-once guard and ID map | 3 h | 0 h | 3 h | Implemented; verification pending | — | [F-017-T03](#f-017-t03) | fleet-and-mcp | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
 | 🟡 Medium | <a id="f-017-t03"></a>F-017-T03 — Import report: counts and a field-by-field sample | 1.5 h | 0 h | 1.5 h | Planned | [F-017-T02](#f-017-t02) | [F-024-T05](#f-024-t05) | fleet-and-mcp | — |
 | 🔴 Large | **Total** | 6.5 h | 0 h (0 of 3 steps recorded) | 4.5 h | 1 of 3 completed | | | | |
 
@@ -196,7 +196,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-017-T01: [PR #100](https://github.com/voidbrain/FPVBuddy/pull/100) implemented; started by a NERV API job, reworked by a steward. — |
+| PR / evidence | Steps: F-017-T01: [PR #100](https://github.com/voidbrain/FPVBuddy/pull/100) implemented; started by a NERV API job, reworked by a steward · F-017-T02: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -366,7 +366,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h agent + 0.75 h owner | — | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-016-T03 — Nightly snapshot and off-host copy of FPVBuddy's data (Planned).
+💻 **→** Next: F-016-T03 — Nightly snapshot and off-host copy of FPVBuddy's data (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -378,7 +378,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-016-t03"></a>F-016-T03 — Nightly snapshot and off-host copy of FPVBuddy's data | 3 h | 0 h | 3 h | Planned | — | [F-016-T04](#f-016-t04), [F-016-T05](#f-016-t05) | fleet-and-mcp | 🤖 | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded |
+| 🟡 Medium | <a id="f-016-t03"></a>F-016-T03 — Nightly snapshot and off-host copy of FPVBuddy's data | 3 h | 0 h | 3 h | Implemented; verification pending | — | [F-016-T04](#f-016-t04), [F-016-T05](#f-016-t05) | fleet-and-mcp | 🤖 | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
 | 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-016-T03](#f-016-t03) | [F-016-T04](#f-016-t04) | fleet-and-mcp | ⏳ 🧑‍🔧 | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded |
 | 🟢 Small | <a id="f-016-t04"></a>F-016-T04 — Owner: restore drill | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-016-T03](#f-016-t03), [F-016-T05](#f-016-t05) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
 | 🟡 Medium | **Total** | 4 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 3 h agent + 0.75 h owner | 2 of 5 completed | | | | | |
@@ -399,7 +399,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded. — |
+| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -580,7 +580,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟡 Medium | <a id="f-008-t03"></a>F-008-T03 — Primitives: buttons, input, filter toggles and badges | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-008-T04](#f-008-t04) | bricks-adoption | 🤖 | [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 |
-| 🟡 Medium | <a id="f-008-t04"></a>F-008-T04 — Shell: header, panels and bottom navigation | 2 h | 0 h | 2 h | Planned | [F-008-T03](#f-008-t03), [F-023-T02](#f-023-t02) | [F-008-T05](#f-008-t05) | bricks-adoption | ⏳ 🤖 | [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded |
+| 🟡 Medium | <a id="f-008-t04"></a>F-008-T04 — Shell: header, panels and bottom navigation | 2 h | 0 h | 2 h | Implemented; verification pending | [F-008-T03](#f-008-t03), [F-023-T02](#f-023-t02) | [F-008-T05](#f-008-t05) | bricks-adoption | 🤖 | [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
 | 🟡 Medium | <a id="f-008-t05"></a>F-008-T05 — Batteries page: status rows and empty state | 2 h | 0 h | 2 h | Planned | [F-008-T04](#f-008-t04) | [F-008-T06](#f-008-t06), [F-009-T04](#f-009-t04), [F-011-T04](#f-011-t04) | bricks-adoption | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-008-t06"></a>F-008-T06 — Contribute missing generic pieces to bricks | 3 h | 0 h | 3 h | Planned | [F-008-T05](#f-008-t05) | [F-008-T08](#f-008-t08) | bricks-adoption | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-008-T06](#f-008-t06) | — | bricks-adoption | ⏳ 🧑‍🔧 | — |
@@ -603,7 +603,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision. — |
+| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
@@ -798,15 +798,56 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 ---
 
+### <a id="f-109"></a>[✨ F-109](#top)
+
+**Reconcile Harness 14.2.1 -> 14.2.2**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-109-T01 — Copy the changed files from v14.2.2 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.2 (2026-12-14) is a patch, released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384) and, in an Angular project, tools/check-conventions.mjs skips files git ignores (B-176). This repository is on 14.2.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.2; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-109-t01"></a>F-109-T01 — Copy the changed files from v14.2.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #120](https://github.com/voidbrain/FPVBuddy/pull/120) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-109.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-109-T01: [PR #120](https://github.com/voidbrain/FPVBuddy/pull/120) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
 ### <a id="f-013"></a>[✨ F-013](#top)
 
 **Battery storage reminders as FPVBuddy alerts**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-013-T05 — Show storage reminders when NERV stops reading them (Planned).
+💻 **→** Next: F-013-T05 — Show storage reminders when NERV stops reading them (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -818,7 +859,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-013-t05"></a>F-013-T05 — Show storage reminders when NERV stops reading them | — | 0 h | 2 h | Planned | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record |
+| 🟡 Medium | <a id="f-013-t05"></a>F-013-T05 — Show storage reminders when NERV stops reading them | — | 0 h | 2 h | Implemented; verification pending | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
 | 🟡 Medium | **Total** | 4.5 h (3 of 5 steps) | 0 h (0 of 5 steps recorded) | 2 h | 4 of 5 completed | | |
 
 <details><summary>Done steps (4)</summary>
@@ -839,7 +880,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T04: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI · F-013-T05: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record. — |
+| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T04: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI · F-013-T05: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -858,7 +899,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-014-T01 — Blackbox vibration analyzer in the core (Planned).
+💻 **→** Next: F-014-T01 — Blackbox vibration analyzer in the core (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -868,11 +909,11 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-014-t01"></a>F-014-T01 — Blackbox vibration analyzer in the core | 2 h | 0 h | 2 h | Planned | — | [F-014-T02](#f-014-t02) | fleet-and-mcp |
-| 🟢 Small | <a id="f-014-t02"></a>F-014-T02 — MCP tool: blackbox report | 1 h | 0 h | 1 h | Planned | [F-014-T01](#f-014-t01) | — | fleet-and-mcp |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-014-t01"></a>F-014-T01 — Blackbox vibration analyzer in the core | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-014-T02](#f-014-t02) | fleet-and-mcp | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
+| 🟢 Small | <a id="f-014-t02"></a>F-014-T02 — MCP tool: blackbox report | 1 h | 0 h | 1 h | Planned | [F-014-T01](#f-014-t01) | — | fleet-and-mcp | — |
+| 🟡 Medium | **Total** | 3 h | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -881,7 +922,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-014-T01: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -913,7 +954,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-025-t03"></a>F-025-T03 — Battery detail route with its resistance series | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-025-T04](#f-025-t04) | bricks-adoption | [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03 |
-| 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Per-cell resistance line chart with the retirement band | 1 h | 0 h | 1 h | Planned | [F-025-T03](#f-025-t03) | [F-025-T02](#f-025-t02) | bricks-adoption | — |
+| 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Per-cell resistance line chart with the retirement band | 1 h | 0 h | 1 h | Implemented; verification pending | [F-025-T03](#f-025-t03) | [F-025-T02](#f-025-t02) | bricks-adoption | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
 | 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Cycles per week (and flights, once recorded) as a bricks bar chart | 1 h | 0 h | 1 h | Planned | [F-025-T04](#f-025-t04) | — | bricks-adoption | [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan |
 | 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 4 steps recorded) | 3 h | 1 of 4 completed | | | | |
 
@@ -932,7 +973,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-025-T01: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 · F-025-T02: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan · F-025-T03: [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03. — |
+| PR / evidence | Steps: F-025-T01: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 · F-025-T02: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan · F-025-T03: [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03 · F-025-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -1072,8 +1113,8 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-027-T04](#f-027-t04) | fleet-and-mcp | [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward |
+| 🟢 Small | <a id="f-027-t04"></a>F-027-T04 — One form for blueprintPart: id and revision normalised like BlueprintRef | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-027-T03](#f-027-t03) | — | fleet-and-mcp | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
 | 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | `coordinator:F-027-T05` | — | fleet-and-mcp | — |
-| 🟢 Small | <a id="f-027-t04"></a>F-027-T04 — One form for blueprintPart: id and revision normalised like BlueprintRef | 0.5 h | 0 h | 0.5 h | Planned | [F-027-T03](#f-027-t03) | — | fleet-and-mcp | — |
 | 🔴 Large | **Total** | 6 h | 0 h (0 of 4 steps recorded) | 4.5 h | 1 of 4 completed | | | | |
 
 <details><summary>Done steps (1)</summary>
@@ -1091,7 +1132,7 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward. — |
+| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward · F-027-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |

@@ -4,7 +4,7 @@
   "parent": "F-008",
   "title": "Shell: header, panels and bottom navigation",
   "goal": "Header, LLM and vision panels use bricks card; the bottom nav uses bricks tabs if they fit",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Header and panels are bricks cards; the vision viewfinder and LIVE overlay stay FPVBuddy-only",
     "The bottom nav uses tabs, or is listed for a bricks PR in F-008-T06 with the reason",
@@ -53,6 +53,10 @@
     {
       "pr": 113,
       "note": "recorded"
+    },
+    {
+      "pr": 121,
+      "note": "implemented in queue F"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "parent": "F-013",
   "title": "Show storage reminders when NERV stops reading them",
   "goal": "A stopped NERV no longer silences FPVBuddy's storage reminders",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Proposal 11 of 🚦 Coordinator:F-018-T03 (docs/proposals/alert-contract-side-changes.md), accepted. Owner 2026-12-14 in 🚦 Coordinator:F-018-T03: \"alert-contract ok\" (to \"ok alerts = all the recommendations, with yes on 4 and 5\"). Issue: FPVBuddy's storage reminders reach the owner only through NERV, so a stopped NERV silences them.",
     "Check: FPVBuddy stores lastReadAt durably on each successful list_storage_alerts call; after 30 minutes without one, the app shows the open storage reminders itself at the next 21:00, with no notice at night (they are minor); one line when reads return; an unread reminder is never dropped; tests with a fake clock"
@@ -37,6 +37,10 @@
     {
       "pr": 86,
       "note": "record"
+    },
+    {
+      "pr": 121,
+      "note": "implemented in queue F"
     }
   ],
   "areas": [

@@ -75,6 +75,10 @@ describe('FPVBuddy durable store (F-026)', () => {
       '{"t":"battery","m":"listBatteries","a":[]}',
       '{"t":"fleet","m":"insertDrone","a":"x"}',
       '{"t":"request","id":"","r":{}}',
+      '{"t":"fallback","s":null}',
+      '{"t":"import","key":""}',
+      '{"t":"fallback","s":{"lastReadAt":"x","delivered":[],"active":false}}',
+      '{"t":"fallback","s":{"lastReadAt":1,"active":false}}',
     ]) {
       const dir = tempDir();
       writeFileSync(join(dir, 'fpvbuddy.jsonl'), `${bad}\n{"t":"request","id":"ok","r":{}}\n`);

@@ -7,6 +7,7 @@ import {
   createInMemoryFleetStorage,
   FleetStore,
   type BatteryStorage,
+  type StorageReminderFallbackState,
   type FleetStorage,
 } from '../src/fpv-core/index.js';
 
@@ -16,17 +17,32 @@ import {
 export const JOURNAL_FILE = 'fpvbuddy.jsonl';
 
 type Kind = 'battery' | 'fleet';
-type Entry = { t: Kind; m: string; a: unknown[] } | { t: 'request'; id: string; r: unknown };
+type Entry =
+  | { t: Kind; m: string; a: unknown[] }
+  | { t: 'request'; id: string; r: unknown }
+  | { t: 'fallback'; s: StorageReminderFallbackState }
+  | { t: 'import'; key: string };
 
 export interface RequestLog<T> {
   get(id: string): T | undefined;
   set(id: string, result: T): void;
 }
 
+/** F-013-T05: the storage reminder fallback's state, kept across restarts. */
+export interface FallbackLog {
+  get(): StorageReminderFallbackState | undefined;
+  set(state: StorageReminderFallbackState): void;
+}
+
 export interface FpvBuddyStore<T = unknown> {
   registry: BatteryRegistry;
   fleet: FleetStore;
+  /** The journaled fleet storage; its transaction also batches battery writes into one journal write (F-017-T02). */
+  fleetStorage: FleetStorage;
+  /** F-017-T02: the exports already imported, so a second run over one is refused. */
+  imports: { has(key: string): boolean; add(key: string): void };
   requests: RequestLog<T>;
+  fallback: FallbackLog;
 }
 
 export function resolveDataDir(env: Record<string, string | undefined>, home = homedir()): string {
@@ -50,6 +66,17 @@ function parseEntry(line: string, allowed: Record<Kind, Set<string>>): Entry {
     if (typeof entry['id'] !== 'string' || entry['id'] === '' || !('r' in entry)) throw new Error('bad request entry');
     return { t: 'request', id: entry['id'], r: entry['r'] };
   }
+  if (entry['t'] === 'import') {
+    if (typeof entry['key'] !== 'string' || entry['key'] === '') throw new Error('bad import entry');
+    return { t: 'import', key: entry['key'] };
+  }
+  if (entry['t'] === 'fallback') {
+    const state = entry['s'] as Record<string, unknown> | null;
+    if (typeof state !== 'object' || state === null || typeof state['lastReadAt'] !== 'number' || !Array.isArray(state['delivered']) || typeof state['active'] !== 'boolean') {
+      throw new Error('bad fallback entry');
+    }
+    return { t: 'fallback', s: entry['s'] as StorageReminderFallbackState };
+  }
   if (entry['t'] !== 'battery' && entry['t'] !== 'fleet') throw new Error('unknown kind');
   if (typeof entry['m'] !== 'string' || !allowed[entry['t']].has(entry['m'])) throw new Error('unknown change');
   if (!Array.isArray(entry['a'])) throw new Error('arguments are not a list');
@@ -62,6 +89,8 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
   const raw = { battery: createInMemoryBatteryStorage(), fleet: createInMemoryFleetStorage() };
   const allowed = { battery: mutators(raw.battery), fleet: mutators(raw.fleet) };
   const requests = new Map<string, T>();
+  let fallback: StorageReminderFallbackState | undefined;
+  const imported = new Set<string>();
 
   if (existsSync(path)) {
     const text = readFileSync(path, 'utf8');
@@ -78,6 +107,8 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
         throw new Error(`${JOURNAL_FILE} line ${index + 1} is not a valid change: ${(error as Error).message}`);
       }
       if (entry.t === 'request') requests.set(entry.id, entry.r as T);
+      else if (entry.t === 'fallback') fallback = entry.s;
+      else if (entry.t === 'import') imported.add(entry.key);
       else (raw[entry.t] as unknown as Record<string, (...args: unknown[]) => unknown>)[entry.m]!(...entry.a);
     });
   }
@@ -119,14 +150,30 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
     });
   }
 
+  const fleetStorage = journaled<FleetStorage>('fleet', raw.fleet);
   return {
     registry: new BatteryRegistry(journaled<BatteryStorage>('battery', raw.battery)),
-    fleet: new FleetStore(journaled<FleetStorage>('fleet', raw.fleet)),
+    fleet: new FleetStore(fleetStorage),
+    fleetStorage,
+    imports: {
+      has: (key) => imported.has(key),
+      add: (key) => {
+        record({ t: 'import', key });
+        imported.add(key);
+      },
+    },
     requests: {
       get: (id) => requests.get(id),
       set: (id, result) => {
         record({ t: 'request', id, r: result });
         requests.set(id, result);
+      },
+    },
+    fallback: {
+      get: () => fallback,
+      set: (state) => {
+        record({ t: 'fallback', s: state });
+        fallback = state;
       },
     },
   };
