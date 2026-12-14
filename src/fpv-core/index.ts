@@ -145,3 +145,17 @@ export {
   type PreflightSpareItem,
   type PreflightVerdict,
 } from './preflight.js';
+
+export {
+  BuildStore,
+  createInMemoryBuildStorage,
+  normalizeBuildText,
+  type BuildComponentInput,
+  type BuildComponentRecord,
+  type BuildRecord,
+  type BuildStorage,
+  type BuildStoreOptions,
+  type BuildWiringInput,
+  type BuildWiringRecord,
+  type SavedBuild,
+} from './builds.js';
