@@ -361,6 +361,73 @@ describe('Printed spares and to-print list joined with separated import fields (
   });
 });
 
+describe('Printed spares name the blueprint part (F-027-T03)', () => {
+  it('carries an optional id@revision to the spare list and the to-print item', () => {
+    const store = new FleetStore();
+    store.upsertSpare({
+      category: 'printed',
+      printed: {
+        model: 'Nimbus 5',
+        part: 'arm',
+        side: 'left',
+        colour: 'orange',
+        blueprintPart: 'nimbus-arm@r2',
+      },
+      places: { home: 0, fieldBag: 0 },
+    });
+    store.upsertSpare({
+      category: 'printed',
+      printed: { model: 'Nimbus 5', part: 'antenna back' },
+      places: { home: 0, fieldBag: 0 },
+    });
+
+    const spares = store.listSpares();
+    expect(spares.find((s) => s.printed?.part === 'arm')?.printed?.blueprintPart).toBe(
+      'nimbus-arm@r2',
+    );
+    const toPrint = buildToPrintList(spares);
+    expect(toPrint.map((item) => [item.part, item.blueprintPart])).toEqual([
+      ['antenna back', undefined],
+      ['arm', 'nimbus-arm@r2'],
+    ]);
+  });
+
+  it('keeps one spare key whether or not a blueprint part is named', () => {
+    expect(
+      formatPrintedSpareKey({ model: 'Nimbus 5', part: 'arm', blueprintPart: 'nimbus-arm@r2' }),
+    ).toBe(formatPrintedSpareKey({ model: 'Nimbus 5', part: 'arm' }));
+  });
+
+  it('refuses a blueprint part that is not id@revision', () => {
+    const store = new FleetStore();
+    for (const blueprintPart of ['nimbus-arm', '@r2', 'nimbus-arm@', 'a@b@c', ' ']) {
+      expect(() =>
+        store.upsertSpare({
+          category: 'printed',
+          printed: { model: 'Nimbus 5', part: 'arm', blueprintPart },
+          places: { home: 0, fieldBag: 0 },
+        }),
+      ).toThrow(/blueprintPart/);
+    }
+  });
+
+  it('accepts the blueprint part in a fleet import', () => {
+    const parsed = parseFleetImport({
+      version: 1,
+      models: [],
+      drones: [],
+      spares: [
+        {
+          category: 'printed',
+          printed: { model: 'Nimbus 5', part: 'arm', blueprintPart: 'nimbus-arm@r2' },
+          places: { home: 0, fieldBag: 0 },
+        },
+      ],
+    });
+    expect(parsed.spares[0]?.printed?.blueprintPart).toBe('nimbus-arm@r2');
+  });
+});
+
 describe('Spares in and out in one call (F-012-T03)', () => {
   it('adds several lines by place, count, model and category words, matching a known model case-insensitively', () => {
     const store = new FleetStore();
