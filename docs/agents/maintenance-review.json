@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T02:25:41.057Z",
+  "reviewed": "2026-12-14T02:33:19.655Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
-    "AGENTS.md": "1133a2697335586896bbf4eee1203c4cca18d7901c2b9b7349ef80be2a75c82f",
+    "AGENTS.md": "2c78c31d0d9a3c8888599f49c2f11857f689ec2ef05330ce0837d4758546d36f",
     "docs/BACKLOG-RULES.md": "55f01a6d788ecd70476a033c880c114ea9d4a0a856fca0bf1b2a33c89a60b20e",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "10210007029b708a769798ea94dbc3b50db5a804d34451802e2dc9a93593ffde",
@@ -95,9 +95,16 @@
   },
   "outcomes": [
     {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "tools/archive-recap.mjs",
+      "evidence": "2026-12-14 (F-104-T01): Harness reconcile v13.2.0 -> v14.0.0 (13.2.1 included): copied files byte-identical to the v14.0.0 tag (check-harness), template diffs carried into the adapted pages, CI runs check:archive-recap (F-135-T01); no interleaved archive block"
+    },
+    {
       "kind": "none",
-      "disposition": "no-change",
-      "evidence": "Harness 14.0.0 reconcile: the changed inputs carry the template's diffs (AGENTS UI-library bullet, steps.md categories and marks, audit.md, angular.md); no project-owned rule, tool or skill change beyond the template"
+      "disposition": "backlog",
+      "target": "F-030",
+      "evidence": "The UI baseline waits on project-harness:F-139-T04 (planned, not in 13.1.1); the step stays open for it."
     }
   ]
 }
