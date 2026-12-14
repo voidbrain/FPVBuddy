@@ -14,47 +14,6 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 ---
 
-### <a id="b-008"></a>[🐞 B-008](#top)
-
-**Open Dependabot and code-scanning alerts of 2026-12-13**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-008-T01 — Remove the unused tailwind package, bump css-what, make the battery phrase parsers linear (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The coordinator's security-alerts entry on 2026-12-13 reads 41 Dependabot alerts and 4 code-scanning alerts. 40 Dependabot alerts (lodash, moment, express, body-parser, jsonwebtoken, ws, qs and others) all come from the direct dependency 'tailwind' ^4.0.0, an unrelated CQRS framework added with the VLM work on 2026-04-13 and imported nowhere (the styles use tailwindcss and @tailwindcss/postcss); #51 is css-what < 8.1.0 (dev, transitive; Dependabot PR #77). Code scanning: #1-#3 js/polynomial-redos in src/fpv-core/batteries.ts (chat phrase parsers), #4 js/regex-injection in the copied tools/work-usage.mjs:975 (project-harness:B-142). |
-| **Reproduce** | gh api repos/voidbrain/FPVBuddy/dependabot/alerts?state=open; npm audit; gh api repos/voidbrain/FPVBuddy/code-scanning/alerts?state=open |
-| **Check** | After the fix PR merges, npm audit reports 0, the 41 Dependabot alerts and code-scanning #1-#3 read fixed, #77 closes; #4 closes with the reconcile that carries project-harness:B-142. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-008-t01"></a>B-008-T01 — Remove the unused tailwind package, bump css-what, make the battery phrase parsers linear | — | 0 h | 0.5 h | Implemented; verification pending | fleet-and-mcp |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-008.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-13 |
-| Verification | Pending |
-| Reviewed | 2026-12-13 |
-
-</details>
-
----
-
 ### <a id="b-009"></a>[🐞 B-009](#top)
 
 **The theme's font names never apply: the app shows the system font, not Inter and Space Grotesk**
