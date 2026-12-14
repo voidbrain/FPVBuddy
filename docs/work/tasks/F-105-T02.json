@@ -38,5 +38,12 @@
   ],
   "areas": [
     "bricks-adoption"
+  ],
+  "relates": [
+    {
+      "step": "F-030-T02",
+      "kind": "overlaps",
+      "why": "F-030-T02 holds the UI baseline in the broader reconcile; this step is the part blocked on Bricks' role map"
+    }
   ]
 }
