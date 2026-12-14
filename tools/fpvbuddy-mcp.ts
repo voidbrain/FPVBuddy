@@ -400,6 +400,34 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         }),
     );
     server.registerTool(
+      'log_crash',
+      {
+        title: 'Log a crash',
+        description:
+          'Log a crash of a drone (by name): the part category, its position, the damage, and optionally the spare used (new or used) and when it happened. The part is marked damaged and a spare used is counted out of the spares. A write: retry with the same requestId and it applies once. Italiano: registra un crash di un drone (per nome): categoria e posizione del componente, danno ed eventualmente il ricambio usato (nuovo o usato) e quando è successo.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          category: z.string().min(1).max(50),
+          position: z.string().min(1).max(50),
+          damage: z.string().min(1).max(500),
+          spareUsed: z.enum(['new', 'used']).optional(),
+          crashedAt: z.iso.datetime().optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, category, position, damage, spareUsed, crashedAt, requestId }) =>
+        once(requestId, () => {
+          try {
+            const crash = fleet.recordCrash({ droneName: drone, category, position, damage, spareUsed, crashedAt });
+            const owner = fleet.getDrone(crash.droneId);
+            return result({ crash: { ...crash, droneName: owner?.name ?? crash.droneId } });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
       'add_drone_like',
       {
         title: 'Add a drone built like another',
