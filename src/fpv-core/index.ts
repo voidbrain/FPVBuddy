@@ -63,10 +63,10 @@ export {
   computeBatteryStorageAlert,
   computeOpenStorageAlerts,
   formatStorageAlertMessage,
+  storageAlertsEnvelope,
   type BatteryStorageAlert,
-  type StorageAlertLevel,
   type StorageAlertOptions,
-  type StorageAlertStage,
+  type StorageAlertsEnvelope,
 } from './battery-storage-alerts.js';
 
 export {

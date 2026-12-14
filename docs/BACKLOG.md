@@ -976,7 +976,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-013-T04 — Storage alerts in the alerts/1 shape (Planned).
+💻 **→** Next: F-013-T04 — Storage alerts in the alerts/1 shape (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -988,7 +988,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-013-t04"></a>F-013-T04 — Storage alerts in the alerts/1 shape | — | 0 h | 1.5 h | Planned | — | [F-013-T05](#f-013-t05) | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record |
+| 🟡 Medium | <a id="f-013-t04"></a>F-013-T04 — Storage alerts in the alerts/1 shape | — | 0 h | 1.5 h | Implemented; verification pending | — | [F-013-T05](#f-013-t05) | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI |
 | 🟡 Medium | <a id="f-013-t05"></a>F-013-T05 — Show storage reminders when NERV stops reading them | — | 0 h | 2 h | Planned | [F-013-T04](#f-013-t04) | — | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record |
 | 🟡 Medium | **Total** | 4.5 h (3 of 5 steps) | 0 h (0 of 5 steps recorded) | 3.5 h | 3 of 5 completed | | | | |
 
@@ -1009,7 +1009,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T04: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record · F-013-T05: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record. — |
+| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI · F-013-T04: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI · F-013-T05: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
