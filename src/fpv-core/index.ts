@@ -162,3 +162,13 @@ export {
   type BuildWiringRecord,
   type SavedBuild,
 } from './builds.js';
+
+export {
+  ManufacturerDocStore,
+  answerWiring,
+  createInMemoryManufacturerDocStorage,
+  type ManufacturerDocRecord,
+  type ManufacturerDocStorage,
+  type PinoutEntry,
+  type WiringAnswer,
+} from './build-docs.js';

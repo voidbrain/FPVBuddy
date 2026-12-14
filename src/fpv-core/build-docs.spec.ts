@@ -47,7 +47,11 @@ describe('ManufacturerDocStore (F-015-T03)', () => {
     const { docs } = stores();
     const first = docs.registerManufacturerDoc(fcDoc);
     expect(first).toEqual({ docId: 'doc_1', model: 'AeroFC-M7', sourceRef: fcDoc.sourceRef });
-    const again = docs.registerManufacturerDoc({ ...fcDoc, model: ' aerofc-m7 ', sourceRef: 'manufacturer:v2' });
+    const again = docs.registerManufacturerDoc({
+      ...fcDoc,
+      model: ' aerofc-m7 ',
+      sourceRef: 'manufacturer:v2',
+    });
     expect(again.docId).toBe('doc_1');
     expect(docs.getDoc('AEROFC-M7')?.sourceRef).toBe('manufacturer:v2');
   });
@@ -185,7 +189,11 @@ describe('answerWiring (F-015-T03)', () => {
       fromModel: 'AeroFC-M7',
       toModel: 'LinkRX-900',
     });
-    expect(blurry).toMatchObject({ known: false, connections: [], citations: ['diyfpv:blurry-png'] });
+    expect(blurry).toMatchObject({
+      known: false,
+      connections: [],
+      citations: ['diyfpv:blurry-png'],
+    });
     expect(blurry.reason).toMatch(/unverified\/illegible/);
   });
 });
