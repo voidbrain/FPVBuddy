@@ -40,6 +40,7 @@
     "estimateAgentHours": 0,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/acceptance/f-007-t04-phone-check.md",
   "areas": [
     "maintenance"
