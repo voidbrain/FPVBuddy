@@ -224,3 +224,11 @@ export {
   type VibrationCandidate,
   type VibrationReport,
 } from './blackbox.js';
+
+export {
+  NERV_TABLES_NOT_IMPORTED,
+  planNervImport,
+  type NervImportExisting,
+  type NervImportPlan,
+  type NervImportWrites,
+} from './nerv-import.js';

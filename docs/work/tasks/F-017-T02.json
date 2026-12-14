@@ -4,7 +4,7 @@
   "parent": "F-017",
   "title": "Import command with dry run, run-once guard and ID map",
   "goal": "NERV's export can be imported into FPVBuddy once, safely",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "An import on the server host (a command, or an MCP write tool gated with approval if F-009-T01 leaves no host access; the record names which) validates the file, reports per-table counts in a dry run without writing, imports in one transaction, refuses a second run over the same export, and writes the NERV-to-FPVBuddy ID map to a path outside the repository",
     "Specs on the invented fixture cover dry run, import, a refused second run and a malformed file"

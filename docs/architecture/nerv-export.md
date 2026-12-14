@@ -41,6 +41,18 @@ An optional text field may be absent or `''` (NERV stores an unset text column a
 - `crashBatteryDamage` becomes a battery note on `batteryId` (`BatteryRegistry.addNote`, as `recordBatteryDamageNote` does): the core keeps no crash key on a note, so the crash-to-note pairing lives in the ID map and the report (F-017-T02).
 - The importer (F-017-T02) assigns a new FPVBuddy id per row and records NERV id → FPVBuddy id per table in the ID map, written outside the repository. References are rewritten through that map.
 
+## Import command (F-017-T02)
+
+On the server host, with the MCP service stopped (F-009-T01 gives host access, so it is a command, not an MCP write tool):
+
+```bash
+npm run mcp:build
+node dist/mcp/tools/fpvbuddy-nerv-import.js <nerv-export.json> --dry-run   # per-table counts, writes nothing
+node dist/mcp/tools/fpvbuddy-nerv-import.js <nerv-export.json>             # imports, then start the service again
+```
+
+It validates the file with `parseNervExport`, refuses rows that clash with FPVBuddy's data (a battery number in the same series, a drone, model or spare name) and names them, writes every row in one journal transaction, and records the export (`nerv-export@<exportedAt>`) so a second run over it is refused. The ID map (NERV id to FPVBuddy id, per table) goes to `<data dir>/imports/nerv-id-map-<time>.json`, outside the repository; a path inside the repository is refused. `builds`, `buildComponents`, `buildWiring` and `manufacturerDocs` are counted but not imported until the service stores them (F-015-T07); `photos` are counted only (ids, no files).
+
 ## Assumptions to confirm
 
 - **Photos** (the record names no choice): the export carries NERV's photo **ids and links only**, not the files. The importer maps each NERV photo id to an FPVBuddy id in the ID map; moving the image files is outside this format. If the owner wants files moved, that is a new version of the format.

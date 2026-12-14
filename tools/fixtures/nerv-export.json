@@ -1,0 +1,217 @@
+{
+  "format": "nerv-fpv-export",
+  "version": 1,
+  "exportedAt": "2026-12-01T10:00:00Z",
+  "tables": {
+    "batteries": [
+      {
+        "id": "b1",
+        "packNumber": 1,
+        "series": "Alpha",
+        "seriesColor": "red",
+        "label": "Pack 1",
+        "brand": "VoltCo",
+        "batteryType": "LiPo",
+        "cellCount": 6,
+        "capacityMah": 1300,
+        "purchaseDate": "2026-01-10",
+        "currentState": "stored",
+        "cycles": 12,
+        "createdAt": "2026-01-10T08:00:00Z"
+      },
+      {
+        "id": "b2",
+        "packNumber": 2,
+        "label": "Pack 2",
+        "brand": "VoltCo",
+        "batteryType": "LiPo",
+        "cellCount": 4,
+        "capacityMah": 850,
+        "purchaseDate": "2026-02-01",
+        "currentState": "charged",
+        "cycles": 3,
+        "retiredAt": "2026-11-01T00:00:00Z",
+        "createdAt": "2026-02-01T08:00:00Z"
+      }
+    ],
+    "batteryResistance": [
+      {
+        "id": "r1",
+        "batteryId": "b1",
+        "valuesMohm": [
+          4.1,
+          4.2,
+          4,
+          4.3,
+          4.1,
+          4.2
+        ],
+        "cyclesAtRecord": 10,
+        "recordedAt": "2026-03-01T09:00:00Z"
+      }
+    ],
+    "batteryCycles": [
+      {
+        "id": "c1",
+        "batteryId": "b1",
+        "state": "charged",
+        "recordedAt": "2026-03-02T09:00:00Z"
+      }
+    ],
+    "batteryNotes": [
+      {
+        "id": "n1",
+        "batteryId": "b1",
+        "note": "Slight puff after crash",
+        "recordedAt": "2026-03-03T09:00:00Z"
+      }
+    ],
+    "drones": [
+      {
+        "id": "d1",
+        "name": "Zephyr 5",
+        "frame": "Nimbus 5",
+        "colour": "teal",
+        "notes": "Main quad",
+        "createdAt": "2026-01-15T00:00:00Z"
+      }
+    ],
+    "droneParts": [
+      {
+        "id": "p1",
+        "droneId": "d1",
+        "category": "motor",
+        "position": "front-left",
+        "componentModel": "AeroSpin 2207",
+        "status": "damaged",
+        "installedAt": "2026-01-16T00:00:00Z"
+      }
+    ],
+    "droneModels": [
+      {
+        "id": "m1",
+        "name": "Nimbus-5",
+        "notes": "5-inch quad",
+        "createdAt": "2026-01-01T00:00:00Z"
+      }
+    ],
+    "droneModelLinks": [
+      {
+        "id": "l1",
+        "droneId": "d1",
+        "modelId": "m1",
+        "linkedAt": "2026-01-15T00:00:00Z"
+      }
+    ],
+    "spares": [
+      {
+        "id": "s1",
+        "componentModel": "AeroSpin 2207",
+        "category": "motor",
+        "newCount": 2,
+        "usedCount": 1,
+        "notes": "Box A",
+        "updatedAt": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "crashes": [
+      {
+        "id": "x1",
+        "droneId": "d1",
+        "partId": "p1",
+        "category": "motor",
+        "position": "front-left",
+        "componentModel": "AeroSpin 2207",
+        "damage": "Bent bell",
+        "spareUsed": "new",
+        "crashedAt": "2026-03-03T08:00:00Z"
+      }
+    ],
+    "crashBatteryDamage": [
+      {
+        "id": "k1",
+        "crashId": "x1",
+        "batteryId": "b1",
+        "note": "Dented corner",
+        "recordedAt": "2026-03-03T09:00:00Z"
+      }
+    ],
+    "builds": [
+      {
+        "id": "bld_1",
+        "name": "Zephyr build",
+        "sourceRef": "https://example.invalid/build",
+        "notes": "Stack 30x30",
+        "shareable": false,
+        "created": "2026-01-05T00:00:00Z",
+        "updated": "2026-01-05T00:00:00Z"
+      }
+    ],
+    "buildComponents": [
+      {
+        "id": "cmp_1",
+        "buildId": "bld_1",
+        "role": "fc",
+        "model": "SkyCore F7",
+        "sourceRef": "https://example.invalid/build",
+        "notes": "UART1 free"
+      },
+      {
+        "id": "cmp_2",
+        "buildId": "bld_1",
+        "role": "rx",
+        "model": "LinkRx Nano",
+        "sourceRef": "https://example.invalid/build"
+      }
+    ],
+    "buildWiring": [
+      {
+        "id": "wir_1",
+        "buildId": "bld_1",
+        "fromComponent": "LinkRx Nano",
+        "fromPad": "TX",
+        "toComponent": "SkyCore F7",
+        "toPad": "R1",
+        "uart": "UART1",
+        "sourceRef": "https://example.invalid/build",
+        "verified": true
+      }
+    ],
+    "manufacturerDocs": [
+      {
+        "id": "doc_1",
+        "model": "SkyCore F7",
+        "title": "SkyCore F7 manual",
+        "sourceRef": "https://example.invalid/manual",
+        "pinouts": [
+          {
+            "pad": "R1",
+            "signal": "rx",
+            "uart": "UART1"
+          },
+          {
+            "pad": "5V",
+            "signal": "power_5v",
+            "notes": "Shared with the receiver"
+          }
+        ],
+        "created": "2026-01-06T00:00:00Z",
+        "updated": "2026-01-06T00:00:00Z"
+      }
+    ],
+    "photos": [
+      {
+        "id": "ph1",
+        "subjectTable": "batteries",
+        "subjectId": "b1",
+        "caption": "Puffed corner",
+        "takenAt": "2026-03-03T09:30:00Z"
+      },
+      {
+        "id": "ph2",
+        "subjectTable": "crashes",
+        "subjectId": "x1"
+      }
+    ]
+  }
+}
