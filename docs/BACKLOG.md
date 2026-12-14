@@ -986,56 +986,6 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 ---
 
-### <a id="f-027"></a>[✨ F-027](#top)
-
-**A drone points at its blueprint; its state is drawn on the blueprint's views**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h | `coordinator:F-027-T05` | — | 🤖 | — | — |
-
-💻 **→** Next: F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file (Planned).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-03 in a 𖣂 NERV session ("Blueprints only supplies the drawing. approve"; "broken arm is a crash"): a drone's digital twin is its record here (parts, crashes, spares) plus the 🏗️ Blueprints design it is built from (coordinator docs/ideas/blueprints.md). Drones do not name their blueprint, and arms have no agreed names. |
-| **Reproduce** | `DroneRecord` has `frame` and `notes`, no blueprint reference; a crash marks a part at a `position`, with no rule for "left front arm" against "M4 arm". |
-| **Check** | A drone names its blueprint and version (Smoke and Supernova: AOS 5 v5.1); arm and motor positions follow Betaflight order (M1 rear right, M2 front right, M3 rear left, M4 front left) and both names resolve to one part; a drone's view loads its blueprint's drawing (wiring, top view, 3D) and draws its state on it: a part damaged by a crash in red, a replaced part marked. The blueprint stores no build state. Tests committed failing first. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file | 1 h | 0 h | 1 h | Planned | — | — | fleet-and-mcp | [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned |
-| 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | `coordinator:F-027-T05` | — | fleet-and-mcp | — |
-| 🟡 Medium | **Total** | 5.5 h | 0 h (0 of 3 steps recorded) | 4 h | 1 of 3 completed | | | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-027-t01"></a>F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order | 1.5 h | 0 h | Completed | [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-027.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-03 |
-| Verification | Pending |
-| Reviewed | 2026-12-03 |
-
-</details>
-
----
-
 ### <a id="f-015"></a>[✨ F-015](#top)
 
 **Builds, manufacturer docs and wiring answers**
@@ -1084,6 +1034,57 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### <a id="f-027"></a>[✨ F-027](#top)
+
+**A drone points at its blueprint; its state is drawn on the blueprint's views**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🔴 Large | 4.5 h | `coordinator:F-027-T05` | — | 🤖 | — | — |
+
+💻 **→** Next: F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 in a 𖣂 NERV session ("Blueprints only supplies the drawing. approve"; "broken arm is a crash"): a drone's digital twin is its record here (parts, crashes, spares) plus the 🏗️ Blueprints design it is built from (coordinator docs/ideas/blueprints.md). Drones do not name their blueprint, and arms have no agreed names. |
+| **Reproduce** | `DroneRecord` has `frame` and `notes`, no blueprint reference; a crash marks a part at a `position`, with no rule for "left front arm" against "M4 arm". |
+| **Check** | A drone names its blueprint and version (Smoke and Supernova: AOS 5 v5.1); arm and motor positions follow Betaflight order (M1 rear right, M2 front right, M3 rear left, M4 front left) and both names resolve to one part; a drone's view loads its blueprint's drawing (wiring, top view, 3D) and draws its state on it: a part damaged by a crash in red, a replaced part marked. The blueprint stores no build state. Tests committed failing first. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-027-T04](#f-027-t04) | fleet-and-mcp | [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward |
+| 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | `coordinator:F-027-T05` | — | fleet-and-mcp | — |
+| 🟢 Small | <a id="f-027-t04"></a>F-027-T04 — One form for blueprintPart: id and revision normalised like BlueprintRef | 0.5 h | 0 h | 0.5 h | Planned | [F-027-T03](#f-027-t03) | — | fleet-and-mcp | — |
+| 🔴 Large | **Total** | 6 h | 0 h (0 of 4 steps recorded) | 4.5 h | 1 of 4 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-027-t01"></a>F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order | 1.5 h | 0 h | Completed | [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-027.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
 
 </details>
 
