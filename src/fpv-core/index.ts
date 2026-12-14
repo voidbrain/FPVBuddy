@@ -214,3 +214,13 @@ export {
   type StorageReminderFallbackResult,
   type StorageReminderFallbackState,
 } from './storage-reminder-fallback.js';
+
+export {
+  analyzeBlackboxVibration,
+  parseBlackboxCsv,
+  type AxisSpectrumSummary,
+  type BlackboxSample,
+  type MotorSummary,
+  type VibrationCandidate,
+  type VibrationReport,
+} from './blackbox.js';

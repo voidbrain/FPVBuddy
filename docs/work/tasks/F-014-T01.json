@@ -4,10 +4,11 @@
   "parent": "F-014",
   "title": "Blackbox vibration analyzer in the core",
   "goal": "The core analyzes a blackbox log without storing it",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Before porting, compare NERV's src/blackbox.ts analyser with openbando's existing Blackbox parser (voidbrain/openbando, src/app/core/flight/log-parser.ts and analysis.ts; checkout ~/Projects/openbando) and record the comparison in this step: reuse, or why not. Not a blocks case: neither project imports the other",
-    "The F-005 core parses a blackbox CSV and returns the vibration report (axis spectra, motor summary, candidates) with behaviour identical to NERV's src/blackbox.ts, unless the comparison names a difference to keep; it stores nothing; specs carried over from NERV's test/blackbox.test.ts with invented logs"
+    "The F-005 core parses a blackbox CSV and returns the vibration report (axis spectra, motor summary, candidates) with behaviour identical to NERV's src/blackbox.ts, unless the comparison names a difference to keep; it stores nothing; specs carried over from NERV's test/blackbox.test.ts with invented logs",
+    "Comparison (2026-12-14): openbando's src/app/core/flight/log-parser.ts reads a Blackbox CSV for flight replay: it needs GPS latitude and longitude columns (it throws without them), keeps only rows where the GPS fix changes and returns GPS points plus a telemetry block; analysis.ts finds lift-off, flips and yaw flicks. Neither gives per-sample gyro and motor columns or a spectrum, so nothing is reused: NERV's src/blackbox.ts is ported unchanged. One openbando difference noted, not taken: it accepts ';' and tab delimiters; NERV's parser reads commas only, kept identical as the step asks."
   ],
   "dependsOn": [
     "F-005-T02"
