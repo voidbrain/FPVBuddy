@@ -33,7 +33,7 @@
     "basis": "Estimated 2026-12-14 at agent speed: one owner choice (minutes), then about an hour to set the theme, fix the font classes and take screenshots. Not a measurement.",
     "reviewed": "2026-12-14",
     "agentHours": 1,
-    "ownerHours": 0.1,
+    "ownerHours": 0.25,
     "ownerKind": "decision"
   },
   "category": "code",
