@@ -451,6 +451,17 @@ function validateBlueprint(raw: BlueprintRef): BlueprintRef {
   return { id, version: version[1]! };
 }
 
+/**
+ * A 🏗️ Blueprints part as Blueprints names it, `id@N` (F-027-T04): the id lower-cased like a
+ * BlueprintRef id; the revision a positive whole number, typed as `2`, `r2`, `v2` or `rev2`.
+ */
+function normalizeBlueprintPart(value: string | undefined, where: string): string | undefined {
+  if (value === undefined) return undefined;
+  const match = /^([a-z0-9]+(?:-[a-z0-9]+)*)@(?:r|v|rev)?([1-9]\d*)$/.exec(value.toLowerCase());
+  if (!match) throw new Error(`${where}.blueprintPart must be id@revision, such as nimbus-arm@2.`);
+  return `${match[1]}@${match[2]}`;
+}
+
 function parseImportModels(raw: unknown): FleetImportModel[] {
   if (!Array.isArray(raw)) throw new Error('models must be an array.');
   const seen = new Set<string>();
@@ -569,10 +580,10 @@ function validatePrintedDetails(
     side = raw['side'];
   }
   const colour = optionalString(raw['colour'], `${where}.colour`);
-  const blueprintPart = optionalString(raw['blueprintPart'], `${where}.blueprintPart`);
-  if (blueprintPart !== undefined && !/^[^@\s]+@[^@\s]+$/.test(blueprintPart)) {
-    throw new Error(`${where}.blueprintPart must be id@revision.`);
-  }
+  const blueprintPart = normalizeBlueprintPart(
+    optionalString(raw['blueprintPart'], `${where}.blueprintPart`),
+    where,
+  );
   return {
     model,
     part,

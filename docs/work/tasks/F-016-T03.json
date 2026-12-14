@@ -4,7 +4,7 @@
   "parent": "F-016",
   "title": "Nightly snapshot and off-host copy of FPVBuddy's data",
   "goal": "FPVBuddy's server data survives a lost disk as well as NERV's does",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The server takes a consistent nightly snapshot that passes an integrity check before it replaces the previous file, keeps the agreed number, and copies it off the host as F-016-T01 names; a failure is logged once with its reason and retried; specs on a temporary store cover snapshot, integrity failure and retention",
     "Owner 2026-12-14 in chat, asked where the off-host backup copies go: \"iCloud Drive\": `FPVBUDDY_BACKUP_DIRS` lists `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/`; tools/install-mcp-service.mjs writes it into the service plist; README and docs/mcp-tools.md name the folder; the owner turns on iCloud Drive and reloads the service in F-016-T05"
@@ -48,6 +48,10 @@
     {
       "pr": 112,
       "note": "owner answer 2026-12-14 recorded"
+    },
+    {
+      "pr": 121,
+      "note": "implemented in queue F"
     }
   ]
 }
