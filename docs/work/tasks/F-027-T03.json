@@ -4,7 +4,7 @@
   "parent": "F-027",
   "title": "Printed spares name the blueprint part, so a to-print item resolves to a file",
   "goal": "A printed spare (model, part, side, colour) carries its 🏗️ Blueprints part id, so a to-print item resolves to a file through Blueprints and its colour comes from the build",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-10 in chat: \"blueprints all yes\", yes to Q5 of the Blueprints evaluation (coordinator docs/ideas/blueprints.md, \"Evaluation (F-027-T05, 2026-12-10)\"): \"Printing stays in NERV, the file to print comes from the blueprint, and you enter the AOS 5 parts there instead of in NERV\"",
     "Serves blueprints:F-002-T01 (part_file): the printed spares of F-010-T08 gain an optional blueprint part id (id@revision); list_spares and the to-print list return it, and the colour comes from the build (F-028)",

@@ -424,7 +424,7 @@ describe('Printed spares name the blueprint part (F-027-T03)', () => {
         },
       ],
     });
-    expect(parsed.spares[0]?.printed?.blueprintPart).toBe('nimbus-arm@r2');
+    expect(parsed.spares?.[0]?.printed?.blueprintPart).toBe('nimbus-arm@r2');
   });
 
   it('refuses an import whose two rows differ only in the blueprint part', () => {
