@@ -2,10 +2,11 @@ import { Component, OnInit, signal, inject } from '@angular/core';
 import { ToolCalling, type ToolDefinition, getNumberArg } from '@runanywhere/web-llamacpp';
 import { initSDK } from '../../../services/runanywhere';
 import { ModelService } from '../../../services/model.service';
+import { BxButton, BxInput } from '@voidbrain/bricks/components';
 
 @Component({
   selector: 'app-llm-ui',
-  imports: [],
+  imports: [BxButton, BxInput],
   templateUrl: './llm-ui.html',
 })
 export class LlmUi implements OnInit {
