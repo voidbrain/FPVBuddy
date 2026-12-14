@@ -1068,7 +1068,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 2.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-020-T01 — Axe pass per main route with a seeded-violation fixture (Implemented; verification pending).
 
@@ -1083,8 +1083,8 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-020-t01"></a>F-020-T01 — Axe pass per main route with a seeded-violation fixture | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-020-T02](#f-020-t02) | maintenance | [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded |
-| 🟢 Small | <a id="f-020-t02"></a>F-020-T02 — Run the axe pass in CI | 1 h | 0 h | 1 h | Planned | [F-020-T01](#f-020-t01) | — | maintenance | [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded |
-| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | | | |
+| 🟢 Small | <a id="f-020-t02"></a>F-020-T02 — Run the axe pass in CI | 1 h | 0 h | 0 h | Implemented; verification pending | [F-020-T01](#f-020-t01) | — | maintenance | [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded; [PR #96](https://github.com/voidbrain/FPVBuddy/pull/96) axe pass in CI; [PR #95](https://github.com/voidbrain/FPVBuddy/pull/95) throwaway: deliberate violation proves the step fails, closed unmerged |
+| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1093,7 +1093,7 @@ Current work ledger, reviewed 13 December 2026 against main `77172d7`. Health sw
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-020-T01: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded · F-020-T02: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded. — |
+| PR / evidence | Steps: F-020-T01: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded · F-020-T02: [PR #26](https://github.com/voidbrain/FPVBuddy/pull/26) plan; [PR #92](https://github.com/voidbrain/FPVBuddy/pull/92) recorded; [PR #96](https://github.com/voidbrain/FPVBuddy/pull/96) axe pass in CI; [PR #95](https://github.com/voidbrain/FPVBuddy/pull/95) throwaway: deliberate violation proves the step fails, closed unmerged. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
