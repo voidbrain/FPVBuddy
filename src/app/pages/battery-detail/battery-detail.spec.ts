@@ -3,24 +3,6 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../app.routes';
 
-// The footer pulls in the RunAnywhere SDK, which does not load under the unit runner; these pages never call it.
-vi.mock('@runanywhere/web-llamacpp', () => ({
-  ToolCalling: {},
-  getNumberArg: () => 0,
-  LlamaCPP: {},
-  VLMWorkerBridge: {},
-  TextGeneration: {},
-}));
-vi.mock('@runanywhere/web', () => ({
-  RunAnywhere: { initialize: () => new Promise(() => undefined) },
-  SDKEnvironment: {},
-  LLMFramework: {},
-  ModelManager: {},
-  ModelCategory: {},
-  SDKLogger: {},
-  LogLevel: {},
-}));
-
 async function open(url: string): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     providers: [provideRouter(routes, withComponentInputBinding())],
