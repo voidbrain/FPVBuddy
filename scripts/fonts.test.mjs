@@ -34,7 +34,8 @@ const first = (stack) => stack.split(',')[0].trim().replace(/["']/g, '');
 
 test('body text is Inter, loaded from a local file', async () => {
   assert.match(first(await family('body')), /^Inter\b/);
-  assert.match(first(await family('p.font-body')), /^Inter\b/);
+  // F-008-T05: the battery rows' text is drawn by Bricks status rows.
+  assert.match(first(await family('bx-status-row bx-list-row')), /^Inter\b/);
   assert.equal(await page.evaluate(() => document.fonts.check('16px "Inter Variable"')), true);
 });
 

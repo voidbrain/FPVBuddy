@@ -3,6 +3,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
 import {
+  analyzeBlackboxVibration,
   assessPreflight,
   BatteryRegistry,
   FleetStore,
@@ -16,6 +17,9 @@ import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js'
 import { batteryDetailSurface, batteryListSurface } from './fpvbuddy-surfaces.js';
 import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
 import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
+
+/** F-014-T02: the largest decoded Blackbox CSV `blackbox_report` reads inline (UTF-8 bytes). */
+export const BLACKBOX_REPORT_MAX_BYTES = 2 * 1024 * 1024;
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 // F-012-T01: a write NERV gates as an action needing the owner's approval; a caller-supplied requestId applies it once.
@@ -222,6 +226,26 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           content: [{ type: 'text', text: JSON.stringify(assessment) }],
           structuredContent: assessment as unknown as Record<string, unknown>,
         };
+      },
+    );
+    server.registerTool(
+      'blackbox_report',
+      {
+        title: 'Blackbox vibration report / Report vibrazioni Blackbox',
+        description:
+          'Analyze a decoded Betaflight Blackbox CSV (inline text, at most 2 MiB) and return per-axis spectrum, per-motor stats, ranked causes and limits; nothing is written or kept. Italiano: analizza un log Blackbox Betaflight decodificato in CSV (testo, massimo 2 MiB) e restituisce spettro per asse, statistiche dei motori, cause probabili e limiti; non salva nulla.',
+        inputSchema: { csv: z.string().min(1) },
+        annotations: readOnly,
+      },
+      async ({ csv }) => {
+        if (Buffer.byteLength(csv, 'utf8') > BLACKBOX_REPORT_MAX_BYTES) {
+          return failure(new Error('The Blackbox log is larger than 2 MiB; nothing was read.'));
+        }
+        try {
+          return result({ ...analyzeBlackboxVibration(csv) });
+        } catch (error) {
+          return failure(error);
+        }
       },
     );
     server.registerTool(

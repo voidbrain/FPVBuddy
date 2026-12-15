@@ -3,10 +3,16 @@ import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import {
   BatteryRegistry,
+  BuildStore,
   createInMemoryBatteryStorage,
+  createInMemoryBuildStorage,
   createInMemoryFleetStorage,
+  createInMemoryManufacturerDocStorage,
   FleetStore,
+  ManufacturerDocStore,
   type BatteryStorage,
+  type BuildStorage,
+  type ManufacturerDocStorage,
   type StorageReminderFallbackState,
   type FleetStorage,
 } from '../src/fpv-core/index.js';
@@ -16,7 +22,8 @@ import {
 // in-memory storages, so the service starts with the data it had.
 export const JOURNAL_FILE = 'fpvbuddy.jsonl';
 
-type Kind = 'battery' | 'fleet';
+// F-015-T07: builds (one `saveBuild` entry per import, so a re-import replaces it in one write) and manufacturer docs.
+type Kind = 'battery' | 'fleet' | 'build' | 'doc';
 type Entry =
   | { t: Kind; m: string; a: unknown[] }
   | { t: 'request'; id: string; r: unknown }
@@ -37,6 +44,8 @@ export interface FallbackLog {
 export interface FpvBuddyStore<T = unknown> {
   registry: BatteryRegistry;
   fleet: FleetStore;
+  builds: BuildStore;
+  docs: ManufacturerDocStore;
   /** The journaled fleet storage; its transaction also batches battery writes into one journal write (F-017-T02). */
   fleetStorage: FleetStorage;
   /** F-017-T02: the exports already imported, so a second run over one is refused. */
@@ -52,7 +61,7 @@ export function resolveDataDir(env: Record<string, string | undefined>, home = h
   return configured;
 }
 
-const isMutator = (name: string) => name !== 'transaction' && !/^(get|list)/.test(name);
+const isMutator = (name: string) => name !== 'transaction' && !/^(get|list|find)/.test(name);
 
 function mutators(storage: object): Set<string> {
   return new Set(Object.keys(storage).filter((key) => typeof (storage as Record<string, unknown>)[key] === 'function' && isMutator(key)));
@@ -77,17 +86,23 @@ function parseEntry(line: string, allowed: Record<Kind, Set<string>>): Entry {
     }
     return { t: 'fallback', s: entry['s'] as StorageReminderFallbackState };
   }
-  if (entry['t'] !== 'battery' && entry['t'] !== 'fleet') throw new Error('unknown kind');
-  if (typeof entry['m'] !== 'string' || !allowed[entry['t']].has(entry['m'])) throw new Error('unknown change');
+  const kind = entry['t'];
+  if (typeof kind !== 'string' || !Object.hasOwn(allowed, kind)) throw new Error('unknown kind');
+  if (typeof entry['m'] !== 'string' || !allowed[kind as Kind].has(entry['m'])) throw new Error('unknown change');
   if (!Array.isArray(entry['a'])) throw new Error('arguments are not a list');
-  return { t: entry['t'], m: entry['m'], a: entry['a'] };
+  return { t: kind as Kind, m: entry['m'], a: entry['a'] };
 }
 
 export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T> {
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const path = join(dataDir, JOURNAL_FILE);
-  const raw = { battery: createInMemoryBatteryStorage(), fleet: createInMemoryFleetStorage() };
-  const allowed = { battery: mutators(raw.battery), fleet: mutators(raw.fleet) };
+  const raw = {
+    battery: createInMemoryBatteryStorage(),
+    fleet: createInMemoryFleetStorage(),
+    build: createInMemoryBuildStorage(),
+    doc: createInMemoryManufacturerDocStorage(),
+  };
+  const allowed = { battery: mutators(raw.battery), fleet: mutators(raw.fleet), build: mutators(raw.build), doc: mutators(raw.doc) };
   const requests = new Map<string, T>();
   let fallback: StorageReminderFallbackState | undefined;
   const imported = new Set<string>();
@@ -154,6 +169,8 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
   return {
     registry: new BatteryRegistry(journaled<BatteryStorage>('battery', raw.battery)),
     fleet: new FleetStore(fleetStorage),
+    builds: new BuildStore(journaled<BuildStorage>('build', raw.build)),
+    docs: new ManufacturerDocStore(journaled<ManufacturerDocStorage>('doc', raw.doc)),
     fleetStorage,
     imports: {
       has: (key) => imported.has(key),

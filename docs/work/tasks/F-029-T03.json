@@ -11,7 +11,8 @@
     "Unit tests pass using invented data only"
   ],
   "dependsOn": [
-    "F-029-T01"
+    "F-029-T01",
+    "F-011-T04"
   ],
   "resources": [
     "src/app/**"
@@ -42,5 +43,11 @@
   "category": "code",
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 123,
+      "note": "skipped in queue FPV: waits on F-011-T04"
+    }
   ]
 }

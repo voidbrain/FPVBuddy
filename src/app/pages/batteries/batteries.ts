@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
 import type { BatteryChargeState, BatteryRecord } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { Header } from '../../shared/UI/header/header';
@@ -8,9 +9,10 @@ import { Footer } from '../../shared/UI/footer/footer';
 interface BatteryGroup {
   state: BatteryChargeState;
   title: string;
-  lineClass: string;
+  /** The badge text: the state in words, never carried by the tone alone. */
+  status: string;
+  tone: 'ok' | 'info' | 'warn';
   titleClass: string;
-  railClass: string;
   batteries: BatteryRecord[];
 }
 
@@ -18,29 +20,29 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
   {
     state: 'charged',
     title: 'Status: Charged',
-    lineClass: 'from-secondary/40',
+    status: 'Charged',
+    tone: 'ok',
     titleClass: 'text-secondary',
-    railClass: 'bg-secondary',
   },
   {
     state: 'stored',
     title: 'Status: Stored',
-    lineClass: 'from-primary-container/40',
+    status: 'Stored',
+    tone: 'info',
     titleClass: 'text-primary-container',
-    railClass: 'bg-primary-container',
   },
   {
     state: 'discharged',
     title: 'Status: Discharged',
-    lineClass: 'from-tertiary/40',
+    status: 'Discharged',
+    tone: 'warn',
     titleClass: 'text-tertiary',
-    railClass: 'bg-tertiary',
   },
 ];
 
 @Component({
   selector: 'app-batteries',
-  imports: [Header, Footer, RouterLink],
+  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState],
   templateUrl: './batteries.html',
   styleUrl: './batteries.css',
 })

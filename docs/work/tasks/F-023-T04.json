@@ -8,7 +8,8 @@
   "acceptance": [
     "docs/agents/areas.md drops the ModelService/runanywhere line and the VLM worker section; docs/agents/impact-map.md drops the vlm-worker rows; docs/agents/coverage.md drops the removed files",
     "docs/decisions/on-device-assistant.md records the outcome (A, 2026-11-26) and the owner's note that vision belongs in NERV (nerv:F-142)",
-    "Browser check: the batteries page loads, the footer shows no assistant, the console shows no wasm or worker errors; result recorded in F-023 Verification (Browser)"
+    "Browser check: the batteries page loads, the footer shows no assistant, the console shows no wasm or worker errors; result recorded in F-023 Verification (Browser)",
+    "AGENTS.md (project lines naming ModelService, runanywhere and the VLM worker), README.md (the build:worker line) and the .harness.json impact row vlm-worker-bundle drop what F-023-T03 removed (found 2026-12-15)"
   ],
   "dependsOn": [
     "F-023-T03"
@@ -17,7 +18,10 @@
     "docs/agents/**",
     "docs/decisions/on-device-assistant.md",
     "docs/work/records/F-023.md",
-    "generated:backlog-views"
+    "generated:backlog-views",
+    "AGENTS.md",
+    "README.md",
+    ".harness.json"
   ],
   "capabilities": [
     "bounded-edit",

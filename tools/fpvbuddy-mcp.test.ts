@@ -8,7 +8,7 @@ import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { validateSurfaceResult } from '@voidbrain/bricks/contract';
 import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
-import { createFpvBuddyMcpHandler, isAllowedMcpRequest, tickStorageReminderFallback, type FpvBuddyMcpOptions } from './fpvbuddy-mcp.js';
+import { BLACKBOX_REPORT_MAX_BYTES, createFpvBuddyMcpHandler, isAllowedMcpRequest, tickStorageReminderFallback, type FpvBuddyMcpOptions } from './fpvbuddy-mcp.js';
 import { openFpvBuddyStore } from './fpvbuddy-store.js';
 
 describe('FPVBuddy MCP HTTP server', () => {
@@ -61,6 +61,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'add_drone_like',
         'add_drone_log',
         'add_spares',
+        'blackbox_report',
         'fpv_preflight',
         'get_battery',
         'get_drone',
@@ -1007,6 +1008,52 @@ describe('FPVBuddy MCP HTTP server', () => {
     } finally {
       await client.close();
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('serves a read-only blackbox report, refusing an oversize or malformed log and keeping nothing (F-014-T02)', async () => {
+    const registry = new BatteryRegistry();
+    const fleet = new FleetStore();
+    const handler = createFpvBuddyMcpHandler({ registry, fleet, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-blackbox-test', version: '1.0.0' });
+    const header = 'time,gyroADC[0],gyroADC[1],gyroADC[2],rcCommand[3],motor[0],motor[1],motor[2],motor[3]';
+    const rows: string[] = [];
+    for (let i = 0; i < 2000; i++) {
+      const t = i * 500;
+      const s = Math.round(40 * Math.sin((2 * Math.PI * 180 * t) / 1e6));
+      rows.push([t, s, -s, 1, 1400, 1500, 1510, 1490, 1505].join(','));
+    }
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const tool = tools.find((t) => t.name === 'blackbox_report');
+      assert.equal(tool?.annotations?.readOnlyHint, true);
+      assert.match(tool?.description ?? '', /2 MiB/);
+
+      const report = await client.callTool({ name: 'blackbox_report', arguments: { csv: [header, ...rows].join('\n') } });
+      assert.equal(report.isError, undefined);
+      const data = report.structuredContent as { sampleCount: number; axes: unknown[]; candidates: unknown[] };
+      assert.equal(data.sampleCount, 2000);
+      assert.equal(data.axes.length, 3);
+
+      const oversize = await client.callTool({ name: 'blackbox_report', arguments: { csv: 'x'.repeat(BLACKBOX_REPORT_MAX_BYTES + 1) } });
+      assert.equal(oversize.isError, true);
+      assert.match(JSON.stringify(oversize.content), /larger than 2 MiB/);
+
+      const malformed = await client.callTool({ name: 'blackbox_report', arguments: { csv: 'time,gyroADC[0]\n1,2' } });
+      assert.equal(malformed.isError, true);
+      assert.match(JSON.stringify(malformed.content), /missing required/);
+
+      assert.deepEqual(registry.list(), []);
+      assert.deepEqual(fleet.listDrones(), []);
+      assert.deepEqual(fleet.listSpares(), []);
+    } finally {
+      await client.close();
     }
   });
 });

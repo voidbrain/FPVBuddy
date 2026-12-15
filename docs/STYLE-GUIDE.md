@@ -33,8 +33,9 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Family | Shared part | Sizes or variants | Local exceptions (reason) |
 |---|---|---|---|
 | Panel (header) | 🧱 Bricks `BxCard` in `shared/UI/header` (F-008-T04) | — | The fixed top position and the Material Symbols icon stay local |
-| Item row (battery with status rail) | `pages/batteries` | — | Local until F-008 adopts the Bricks target `BxStatusRow` / `BxListRow` |
-| Status mark (battery state) | `pages/batteries` state labels | — | Local until F-008 adopts the Bricks target `BxBadge` |
+| Item row (battery) | 🧱 Bricks `BxStatusRow` in `pages/batteries` (F-008-T05) | Tones `ok` (charged), `info` (stored), `warn` (discharged), `neutral` (retired) | The row link (`<a>` around the row) and the section headings stay local |
+| Status mark (battery state) | 🧱 Bricks `BxStatusRow`'s badge (F-008-T05) | The state in words plus the tone | — |
+| Empty list | 🧱 Bricks `BxEmptyState` (F-008-T05) | Title and hint | — |
 | Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). The vision buttons size to their text until Bricks has a full-width button (🧱 Bricks:F-009-T03) |
 | Bottom navigation | `nav` | three route links | Missing in Bricks 0.33.0 (F-008-T06): `BxTabs` is an in-page tablist, not a route bar (checked in F-008-T04) |
 
