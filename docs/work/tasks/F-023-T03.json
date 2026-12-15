@@ -4,7 +4,7 @@
   "parent": "F-023",
   "title": "Remove the model runtime, worker, dependencies and their state",
   "goal": "No on-device model code, worker, wasm asset or dependency is left (no dead code)",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "src/app/services/model.service.ts and src/app/services/runanywhere.ts are deleted; src/workers/vlm-worker.ts, src/app/services/workers/vlm-worker.js and public/workers/vlm-worker.js are deleted",
     "package.json drops @runanywhere/web, @runanywhere/web-llamacpp, @runanywhere/web-onnx and the build:worker script; package-lock.json regenerated",
