@@ -1177,6 +1177,50 @@ describe('FPVBuddy MCP HTTP server', () => {
     }
   });
 
+  it('does not apply twice a write journaled with the bare requestId before B-011', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-b011-legacy-'));
+    const before = openFpvBuddyStore(dir);
+    before.registry.register({
+      id: 'battery-3',
+      packNumber: 3,
+      brand: 'Example',
+      batteryType: 'LiPo 4S',
+      cellCount: 4,
+      capacityMah: 1300,
+      purchaseDate: '2026-01-01',
+      initialResistanceMohm: [3, 3, 3, 3],
+      recordedAt: '2026-01-01T00:00:00.000Z',
+    });
+    // The service before B-011: the cycle applied and its result journaled under the bare requestId.
+    const applied = { content: [{ type: 'text', text: 'applied before the update' }] };
+    before.registry.recordCycle('battery-3', 1);
+    before.requests.set('req-legacy-1', applied);
+
+    // After the update and a restart: the journal replays; the client retries the same write.
+    const store = openFpvBuddyStore(dir);
+    const handler = createFpvBuddyMcpHandler({
+      registry: store.registry,
+      fleet: store.fleet,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-legacy-request-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const retried = await client.callTool({ name: 'record_battery_cycle', arguments: { batteryId: 'battery-3', requestId: 'req-legacy-1' } });
+      assert.deepEqual(retried.content, applied.content);
+      assert.equal(store.registry.get('battery-3')?.cycles, 1);
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('names only registered tools and their arguments in the gauntlet pack (F-022-T02)', async () => {
     const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), allowedHost: '127.0.0.1' });
     server = createServer((request, response) => void handler(request, response));
