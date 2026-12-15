@@ -4,7 +4,7 @@
   "parent": "F-015",
   "title": "Builds and manufacturer docs survive a restart",
   "goal": "BuildStore and ManufacturerDocStore keep their data in the journal store (F-026) like the fleet",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Specs on a temporary directory, committed failing first: an imported build (components, wiring) and a registered doc are there after a restart; a re-import replaces the build in one journal entry; a failed import writes nothing"
   ],
