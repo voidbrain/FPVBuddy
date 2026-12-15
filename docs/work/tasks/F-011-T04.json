@@ -4,7 +4,7 @@
   "parent": "F-011",
   "title": "Drones and warehouse screens in FPVBuddy, built with bricks",
   "goal": "FPVBuddy has its own drones and warehouse (spares) screens for NERV to open",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "FPVBuddy gains a drones screen (drones, part slots and status, recent crashes) and a warehouse screen (spares by category, new and used counts) on the F-010 core, built with 🧱 bricks tokens, components and patterns from the start, with no local override",
     "Pieces bricks lacks follow F-008's rule (a bricks PR, or listed as FPVBuddy-only in docs/STYLE-GUIDE.md); specs and build pass"

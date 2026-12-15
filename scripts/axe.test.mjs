@@ -10,7 +10,12 @@ import { chromium } from 'playwright-core';
 import { serveDist } from './serve-dist.mjs';
 
 // Each main route and the page it lands on, so a changed redirect fails instead of scanning the wrong page.
-const ROUTES = { '/': '/batteries', '/batteries': '/batteries' };
+const ROUTES = {
+  '/': '/batteries',
+  '/batteries': '/batteries',
+  '/drones': '/drones',
+  '/warehouse': '/warehouse',
+};
 const SCHEMES = ['light', 'dark'];
 const FIXTURE = '/__test/axe-seeded';
 let server;
