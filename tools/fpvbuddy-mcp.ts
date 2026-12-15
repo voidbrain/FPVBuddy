@@ -17,7 +17,7 @@ import {
 } from '../src/fpv-core/index.js';
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
-import type { PinoutEntry } from '../src/fpv-core/build-docs.js';
+import { PINOUT_SIGNALS } from '../src/fpv-core/build-docs.js';
 import {
   batteryDetailSurface,
   batteryListSurface,
@@ -508,7 +508,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           }
         }),
     );
-    const text = (max: number) => z.string().min(1).max(max);
+    const text = (max: number) => z.string().trim().min(1).max(max);
     server.registerTool(
       'import_build',
       {
@@ -558,16 +558,15 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           model: text(200),
           title: text(200),
           sourceRef: text(500),
-          pinouts: z.array(z.object({ pad: text(50), signal: text(20), uart: z.string().max(20).optional(), notes: z.string().max(500).optional() })).max(200),
+          pinouts: z.array(z.object({ pad: text(50), signal: z.enum(PINOUT_SIGNALS), uart: z.string().max(20).optional(), notes: z.string().max(500).optional() })).max(200),
           requestId: text(200),
         },
         annotations: write,
       },
-      async ({ requestId, pinouts, ...input }) =>
+      async ({ requestId, ...input }) =>
         once(requestId, () => {
           try {
-            // The core checks each signal against its list and refuses an unknown one.
-            return result({ ...docs.registerManufacturerDoc({ ...input, pinouts: pinouts as PinoutEntry[] }) });
+            return result({ ...docs.registerManufacturerDoc(input) });
           } catch (error) {
             return failure(error);
           }
