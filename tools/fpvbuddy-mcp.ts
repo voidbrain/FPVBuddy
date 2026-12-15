@@ -14,7 +14,14 @@ import {
 } from '../src/fpv-core/index.js';
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
-import { batteryDetailSurface, batteryListSurface } from './fpvbuddy-surfaces.js';
+import {
+  batteryDetailSurface,
+  batteryListSurface,
+  crashListSurface,
+  droneDetailSurface,
+  droneListSurface,
+  spareListSurface,
+} from './fpvbuddy-surfaces.js';
 import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
 import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
 
@@ -256,7 +263,10 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         inputSchema: z.object({}),
         annotations: readOnly,
       },
-      async () => result({ drones: fleet.listDrones().map(publicDrone) }),
+      async () => {
+        const drones = fleet.listDrones().map(publicDrone);
+        return result({ drones, surface: droneListSurface(drones) });
+      },
     );
     server.registerTool(
       'get_drone',
@@ -270,7 +280,8 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       async ({ drone: key }) => {
         const drone = fleet.getDrone(key) ?? fleet.getDroneByName(key);
         if (!drone) return { content: [{ type: 'text', text: `Drone not found: ${key}` }], isError: true };
-        return result({ drone: publicDrone(drone), parts: fleet.listParts(drone.id) });
+        const parts = fleet.listParts(drone.id);
+        return result({ drone: publicDrone(drone), parts, surface: droneDetailSurface(drone, parts) });
       },
     );
     server.registerTool(
@@ -301,7 +312,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           total.newCount += spare.newCount;
           total.usedCount += spare.usedCount;
         }
-        return result({ spares, totals });
+        return result({ spares, totals, surface: spareListSurface(category, totals) });
       },
     );
     server.registerTool(
@@ -319,7 +330,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           .listCrashes(drone ? { droneName: drone } : {})
           .slice(0, limit ?? 10)
           .map((crash) => ({ ...crash, droneName: names.get(crash.droneId) ?? crash.droneId }));
-        return result({ crashes });
+        return result({ crashes, surface: crashListSurface(crashes) });
       },
     );
     server.registerTool(

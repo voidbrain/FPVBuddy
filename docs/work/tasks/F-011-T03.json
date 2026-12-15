@@ -4,7 +4,7 @@
   "parent": "F-011",
   "title": "Fleet tools return surface-typed data for bricks surface cards",
   "goal": "NERV renders drones, spares and crashes as 🧱 bricks surface cards in chat",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Each read-only fleet tool returns structured data with a surface type from the bricks genUI catalogue (the same contract as F-009-T03), validated by a spec against that schema",
     "A surface type bricks lacks is a bricks proposal, named here"
