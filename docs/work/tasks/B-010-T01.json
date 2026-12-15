@@ -30,7 +30,12 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 127,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "fleet-and-mcp"
   ]
