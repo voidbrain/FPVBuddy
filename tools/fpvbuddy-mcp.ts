@@ -4,9 +4,12 @@ import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
 import {
   analyzeBlackboxVibration,
+  answerWiring,
   assessPreflight,
   BatteryRegistry,
+  BuildStore,
   FleetStore,
+  ManufacturerDocStore,
   initialStorageReminderFallback,
   recordStorageAlertsRead,
   storageAlertsEnvelope,
@@ -14,6 +17,7 @@ import {
 } from '../src/fpv-core/index.js';
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
+import type { PinoutEntry } from '../src/fpv-core/build-docs.js';
 import {
   batteryDetailSurface,
   batteryListSurface,
@@ -48,6 +52,9 @@ function result<T extends Record<string, unknown>>(value: T) {
 export interface FpvBuddyMcpOptions {
   registry: BatteryRegistry;
   fleet?: FleetStore;
+  /** F-015-T05: builds and manufacturer docs (durable in the service). */
+  builds?: BuildStore;
+  docs?: ManufacturerDocStore;
   /** Results of applied writes by requestId (F-026: durable in the service). */
   requests?: RequestLog<ToolResult>;
   allowedHost: string;
@@ -120,6 +127,8 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   }
 
   const fleet = options.fleet ?? new FleetStore();
+  const builds = options.builds ?? new BuildStore();
+  const docs = options.docs ?? new ManufacturerDocStore();
   // Results of applied writes by requestId, shared by every request this handler serves (same lifetime as the registry).
   const applied = options.requests ?? new Map<string, ToolResult>();
   const once = (requestId: string, apply: () => ToolResult): ToolResult => {
@@ -498,6 +507,82 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
             return failure(error);
           }
         }),
+    );
+    const text = (max: number) => z.string().min(1).max(max);
+    server.registerTool(
+      'import_build',
+      {
+        title: 'Import a build',
+        description:
+          'Save an FPV drone build note: its name, the citation it comes from, its components (role and model) and optionally its cited wiring (from component and pad to component and pad, UART, verified). Importing a build with the same name again replaces its components and wiring. A write: retry with the same requestId and it applies once. Italiano: salva una build FPV con nome, fonte citata, componenti (ruolo e modello) ed eventualmente i collegamenti citati; reimportarla con lo stesso nome la sostituisce.',
+        inputSchema: {
+          name: text(200),
+          sourceRef: text(500),
+          notes: z.string().max(2000).optional(),
+          components: z.array(z.object({ role: text(50), model: text(200), sourceRef: text(500).optional(), notes: z.string().max(500).optional() })).min(1).max(50),
+          wiring: z
+            .array(
+              z.object({
+                fromComponent: text(200),
+                fromPad: text(50),
+                toComponent: text(200),
+                toPad: text(50),
+                uart: z.string().max(20).optional(),
+                sourceRef: text(500).optional(),
+                verified: z.boolean().optional(),
+                notes: z.string().max(500).optional(),
+              }),
+            )
+            .max(100)
+            .optional(),
+          requestId: text(200),
+        },
+        annotations: write,
+      },
+      async ({ requestId, ...input }) =>
+        once(requestId, () => {
+          try {
+            return result({ ...builds.importBuild(input) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'add_doc',
+      {
+        title: 'Add a manufacturer doc',
+        description:
+          'Register a cited manufacturer pinout document for an FPV component model: title, citation and pads with their signal (tx, rx, power_5v, power_vbat, gnd, boot, sbus, video, other) and optional UART. Adding a doc for the same model again replaces it. A write: retry with the same requestId and it applies once. Italiano: registra il documento del produttore con la piedinatura di un componente FPV (pad, segnale, UART), con la fonte citata.',
+        inputSchema: {
+          model: text(200),
+          title: text(200),
+          sourceRef: text(500),
+          pinouts: z.array(z.object({ pad: text(50), signal: text(20), uart: z.string().max(20).optional(), notes: z.string().max(500).optional() })).max(200),
+          requestId: text(200),
+        },
+        annotations: write,
+      },
+      async ({ requestId, pinouts, ...input }) =>
+        once(requestId, () => {
+          try {
+            // The core checks each signal against its list and refuses an unknown one.
+            return result({ ...docs.registerManufacturerDoc({ ...input, pinouts: pinouts as PinoutEntry[] }) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'wiring_answer',
+      {
+        title: 'Wiring answer',
+        description:
+          'Answer how to wire two FPV components (by model), from a saved build\'s cited wiring when buildName is given, else from two cited manufacturer docs; when neither says, known is false and nothing is guessed. Italiano: rispondi come collegare due componenti FPV dai collegamenti citati di una build salvata o da due documenti del produttore; se le fonti non lo dicono, known è false e non si indovina.',
+        inputSchema: { buildName: text(200).optional(), fromModel: text(200), toModel: text(200) },
+        annotations: readOnly,
+      },
+      async (query) => result({ ...answerWiring(builds, docs, query) }),
     );
     server.registerTool(
       'add_drone_like',

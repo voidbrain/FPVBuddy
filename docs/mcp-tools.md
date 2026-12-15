@@ -99,10 +99,11 @@ nerv tools grant fpvbuddy/list_spares --effect read
 nerv tools grant fpvbuddy/list_crashes --effect read
 nerv tools grant fpvbuddy/list_drone_log --effect read
 nerv tools grant fpvbuddy/blackbox_report --effect read
+nerv tools grant fpvbuddy/wiring_answer --effect read
 nerv tools
 ```
 
-The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour", "fpvbuddy.log_crash", "fpvbuddy.record_battery_resistance", "fpvbuddy.record_battery_cycle"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
+The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour", "fpvbuddy.log_crash", "fpvbuddy.record_battery_resistance", "fpvbuddy.record_battery_cycle", "fpvbuddy.import_build", "fpvbuddy.add_doc"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
 
 ```sh
 nerv tools grant fpvbuddy/set_battery_charge_state --effect write-external
@@ -114,6 +115,8 @@ nerv tools grant fpvbuddy/add_drone_like --effect write-external
 nerv tools grant fpvbuddy/set_drone_colour --effect write-external
 nerv tools grant fpvbuddy/add_drone_log --effect write-external
 nerv tools grant fpvbuddy/log_crash --effect write-external
+nerv tools grant fpvbuddy/import_build --effect write-external
+nerv tools grant fpvbuddy/add_doc --effect write-external
 ```
 
 Expected results: the first command confirms the endpoint was added; each grant confirms only the named read tool; the final `nerv tools` listing shows `list_batteries`, `get_battery`, `list_drones`, `get_drone`, `list_spares` and `list_crashes`, with no write tools. Call `list_batteries` and expect an empty battery list until FPVBuddy connects this service to durable storage. For the later owner-data check, expect battery summaries; call `get_battery` with an existing battery ID and expect its record, usage history, resistance history and health advice, with notes omitted.
@@ -141,6 +144,9 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `add_drone_like` | `name`, `like` (the drone it is built like, by name or id), optional `model` (must be that drone's), optional `colour`, `requestId` | `drone` (with `colour`), `model`, `parts` (`category`, `position`, `componentModel`) copied from the source's current parts and `partCount`; no spare is taken from home or the field bag; an unknown source drone, another model or a name already taken is refused and changes nothing | **Write**, as above |
 | `set_drone_colour` | `drone` (name or id), `colour`, `requestId` | `drone` with its preferred colour (used for its printed parts) | **Write**, as above |
 | `add_drone_log` | `drone` (name or id), `text`, optional `kind` (`check` \| `repair` \| `note`, default `note`), optional `part`, optional `date`, `requestId` | `entry` with `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text`; retry with the same `requestId` applies once | **Write**, as above |
+| `import_build` | `name`, `sourceRef` (the citation), `components` (1–50: `role`, `model`, optional `sourceRef`, `notes`), optional `wiring` (`fromComponent`, `fromPad`, `toComponent`, `toPad`, optional `uart`, `sourceRef`, `verified` (default true), `notes`), optional `notes`, `requestId` | `buildId`, `name`, `shareable` (false), `componentCount`, `wiringCount`; a build with the same name (any case or spacing) is replaced; retry with the same `requestId` applies once; no component or invalid input comes back as a tool error and changes nothing | **Write**, as above |
+| `add_doc` | `model`, `title`, `sourceRef` (the citation), `pinouts` (`pad`, `signal`: `tx` \| `rx` \| `power_5v` \| `power_vbat` \| `gnd` \| `boot` \| `sbus` \| `video` \| `other`, optional `uart`, `notes`), `requestId` | `docId`, `model`, `sourceRef`; a doc for the same model is replaced; retry with the same `requestId` applies once; an unknown signal comes back as a tool error and changes nothing | **Write**, as above |
+| `wiring_answer` | optional `buildName`, `fromModel`, `toModel` | `known`, `connections` (`fromComponent`, `fromPad`, `toComponent`, `toPad`, optional `uart`, `citation`), `citations`, `reason`: from the saved build's wiring first, else from the two models' docs; `known: false` with the reason when the sources do not say or the build's wiring is unverified, never a guess | Read-only |
 
 ### Storage reminders when NERV stops reading (F-013-T05)
 
