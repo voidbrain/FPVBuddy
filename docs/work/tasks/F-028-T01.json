@@ -4,7 +4,7 @@
   "parent": "F-028",
   "title": "The to-print list names the drone's colour",
   "goal": "A printed part comes out in its drone's colour",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-05 in a NERV chat: \"butter preferred (not mandatory) color is teal, smoke orange, supernova golden\"",
     "A to-print item for a printed part of a drone with a preferred colour names that colour when the spare names none; a spare's own colour wins",
