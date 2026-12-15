@@ -54,6 +54,7 @@
     "mcp:build": "tsc -p tsconfig.mcp.json && node -e \"require('node:fs').writeFileSync('dist/mcp/package.json', '{\\\"type\\\":\\\"module\\\"}\\n')\"",
     "mcp:test": "npm run mcp:build && node --test dist/mcp/tools/fpvbuddy-mcp.test.js dist/mcp/tools/fpvbuddy-store.test.js dist/mcp/tools/fpvbuddy-backup.test.js dist/mcp/tools/fpvbuddy-nerv-import.test.js",
     "deps:install": "node tools/install-deps.mjs",
+    "worktree:sweep": "node tools/worktree-sweep.mjs",
     "deps:audit": "node tools/dependency-audit.mjs",
     "check:source-sizes": "node tools/check-source-sizes.mjs",
     "check:pr-record": "node tools/check-pr-record.mjs",

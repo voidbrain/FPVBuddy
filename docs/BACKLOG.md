@@ -913,9 +913,9 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-110-T01 — Copy the changed files from v14.4.0 and move the stamp (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -925,10 +925,17 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-110-t01"></a>F-110-T01 — Copy the changed files from v14.4.0 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #129](https://github.com/voidbrain/FPVBuddy/pull/129) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-110-t01"></a>F-110-T01 — Copy the changed files from v14.4.0 and move the stamp | — | 0 h | Completed | [PR #129](https://github.com/voidbrain/FPVBuddy/pull/129) recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -938,6 +945,47 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-110-T01: [PR #129](https://github.com/voidbrain/FPVBuddy/pull/129) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### <a id="f-111"></a>[✨ F-111](#top)
+
+**Reconcile Harness 14.4.0 -> 14.5.2**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-111-T01 — Copy the changed files from v14.5.2 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.0, v14.5.1 and v14.5.2 (2026-12-15) are a minor and two patches released at agent speed: a new tools/worktree-sweep.mjs frees installs in idle worktrees and guards free disk, deps:install refuses below the free-disk threshold, check-freshness lists worktrees holding installs, the brief says a lane frees its installs (14.5.0); the lander lands ready PRs while another keeps getting new heads (14.5.1); 15 copied tools compare real paths, so started through a symlinked path they no longer print nothing and exit 0 (14.5.2). This repository is on 14.4.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-111-t01"></a>F-111-T01 — Copy the changed files from v14.5.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #130](https://github.com/voidbrain/FPVBuddy/pull/130) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-111.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-111-T01: [PR #130](https://github.com/voidbrain/FPVBuddy/pull/130) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
