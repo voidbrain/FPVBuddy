@@ -4,7 +4,7 @@
   "parent": "F-022",
   "title": "Pin gauntlet-protocol, validate in CI and record the skips",
   "goal": "The pack's frame exists",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposals 1 to 3 of the shared-asset review, solution:F-016-T05); same message: \"nerv and all modules will need to work with Italian\".",
     "@voidbrain/gauntlet-protocol is a pinned devDependency and `gauntlet validate` runs in CI",
