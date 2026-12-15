@@ -42,5 +42,11 @@
   "category": "code",
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 125,
+      "note": "recorded"
+    }
   ]
 }
