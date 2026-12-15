@@ -7,86 +7,53 @@
   class="pt-20 pb-64 px-4 max-w-2xl mx-auto overflow-y-auto"
   style="max-height: calc(100vh - 80px)"
 >
-  <div class="space-y-10">
-    @for (group of groups; track group.state) {
-      <section>
-        <div class="flex items-center gap-3 mb-4 px-2">
-          <div
-            class="h-[2px] flex-grow bg-gradient-to-r to-transparent"
-            [class]="group.lineClass"
-          ></div>
+  @if (groups.length === 0 && retired.length === 0) {
+    <bx-empty-state title="No batteries yet" hint="Register a pack to see it here." />
+  } @else {
+    <div class="space-y-10">
+      @for (group of groups; track group.state) {
+        <section>
           <h2
-            class="font-headline text-[10px] font-bold uppercase tracking-[0.2em]"
+            class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2"
             [class]="group.titleClass"
           >
             {{ group.title }}
           </h2>
-        </div>
-        <div class="space-y-3">
-          @for (battery of group.batteries; track battery.id) {
-            <a
-              [routerLink]="['/batteries', battery.id]"
-              class="block relative bg-surface-container-high overflow-hidden rounded-lg group active:scale-[0.98] transition-transform"
-            >
-              <div class="status-rail" [class]="group.railClass"></div>
-              <div class="p-4 pl-6 flex justify-between items-center">
-                <div>
-                  <p class="font-headline text-lg font-bold text-on-surface leading-tight">
-                    Battery #{{ battery.packNumber }}
-                  </p>
-                  <p class="font-body text-xs text-on-surface-variant">
-                    {{ description(battery) }}
-                  </p>
-                </div>
-                <span
-                  class="material-symbols-outlined text-on-surface-variant opacity-30 group-hover:opacity-100 transition-opacity"
-                  aria-hidden="true"
-                  >chevron_right</span
-                >
-              </div>
-            </a>
-          }
-        </div>
-      </section>
-    }
-    @if (retired.length > 0) {
-      <section>
-        <div class="flex items-center gap-3 mb-4 px-2">
-          <div class="h-[2px] flex-grow bg-gradient-to-r from-outline/40 to-transparent"></div>
+          <div class="space-y-3">
+            @for (battery of group.batteries; track battery.id) {
+              <a [routerLink]="['/batteries', battery.id]" class="block">
+                <bx-status-row
+                  [label]="'Battery #' + battery.packNumber"
+                  [status]="group.status"
+                  [tone]="group.tone"
+                  [detail]="description(battery)"
+                />
+              </a>
+            }
+          </div>
+        </section>
+      }
+      @if (retired.length > 0) {
+        <section>
           <h2
-            class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant"
+            class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
           >
             Status: Retired
           </h2>
-        </div>
-        <div class="space-y-3">
-          @for (battery of retired; track battery.id) {
-            <!-- Dismissed State: lower surface, muted text, dimmed rail and icon; dimming the text would fail contrast (F-020-T01) -->
-            <div
-              class="relative bg-surface-container-low overflow-hidden rounded-lg group grayscale pointer-events-none"
-            >
-              <div class="status-rail bg-outline opacity-40"></div>
-              <div class="p-4 pl-6 flex justify-between items-center">
-                <div>
-                  <p class="font-headline text-lg font-bold text-on-surface-variant leading-tight">
-                    Battery #{{ battery.packNumber }}
-                  </p>
-                  <p class="font-body text-xs text-on-surface-variant">
-                    {{ battery.brand }} {{ battery.batteryType }} (Retired)
-                  </p>
-                </div>
-                <span
-                  class="material-symbols-outlined text-on-surface-variant opacity-40"
-                  aria-hidden="true"
-                  >block</span
-                >
-              </div>
-            </div>
-          }
-        </div>
-      </section>
-    }
-  </div>
+          <div class="space-y-3">
+            @for (battery of retired; track battery.id) {
+              <bx-status-row
+                [label]="'Battery #' + battery.packNumber"
+                status="Retired"
+                tone="neutral"
+                [detail]="battery.brand + ' ' + battery.batteryType"
+              />
+            }
+          </div>
+        </section>
+      }
+    </div>
+  }
 
   <app-footer></app-footer>
 </main>
