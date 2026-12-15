@@ -7,10 +7,4 @@
 
 ## Services (`src/app/services/`)
 
-- `ModelService` and `runanywhere` coordinate local on-device LLM/VLM model loading and inference via WebAssembly/ONNX/WebGPU.
-- Keep `serve` headers (`Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: credentialless` in `angular.json`) intact for SharedArrayBuffer/WASM worker support.
-
-## VLM Worker (`src/workers/vlm-worker.ts`)
-
-- `src/workers/vlm-worker.ts` compiles to `public/workers/vlm-worker.js` via `npm run build:worker`.
-- Whenever `src/workers/vlm-worker.ts` changes, regenerate `public/workers/vlm-worker.js` in the same PR.
+- `BatteryRegistryService` and `FleetService` hold the app's one battery registry and fleet store, seeded with invented demo data until the app reads the MCP service's store.

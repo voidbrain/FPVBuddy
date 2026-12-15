@@ -93,20 +93,6 @@
   },
   "impact": [
     {
-      "id": "vlm-worker-bundle",
-      "when": [
-        "src/workers/vlm-worker.ts"
-      ],
-      "then": "public/workers/vlm-worker.js",
-      "run": "npm run build:worker",
-      "checked": "CI build",
-      "inputs": [
-        "src/workers/vlm-worker.ts"
-      ],
-      "couplings": [],
-      "outside": []
-    },
-    {
       "id": "work-items",
       "when": [
         "docs/work/**",
