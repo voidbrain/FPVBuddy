@@ -4,7 +4,7 @@
   "parent": "B-011",
   "title": "Failing test, then key once() by tool name and requestId",
   "goal": "Failing test, then key once() by tool name and requestId",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A test in tools/fpvbuddy-mcp.test.ts: the same requestId on two different tools applies both; a repeat on the same tool still returns the first result."
   ],

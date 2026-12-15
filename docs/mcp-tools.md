@@ -68,7 +68,7 @@ launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
 
 ## Data (F-026)
 
-The service keeps its batteries, fleet, spares, crashes and applied write `requestId`s in one append-only journal, `fpvbuddy.jsonl`, in `FPVBUDDY_DATA_DIR` (an absolute path; default `~/.fpvbuddy/data`, created with owner-only permissions). Each change is one JSON line written and synced before the tool answers; at start the service replays the journal, and a last line torn by a crash is dropped. A line that is not a valid change stops the start with its line number: fix or move the file, never edit it while the service runs. The start log names the data directory.
+The service keeps its batteries, fleet, spares, crashes and applied write `requestId`s (per tool: the same `requestId` on another write tool still applies) in one append-only journal, `fpvbuddy.jsonl`, in `FPVBUDDY_DATA_DIR` (an absolute path; default `~/.fpvbuddy/data`, created with owner-only permissions). Each change is one JSON line written and synced before the tool answers; at start the service replays the journal, and a last line torn by a crash is dropped. A line that is not a valid change stops the start with its line number: fix or move the file, never edit it while the service runs. The start log names the data directory.
 
 To load a fleet or spares file (`FleetImportFile`, `{ "version": 1, "drones": [], "spares": [...] }`), build, import, then restart so the running service reads it:
 

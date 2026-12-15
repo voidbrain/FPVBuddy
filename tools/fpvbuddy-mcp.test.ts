@@ -976,8 +976,9 @@ describe('FPVBuddy MCP HTTP server', () => {
       const reopened = openFpvBuddyStore(dir);
       assert.equal(reopened.registry.get('battery-7')?.cycles, 3);
       assert.equal(reopened.registry.resistanceHistory('battery-7').length, 3);
-      assert.ok(reopened.requests.get('req-cycle-1'));
-      assert.ok(reopened.requests.get('req-ir-1'));
+      // B-011: applied requests are keyed by tool and requestId.
+      assert.ok(reopened.requests.get('record_battery_cycle:req-cycle-1'));
+      assert.ok(reopened.requests.get('record_battery_resistance:req-ir-1'));
     } finally {
       await client.close();
       rmSync(dir, { recursive: true, force: true });

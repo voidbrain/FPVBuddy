@@ -129,13 +129,15 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   const fleet = options.fleet ?? new FleetStore();
   const builds = options.builds ?? new BuildStore();
   const docs = options.docs ?? new ManufacturerDocStore();
-  // Results of applied writes by requestId, shared by every request this handler serves (same lifetime as the registry).
+  // Results of applied writes by tool and requestId, shared by every request this handler serves (same lifetime as the registry).
+  // B-011: keyed by tool too, so the same requestId on another write tool still applies.
   const applied = options.requests ?? new Map<string, ToolResult>();
-  const once = (requestId: string, apply: () => ToolResult): ToolResult => {
-    const previous = applied.get(requestId);
+  const once = (tool: string, requestId: string, apply: () => ToolResult): ToolResult => {
+    const key = `${tool}:${requestId}`;
+    const previous = applied.get(key);
     if (previous) return previous;
     const outcome = apply();
-    if (!outcome.isError) applied.set(requestId, outcome);
+    if (!outcome.isError) applied.set(key, outcome);
     return outcome;
   };
 
@@ -357,7 +359,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ batteryId, state, requestId, recordedAt }) =>
-        once(requestId, () => {
+        once('set_battery_charge_state', requestId, () => {
           try {
             return result({ battery: options.registry.recordState(batteryId, state, recordedAt) });
           } catch (error) {
@@ -380,7 +382,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ batteryId, valuesMohm, requestId, recordedAt }) =>
-        once(requestId, () => {
+        once('record_battery_resistance', requestId, () => {
           try {
             const entry = options.registry.recordResistance(batteryId, valuesMohm, recordedAt);
             return result({
@@ -407,7 +409,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ batteryId, count, requestId }) =>
-        once(requestId, () => {
+        once('record_battery_cycle', requestId, () => {
           try {
             return result({ battery: options.registry.recordCycle(batteryId, count) });
           } catch (error) {
@@ -446,7 +448,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ lines, requestId }) =>
-        once(requestId, () => {
+        once('add_spares', requestId, () => {
           try {
             return result({ added: fleet.addSpares(lines).map(spareLine) });
           } catch (error) {
@@ -469,7 +471,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ model, place, condition, requestId }) =>
-        once(requestId, () => {
+        once('take_spare', requestId, () => {
           try {
             const spare = fleet.takeSpare(model, place, condition);
             return result({
@@ -498,7 +500,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ drone, category, position, damage, spareUsed, crashedAt, requestId }) =>
-        once(requestId, () => {
+        once('log_crash', requestId, () => {
           try {
             const crash = fleet.recordCrash({ droneName: drone, category, position, damage, spareUsed, crashedAt });
             const owner = fleet.getDrone(crash.droneId);
@@ -540,7 +542,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ requestId, ...input }) =>
-        once(requestId, () => {
+        once('import_build', requestId, () => {
           try {
             return result({ ...builds.importBuild(input) });
           } catch (error) {
@@ -564,7 +566,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ requestId, ...input }) =>
-        once(requestId, () => {
+        once('add_doc', requestId, () => {
           try {
             return result({ ...docs.registerManufacturerDoc(input) });
           } catch (error) {
@@ -599,7 +601,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ name, like, model, colour, requestId }) =>
-        once(requestId, () => {
+        once('add_drone_like', requestId, () => {
           try {
             const built = fleet.addDroneLike({ name, like, model, colour });
             return result({
@@ -627,7 +629,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ drone, colour, requestId }) =>
-        once(requestId, () => {
+        once('set_drone_colour', requestId, () => {
           try {
             return result({ drone: publicDrone(fleet.setDroneColour(drone, colour)) });
           } catch (error) {
@@ -677,7 +679,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ drone, text, kind, part, date, requestId }) =>
-        once(requestId, () => {
+        once('add_drone_log', requestId, () => {
           try {
             const entry = fleet.addDroneLog({ drone, text, kind, part, date });
             const owner = fleet.getDrone(entry.droneId);
