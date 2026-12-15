@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { validateSurfaceResult } from '@voidbrain/bricks/contract';
-import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
+import { BatteryRegistry, BuildStore, FleetStore, ManufacturerDocStore } from '../src/fpv-core/index.js';
 import { BLACKBOX_REPORT_MAX_BYTES, createFpvBuddyMcpHandler, isAllowedMcpRequest, tickStorageReminderFallback, type FpvBuddyMcpOptions } from './fpvbuddy-mcp.js';
 import { openFpvBuddyStore } from './fpvbuddy-store.js';
 
@@ -1145,6 +1145,37 @@ describe('FPVBuddy MCP HTTP server', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+  it('scopes a requestId by tool: the same id on two write tools applies both, a repeat on one tool applies once (B-011)', async () => {
+    const builds = new BuildStore();
+    const docs = new ManufacturerDocStore();
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), builds, docs, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-request-scope-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      // Invented build and doc only.
+      const build = { name: 'Wren 3', sourceRef: 'build-sheet:wren-3', components: [{ role: 'fc', model: 'Orbis F7' }], requestId: 'r1' };
+      const imported = await client.callTool({ name: 'import_build', arguments: build });
+      assert.equal(imported.isError, undefined);
+      const doc = { model: 'Kite GPS', title: 'Kite GPS manual', sourceRef: 'manual:kite-gps', pinouts: [{ pad: 'TX', signal: 'tx' }], requestId: 'r1' };
+      const added = await client.callTool({ name: 'add_doc', arguments: doc });
+      assert.equal(added.isError, undefined);
+      assert.equal((added.structuredContent as { model?: string }).model, 'Kite GPS');
+      assert.equal(docs.getDoc('Kite GPS')?.pinouts.length, 1);
+
+      const repeated = await client.callTool({ name: 'add_doc', arguments: { ...doc, title: 'Changed title' } });
+      assert.deepEqual(repeated.structuredContent, added.structuredContent);
+      assert.equal(docs.getDoc('Kite GPS')?.title, 'Kite GPS manual');
+      assert.equal(builds.listBuilds().length, 1);
+    } finally {
+      await client.close();
+    }
+  });
+
   it('serves a read-only blackbox report, refusing an oversize or malformed log and keeping nothing (F-014-T02)', async () => {
     const registry = new BatteryRegistry();
     const fleet = new FleetStore();
