@@ -384,17 +384,20 @@ describe('FPVBuddy MCP HTTP server', () => {
       }
 
       const drones = await client.callTool({ name: 'list_drones', arguments: {} });
+      const surfaceOf = (r: { structuredContent?: unknown }) => (r.structuredContent as { surface?: unknown }).surface;
       assert.deepEqual(drones.structuredContent, {
         drones: [
           { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
           { id: 'drone-b', name: 'Bravo', createdAt: '2026-01-02T00:00:00.000Z' },
         ],
+        surface: surfaceOf(drones),
       });
 
       const detail = await client.callTool({ name: 'get_drone', arguments: { drone: 'Alpha' } });
       assert.deepEqual(detail.structuredContent, {
         drone: { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
         parts: fleet.listParts('drone-a'),
+        surface: surfaceOf(detail),
       });
       assert.equal((detail.structuredContent as { parts: { status: string }[] }).parts[0]!.status, 'damaged');
       const byId = await client.callTool({ name: 'get_drone', arguments: { drone: 'drone-b' } });
@@ -409,6 +412,7 @@ describe('FPVBuddy MCP HTTP server', () => {
           { componentModel: 'Motor Y2', category: 'motor', newCount: 2, usedCount: 2 },
         ],
         totals: [{ category: 'motor', newCount: 4, usedCount: 3 }],
+        surface: surfaceOf(motors),
       });
       const all = await client.callTool({ name: 'list_spares', arguments: {} });
       assert.equal((all.structuredContent as { totals: unknown[] }).totals.length, 3);
@@ -429,6 +433,30 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.equal((limited.structuredContent as { crashes: unknown[] }).crashes.length, 1);
       const alpha = await client.callTool({ name: 'list_crashes', arguments: { drone: 'Alpha' } });
       assert.deepEqual((alpha.structuredContent as { crashes: { droneName: string }[] }).crashes.map((c) => c.droneName), ['Alpha']);
+
+      // F-011-T03: each fleet tool returns a surface from the bricks genUI catalogue, validated by bricks' own contract.
+      const cards = [drones, detail, motors, crashes].map((r) => surfaceOf(r) as { component: string; props: { title: string; detail: string; status: string } });
+      for (const card of cards) {
+        const checked = validateSurfaceResult(card);
+        assert.equal(checked.ok, true, JSON.stringify(checked));
+        assert.equal(card.component, 'nerv-status-card');
+      }
+      assert.deepEqual(cards[0]!.props, { title: 'Drones', detail: '2 drones: Alpha (Example 5in), Bravo.', status: 'ok' });
+      assert.deepEqual(cards[1]!.props, {
+        title: 'Drone Alpha',
+        detail: 'Example 5in. 1 part: 0 installed, 1 damaged. Damaged: motor front-left Motor X1.',
+        status: 'error',
+      });
+      assert.deepEqual(cards[2]!.props, { title: 'Spares: motor', detail: 'motor: 4 new, 3 used.', status: 'ok' });
+      assert.deepEqual(cards[3]!.props, {
+        title: 'Crashes',
+        detail: '2 recent: 2026-02-02 Bravo, frame arm: cracked arm; 2026-02-01 Alpha, motor front-left: bent shaft.',
+        status: 'ok',
+      });
+      const bravo = surfaceOf(await client.callTool({ name: 'get_drone', arguments: { drone: 'Bravo' } })) as { props: { detail: string; status: string } };
+      assert.deepEqual(bravo.props, { title: 'Drone Bravo', detail: 'No parts recorded.', status: 'ok' });
+      const none = surfaceOf(await client.callTool({ name: 'list_crashes', arguments: { drone: 'Nobody' } })) as { props: { detail: string } };
+      assert.equal(none.props.detail, 'No crash recorded.');
     } finally {
       await client.close();
     }
