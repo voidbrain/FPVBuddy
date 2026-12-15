@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "Cycles per week (and flights, once recorded) as a bricks bar chart",
   "goal": "The owner sees how much each pack is used",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A bar chart of charge cycles per week across the fleet or per pack; flights per week only if FPVBuddy records flights by then, otherwise noted in the record",
     "Unit test for the weekly grouping"

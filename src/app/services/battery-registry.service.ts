@@ -61,6 +61,24 @@ function seedDemoBatteries(registry: BatteryRegistry): void {
     initialState: 'discharged',
     initialResistanceMohm: [12, 12.5, 12.2],
   });
+  // Dated charge and discharge rows for the cycles-per-week chart (F-025-T02); end states unchanged.
+  const uses: [string, 'charged' | 'discharged' | 'stored', string][] = [
+    ['bat-9', 'charged', '2026-05-04T08:00:00.000Z'],
+    ['bat-9', 'discharged', '2026-05-04T18:00:00.000Z'],
+    ['bat-15', 'charged', '2026-05-05T08:00:00.000Z'],
+    ['bat-15', 'discharged', '2026-05-05T18:00:00.000Z'],
+    ['bat-15', 'stored', '2026-05-05T20:00:00.000Z'],
+    ['bat-9', 'charged', '2026-05-06T08:00:00.000Z'],
+    ['bat-9', 'discharged', '2026-05-07T18:00:00.000Z'],
+    ['bat-9', 'charged', '2026-05-12T08:00:00.000Z'],
+    ['bat-9', 'discharged', '2026-05-12T18:00:00.000Z'],
+    ['bat-15', 'charged', '2026-05-13T08:00:00.000Z'],
+    ['bat-15', 'discharged', '2026-05-14T18:00:00.000Z'],
+    ['bat-15', 'stored', '2026-05-14T20:00:00.000Z'],
+    ['bat-9', 'charged', '2026-05-26T08:00:00.000Z'],
+    ['bat-9', 'discharged', '2026-05-27T18:00:00.000Z'],
+  ];
+  for (const [id, state, at] of uses) registry.recordState(id, state, at);
   registry.retire('bat-6', '2026-06-01T10:00:00.000Z');
 }
 

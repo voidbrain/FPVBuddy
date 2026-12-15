@@ -46,4 +46,24 @@ describe('batteries page on Bricks (F-008-T05)', () => {
     expect(el.querySelector('h2')).toBeNull();
     expect(el.querySelector('bx-empty-state')?.textContent).toContain('No batteries yet');
   });
+
+  it('draws charge cycles per week across the fleet as a Bricks bar chart (F-025-T02)', () => {
+    const el = render();
+    const chart = el.querySelector('bx-bar-chart');
+    expect(chart).toBeTruthy();
+    const rows = Array.from(chart!.querySelectorAll('tbody tr')).map((tr) =>
+      Array.from(tr.querySelectorAll('th, td')).map((c) => c.textContent?.trim()),
+    );
+    expect(rows).toEqual([
+      ['2026-05-04', '3'],
+      ['2026-05-11', '2'],
+      ['2026-05-18', '0'],
+      ['2026-05-25', '1'],
+    ]);
+  });
+
+  it('shows no chart when there is no battery', () => {
+    const el = render(new BatteryRegistry());
+    expect(el.querySelector('bx-bar-chart')).toBeNull();
+  });
 });
