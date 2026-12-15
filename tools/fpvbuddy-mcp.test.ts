@@ -58,6 +58,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       await client.connect(transport);
       const { tools } = await client.listTools();
       assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+        'add_doc',
         'add_drone_like',
         'add_drone_log',
         'add_spares',
@@ -65,6 +66,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'fpv_preflight',
         'get_battery',
         'get_drone',
+        'import_build',
         'list_batteries',
         'list_crashes',
         'list_drone_log',
@@ -77,6 +79,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'set_battery_charge_state',
         'set_drone_colour',
         'take_spare',
+        'wiring_answer',
       ]);
       // F-012: the write tools; every other tool stays read-only.
       const writes = [
@@ -89,6 +92,8 @@ describe('FPVBuddy MCP HTTP server', () => {
         'set_drone_colour',
         'add_drone_log',
         'log_crash',
+        'import_build',
+        'add_doc',
       ];
       assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
 
@@ -1039,6 +1044,95 @@ describe('FPVBuddy MCP HTTP server', () => {
     }
   });
 
+  it('imports a build and adds a manufacturer doc as durable writes applied once, and answers wiring from them (F-015-T05)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-f015-t05-'));
+    const store = openFpvBuddyStore(dir);
+    const handler = createFpvBuddyMcpHandler({
+      ...store,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-builds-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const annotations = (name: string) => tools.find((t) => t.name === name)?.annotations;
+      const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
+      assert.deepEqual(annotations('import_build'), write);
+      assert.deepEqual(annotations('add_doc'), write);
+      assert.equal(annotations('wiring_answer')?.readOnlyHint, true);
+      for (const name of ['import_build', 'add_doc', 'wiring_answer']) {
+        assert.match(tools.find((t) => t.name === name)?.description ?? '', /Italiano:/);
+      }
+
+      // Invented build and docs only.
+      const build = {
+        name: 'Nimbus 5',
+        sourceRef: 'build-sheet:nimbus-5',
+        components: [
+          { role: 'fc', model: 'Orbis F7' },
+          { role: 'rx', model: 'Lark RX' },
+        ],
+        wiring: [{ fromComponent: 'Lark RX', fromPad: 'TX', toComponent: 'Orbis F7', toPad: 'R2', uart: 'UART2' }],
+        requestId: 'req-build-1',
+      };
+      const imported = await client.callTool({ name: 'import_build', arguments: build });
+      assert.equal(imported.isError, undefined);
+      const importedBuild = imported.structuredContent as { buildId: string; name: string; componentCount: number; wiringCount: number };
+      assert.deepEqual({ ...importedBuild, buildId: undefined }, { buildId: undefined, name: 'Nimbus 5', shareable: false, componentCount: 2, wiringCount: 1 });
+      const retried = await client.callTool({ name: 'import_build', arguments: build });
+      assert.deepEqual(retried.structuredContent, imported.structuredContent);
+      assert.equal(store.builds.listBuilds().length, 1);
+
+      const docArgs = (model: string, sourceRef: string, pinouts: unknown[], requestId: string) => ({ model, title: `${model} manual`, sourceRef, pinouts, requestId });
+      const added = await client.callTool({
+        name: 'add_doc',
+        arguments: docArgs('Kite GPS', 'manual:kite-gps', [{ pad: 'TX', signal: 'tx' }, { pad: 'RX', signal: 'rx' }], 'req-doc-1'),
+      });
+      assert.equal(added.isError, undefined);
+      assert.equal((added.structuredContent as { model: string }).model, 'Kite GPS');
+      await client.callTool({
+        name: 'add_doc',
+        arguments: docArgs('Lumo F4', 'manual:lumo-f4', [{ pad: 'T4', signal: 'tx', uart: 'UART4' }, { pad: 'R4', signal: 'rx', uart: 'UART4' }], 'req-doc-2'),
+      });
+
+      const fromBuild = await client.callTool({ name: 'wiring_answer', arguments: { buildName: 'nimbus 5', fromModel: 'Lark RX', toModel: 'Orbis F7' } });
+      assert.deepEqual(fromBuild.structuredContent, {
+        known: true,
+        connections: [{ fromComponent: 'Lark RX', fromPad: 'TX', toComponent: 'Orbis F7', toPad: 'R2', uart: 'UART2', citation: 'build-sheet:nimbus-5' }],
+        citations: ['build-sheet:nimbus-5'],
+        reason: 'Answered from saved build Nimbus 5 (build-sheet:nimbus-5).',
+      });
+      const fromDocs = await client.callTool({ name: 'wiring_answer', arguments: { fromModel: 'Kite GPS', toModel: 'Lumo F4' } });
+      const docsAnswer = fromDocs.structuredContent as { known: boolean; connections: { fromPad: string; toPad: string }[]; citations: string[] };
+      assert.equal(docsAnswer.known, true);
+      assert.deepEqual(docsAnswer.connections.map((c) => [c.fromPad, c.toPad]), [['TX', 'R4'], ['RX', 'T4']]);
+      assert.deepEqual(docsAnswer.citations, ['manual:kite-gps', 'manual:lumo-f4']);
+      const unknown = await client.callTool({ name: 'wiring_answer', arguments: { fromModel: 'Kite GPS', toModel: 'Nope VTX' } });
+      assert.equal((unknown.structuredContent as { known: boolean }).known, false);
+
+      // Refused input writes nothing.
+      const noComponents = await client.callTool({ name: 'import_build', arguments: { ...build, name: 'Empty', components: [], requestId: 'req-build-2' } });
+      assert.equal(noComponents.isError, true);
+      const badSignal = await client.callTool({ name: 'add_doc', arguments: docArgs('Odd ESC', 'manual:odd', [{ pad: 'X', signal: 'laser' }], 'req-doc-3') });
+      assert.equal(badSignal.isError, true);
+      assert.equal(store.builds.listBuilds().length, 1);
+      assert.equal(store.docs.getDoc('Odd ESC'), undefined);
+
+      // Durable: a reopened store still answers from the build.
+      const reopened = openFpvBuddyStore(dir);
+      assert.equal(reopened.builds.getBuild('Nimbus 5')?.wiring.length, 1);
+      assert.equal(reopened.docs.getDoc('Kite GPS')?.pinouts.length, 2);
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
   it('serves a read-only blackbox report, refusing an oversize or malformed log and keeping nothing (F-014-T02)', async () => {
     const registry = new BatteryRegistry();
     const fleet = new FleetStore();
