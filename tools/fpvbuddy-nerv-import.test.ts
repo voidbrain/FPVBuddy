@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { importNervExport } from './fpvbuddy-nerv-import.js';
+import { importNervExport, nervImportReport } from './fpvbuddy-nerv-import.js';
 import { openFpvBuddyStore } from './fpvbuddy-store.js';
 
 // The invented fixture (the same rows as src/fpv-core/nerv-export.spec.ts); compiled tests run from dist/mcp/tools.
@@ -89,5 +89,45 @@ describe('NERV import (F-017-T02)', () => {
     const dataDir = tempDir();
     openFpvBuddyStore(dataDir).fleet.addDrone({ name: 'Zephyr 5' });
     assert.throws(() => importNervExport(dataDir, fixture, options(tempDir(), true)), /drones d1: drone "Zephyr 5" already exists/);
+  });
+
+  it('reports per-table counts and a field-by-field sample keyed by both ids, writing nothing (F-017-T03)', () => {
+    const dataDir = tempDir();
+    const outside = tempDir();
+    importNervExport(dataDir, fixture, options(outside, false));
+    const idMapPath = join(outside, 'id-map.json');
+    const { idMap } = JSON.parse(readFileSync(idMapPath, 'utf8')) as { idMap: Record<string, Record<string, string>> };
+    const journal = readFileSync(join(dataDir, 'fpvbuddy.jsonl'), 'utf8');
+
+    const report = nervImportReport(dataDir, fixture, idMapPath, [
+      { table: 'batteries', nervId: 'b1' },
+      { table: 'crashes', nervId: 'x1' },
+    ]);
+    assert.deepEqual(report.counts.batteries, { nerv: 2, imported: 2, inFpvbuddy: 2 });
+    assert.deepEqual(report.counts.crashBatteryDamage, { nerv: 1, imported: 1, inFpvbuddy: 1 });
+    assert.equal(report.counts.builds.inFpvbuddy, null);
+    assert.match(report.counts.builds.reason ?? '', /not imported/);
+    assert.deepEqual(report.sample.map((r) => [r.table, r.nervId, r.fpvbuddyId]), [
+      ['batteries', 'b1', idMap['batteries']!['b1']],
+      ['crashes', 'x1', idMap['crashes']!['x1']],
+    ]);
+    const crash = report.sample[1]!;
+    assert.ok(crash.fields.every((f) => f.same), JSON.stringify(crash.fields));
+    assert.deepEqual(crash.fields.find((f) => f.field === 'droneId'), {
+      field: 'droneId',
+      nerv: 'd1',
+      fpvbuddy: idMap['drones']!['d1'],
+      same: true,
+    });
+    assert.equal(readFileSync(join(dataDir, 'fpvbuddy.jsonl'), 'utf8'), journal);
+
+    // A change after the import shows as a differing field; the default sample is each table's first row.
+    openFpvBuddyStore(dataDir).registry.recordCycle(idMap['batteries']!['b1']!, 1);
+    const later = nervImportReport(dataDir, fixture, idMapPath);
+    const cycles = later.sample.find((r) => r.table === 'batteries')!.fields.find((f) => f.field === 'cycles');
+    assert.deepEqual(cycles, { field: 'cycles', nerv: 12, fpvbuddy: 13, same: false });
+    assert.ok(later.sample.some((r) => r.table === 'drones' && r.nervId === 'd1'));
+
+    assert.throws(() => nervImportReport(dataDir, fixture, idMapPath, [{ table: 'batteries', nervId: 'nope' }]), /batteries nope/);
   });
 });

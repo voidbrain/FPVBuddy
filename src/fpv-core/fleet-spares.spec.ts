@@ -683,3 +683,44 @@ describe('Buzzer category and spares compatible with another model (F-012-T04)',
     });
   });
 });
+
+describe('To-print list names the drone colour (F-028-T01)', () => {
+  function printed(store: FleetStore, model: string, part: string, colour?: string): void {
+    store.upsertSpare({
+      category: 'printed',
+      printed: { model, part, ...(colour ? { colour } : {}) },
+      places: { home: 0, fieldBag: 0 },
+    });
+  }
+
+  it("names the drone's preferred colour when the spare names none; the spare's own colour wins", () => {
+    const store = new FleetStore();
+    store.addDrone({ name: 'Kestrel', colour: 'teal' });
+    printed(store, 'Kestrel', 'canopy');
+    printed(store, 'Kestrel', 'antenna mount', 'black');
+    expect(store.toPrintList().map((item) => [item.part, item.colour])).toEqual([
+      ['antenna mount', 'black'],
+      ['canopy', 'teal'],
+    ]);
+  });
+
+  it('reads the colour of the drones of the named model when they agree on one', () => {
+    const store = new FleetStore();
+    store.addDrone({ name: 'Wren', colour: 'golden' });
+    store.addDroneModel({ name: 'Nimbus 5' });
+    store.linkDroneModel('Wren', 'Nimbus 5');
+    printed(store, 'nimbus 5', 'feet');
+    expect(store.toPrintList()[0].colour).toBe('golden');
+  });
+
+  it('names no colour when the drones of the model prefer different ones', () => {
+    const store = new FleetStore();
+    store.addDrone({ name: 'Wren', colour: 'golden' });
+    store.addDrone({ name: 'Finch', colour: 'orange' });
+    store.addDroneModel({ name: 'Nimbus 5' });
+    store.linkDroneModel('Wren', 'Nimbus 5');
+    store.linkDroneModel('Finch', 'Nimbus 5');
+    printed(store, 'Nimbus 5', 'feet');
+    expect(store.toPrintList()[0].colour).toBeUndefined();
+  });
+});

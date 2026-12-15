@@ -98,6 +98,7 @@ nerv tools grant fpvbuddy/get_drone --effect read
 nerv tools grant fpvbuddy/list_spares --effect read
 nerv tools grant fpvbuddy/list_crashes --effect read
 nerv tools grant fpvbuddy/list_drone_log --effect read
+nerv tools grant fpvbuddy/blackbox_report --effect read
 nerv tools
 ```
 
@@ -130,6 +131,7 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `list_drone_log` | optional `drone` (name or id), `kind` (`check` \| `repair` \| `note`), `limit` (1–100, default 20) | `entries` newest first: `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text` | Read-only |
 | `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in the `alerts/1` envelope (`producer: "fpvbuddy"`; each alert `key` `battery:<id>:storage`, `level: "warn"`, `message`, one `since` per episode, `repeat {n, at}` from the five-day reminder on, `subject {type: "battery", id}`, `announceClear: false`), newest first | Read-only |
 | `fpv_preflight` | optional `date` (ISO date/timestamp), `timeZone` (strict; unknown arguments refused) | Deterministic pre-flight assessment (`assessedAt`, `overallVerdict`, bilingual `labels`, `batteries`, `drones`, `spares`) with `ok` / `attenzione` / `bloccante` verdicts and Italian + English reasons | Read-only |
+| `blackbox_report` | `csv`: a decoded Betaflight Blackbox CSV as inline text, at most 2 MiB (UTF-8 bytes); a larger log is refused | The F-014-T01 vibration report: `sampleCount`, `sampleRateHz`, `usedUnfilteredGyro`, `hasERpmTelemetry`, per-axis `axes`, per-motor `motors`, ranked `candidates` and `limits`; a log without the required columns or with too few samples comes back as a tool error. Nothing is written or kept | Read-only |
 | `set_battery_charge_state` | `batteryId`, `state` (`charged` \| `stored` \| `discharged`), `requestId`, optional `recordedAt` (ISO timestamp) | `battery` after the change; a retry with the same `requestId` returns the first result and applies once (per service run); core errors such as an unknown battery come back as tool errors | **Write** (`readOnlyHint: false`, not idempotent): NERV gates it as an action needing approval |
 | `record_battery_resistance` | `batteryId`, `valuesMohm` (ordered per-cell numbers in mΩ, or a separated string such as `"3.1, 3.2 mΩ, …"`), `requestId`, optional `recordedAt` (ISO timestamp) | `entry` (`id`, `batteryId`, `valuesMohm`, `cyclesAtRecord`, `recordedAt`), `battery` and `healthAdvice`; retry with the same `requestId` applies once; wrong cell count, non-positive readings or an unknown battery come back as tool errors | **Write**, as above |
 | `record_battery_cycle` | `batteryId`, optional `count` (positive integer, default `1`), `requestId` | `battery` with incremented `cycles` and unchanged `currentState` (no usage row is written); `set_battery_charge_state` already adds a cycle when a charged battery goes to discharged, so do not also call this for that flight; retry with the same `requestId` applies once; non-positive counts or an unknown battery come back as tool errors | **Write**, as above |

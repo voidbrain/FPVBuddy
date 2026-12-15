@@ -4,7 +4,7 @@
   "parent": "F-030",
   "title": "Built backlog views and the UI baseline",
   "goal": "The project stops committing its ledger and its UI counts can only go down",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "NERV owner 2026-12-10: \"yes\" to built backlog views in every project (project-harness F-140)",
     "Reconciled to the release that ships project-harness:F-140-T01 and F-139-T04 (APPLY.md, Reconciling): copied files updated, adapted files reconciled by hand, .harness.json version moved",
@@ -50,6 +50,10 @@
     {
       "pr": 80,
       "note": "reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04"
+    },
+    {
+      "pr": 123,
+      "note": "implemented in queue FPV (records only)"
     }
   ]
 }

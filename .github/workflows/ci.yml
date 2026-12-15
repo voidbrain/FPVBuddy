@@ -133,6 +133,9 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Gauntlet pack validates against the pinned gauntlet-protocol (F-022-T01)
+        run: npm run check:gauntlet
+
       - name: Build
         run: npm run build
 

@@ -4,7 +4,7 @@
   "parent": "F-008",
   "title": "Batteries page: status rows and empty state",
   "goal": "The batteries page uses bricks status row or list row and empty state",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Battery rows with the status rail use status row or list row with a tone per state; sections keep their headings",
     "An empty list shows the empty state",
@@ -45,5 +45,11 @@
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 123,
+      "note": "implemented in queue FPV"
+    }
   ]
 }

@@ -27,11 +27,6 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "/assets"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/@runanywhere/web-llamacpp/wasm",
-                "output": "/wasm"
               }
             ],
             "styles": [
@@ -64,12 +59,6 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": {
-            "headers": {
-              "Cross-Origin-Opener-Policy": "same-origin",
-              "Cross-Origin-Embedder-Policy": "credentialless"
-            }
-          },
           "configurations": {
             "production": {
               "buildTarget": "FPVBuddy:build:production"

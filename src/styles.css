@@ -63,13 +63,6 @@ body[data-bx-theme] {
     'GRAD' 0,
     'opsz' 24;
 }
-.status-rail {
-  width: 4px;
-  height: 100%;
-  position: absolute;
-  left: 0;
-  top: 0;
-}
 .glass-panel {
   background: rgba(55, 57, 59, 0.6);
   backdrop-filter: blur(20px);
