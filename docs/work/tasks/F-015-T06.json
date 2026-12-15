@@ -4,7 +4,7 @@
   "parent": "F-015",
   "title": "Wiring-answer cases from cited sources, Italian and English",
   "goal": "Wiring answers are checked against the build and the manufacturer's documents",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposals 1 to 3 of the shared-asset review, solution:F-016-T05); same message: \"nerv and all modules will need to work with Italian\".",
     "Cases in fpvbuddy-v1 give a build and manufacturer excerpts in the prompt and expect the answer with the cited source ids, and a decline when the sources do not say; Italian first (\"come collego il motore 2 all'ESC?\") and English; graded like research-v1 (gauntlet-protocol:F-025-T02; cited ids as a set, json-match once released)"
@@ -43,6 +43,10 @@
     {
       "pr": 31,
       "note": "plan"
+    },
+    {
+      "pr": 127,
+      "note": "recorded"
     }
   ],
   "areas": [

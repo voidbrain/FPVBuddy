@@ -4,7 +4,7 @@
   "parent": "F-023",
   "title": "Update the docs and check the app in the browser",
   "goal": "No document describes the removed assistant, and the app works without it",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "docs/agents/areas.md drops the ModelService/runanywhere line and the VLM worker section; docs/agents/impact-map.md drops the vlm-worker rows; docs/agents/coverage.md drops the removed files",
     "docs/decisions/on-device-assistant.md records the outcome (A, 2026-11-26) and the owner's note that vision belongs in NERV (nerv:F-142)",
@@ -50,6 +50,10 @@
     {
       "pr": 33,
       "note": "decision A and removal plan"
+    },
+    {
+      "pr": 127,
+      "note": "recorded"
     }
   ],
   "areas": [

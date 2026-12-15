@@ -59,6 +59,8 @@ export {
   type CellResistanceSeries,
 } from './battery-health.js';
 
+export { countCyclesPerWeek, type WeeklyCycles } from './battery-cycles-per-week.js';
+
 export {
   DEFAULT_STORAGE_ALERT_TIME_ZONE,
   STORAGE_ALERT_FOLLOWUP_DAYS,

@@ -1,5 +1,5 @@
 import { createServer, type Server } from 'node:http';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, it } from 'node:test';
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { validateSurfaceResult } from '@voidbrain/bricks/contract';
-import { BatteryRegistry, FleetStore } from '../src/fpv-core/index.js';
+import { BatteryRegistry, BuildStore, FleetStore, ManufacturerDocStore } from '../src/fpv-core/index.js';
 import { BLACKBOX_REPORT_MAX_BYTES, createFpvBuddyMcpHandler, isAllowedMcpRequest, tickStorageReminderFallback, type FpvBuddyMcpOptions } from './fpvbuddy-mcp.js';
 import { openFpvBuddyStore } from './fpvbuddy-store.js';
 
@@ -58,6 +58,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       await client.connect(transport);
       const { tools } = await client.listTools();
       assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+        'add_doc',
         'add_drone_like',
         'add_drone_log',
         'add_spares',
@@ -65,6 +66,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'fpv_preflight',
         'get_battery',
         'get_drone',
+        'import_build',
         'list_batteries',
         'list_crashes',
         'list_drone_log',
@@ -77,6 +79,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'set_battery_charge_state',
         'set_drone_colour',
         'take_spare',
+        'wiring_answer',
       ]);
       // F-012: the write tools; every other tool stays read-only.
       const writes = [
@@ -89,6 +92,8 @@ describe('FPVBuddy MCP HTTP server', () => {
         'set_drone_colour',
         'add_drone_log',
         'log_crash',
+        'import_build',
+        'add_doc',
       ];
       assert.ok(tools.filter((tool) => !writes.includes(tool.name)).every((tool) => tool.annotations?.readOnlyHint === true));
 
@@ -384,17 +389,20 @@ describe('FPVBuddy MCP HTTP server', () => {
       }
 
       const drones = await client.callTool({ name: 'list_drones', arguments: {} });
+      const surfaceOf = (r: { structuredContent?: unknown }) => (r.structuredContent as { surface?: unknown }).surface;
       assert.deepEqual(drones.structuredContent, {
         drones: [
           { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
           { id: 'drone-b', name: 'Bravo', createdAt: '2026-01-02T00:00:00.000Z' },
         ],
+        surface: surfaceOf(drones),
       });
 
       const detail = await client.callTool({ name: 'get_drone', arguments: { drone: 'Alpha' } });
       assert.deepEqual(detail.structuredContent, {
         drone: { id: 'drone-a', name: 'Alpha', frame: 'Example 5in', createdAt: '2026-01-01T00:00:00.000Z' },
         parts: fleet.listParts('drone-a'),
+        surface: surfaceOf(detail),
       });
       assert.equal((detail.structuredContent as { parts: { status: string }[] }).parts[0]!.status, 'damaged');
       const byId = await client.callTool({ name: 'get_drone', arguments: { drone: 'drone-b' } });
@@ -409,6 +417,7 @@ describe('FPVBuddy MCP HTTP server', () => {
           { componentModel: 'Motor Y2', category: 'motor', newCount: 2, usedCount: 2 },
         ],
         totals: [{ category: 'motor', newCount: 4, usedCount: 3 }],
+        surface: surfaceOf(motors),
       });
       const all = await client.callTool({ name: 'list_spares', arguments: {} });
       assert.equal((all.structuredContent as { totals: unknown[] }).totals.length, 3);
@@ -429,6 +438,30 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.equal((limited.structuredContent as { crashes: unknown[] }).crashes.length, 1);
       const alpha = await client.callTool({ name: 'list_crashes', arguments: { drone: 'Alpha' } });
       assert.deepEqual((alpha.structuredContent as { crashes: { droneName: string }[] }).crashes.map((c) => c.droneName), ['Alpha']);
+
+      // F-011-T03: each fleet tool returns a surface from the bricks genUI catalogue, validated by bricks' own contract.
+      const cards = [drones, detail, motors, crashes].map((r) => surfaceOf(r) as { component: string; props: { title: string; detail: string; status: string } });
+      for (const card of cards) {
+        const checked = validateSurfaceResult(card);
+        assert.equal(checked.ok, true, JSON.stringify(checked));
+        assert.equal(card.component, 'nerv-status-card');
+      }
+      assert.deepEqual(cards[0]!.props, { title: 'Drones', detail: '2 drones: Alpha (Example 5in), Bravo.', status: 'ok' });
+      assert.deepEqual(cards[1]!.props, {
+        title: 'Drone Alpha',
+        detail: 'Example 5in. 1 part: 0 installed, 1 damaged. Damaged: motor front-left Motor X1.',
+        status: 'error',
+      });
+      assert.deepEqual(cards[2]!.props, { title: 'Spares: motor', detail: 'motor: 4 new, 3 used.', status: 'ok' });
+      assert.deepEqual(cards[3]!.props, {
+        title: 'Crashes',
+        detail: '2 recent: 2026-02-02 Bravo, frame arm: cracked arm; 2026-02-01 Alpha, motor front-left: bent shaft.',
+        status: 'ok',
+      });
+      const bravo = surfaceOf(await client.callTool({ name: 'get_drone', arguments: { drone: 'Bravo' } })) as { props: { detail: string; status: string } };
+      assert.deepEqual(bravo.props, { title: 'Drone Bravo', detail: 'No parts recorded.', status: 'ok' });
+      const none = surfaceOf(await client.callTool({ name: 'list_crashes', arguments: { drone: 'Nobody' } })) as { props: { detail: string } };
+      assert.equal(none.props.detail, 'No crash recorded.');
     } finally {
       await client.close();
     }
@@ -943,8 +976,9 @@ describe('FPVBuddy MCP HTTP server', () => {
       const reopened = openFpvBuddyStore(dir);
       assert.equal(reopened.registry.get('battery-7')?.cycles, 3);
       assert.equal(reopened.registry.resistanceHistory('battery-7').length, 3);
-      assert.ok(reopened.requests.get('req-cycle-1'));
-      assert.ok(reopened.requests.get('req-ir-1'));
+      // B-011: applied requests are keyed by tool and requestId.
+      assert.ok(reopened.requests.get('record_battery_cycle:req-cycle-1'));
+      assert.ok(reopened.requests.get('record_battery_resistance:req-ir-1'));
     } finally {
       await client.close();
       rmSync(dir, { recursive: true, force: true });
@@ -1008,6 +1042,222 @@ describe('FPVBuddy MCP HTTP server', () => {
     } finally {
       await client.close();
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('imports a build and adds a manufacturer doc as durable writes applied once, and answers wiring from them (F-015-T05)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-f015-t05-'));
+    const store = openFpvBuddyStore(dir);
+    const handler = createFpvBuddyMcpHandler({
+      ...store,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-builds-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const annotations = (name: string) => tools.find((t) => t.name === name)?.annotations;
+      const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
+      assert.deepEqual(annotations('import_build'), write);
+      assert.deepEqual(annotations('add_doc'), write);
+      assert.equal(annotations('wiring_answer')?.readOnlyHint, true);
+      for (const name of ['import_build', 'add_doc', 'wiring_answer']) {
+        assert.match(tools.find((t) => t.name === name)?.description ?? '', /Italiano:/);
+      }
+
+      // Invented build and docs only.
+      const build = {
+        name: 'Nimbus 5',
+        sourceRef: 'build-sheet:nimbus-5',
+        components: [
+          { role: 'fc', model: 'Orbis F7' },
+          { role: 'rx', model: 'Lark RX' },
+        ],
+        wiring: [{ fromComponent: 'Lark RX', fromPad: 'TX', toComponent: 'Orbis F7', toPad: 'R2', uart: 'UART2' }],
+        requestId: 'req-build-1',
+      };
+      const imported = await client.callTool({ name: 'import_build', arguments: build });
+      assert.equal(imported.isError, undefined);
+      const importedBuild = imported.structuredContent as { buildId: string; name: string; componentCount: number; wiringCount: number };
+      assert.deepEqual({ ...importedBuild, buildId: undefined }, { buildId: undefined, name: 'Nimbus 5', shareable: false, componentCount: 2, wiringCount: 1 });
+      const retried = await client.callTool({ name: 'import_build', arguments: build });
+      assert.deepEqual(retried.structuredContent, imported.structuredContent);
+      assert.equal(store.builds.listBuilds().length, 1);
+
+      const docArgs = (model: string, sourceRef: string, pinouts: unknown[], requestId: string) => ({ model, title: `${model} manual`, sourceRef, pinouts, requestId });
+      const added = await client.callTool({
+        name: 'add_doc',
+        arguments: docArgs('Kite GPS', 'manual:kite-gps', [{ pad: 'TX', signal: 'tx' }, { pad: 'RX', signal: 'rx' }], 'req-doc-1'),
+      });
+      assert.equal(added.isError, undefined);
+      assert.equal((added.structuredContent as { model: string }).model, 'Kite GPS');
+      await client.callTool({
+        name: 'add_doc',
+        arguments: docArgs('Lumo F4', 'manual:lumo-f4', [{ pad: 'T4', signal: 'tx', uart: 'UART4' }, { pad: 'R4', signal: 'rx', uart: 'UART4' }], 'req-doc-2'),
+      });
+
+      const fromBuild = await client.callTool({ name: 'wiring_answer', arguments: { buildName: 'nimbus 5', fromModel: 'Lark RX', toModel: 'Orbis F7' } });
+      assert.deepEqual(fromBuild.structuredContent, {
+        known: true,
+        connections: [{ fromComponent: 'Lark RX', fromPad: 'TX', toComponent: 'Orbis F7', toPad: 'R2', uart: 'UART2', citation: 'build-sheet:nimbus-5' }],
+        citations: ['build-sheet:nimbus-5'],
+        reason: 'Answered from saved build Nimbus 5 (build-sheet:nimbus-5).',
+      });
+      const fromDocs = await client.callTool({ name: 'wiring_answer', arguments: { fromModel: 'Kite GPS', toModel: 'Lumo F4' } });
+      const docsAnswer = fromDocs.structuredContent as { known: boolean; connections: { fromPad: string; toPad: string }[]; citations: string[] };
+      assert.equal(docsAnswer.known, true);
+      assert.deepEqual(docsAnswer.connections.map((c) => [c.fromPad, c.toPad]), [['TX', 'R4'], ['RX', 'T4']]);
+      assert.deepEqual(docsAnswer.citations, ['manual:kite-gps', 'manual:lumo-f4']);
+      const unknown = await client.callTool({ name: 'wiring_answer', arguments: { fromModel: 'Kite GPS', toModel: 'Nope VTX' } });
+      assert.equal((unknown.structuredContent as { known: boolean }).known, false);
+
+      // Refused input writes nothing.
+      const noComponents = await client.callTool({ name: 'import_build', arguments: { ...build, name: 'Empty', components: [], requestId: 'req-build-2' } });
+      assert.equal(noComponents.isError, true);
+      const badSignal = await client.callTool({ name: 'add_doc', arguments: docArgs('Odd ESC', 'manual:odd', [{ pad: 'X', signal: 'laser' }], 'req-doc-3') });
+      assert.equal(badSignal.isError, true);
+      const blankPad = await client.callTool({
+        name: 'import_build',
+        arguments: { ...build, name: 'Blank', wiring: [{ ...build.wiring[0], fromPad: '   ' }], requestId: 'req-build-3' },
+      });
+      assert.equal(blankPad.isError, true);
+      const blankComponent = await client.callTool({
+        name: 'import_build',
+        arguments: { ...build, name: 'Blank', components: [{ role: 'fc', model: '  ' }], requestId: 'req-build-4' },
+      });
+      assert.equal(blankComponent.isError, true);
+      const addDocSchema = tools.find((t) => t.name === 'add_doc')?.inputSchema as unknown as { properties: { pinouts: { items: { properties: { signal: { enum?: string[] } } } } } };
+      assert.deepEqual(addDocSchema.properties.pinouts.items.properties.signal.enum, ['tx', 'rx', 'power_5v', 'power_vbat', 'gnd', 'boot', 'sbus', 'video', 'other']);
+      assert.equal(store.builds.listBuilds().length, 1);
+      assert.equal(store.docs.getDoc('Odd ESC'), undefined);
+
+      // Durable: a reopened store still answers from the build.
+      const reopened = openFpvBuddyStore(dir);
+      assert.equal(reopened.builds.getBuild('Nimbus 5')?.wiring.length, 1);
+      assert.equal(reopened.docs.getDoc('Kite GPS')?.pinouts.length, 2);
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  it('scopes a requestId by tool: the same id on two write tools applies both, a repeat on one tool applies once (B-011)', async () => {
+    const builds = new BuildStore();
+    const docs = new ManufacturerDocStore();
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), builds, docs, allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-request-scope-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      // Invented build and doc only.
+      const build = { name: 'Wren 3', sourceRef: 'build-sheet:wren-3', components: [{ role: 'fc', model: 'Orbis F7' }], requestId: 'r1' };
+      const imported = await client.callTool({ name: 'import_build', arguments: build });
+      assert.equal(imported.isError, undefined);
+      const doc = { model: 'Kite GPS', title: 'Kite GPS manual', sourceRef: 'manual:kite-gps', pinouts: [{ pad: 'TX', signal: 'tx' }], requestId: 'r1' };
+      const added = await client.callTool({ name: 'add_doc', arguments: doc });
+      assert.equal(added.isError, undefined);
+      assert.equal((added.structuredContent as { model?: string }).model, 'Kite GPS');
+      assert.equal(docs.getDoc('Kite GPS')?.pinouts.length, 1);
+
+      const repeated = await client.callTool({ name: 'add_doc', arguments: { ...doc, title: 'Changed title' } });
+      assert.deepEqual(repeated.structuredContent, added.structuredContent);
+      assert.equal(docs.getDoc('Kite GPS')?.title, 'Kite GPS manual');
+      assert.equal(builds.listBuilds().length, 1);
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('does not apply twice a write journaled with the bare requestId before B-011', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-b011-legacy-'));
+    const before = openFpvBuddyStore(dir);
+    before.registry.register({
+      id: 'battery-3',
+      packNumber: 3,
+      brand: 'Example',
+      batteryType: 'LiPo 4S',
+      cellCount: 4,
+      capacityMah: 1300,
+      purchaseDate: '2026-01-01',
+      initialResistanceMohm: [3, 3, 3, 3],
+      recordedAt: '2026-01-01T00:00:00.000Z',
+    });
+    // The service before B-011: the cycle applied and its result journaled under the bare requestId.
+    const applied = { content: [{ type: 'text', text: 'applied before the update' }] };
+    before.registry.recordCycle('battery-3', 1);
+    before.requests.set('req-legacy-1', applied);
+
+    // After the update and a restart: the journal replays; the client retries the same write.
+    const store = openFpvBuddyStore(dir);
+    const handler = createFpvBuddyMcpHandler({
+      registry: store.registry,
+      fleet: store.fleet,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-legacy-request-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const retried = await client.callTool({ name: 'record_battery_cycle', arguments: { batteryId: 'battery-3', requestId: 'req-legacy-1' } });
+      assert.deepEqual(retried.content, applied.content);
+      assert.equal(store.registry.get('battery-3')?.cycles, 1);
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('names only registered tools and their arguments in the gauntlet pack (F-022-T02)', async () => {
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-gauntlet-tools-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const properties = new Map(tools.map((t) => [t.name, Object.keys(t.inputSchema.properties ?? {})]));
+      // dist/mcp/tools/ -> the repository root.
+      const pack = JSON.parse(readFileSync(new URL('../../../evals/gauntlet/fpvbuddy-v1.json', import.meta.url), 'utf8')) as {
+        cases: { id: string; expected: { value: unknown } }[];
+      };
+      // Every { tool, arguments } in a case's expected value, at any depth (a write proposal lists several calls).
+      const calls: { id: string; tool: string; args: string[] }[] = [];
+      const walk = (id: string, value: unknown): void => {
+        if (Array.isArray(value)) return value.forEach((v) => walk(id, v));
+        if (!value || typeof value !== 'object') return;
+        const record = value as Record<string, unknown>;
+        if (typeof record['tool'] === 'string') {
+          calls.push({ id, tool: record['tool'], args: Object.keys((record['arguments'] as object | undefined) ?? {}) });
+        }
+        Object.values(record).forEach((v) => walk(id, v));
+      };
+      pack.cases.forEach((c) => walk(c.id, c.expected.value));
+
+      assert.ok(calls.some((c) => c.tool === 'set_battery_charge_state'), 'the pack names the battery write tools');
+      for (const call of calls) {
+        const known = properties.get(call.tool);
+        assert.ok(known, `${call.id}: tool "${call.tool}" is not registered`);
+        for (const arg of call.args) assert.ok(known.includes(arg), `${call.id}: tool "${call.tool}" has no argument "${arg}"`);
+      }
+    } finally {
+      await client.close();
     }
   });
 

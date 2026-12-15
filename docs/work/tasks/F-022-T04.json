@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "F-022-T04",
+  "parent": "F-022",
+  "title": "Pin gauntlet-protocol 0.12.0 and grade cited sources with json-match",
+  "goal": "Cited-source cases accept the source ids in any order",
+  "status": "implemented",
+  "acceptance": [
+    "Recorded 2026-12-15 by F-015-T06: its wiring cases grade exact `json` with sources in ascending order because the pinned 0.11.1 has no `json-match`; 0.12.0 (tag v0.12.0, 2026-12-14) has it",
+    "The vendored artifact moves to the 0.12.0 the solution vendors (provenance in vendor/gauntlet-protocol.json, sha256 named); the F-015-T06 wiring cases use `json-match` with `unordered: [\"sources\"]`; `npm run check:gauntlet` passes"
+  ],
+  "dependsOn": [
+    "F-022-T01",
+    "F-015-T06"
+  ],
+  "resources": [
+    "package.json",
+    "package-lock.json",
+    "vendor/**",
+    "evals/gauntlet/fpvbuddy-v1.json",
+    "docs/work/records/F-022.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented data only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm run check:gauntlet",
+    "CI"
+  ],
+  "escalation": [
+    "Pinning a version the solution does not vendor yet goes to the owner first"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "One pin bump and eight expectations. Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 127,
+      "note": "recorded"
+    }
+  ]
+}

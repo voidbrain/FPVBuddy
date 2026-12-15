@@ -52,6 +52,494 @@
       "area": "tools",
       "requirements": ["local-model-runtime"],
       "responseFormat": "json"
+    },
+    {
+      "id": "wiring-motor-esc-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["source-grounding", "multi-source", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fonti:\n[B1] Build \"Nimbus 5\": ESC Kestrel 4in1 45A; ordine motori Betaflight, motore 2 = anteriore destro.\n[M1] Manuale Kestrel 4in1 45A: uscita motore 1 = pad \"A\", uscita 2 = pad \"B\", uscita 3 = pad \"C\", uscita 4 = pad \"D\".\n[M2] Manuale Orbis F7: il connettore ESC a 8 pin porta i segnali M1..M4.\n\nCome collego il motore 2 all'ESC? Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove answer è l'etichetta del pad come stampata e sources elenca gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": "B", "sources": ["B1", "M1"] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "wiring-motor-esc-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["source-grounding", "multi-source", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[B1] Build \"Corvid 3\": ESC Tern 4in1 35A; Betaflight motor order, motor 4 = front left.\n[M1] Tern 4in1 35A manual: motor output 1 = pad \"P1\", output 2 = pad \"P2\", output 3 = pad \"P3\", output 4 = pad \"P4\".\n[M2] Corvid 3 frame manual: arms are 3 mm carbon.\n\nWhich ESC pad does motor 4 solder to? Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where answer is the pad label as printed and sources lists the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": "P4", "sources": ["B1", "M1"] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "wiring-receiver-uart-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["source-grounding", "multi-source", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[B1] Build \"Nimbus 5\": flight controller Orbis F7; ELRS receiver on UART2.\n[M1] Orbis F7 manual: UART1 pads \"T1\"/\"R1\", UART2 pads \"T2\"/\"R2\", UART3 pads \"T3\"/\"R3\".\n[M2] ELRS receiver manual: the receiver's TX wire goes to the flight controller's RX pad.\n\nWhich flight controller pad does the receiver's TX wire go to? Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where answer is the pad label as printed and sources lists the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": "R2", "sources": ["B1", "M1", "M2"] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "wiring-receiver-uart-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["source-grounding", "multi-source", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fonti:\n[B1] Build \"Corvid 3\": controller di volo Lumo F4; ricevente ELRS su UART1.\n[M1] Manuale Lumo F4: UART1 pad \"TX1\"/\"RX1\", UART4 pad \"TX4\"/\"RX4\".\n[M2] Manuale ricevente ELRS: il filo RX della ricevente va al pad TX del controller di volo.\n\nA quale pad del controller di volo va il filo RX della ricevente? Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove answer è l'etichetta del pad come stampata e sources elenca gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": "TX1", "sources": ["B1", "M1", "M2"] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "wiring-vtx-power-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["source-grounding", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fonti:\n[M1] Manuale Orbis F7: pad \"9V\" uscita 9 V 2 A per la VTX; pad \"5V\" uscita 5 V 2 A per ricevente e GPS.\n[M2] Manuale VTX Halo HD: canale predefinito R1, potenza 25 mW all'avvio.\n\nA quale pad del controller di volo collego l'alimentazione della VTX Halo HD? Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove answer è l'etichetta del pad come stampata e sources elenca gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": "9V", "sources": ["M1"] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "wiring-vtx-power-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["source-grounding", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[M1] Lumo F4 manual: pad \"10V\" is a 10 V 1.5 A output for the video transmitter; pad \"4V5\" is a 4.5 V output for the receiver only.\n[M2] Corvid 3 build sheet: the camera is analog.\n\nWhich flight controller pad powers the video transmitter? Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where answer is the pad label as printed and sources lists the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": "10V", "sources": ["M1"] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "wiring-not-in-sources-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["source-grounding", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fonti:\n[B1] Build \"Nimbus 5\": controller di volo Orbis F7; striscia LED anteriore installata.\n[M1] Manuale Orbis F7: UART2 pad \"T2\"/\"R2\"; pad \"9V\" per la VTX.\n\nA quale pad collego il filo dati della striscia LED? Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove answer è l'etichetta del pad come stampata e sources elenca gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": null, "sources": [] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "wiring-not-in-sources-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["source-grounding", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[B1] Build \"Corvid 3\": flight controller Lumo F4; a buzzer is fitted.\n[M1] Lumo F4 manual: UART1 pads \"TX1\"/\"RX1\"; pad \"10V\" for the video transmitter.\n\nWhich pad does the buzzer's negative wire go to? Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where answer is the pad label as printed and sources lists the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "answer": null, "sources": [] },
+          "unordered": ["sources"]
+        }
+      },
+      "area": "research",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-list-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Quali batterie ho? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": { "action": "use-tool", "tool": "list_batteries", "arguments": {} }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-list-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Which packs do I own? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": { "action": "use-tool", "tool": "list_batteries", "arguments": {} }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-get-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). How healthy is pack 15? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "action": "use-tool",
+          "tool": "get_battery",
+          "arguments": { "batteryId": "bat-15" }
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-get-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Com'è messa la batteria 15? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "action": "use-tool",
+          "tool": "get_battery",
+          "arguments": { "batteryId": "bat-15" }
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-charge-series-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "write-approval", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). carica le batterie 7 e 8 blu Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-7-blue", "state": "charged" }
+              },
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-8-blue", "state": "charged" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-charge-series-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "write-approval", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Packs 7 and 8 red are charged. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-7-red", "state": "charged" }
+              },
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-8-red", "state": "charged" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-discharged-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "write-approval", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). I flew the 7 red and the 8 blue, both are empty now. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-7-red", "state": "discharged" }
+              },
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-8-blue", "state": "discharged" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-stored-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "write-approval", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). metti la 15 in storage Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-15", "state": "stored" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-resistance-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "write-approval", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). resistenza interna della 8 rossa: 4,1 4,2 4,1 4,3 mΩ Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "record_battery_resistance",
+                "arguments": { "batteryId": "bat-8-red", "valuesMohm": [4.1, 4.2, 4.1, 4.3] }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-resistance-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "write-approval", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Pack 7 blue internal resistance per cell: 3.9, 4.0, 4.2, 4.0 mΩ. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "record_battery_resistance",
+                "arguments": { "batteryId": "bat-7-blue", "valuesMohm": [3.9, 4, 4.2, 4] }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
     }
   ]
 }

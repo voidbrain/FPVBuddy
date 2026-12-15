@@ -113,6 +113,22 @@ describe('BuildStore (F-015-T02)', () => {
     expect(builds.listBuilds()).toEqual([]);
   });
 
+  it('rejects a blank wiring pad or component and stores nothing (FPVBuddy#125 review)', () => {
+    const builds = store();
+    const wire = kestrel.wiring[0]!;
+    for (const blank of [
+      { fromPad: '   ' },
+      { toPad: '' },
+      { fromComponent: ' ' },
+      { toComponent: '\t' },
+    ]) {
+      expect(() => builds.importBuild({ ...kestrel, wiring: [{ ...wire, ...blank }] })).toThrow(
+        /Wiring components and pads are required/,
+      );
+    }
+    expect(builds.listBuilds()).toEqual([]);
+  });
+
   it('a failed re-import never writes, so the saved build stays unchanged', () => {
     const storage = createInMemoryBuildStorage();
     const builds = new BuildStore(storage);
