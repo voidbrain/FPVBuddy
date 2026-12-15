@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner 2026-12-05 in a NERV chat: \"butter preferred (not mandatory) color is teal, smoke orange, supernova golden\"",
     "A to-print item for a printed part of a drone with a preferred colour names that colour when the spare names none; a spare's own colour wins",
-    "Specs committed failing first"
+    "Specs committed failing first",
+    "Owner 2026-12-15 in chat: \"none, just print the filament found\" = when same-model drones prefer different colours, the to-print item has no colour and prints with whatever filament is loaded; the assumption is the decision"
   ],
   "dependsOn": [
     "F-012-T05"
