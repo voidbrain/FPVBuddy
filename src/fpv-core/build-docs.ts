@@ -7,7 +7,7 @@
  */
 import { type BuildStore, normalizeBuildText } from './builds.js';
 
-const PINOUT_SIGNALS = [
+export const PINOUT_SIGNALS = [
   'tx',
   'rx',
   'power_5v',

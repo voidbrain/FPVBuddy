@@ -1121,6 +1121,18 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.equal(noComponents.isError, true);
       const badSignal = await client.callTool({ name: 'add_doc', arguments: docArgs('Odd ESC', 'manual:odd', [{ pad: 'X', signal: 'laser' }], 'req-doc-3') });
       assert.equal(badSignal.isError, true);
+      const blankPad = await client.callTool({
+        name: 'import_build',
+        arguments: { ...build, name: 'Blank', wiring: [{ ...build.wiring[0], fromPad: '   ' }], requestId: 'req-build-3' },
+      });
+      assert.equal(blankPad.isError, true);
+      const blankComponent = await client.callTool({
+        name: 'import_build',
+        arguments: { ...build, name: 'Blank', components: [{ role: 'fc', model: '  ' }], requestId: 'req-build-4' },
+      });
+      assert.equal(blankComponent.isError, true);
+      const addDocSchema = tools.find((t) => t.name === 'add_doc')?.inputSchema as unknown as { properties: { pinouts: { items: { properties: { signal: { enum?: string[] } } } } } };
+      assert.deepEqual(addDocSchema.properties.pinouts.items.properties.signal.enum, ['tx', 'rx', 'power_5v', 'power_vbat', 'gnd', 'boot', 'sbus', 'video', 'other']);
       assert.equal(store.builds.listBuilds().length, 1);
       assert.equal(store.docs.getDoc('Odd ESC'), undefined);
 
