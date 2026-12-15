@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-111-T01",
+  "parent": "F-111",
+  "title": "Copy the changed files from v14.5.2 and move the stamp",
+  "goal": "Copy the changed files from v14.5.2 and move the stamp",
+  "status": "implemented",
+  "acceptance": [
+    "check-harness --strict matches v14.5.2; checks and CI green",
+    "2026-12-15, implemented: 14.4.0 -> 14.5.2 (14.5.0, 14.5.1 and 14.5.2); check-harness --strict matches v14.5.2. Copied byte for byte from the tag: tools/archive-recap.mjs, tools/backlog-dependencies.mjs, tools/backlog-queue.mjs, tools/check-audits.mjs, tools/check-freshness.mjs, tools/code-map.mjs, tools/friction.mjs, tools/install-deps.mjs, tools/maintenance.mjs, tools/merge-when-green.mjs, tools/new.mjs, tools/overlap.mjs, tools/reconcile-preview.mjs, tools/task-claims.mjs, tools/usage-launch.mjs, tools/verification.mjs, tools/work-items.mjs, tools/work-usage.mjs, docs/agents/parallel-work.md and docs/agents/parallel-work-landing.md; new copied tools/worktree-sweep.mjs with the worktree:sweep script from core/package-scripts.json (disk.minFreeGB left unset: default 10); no adapted source changed in the range, no forks; .harness.json version moved; maintenance review recorded (parallel-work.md, parallel-work-landing.md, task-claims, usage-launch, work-items and work-usage, inputs, changed)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 130,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
