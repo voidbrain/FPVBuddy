@@ -945,11 +945,14 @@ function matchImportedPrintedPart(
 
 /**
  * Pure list of printed spares whose total count is zero, optionally joined with the printed-part
- * fields separated from a fleet import (F-010-T08).
+ * fields separated from a fleet import (F-010-T08). `droneColours` maps a lower-case printed model
+ * (a drone's name or its model's) to the drone's preferred colour, used when the spare names none
+ * (F-028-T01).
  */
 export function buildToPrintList(
   spares: readonly SpareRecord[],
   importedPrintedParts: readonly ImportedPrintedPart[] = [],
+  droneColours: ReadonlyMap<string, string> = new Map(),
 ): ToPrintItem[] {
   const items: ToPrintItem[] = [];
   for (const spare of spares) {
@@ -958,12 +961,14 @@ export function buildToPrintList(
     const total = spare.places ? places.home + places.fieldBag : spare.newCount + spare.usedCount;
     if (total > 0) continue;
     const joined = matchImportedPrintedPart(spare.printed, importedPrintedParts);
+    const colour =
+      spare.printed.colour ?? droneColours.get(spare.printed.model.trim().toLowerCase());
     items.push({
       spare,
       model: spare.printed.model,
       part: spare.printed.part,
       ...(spare.printed.side !== undefined ? { side: spare.printed.side } : {}),
-      ...(spare.printed.colour !== undefined ? { colour: spare.printed.colour } : {}),
+      ...(colour !== undefined ? { colour } : {}),
       ...(spare.printed.blueprintPart !== undefined
         ? { blueprintPart: spare.printed.blueprintPart }
         : {}),
@@ -1641,7 +1646,28 @@ export class FleetStore {
   }
 
   toPrintList(importedPrintedParts: readonly ImportedPrintedPart[] = []): ToPrintItem[] {
-    return buildToPrintList(this.listSpares(), importedPrintedParts);
+    return buildToPrintList(this.listSpares(), importedPrintedParts, this.droneColours());
+  }
+
+  /** Preferred colour by drone name and by model name; a model whose drones disagree names none. */
+  private droneColours(): Map<string, string> {
+    const colours = new Map<string, string>();
+    const disagreed = new Set<string>();
+    for (const drone of this.storage.listDrones()) {
+      if (!drone.colour) continue;
+      const model = this.storage.getDroneModelForDrone(drone.id);
+      for (const name of [drone.name, model?.name]) {
+        const key = name?.toLowerCase();
+        if (!key || disagreed.has(key)) continue;
+        const known = colours.get(key);
+        if (known === undefined) colours.set(key, drone.colour);
+        else if (known.toLowerCase() !== drone.colour.toLowerCase()) {
+          colours.delete(key);
+          disagreed.add(key);
+        }
+      }
+    }
+    return colours;
   }
 
   getSpare(componentModel: string): SpareRecord | undefined {
