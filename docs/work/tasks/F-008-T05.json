@@ -45,5 +45,11 @@
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 123,
+      "note": "implemented in queue FPV"
+    }
   ]
 }

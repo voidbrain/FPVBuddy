@@ -42,5 +42,11 @@
   "category": "code",
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 123,
+      "note": "implemented in queue FPV"
+    }
   ]
 }

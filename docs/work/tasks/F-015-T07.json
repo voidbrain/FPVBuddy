@@ -32,7 +32,12 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 123,
+      "note": "implemented in queue FPV"
+    }
+  ],
   "areas": [
     "fleet-and-mcp"
   ]

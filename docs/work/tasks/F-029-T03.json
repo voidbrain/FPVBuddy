@@ -43,5 +43,11 @@
   "category": "code",
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 123,
+      "note": "skipped in queue FPV: waits on F-011-T04"
+    }
   ]
 }
