@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T15:16:06.976Z",
+  "reviewed": "2026-12-15T07:40:20.984Z",
   "policy": "c50cdd8a8ec26a97b4f7468a9afa31723943db2d9260b2c1a50fd84c878f925e",
   "inputs": {
-    "AGENTS.md": "2c78c31d0d9a3c8888599f49c2f11857f689ec2ef05330ce0837d4758546d36f",
+    "AGENTS.md": "7f8d584bb2e6dc4023cfcaf8d6a1139d7a1253462179e098d56399e4e8969e8e",
     "docs/BACKLOG-RULES.md": "102b09931b6899aaeb464afebb71ea90a08d6c7e815352292a408bdcb3099809",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
-    "docs/agents/areas.md": "10210007029b708a769798ea94dbc3b50db5a804d34451802e2dc9a93593ffde",
+    "docs/agents/areas.md": "d26af4c8202b293221805e30bd05d9bd6cc87fe38f93485ba3d63fe950937c75",
     "docs/agents/audit-outputs.md": "72ce9e97cd1942c876b2f0aec23f1b5bdc613b332e48e6f5fca82a1ada0b5d4d",
     "docs/agents/audit.md": "b9f48b2ba0da30fbcc6d20acc4d253cc93274f155e95e05a8e122d6618f6f415",
     "docs/agents/change-impact.md": "dc1c473e274f76bd70a87ff57bbc53fc75dc75a35d121cf67baf163a2fd2e975",
@@ -98,6 +98,12 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas.md",
+      "evidence": "2026-12-15 (F-023-T04): project lines only: AGENTS.md (stack, services, the VLM worker lines, its impact procedure row and area table), docs/agents/areas.md (Services; VLM Worker section removed) and the .harness.json impact row vlm-worker-bundle drop the on-device assistant F-023-T03 removed. No template rule changed."
+    },
     {
       "kind": "tool",
       "disposition": "implemented",
