@@ -151,6 +151,10 @@ export class BuildStore {
       if (!comp.model.trim() || !comp.role.trim())
         throw new Error('Component role and model are required.');
     }
+    for (const w of input.wiring ?? []) {
+      if ([w.fromComponent, w.fromPad, w.toComponent, w.toPad].some((v) => !v?.trim()))
+        throw new Error('Wiring components and pads are required.');
+    }
     const nowIso = now.toISOString();
     const normalizedName = normalizeBuildText(name);
     const existing = this.storage.findBuildByNormalizedName(normalizedName);

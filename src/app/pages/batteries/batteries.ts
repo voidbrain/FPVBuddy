@@ -1,7 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BxBarChart, type BarChartDatum } from '@voidbrain/bricks/components';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
-import type { BatteryChargeState, BatteryRecord } from '../../../fpv-core/index';
+import {
+  countCyclesPerWeek,
+  type BatteryChargeState,
+  type BatteryRecord,
+} from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { Header } from '../../shared/UI/header/header';
 import { Footer } from '../../shared/UI/footer/footer';
@@ -42,12 +47,18 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
 
 @Component({
   selector: 'app-batteries',
-  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState],
+  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState, BxBarChart],
   templateUrl: './batteries.html',
   styleUrl: './batteries.css',
 })
 export class Batteries {
-  private readonly all = inject(BatteryRegistryService).registry.list();
+  private readonly registry = inject(BatteryRegistryService).registry;
+  private readonly all = this.registry.list();
+
+  /** Charge cycles per week across the fleet, retired packs included (F-025-T02). */
+  protected readonly cyclesPerWeek: BarChartDatum[] = countCyclesPerWeek(
+    this.all.flatMap((b) => this.registry.usageHistory(b.id)),
+  ).map((w) => ({ label: w.weekStart, value: w.cycles }));
 
   protected readonly groups: BatteryGroup[] = GROUPS.map((g) => ({
     ...g,

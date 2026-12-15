@@ -11,6 +11,16 @@
     <bx-empty-state title="No batteries yet" hint="Register a pack to see it here." />
   } @else {
     <div class="space-y-10">
+      <bx-bar-chart
+        label="Charge cycles per week"
+        description="Charge cycles across the fleet, by the week starting on the date shown"
+        orientation="vertical"
+        categoryHeader="Week of"
+        valueHeader="Cycles"
+        tableLabel="Charge cycles per week"
+        emptyText="No dated charge cycle yet."
+        [bars]="cyclesPerWeek"
+      />
       @for (group of groups; track group.state) {
         <section>
           <h2

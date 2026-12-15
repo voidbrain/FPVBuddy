@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-011",
+  "kind": "bug",
+  "title": "MCP write tools share one requestId space, so a reused requestId returns another tool's result",
+  "priority": "P2",
+  "opened": "2026-12-15",
+  "reviewed": "2026-12-15"
+}

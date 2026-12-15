@@ -207,3 +207,49 @@ describe('answerWiring (F-015-T03)', () => {
     expect(blurry.reason).toMatch(/unverified\/illegible/);
   });
 });
+
+describe('answerWiring component matching (B-010)', () => {
+  function savedBuild() {
+    const { builds, docs } = stores();
+    builds.importBuild({
+      name: 'Kestrel-5',
+      sourceRef: 'build-note:Kestrel-5',
+      components: [
+        { role: 'fc', model: 'AeroFC F405 V4' },
+        { role: 'esc', model: 'AeroDrive 55A ESC' },
+      ],
+      wiring: [
+        {
+          fromComponent: 'AeroFC F405 V4',
+          fromPad: 'M1',
+          toComponent: 'AeroDrive 55A ESC',
+          toPad: 'S1',
+          sourceRef: 'build-note:Kestrel-5#motors',
+        },
+      ],
+    });
+    return { builds, docs };
+  }
+
+  it('answers known: false for a partial model', () => {
+    const { builds, docs } = savedBuild();
+    const ans = answerWiring(builds, docs, {
+      buildName: 'Kestrel-5',
+      fromModel: 'f4',
+      toModel: 'esc',
+    });
+    expect(ans.known).toBe(false);
+    expect(ans.connections).toEqual([]);
+  });
+
+  it('still answers an exact normalized model', () => {
+    const { builds, docs } = savedBuild();
+    const ans = answerWiring(builds, docs, {
+      buildName: 'Kestrel-5',
+      fromModel: '  aerofc   f405 v4 ',
+      toModel: 'AERODRIVE 55A ESC',
+    });
+    expect(ans.known).toBe(true);
+    expect(ans.citations).toEqual(['build-note:Kestrel-5#motors']);
+  });
+});

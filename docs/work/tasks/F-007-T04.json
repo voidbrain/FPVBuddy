@@ -3,7 +3,7 @@
   "id": "F-007-T04",
   "parent": "F-007",
   "title": "Owner: open the upgraded app on the phone",
-  "goal": "The owner checks camera, model load and the batteries page in the installed app",
+  "goal": "The owner checks the installed app offline and the batteries page",
   "status": "planned",
   "acceptance": [
     "The owner says it works, or lists what broke; breakages become B- records"

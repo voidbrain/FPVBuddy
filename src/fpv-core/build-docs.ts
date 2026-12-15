@@ -7,7 +7,7 @@
  */
 import { type BuildStore, normalizeBuildText } from './builds.js';
 
-const PINOUT_SIGNALS = [
+export const PINOUT_SIGNALS = [
   'tx',
   'rx',
   'power_5v',
@@ -152,8 +152,8 @@ export function answerWiring(
 
   const saved = query.buildName ? builds.getBuild(query.buildName) : undefined;
   if (saved) {
-    const has = (component: string, wanted: string) =>
-      normalizeBuildText(component).includes(wanted);
+    // B-010: exact normalized model only; a partial match could cite another component's pads.
+    const has = (component: string, wanted: string) => normalizeBuildText(component) === wanted;
     const matching = saved.wiring.filter(
       (w) =>
         (has(w.fromComponent, fromNorm) && has(w.toComponent, toNorm)) ||

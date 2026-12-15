@@ -2,7 +2,11 @@
 
 Asked of the owner on 2026-11-26. **Answered 2026-11-26 in chat: "A"** (retire both), with "vision capabilities ideally on nerv too" (nerv:F-142). Removal: F-023-T02 to F-023-T04.
 
-## What exists on `main`
+## Outcome
+
+**A, 2026-11-26**: both retired. F-023-T02 removed the footer assistant and the vision demo, F-023-T03 the runtime (`@runanywhere/*`), the services, the VLM worker, the wasm assets and the cross-origin isolation headers, and F-023-T04 the documents that described them. The owner's note: vision belongs in NERV (nerv:F-142). FPVBuddy keeps what NERV calls over MCP. The sections below are the question as it was asked.
+
+## What existed on `main` (2026-11-26)
 
 - **Footer assistant** (`src/app/shared/UI/llm-ui/llm-ui.ts`): a small 450M model (`lfm2-vl-450m-q4_0`) running in the browser. It can "call" `chargeBattery`, `dischargeBattery` and `storeBattery`, but the handlers only write a log line; no battery changes. It answers only when the text contains an English keyword (battery, charge, cell, fpv …), so an Italian phrase such as "carica la batteria" is not let through.
 - **Vision demo** (`src/app/shared/UI/vision-ui/vision-ui.ts`, `src/workers/vlm-worker.ts`): the same model describes a camera frame.

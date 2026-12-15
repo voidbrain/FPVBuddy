@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-010",
+  "kind": "bug",
+  "title": "answerWiring matches a component by substring, so a short model answers with another part's wiring",
+  "priority": "P1",
+  "opened": "2026-12-15",
+  "reviewed": "2026-12-15"
+}
