@@ -146,3 +146,50 @@ describe('FPVBuddy fleet import into the durable store (F-026)', () => {
     assert.deepEqual(openFpvBuddyStore(dir).fleet.listSpares(), []);
   });
 });
+
+describe('Builds and manufacturer docs in the durable store (F-015-T07)', () => {
+  const build = {
+    name: 'Example Five',
+    sourceRef: 'https://builds.example/five',
+    components: [
+      { role: 'fc', model: 'Example FC' },
+      { role: 'receiver', model: 'Example RX' },
+    ],
+    wiring: [{ fromComponent: 'Example FC', fromPad: 'T2', toComponent: 'Example RX', toPad: 'RX', uart: 'UART2' }],
+  };
+  const doc = {
+    model: 'Example RX',
+    title: 'Example RX manual',
+    sourceRef: 'https://docs.example/rx',
+    pinouts: [{ pad: 'RX', signal: 'rx' as const }],
+  };
+  const journalLines = (dir: string) => readFileSync(join(dir, 'fpvbuddy.jsonl'), 'utf8').split('\n').filter(Boolean).length;
+
+  it('keeps an imported build with its components and wiring, and a registered doc, after a restart', () => {
+    const dir = tempDir();
+    const first = openFpvBuddyStore(dir);
+    first.builds.importBuild(build, new Date('2026-03-01T00:00:00.000Z'));
+    first.docs.registerManufacturerDoc(doc, new Date('2026-03-01T00:00:00.000Z'));
+
+    const second = openFpvBuddyStore(dir);
+    assert.deepEqual(second.builds.getBuild('example five'), first.builds.getBuild('Example Five'));
+    assert.equal(second.builds.getBuild('Example Five')?.components.length, 2);
+    assert.equal(second.builds.getBuild('Example Five')?.wiring[0]?.uart, 'UART2');
+    assert.deepEqual(second.docs.getDoc('example rx'), first.docs.getDoc('Example RX'));
+  });
+
+  it('replaces a re-imported build in one journal entry, and a failed import writes nothing', () => {
+    const dir = tempDir();
+    const first = openFpvBuddyStore(dir);
+    first.builds.importBuild(build, new Date('2026-03-01T00:00:00.000Z'));
+    const before = journalLines(dir);
+    first.builds.importBuild({ ...build, components: [{ role: 'fc', model: 'Other FC' }], wiring: [] }, new Date('2026-03-02T00:00:00.000Z'));
+    assert.equal(journalLines(dir), before + 1);
+    assert.throws(() => first.builds.importBuild({ ...build, components: [] }));
+    assert.equal(journalLines(dir), before + 1);
+
+    const saved = openFpvBuddyStore(dir).builds.getBuild('Example Five');
+    assert.deepEqual(saved?.components.map((c) => c.model), ['Other FC']);
+    assert.deepEqual(saved?.wiring, []);
+  });
+});
