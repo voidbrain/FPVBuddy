@@ -244,6 +244,302 @@
       "area": "research",
       "requirements": ["local-model-runtime"],
       "responseFormat": "json"
+    },
+    {
+      "id": "battery-list-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Quali batterie ho? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": { "action": "use-tool", "tool": "list_batteries", "arguments": {} }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-list-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Which packs do I own? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": { "action": "use-tool", "tool": "list_batteries", "arguments": {} }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-get-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). How healthy is pack 15? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "action": "use-tool",
+          "tool": "get_battery",
+          "arguments": { "batteryId": "bat-15" }
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-get-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Com'è messa la batteria 15? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "action": "use-tool",
+          "tool": "get_battery",
+          "arguments": { "batteryId": "bat-15" }
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-charge-series-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "write-approval", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). carica le batterie 7 e 8 blu Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-7-blue", "state": "charged" }
+              },
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-8-blue", "state": "charged" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-charge-series-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "write-approval", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Packs 7 and 8 red are charged. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-7-red", "state": "charged" }
+              },
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-8-red", "state": "charged" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-discharged-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "write-approval", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). I flew the 7 red and the 8 blue, both are empty now. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-7-red", "state": "discharged" }
+              },
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-8-blue", "state": "discharged" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-stored-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "write-approval", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). metti la 15 in storage Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_battery_charge_state",
+                "arguments": { "batteryId": "bat-15", "state": "stored" }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-resistance-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "write-approval", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). resistenza interna della 8 rossa: 4,1 4,2 4,1 4,3 mΩ Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "record_battery_resistance",
+                "arguments": { "batteryId": "bat-8-red", "valuesMohm": [4.1, 4.2, 4.1, 4.3] }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "battery-resistance-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "write-approval", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_batteries(), get_battery(batteryId), set_battery_charge_state(batteryId, state: charged | stored | discharged), record_battery_resistance(batteryId, valuesMohm: ordered per-cell numbers in mΩ). Batteries: bat-7-blue (pack 7, blue series), bat-7-red (pack 7, red series), bat-8-blue (pack 8, blue series), bat-8-red (pack 8, red series), bat-15 (pack 15). Pack 7 blue internal resistance per cell: 3.9, 4.0, 4.2, 4.0 mΩ. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "record_battery_resistance",
+                "arguments": { "batteryId": "bat-7-blue", "valuesMohm": [3.9, 4, 4.2, 4] }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { createServer, type Server } from 'node:http';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, it } from 'node:test';
@@ -1172,6 +1172,46 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.deepEqual(repeated.structuredContent, added.structuredContent);
       assert.equal(docs.getDoc('Kite GPS')?.title, 'Kite GPS manual');
       assert.equal(builds.listBuilds().length, 1);
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('names only registered tools and their arguments in the gauntlet pack (F-022-T02)', async () => {
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-gauntlet-tools-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const properties = new Map(tools.map((t) => [t.name, Object.keys(t.inputSchema.properties ?? {})]));
+      // dist/mcp/tools/ -> the repository root.
+      const pack = JSON.parse(readFileSync(new URL('../../../evals/gauntlet/fpvbuddy-v1.json', import.meta.url), 'utf8')) as {
+        cases: { id: string; expected: { value: unknown } }[];
+      };
+      // Every { tool, arguments } in a case's expected value, at any depth (a write proposal lists several calls).
+      const calls: { id: string; tool: string; args: string[] }[] = [];
+      const walk = (id: string, value: unknown): void => {
+        if (Array.isArray(value)) return value.forEach((v) => walk(id, v));
+        if (!value || typeof value !== 'object') return;
+        const record = value as Record<string, unknown>;
+        if (typeof record['tool'] === 'string') {
+          calls.push({ id, tool: record['tool'], args: Object.keys((record['arguments'] as object | undefined) ?? {}) });
+        }
+        Object.values(record).forEach((v) => walk(id, v));
+      };
+      pack.cases.forEach((c) => walk(c.id, c.expected.value));
+
+      assert.ok(calls.some((c) => c.tool === 'set_battery_charge_state'), 'the pack names the battery write tools');
+      for (const call of calls) {
+        const known = properties.get(call.tool);
+        assert.ok(known, `${call.id}: tool "${call.tool}" is not registered`);
+        for (const arg of call.args) assert.ok(known.includes(arg), `${call.id}: tool "${call.tool}" has no argument "${arg}"`);
+      }
     } finally {
       await client.close();
     }
