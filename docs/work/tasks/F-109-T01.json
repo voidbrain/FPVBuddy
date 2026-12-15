@@ -4,10 +4,11 @@
   "parent": "F-109",
   "title": "Copy the changed files from v14.2.2 and move the stamp",
   "goal": "Copy the changed files from v14.2.2 and move the stamp",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "check-harness --strict matches v14.2.2; checks and CI green",
-    "2026-12-14, implemented: 14.2.1 -> 14.2.2; check-harness --strict matches v14.2.2. Copied byte for byte from the tag: tools/check-conventions.mjs, tools/merge-when-green.mjs; .harness.json version moved; B-176 confirmed: after core:build, check:conventions printed 13 problems in src/fpv-core/dist with 14.2.1 and passes (30 files, no unused exports) with the 14.2.2 copy; maintenance review unchanged (check:maintenance passes; none of its inputs changed)"
+    "2026-12-14, implemented: 14.2.1 -> 14.2.2; check-harness --strict matches v14.2.2. Copied byte for byte from the tag: tools/check-conventions.mjs, tools/merge-when-green.mjs; .harness.json version moved; B-176 confirmed: after core:build, check:conventions printed 13 problems in src/fpv-core/dist with 14.2.1 and passes (30 files, no unused exports) with the 14.2.2 copy; maintenance review unchanged (check:maintenance passes; none of its inputs changed)",
+    "2026-12-15, closed (closing sweep, on the 14.4.0 reconcile branch): #120 merged 2026-12-14 with every PR check green (4/4); main's .harness.json was at 14.2.2 before #129, so the 14.2.2 reconcile is on main; main CI green on its first attempt in each of the last 10 runs"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,10 +26,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. Closed 2026-12-15.",
     "reviewed": "2026-12-14",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
