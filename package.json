@@ -91,7 +91,7 @@
     "@tailwindcss/postcss": "^4.1.12",
     "@types/node": "^24.10.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "@voidbrain/gauntlet-protocol": "file:vendor/voidbrain-gauntlet-protocol-0.11.1.tgz",
+    "@voidbrain/gauntlet-protocol": "file:vendor/voidbrain-gauntlet-protocol-0.12.0.tgz",
     "angular-eslint": "^22.8.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",

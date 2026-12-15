@@ -4,7 +4,7 @@
   "parent": "F-022",
   "title": "Pin gauntlet-protocol 0.12.0 and grade cited sources with json-match",
   "goal": "Cited-source cases accept the source ids in any order",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Recorded 2026-12-15 by F-015-T06: its wiring cases grade exact `json` with sources in ascending order because the pinned 0.11.1 has no `json-match`; 0.12.0 (tag v0.12.0, 2026-12-14) has it",
     "The vendored artifact moves to the 0.12.0 the solution vendors (provenance in vendor/gauntlet-protocol.json, sha256 named); the F-015-T06 wiring cases use `json-match` with `unordered: [\"sources\"]`; `npm run check:gauntlet` passes"
