@@ -53,6 +53,17 @@ node dist/mcp/tools/fpvbuddy-nerv-import.js <nerv-export.json>             # imp
 
 It validates the file with `parseNervExport`, refuses rows that clash with FPVBuddy's data (a battery number in the same series, a drone, model or spare name) and names them, writes every row in one journal transaction, and records the export (`nerv-export@<exportedAt>`) so a second run over it is refused. The ID map (NERV id to FPVBuddy id, per table) goes to `<data dir>/imports/nerv-id-map-<time>.json`, outside the repository; a path inside the repository is refused. `builds`, `buildComponents`, `buildWiring` and `manufacturerDocs` are counted but not imported until the service stores them (F-015-T07); `photos` are counted only (ids, no files).
 
+## Import report (F-017-T03)
+
+After an import, a read-only report compares FPVBuddy's data with the export, for NERV to check against its own rows (nerv:F-101-T08):
+
+```bash
+node dist/mcp/tools/fpvbuddy-nerv-import.js <nerv-export.json> --report <data dir>/imports/nerv-id-map-<time>.json > <outside the repository>/report.json
+node dist/mcp/tools/fpvbuddy-nerv-import.js <nerv-export.json> --report <id map> --sample batteries:<nervId>,crashes:<nervId>
+```
+
+`counts` gives, per table, the rows in the export (`nerv`), the ids in the ID map (`imported`) and how many of those FPVBuddy holds now (`inFpvbuddy`; `null` with a `reason` for tables not imported and for drone-to-model links, which have no FPVBuddy row id). `sample` lists the chosen rows (by default each table's first row) keyed by both ids, field by field: the NERV value, the FPVBuddy value and `same` (references compared through the ID map). It writes nothing and prints to stdout only: it holds owner data, so it never goes into the repository.
+
 ## Assumptions to confirm
 
 - **Photos** (the record names no choice): the export carries NERV's photo **ids and links only**, not the files. The importer maps each NERV photo id to an FPVBuddy id in the ID map; moving the image files is outside this format. If the owner wants files moved, that is a new version of the format.

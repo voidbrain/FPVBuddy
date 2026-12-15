@@ -4,7 +4,7 @@
   "parent": "F-017",
   "title": "Import report: counts and a field-by-field sample",
   "goal": "The import can be checked against NERV's side by counts and a sample",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "After an import, a read-only report gives per-table counts and a chosen sample of records field by field, keyed by both ids, so nerv:F-101-T08 can compare them with NERV's; specs on the fixture; the report holds owner data and is never written into the repository"
   ],
