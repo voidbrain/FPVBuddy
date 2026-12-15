@@ -4,7 +4,7 @@
   "parent": "B-010",
   "title": "Failing test, then exact (or unambiguous) component matching in answerWiring",
   "goal": "Failing test, then exact (or unambiguous) component matching in answerWiring",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A spec in src/fpv-core/build-docs.spec.ts: a partial or ambiguous model answers known: false; an exact normalized model still answers."
   ],
