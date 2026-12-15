@@ -134,7 +134,8 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   const applied = options.requests ?? new Map<string, ToolResult>();
   const once = (tool: string, requestId: string, apply: () => ToolResult): ToolResult => {
     const key = `${tool}:${requestId}`;
-    const previous = applied.get(key);
+    // A write journaled before B-011 kept the bare requestId: a retry of it after the update still applies once.
+    const previous = applied.get(key) ?? applied.get(requestId);
     if (previous) return previous;
     const outcome = apply();
     if (!outcome.isError) applied.set(key, outcome);
