@@ -53,6 +53,10 @@
     {
       "pr": 133,
       "note": "implemented in queue QA3"
+    },
+    {
+      "pr": 138,
+      "note": "derived closing 2026-12-16"
     }
   ]
 }
