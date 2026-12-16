@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-022-T05",
+  "parent": "F-022",
+  "title": "Bump the fpvbuddy-v1 pack version to 1.1.0, then retag",
+  "goal": "Bump the fpvbuddy-v1 pack version to 1.1.0, then retag",
+  "status": "planned",
+  "acceptance": [
+    "evals/gauntlet/fpvbuddy-v1.json says version 1.1.0 (it says 1.0.0 inside tag fpvbuddy-v1-1.1.0, the same id@version as the 2-case 1.0.0 pack); npm run check:gauntlet passes; a new annotated tag on main carries the bumped pack (fpvbuddy-v1-1.1.1, or fpvbuddy-v1-1.1.0 moved only with the owner's OK, since moving a published tag rewrites history); NERV's pin is told in the record"
+  ],
+  "dependsOn": [
+    "F-022-T03"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 140,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
