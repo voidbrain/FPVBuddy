@@ -4,9 +4,10 @@
   "parent": "F-108",
   "title": "Header uses the switch; pages, nav and footer read the catalogue",
   "goal": "Choosing Italian shows every label in Italian and the choice is kept",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "header renders the Bricks switch; every user-facing string in header, nav, footer and the pages comes from the catalogue; the choice persists across reloads; screenshots of both languages in the PR for the owner"
+    "header renders the Bricks switch; every user-facing string in header, nav, footer and the pages comes from the catalogue; the choice persists across reloads; screenshots of both languages in the PR for the owner",
+    "2026-12-16, implemented (queue QB4, branch queue/qb4-1216, #135): the header renders 🧱 Bricks BxLanguageSwitch (DEFAULT_LANGUAGE_OPTIONS, @voidbrain/bricks 0.34.1) named from the catalogue; LocaleService (src/app/services/locale.service.ts) keeps the choice through the core's loadLocale and saveLocale and sets <html lang>; header, nav and the batteries, battery detail, drones and warehouse pages read every label, accessible name and chart text from src/fpv-core/messages.ts (en and it keys added); src/app/language-switch.spec.ts covers switch, page and reload together; screenshots of both languages in docs/acceptance/F-108-T03/. Left English on purpose: part category and position names (fleetLabel), recorded as F-108-T05; user data (models, log text, damage) stays as entered. header.spec.ts now expects 'Telemetry' (the catalogue text; the capitals are the CSS uppercase), a deliberate change of the requirement. The owner's look at the screenshots is open."
   ],
   "dependsOn": [
     "F-108-T01",
@@ -33,7 +34,12 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 135,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "bricks-adoption"
   ]

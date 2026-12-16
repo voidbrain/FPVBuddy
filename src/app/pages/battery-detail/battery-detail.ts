@@ -7,6 +7,7 @@ import {
 } from '@voidbrain/bricks/components';
 import { buildCellResistanceSeries } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
+import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
 import { Footer } from '../../shared/UI/footer/footer';
 
@@ -18,6 +19,7 @@ import { Footer } from '../../shared/UI/footer/footer';
 })
 export class BatteryDetail {
   private readonly registry = inject(BatteryRegistryService).registry;
+  protected readonly i18n = inject(LocaleService);
 
   /** The `:id` route parameter. */
   readonly id = input.required<string>();
@@ -38,7 +40,7 @@ export class BatteryDetail {
       series: s.cells.map(
         (c): LineChartSeries => ({
           id: `cell-${c.cellNumber}`,
-          name: `Cell ${c.cellNumber}`,
+          name: this.i18n.t('detail.series', { number: c.cellNumber }),
           points: c.points.map((p) => ({ x: p.cycles, y: p.mohm })),
         }),
       ),
@@ -46,7 +48,7 @@ export class BatteryDetail {
         {
           min: s.retireMohm,
           max: top * 1.25,
-          label: `Retire above ${s.retireMohm} mΩ`,
+          label: this.i18n.t('detail.band', { limit: s.retireMohm }),
           tone: 'danger',
         } satisfies LineChartBand,
       ],
