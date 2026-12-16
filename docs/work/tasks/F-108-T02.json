@@ -4,11 +4,12 @@
   "parent": "F-108",
   "title": "Language switch in Bricks",
   "goal": "Bricks ships a language-switch component (en, it) the app can use",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "bricks: record and step opened first (searched 2026-12-14: none existed; opened as bricks:F-070-T01); a switch component with en and it options, keyboard and screen-reader labels, tested in Bricks and released; the app only wires it (Bricks first, owner rule)",
     "2026-12-14: bricks:F-070-T01 implemented in voidbrain/bricks#389 (bx-language-switch, spec failing first, Playwright and axe check); open, not released. This step stays planned until Bricks releases it and F-108-T03 bumps @voidbrain/bricks.",
-    "2026-12-16, implemented (queue QB3, branch queue/qb3-1216, #134): bricks:F-070-T01 merged in voidbrain/bricks#389 and released; @voidbrain/bricks 0.34.1, the version FPVBuddy already pins (package.json, d0f68f8), exports BxLanguageSwitch (bx-language-switch: options, label, [(value)], disabled) and DEFAULT_LANGUAGE_OPTIONS. No app code in this step: the header wiring is F-108-T03, which no longer needs a Bricks bump."
+    "2026-12-16, implemented (queue QB3, branch queue/qb3-1216, #134): bricks:F-070-T01 merged in voidbrain/bricks#389 and released; @voidbrain/bricks 0.34.1, the version FPVBuddy already pins (package.json, d0f68f8), exports BxLanguageSwitch (bx-language-switch: options, label, [(value)], disabled) and DEFAULT_LANGUAGE_OPTIONS. No app code in this step: the header wiring is F-108-T03, which no longer needs a Bricks bump.",
+    "2026-12-16, closed (closing sweep): #134 merged 2026-12-16 on green CI (first attempt); bricks:F-070-T01 was released in Bricks v0.34.1 (tag on voidbrain/bricks), FPVBuddy pins @voidbrain/bricks 0.34.1 (package.json), and the header imports BxLanguageSwitch (src/app/shared/UI/header/header.ts)"
   ],
   "dependsOn": [
     "F-108-T01"
@@ -29,9 +30,9 @@
   "effort": {
     "size": "medium",
     "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 1.5
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

@@ -10,7 +10,8 @@
     "Reconciled to the release that ships project-harness:F-140-T01 and F-139-T04 (APPLY.md, Reconciling): copied files updated, adapted files reconciled by hand, .harness.json version moved",
     "docs/BACKLOG.md removed from git and ignored, workItems.views built, the backlog-views workflow publishing it; check:fast and the tests pass",
     "The UI baseline (project-harness:F-139-T04, owner 2026-12-10 \"all projects! force in next reconcile, again and again!\"): docs/ui-baseline.json adopted at the counts of 2026-12-10 (7 buttons, 6 inputs, 0 Bricks elements); its check runs in CI, the counts can only go down, and every later reconcile lowers them",
-    "Bricks adopted where it is missing: hand-built buttons, inputs, selects, tabs and token maps move to @voidbrain/bricks parts as each screen is touched (bricks-first); new UI uses Bricks only"
+    "Bricks adopted where it is missing: hand-built buttons, inputs, selects, tabs and token maps move to @voidbrain/bricks parts as each screen is touched (bricks-first); new UI uses Bricks only",
+    "2026-12-16, kept implemented (closing sweep): the harness is at 14.8.1 with built views (docs/BACKLOG.md ignored, backlog-views.yml), but docs/ui-baseline.json does not exist on main, so the UI baseline part of the acceptance is not met"
   ],
   "dependsOn": [
     "F-030-T01",

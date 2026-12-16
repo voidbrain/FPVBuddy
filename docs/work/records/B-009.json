@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-009",
-  "kind": "bug",
-  "title": "The theme's font names never apply: the app shows the system font, not Inter and Space Grotesk",
-  "priority": "P3",
-  "opened": "2026-12-14",
-  "reviewed": "2026-12-14"
-}

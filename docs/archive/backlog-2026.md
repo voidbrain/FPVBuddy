@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 15 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 8 | 7 |
@@ -1139,6 +1139,150 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-16 |
 | Verification | Pending |
 | Reviewed | 2026-12-16 |
+
+</details>
+
+---
+
+### B-009
+
+**The theme's font names never apply: the app shows the system font, not Inter and Space Grotesk**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (B-009-T01), each with its own dated evidence; PRs #90, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | src/styles.css named its fonts --font-family-headline/body/label, a Tailwind v3 name; under Tailwind v4 the font-headline, font-body and font-label classes are never generated, so text falls back to the system sans and the local Inter and Space Grotesk woff2 files are used only where a template writes font-['Inter'] or font-['Space_Grotesk']. Found 2026-12-14 in F-008-T02, which keeps today's look (system sans as --bx-font) and drops the dead names. |
+| **Reproduce** | Open /batteries and inspect a battery title (class font-headline): its computed font-family is the system stack, not Space Grotesk; the built CSS has no .font-headline rule. |
+| **Check** | The owner decides the app's fonts (today's system sans, or Inter body and Space Grotesk headlines from the local woff2); the FPVBuddy theme sets --bx-font (and a headline token if kept) to that choice, the templates' font classes resolve, unused font files are dropped, and before/after screenshots of the batteries page are in the PR. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (B-009-T01), each with its own dated evidence; PRs #90, merged on green CI. 2026-12-14: Owner decision in chat: "fonts Inter + Space Grotesk. not yet human tested so there is no 'before' to strictly keep". B-009-T01 closed: #90 applies Inter for text and Space Grotesk for headings from local @fontsource-variable files (no CDN), resolves font-body and font-headline, removes the old woff2 copies, and adds `npm run test:fonts` (computed fonts in Chrome). Pixel identity with the old system font is no longer required. 2026-12-14: Owner: choose system sans or Inter + Space Grotesk; then set the theme and the classes
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-107
+
+**Reconcile Harness 14.2.0 -> 14.2.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-107-T01), each with its own dated evidence; PRs #104, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.1 (2026-12-14) is a patch: the copied tools/work-items.mjs makes work:pr refuse a record ID of a JSON record unless --all-steps (B-175; a wrong call named 56 steps in one PR), tools/verification.mjs gains a JSDoc block, docs/agents/pull-requests.md names the step form. This repository is on 14.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.1; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-107-T01), each with its own dated evidence; PRs #104, merged on green CI. 2026-12-14: opened; first step F-107-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-109
+
+**Reconcile Harness 14.2.1 -> 14.2.2**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-109-T01), each with its own dated evidence; PRs #120, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.2 (2026-12-14) is a patch, released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384) and, in an Angular project, tools/check-conventions.mjs skips files git ignores (B-176). This repository is on 14.2.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.2; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-109-T01), each with its own dated evidence; PRs #120, merged on green CI. 2026-12-14: opened; first step F-109-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-110
+
+**Reconcile Harness 14.2.2 -> 14.4.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-110-T01), each with its own dated evidence; PRs #129, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.3.0 and v14.4.0 (2026-12-15) are minors released at agent speed: the copied tools/guard.mjs refuses an unbriefed agent, a PR update and a manual merge in the Claude Code adapter (14.3.0); tools/new.mjs skips IDs on unmerged pushed branches and scans branches about 5x faster, tools/ci-status.mjs and tools/check-freshness.mjs read optional mainWorkflows, tools/merge-when-green.mjs reads a conflict again before the PR goes back, and tools/check-conventions.mjs treats declared public API and private apps correctly (14.4.0). This repository is on 14.2.2 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.4.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-110-T01), each with its own dated evidence; PRs #129, merged on green CI. 2026-12-15: opened; first step F-110-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
 
 </details>
 

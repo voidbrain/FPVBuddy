@@ -4,10 +4,11 @@
   "parent": "F-108",
   "title": "Part categories and positions read the catalogue",
   "goal": "Italian shows the drone and warehouse category and position names in Italian too",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "the known part and spare categories (PART_CATEGORIES, SPARE_CATEGORIES) and the quad positions have en and it names in src/fpv-core/messages.ts; fleetLabel's callers on the drones and warehouse pages read them in the chosen language; an unknown category or position still shows its fleetLabel words; found in F-108-T03 (2026-12-16), which left them English to keep its scope",
-    "2026-12-16, implemented (queue QB5, branch queue/qb5-1216, #136): 18 category keys (`category.*`, the 11 PART_CATEGORIES plus the 7 extended spare ones) and 5 position keys (`position.*`: the four QUAD_POSITIONS and `main`) in src/fpv-core/messages.ts, en and it; `fleetName` reads them and `LocaleService.name()` falls back to the fleetLabel words for an unknown value; the drones page (part rows, crashes) and the warehouse totals read them in the chosen language; tests in messages.spec.ts, drones.spec.ts, warehouse.spec.ts; screenshots at 390 px in docs/acceptance/F-108-T05/. User data stays as entered."
+    "2026-12-16, implemented (queue QB5, branch queue/qb5-1216, #136): 18 category keys (`category.*`, the 11 PART_CATEGORIES plus the 7 extended spare ones) and 5 position keys (`position.*`: the four QUAD_POSITIONS and `main`) in src/fpv-core/messages.ts, en and it; `fleetName` reads them and `LocaleService.name()` falls back to the fleetLabel words for an unknown value; the drones page (part rows, crashes) and the warehouse totals read them in the chosen language; tests in messages.spec.ts, drones.spec.ts, warehouse.spec.ts; screenshots at 390 px in docs/acceptance/F-108-T05/. User data stays as entered.",
+    "2026-12-16, closed (closing sweep): #136 merged 2026-12-16 on green CI (first attempt); validation is the AGENTS.md checks and CI, and the acceptance names no screenshot or owner check"
   ],
   "dependsOn": [
     "F-108-T03"
@@ -28,9 +29,9 @@
   "effort": {
     "size": "medium",
     "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
     "reviewed": "2026-12-16",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
