@@ -4,11 +4,12 @@
   "parent": "F-029",
   "title": "Show the per-drone log on the drone page",
   "goal": "A drone's detail page displays its check, repair and note log entries newest first",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The drone page lists the drone's log entries (date, kind badge, optional part, text) newest first",
     "Empty state is shown when the drone has no log entries",
-    "Unit tests pass using invented data only"
+    "Unit tests pass using invented data only",
+    "2026-12-16, closed (derived closing, F-034-T02): #123 merged 2026-12-15 and #133 merged 2026-12-16, on green CI; validation automated"
   ],
   "dependsOn": [
     "F-029-T01",
@@ -35,7 +36,7 @@
     "estimate": "1 h agent",
     "basis": "Rough 2026-12-06 at agent speed. Not a measurement.",
     "reviewed": "2026-12-06",
-    "agentHours": 1,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
@@ -52,6 +53,10 @@
     {
       "pr": 133,
       "note": "implemented in queue QA3"
+    },
+    {
+      "pr": 138,
+      "note": "derived closing 2026-12-16"
     }
   ]
 }
