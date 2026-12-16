@@ -39,4 +39,40 @@ describe('drones page on Bricks (F-011-T04)', () => {
     expect(el.querySelectorAll('bx-status-row').length).toBe(0);
     expect(text(el.querySelector('bx-empty-state')!)).toContain('No drones yet');
   });
+
+  it("lists each drone's log newest first with date, kind and part (F-029-T03)", () => {
+    const fleet = new FleetStore();
+    fleet.addDrone({ id: 'd-1', name: 'Plover', createdAt: '2026-02-01T08:00:00.000Z' });
+    fleet.addDroneLog({
+      drone: 'Plover',
+      kind: 'check',
+      part: 'Front left arm',
+      text: 'Check the arm for cracks',
+      date: '2026-03-01T09:00:00.000Z',
+    });
+    fleet.addDroneLog({
+      drone: 'Plover',
+      kind: 'repair',
+      text: 'Replaced the props',
+      date: '2026-03-04T09:00:00.000Z',
+    });
+    const el = render(fleet);
+    expect(Array.from(el.querySelectorAll('h3')).map(text)).toEqual(['Log']);
+    const rows = Array.from(el.querySelectorAll('[data-drone-log] bx-status-row')).map(text);
+    expect(rows.length).toBe(2);
+    expect(rows[0]).toContain('Replaced the props');
+    expect(rows[0]).toContain('Repair');
+    expect(rows[0]).toContain('2026-03-04');
+    expect(rows[1]).toContain('Check the arm for cracks');
+    expect(rows[1]).toContain('Check');
+    expect(rows[1]).toContain('2026-03-01 · Front left arm');
+  });
+
+  it("shows the log's empty state for a drone without entries (F-029-T03)", () => {
+    const fleet = new FleetStore();
+    fleet.addDrone({ id: 'd-1', name: 'Plover', createdAt: '2026-02-01T08:00:00.000Z' });
+    const el = render(fleet);
+    const empty = Array.from(el.querySelectorAll('[data-drone-log] bx-empty-state')).map(text);
+    expect(empty).toEqual([expect.stringContaining('No log entries')]);
+  });
 });
