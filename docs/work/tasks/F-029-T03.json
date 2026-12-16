@@ -48,6 +48,10 @@
     {
       "pr": 123,
       "note": "skipped in queue FPV: waits on F-011-T04"
+    },
+    {
+      "pr": 133,
+      "note": "implemented in queue QA3"
     }
   ]
 }
