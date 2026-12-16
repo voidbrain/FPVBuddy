@@ -4,7 +4,7 @@
   "parent": "F-029",
   "title": "Show the per-drone log on the drone page",
   "goal": "A drone's detail page displays its check, repair and note log entries newest first",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The drone page lists the drone's log entries (date, kind badge, optional part, text) newest first",
     "Empty state is shown when the drone has no log entries",

@@ -24,6 +24,20 @@ function seedDemoFleet(fleet: FleetStore): void {
     damage: 'Bent shaft',
     crashedAt: '2026-05-03T16:20:00.000Z',
   });
+  fleet.addDroneLog({
+    drone: 'Wren',
+    kind: 'check',
+    part: 'Front left arm',
+    text: 'Check the arm for cracks',
+    date: '2026-04-20T18:00:00.000Z',
+  });
+  fleet.addDroneLog({
+    drone: 'Kestrel',
+    kind: 'repair',
+    part: 'Rear left motor',
+    text: 'Swapped the bent motor for a spare',
+    date: '2026-05-04T09:30:00.000Z',
+  });
   fleet.upsertSpare({
     componentModel: 'Example Motor 2207',
     category: 'motor',

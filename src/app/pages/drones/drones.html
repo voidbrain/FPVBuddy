@@ -29,6 +29,30 @@
               }
             </div>
           }
+          <div data-drone-log class="mt-6">
+            <h3
+              class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
+            >
+              Log
+            </h3>
+            @if (drone.log.length === 0) {
+              <bx-empty-state
+                title="No log entries"
+                hint="Checks, repairs and notes for this drone show here."
+              />
+            } @else {
+              <div class="space-y-3">
+                @for (entry of drone.log; track entry.id) {
+                  <bx-status-row
+                    [label]="entry.text"
+                    [status]="entry.kind"
+                    [tone]="entry.tone"
+                    [detail]="entry.detail"
+                  />
+                }
+              </div>
+            }
+          </div>
         </section>
       }
       <section>
