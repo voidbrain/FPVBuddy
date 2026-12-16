@@ -36,3 +36,22 @@ describe('warehouse page on Bricks (F-011-T04)', () => {
     expect(text(el.querySelector('bx-empty-state')!)).toContain('No spares yet');
   });
 });
+
+describe('warehouse names in Italian (F-108-T05)', () => {
+  it('shows the category total with the Italian category name', () => {
+    localStorage.setItem('fpvbuddy.locale', 'it');
+    try {
+      TestBed.configureTestingModule({ imports: [Warehouse] });
+      const fixture = TestBed.createComponent(Warehouse);
+      fixture.detectChanges();
+      const heads = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('h2')).map(
+        (h) => h.textContent?.replace(/\s+/g, ' ').trim(),
+      );
+      expect(heads.some((h) => /^(Motore|Elica|FC): \d+ nuovi, \d+ usati$/.test(h ?? ''))).toBe(
+        true,
+      );
+    } finally {
+      localStorage.removeItem('fpvbuddy.locale');
+    }
+  });
+});

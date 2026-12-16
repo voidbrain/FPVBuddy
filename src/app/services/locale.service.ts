@@ -1,5 +1,6 @@
 import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 import {
+  fleetName,
   loadLocale,
   parseLocale,
   saveLocale,
@@ -8,6 +9,7 @@ import {
   type LocaleStore,
   type MessageKey,
 } from '../../fpv-core/index';
+import { fleetLabel } from './fleet.service';
 
 /** The browser's storage, reached only inside the core's try blocks, so a blocked storage falls back. */
 const browserStore: LocaleStore = {
@@ -33,6 +35,11 @@ export class LocaleService {
     if (!locale) return;
     this.locale.set(locale);
     saveLocale(browserStore, locale);
+  }
+
+  /** A part or spare category or a position in the chosen language; an unknown one reads as its words. */
+  name(value: string): string {
+    return fleetName(this.locale(), value) ?? fleetLabel(value);
   }
 
   t(key: MessageKey, params?: Record<string, string | number>): string {

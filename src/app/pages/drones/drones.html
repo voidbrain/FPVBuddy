@@ -24,7 +24,7 @@
             <div class="space-y-3">
               @for (part of drone.parts; track part.id) {
                 <bx-status-row
-                  [label]="part.label"
+                  [label]="i18n.name(part.category) + ' · ' + i18n.name(part.position)"
                   [status]="i18n.t(part.status)"
                   [tone]="part.tone"
                   [detail]="part.model"
@@ -73,7 +73,9 @@
           <div class="space-y-3">
             @for (crash of crashes; track crash.id) {
               <bx-status-row
-                [label]="crash.label"
+                [label]="
+                  crash.drone + ': ' + i18n.name(crash.category) + ' · ' + i18n.name(crash.position)
+                "
                 [status]="i18n.t('drones.crash')"
                 tone="warn"
                 [detail]="crash.detail"
