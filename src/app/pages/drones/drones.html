@@ -5,7 +5,7 @@
   style="max-height: calc(100vh - 80px)"
 >
   @if (drones.length === 0) {
-    <bx-empty-state title="No drones yet" hint="Add a drone to see its parts here." />
+    <bx-empty-state [title]="i18n.t('drones.empty')" [hint]="i18n.t('drones.emptyHint')" />
   } @else {
     <div class="space-y-10">
       @for (drone of drones; track drone.id) {
@@ -16,13 +16,16 @@
             {{ drone.title }}
           </h2>
           @if (drone.parts.length === 0) {
-            <bx-empty-state title="No parts recorded" hint="Its part slots show here once set." />
+            <bx-empty-state
+              [title]="i18n.t('drones.noParts')"
+              [hint]="i18n.t('drones.noPartsHint')"
+            />
           } @else {
             <div class="space-y-3">
               @for (part of drone.parts; track part.id) {
                 <bx-status-row
                   [label]="part.label"
-                  [status]="part.status"
+                  [status]="i18n.t(part.status)"
                   [tone]="part.tone"
                   [detail]="part.model"
                 />
@@ -33,19 +36,19 @@
             <h3
               class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
             >
-              Log
+              {{ i18n.t('drones.log') }}
             </h3>
             @if (drone.log.length === 0) {
               <bx-empty-state
-                title="No log entries"
-                hint="Checks, repairs and notes for this drone show here."
+                [title]="i18n.t('drones.noLog')"
+                [hint]="i18n.t('drones.noLogHint')"
               />
             } @else {
               <div class="space-y-3">
                 @for (entry of drone.log; track entry.id) {
                   <bx-status-row
                     [label]="entry.text"
-                    [status]="entry.kind"
+                    [status]="i18n.t(entry.kind)"
                     [tone]="entry.tone"
                     [detail]="entry.detail"
                   />
@@ -59,16 +62,19 @@
         <h2
           class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
         >
-          Recent crashes
+          {{ i18n.t('drones.crashes') }}
         </h2>
         @if (crashes.length === 0) {
-          <bx-empty-state title="No crashes logged" hint="Logged crashes show here." />
+          <bx-empty-state
+            [title]="i18n.t('drones.noCrashes')"
+            [hint]="i18n.t('drones.noCrashesHint')"
+          />
         } @else {
           <div class="space-y-3">
             @for (crash of crashes; track crash.id) {
               <bx-status-row
                 [label]="crash.label"
-                status="Crash"
+                [status]="i18n.t('drones.crash')"
                 tone="warn"
                 [detail]="crash.detail"
               />

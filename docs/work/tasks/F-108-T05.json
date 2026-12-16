@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-108-T05",
+  "parent": "F-108",
+  "title": "Part categories and positions read the catalogue",
+  "goal": "Italian shows the drone and warehouse category and position names in Italian too",
+  "status": "planned",
+  "acceptance": [
+    "the known part and spare categories (PART_CATEGORIES, SPARE_CATEGORIES) and the quad positions have en and it names in src/fpv-core/messages.ts; fleetLabel's callers on the drones and warehouse pages read them in the chosen language; an unknown category or position still shows its fleetLabel words; found in F-108-T03 (2026-12-16), which left them English to keep its scope"
+  ],
+  "dependsOn": [
+    "F-108-T03"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

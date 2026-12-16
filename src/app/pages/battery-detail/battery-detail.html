@@ -1,36 +1,46 @@
-<app-header title="Battery Detail" subtitle="Cell resistance over charge cycles"></app-header>
+<app-header
+  [title]="i18n.t('detail.title')"
+  [attr.subtitle]="i18n.t('detail.subtitle')"
+></app-header>
 
 <main class="pt-20 pb-64 px-4 max-w-2xl mx-auto">
   <a
     routerLink="/batteries"
     class="inline-block py-3 font-body text-xs text-on-surface-variant underline"
   >
-    Back to batteries
+    {{ i18n.t('detail.back') }}
   </a>
 
   @if (battery(); as b) {
     <h2 class="font-headline text-lg font-bold text-on-surface mt-4">
-      Battery #{{ b.packNumber }}
+      {{ i18n.t('battery.title', { number: b.packNumber }) }}
     </h2>
     <p class="font-body text-xs text-on-surface-variant">
-      {{ b.brand }} {{ b.batteryType }} {{ b.capacityMah }}mAh, {{ b.cycles }} cycles
+      {{
+        i18n.t('detail.summary', {
+          brand: b.brand,
+          type: b.batteryType,
+          capacity: b.capacityMah,
+          cycles: b.cycles,
+        })
+      }}
     </p>
 
     <div class="mt-4">
       <bx-line-chart
-        label="Cell resistance over charge cycles"
+        [label]="i18n.t('detail.subtitle')"
         unit="mΩ"
-        xHeader="Cycles"
-        yHeader="Resistance"
-        legendLabel="Cells"
-        tableLabel="Resistance readings per cell"
-        emptyText="No resistance reading yet for this battery."
+        [xHeader]="i18n.t('detail.cycles')"
+        [yHeader]="i18n.t('detail.resistance')"
+        [legendLabel]="i18n.t('detail.cells')"
+        [tableLabel]="i18n.t('detail.readings')"
+        [emptyText]="i18n.t('detail.noReading')"
         [series]="chart().series"
         [bands]="chart().bands"
       />
     </div>
   } @else {
-    <p class="font-body text-sm text-on-surface-variant mt-4">Battery not found.</p>
+    <p class="font-body text-sm text-on-surface-variant mt-4">{{ i18n.t('detail.notFound') }}</p>
   }
 
   <app-footer></app-footer>

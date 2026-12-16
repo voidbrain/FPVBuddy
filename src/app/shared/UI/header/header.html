@@ -4,14 +4,22 @@
       <div class="flex items-center gap-3">
         <span class="material-symbols-outlined text-primary" aria-hidden="true">leaderboard</span>
         <h1 class="font-headline uppercase text-xl font-bold tracking-tighter text-primary">
-          TELEMETRY
+          {{ i18n.t('header.title') }}
         </h1>
       </div>
-      <button
-        type="button"
-        aria-label="Menu"
-        class="hover:bg-surface-container-high p-2 rounded-lg active:opacity-80 transition-opacity"
-      ></button>
+      <div class="flex items-center gap-2">
+        <bx-language-switch
+          [options]="languages"
+          [label]="i18n.t('header.language')"
+          [value]="i18n.locale()"
+          (valueChange)="i18n.choose($event)"
+        />
+        <button
+          type="button"
+          [attr.aria-label]="i18n.t('header.menu')"
+          class="hover:bg-surface-container-high p-2 rounded-lg active:opacity-80 transition-opacity"
+        ></button>
+      </div>
     </div>
   </bx-card>
 </header>
