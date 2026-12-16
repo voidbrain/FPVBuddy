@@ -121,7 +121,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-022-T03 — Fleet, spares and crash cases, Italian and English (Implemented; verification pending).
 
@@ -136,7 +136,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — Fleet, spares and crash cases, Italian and English | 1.25 h | 0 h | 1.25 h | Implemented; verification pending | — | [F-022-T05](#f-022-t05) | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) implemented in queue QA3; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 |
-| 🟢 Small | <a id="f-022-t05"></a>F-022-T05 — Bump the fpvbuddy-v1 pack version to 1.1.0, then retag | — | 0 h | 0.5 h | Planned | [F-022-T03](#f-022-t03) | — | maintenance | [PR #140](https://github.com/voidbrain/FPVBuddy/pull/140) recorded |
+| 🟢 Small | <a id="f-022-t05"></a>F-022-T05 — Bump the fpvbuddy-v1 pack version to 1.1.0, then retag | — | 0 h | 0.5 h | Implemented; verification pending | [F-022-T03](#f-022-t03) | — | maintenance | [PR #140](https://github.com/voidbrain/FPVBuddy/pull/140) recorded; [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8 |
 | 🟡 Medium | **Total** | 3.5 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 1.75 h | 3 of 5 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -156,7 +156,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-022-T01: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-022-T02: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-022-T03: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) implemented in queue QA3; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 · F-022-T04: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-022-T05: [PR #140](https://github.com/voidbrain/FPVBuddy/pull/140) recorded. — |
+| PR / evidence | Steps: F-022-T01: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-022-T02: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-022-T03: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) implemented in queue QA3; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 · F-022-T04: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-022-T05: [PR #140](https://github.com/voidbrain/FPVBuddy/pull/140) recorded; [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -222,7 +222,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue (Implemented; verification pending).
 
@@ -237,7 +237,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-108-t03"></a>F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue | — | 0 h | 2 h | Implemented; verification pending | — | [F-108-T04](#f-108-t04) | bricks-adoption | [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded |
-| 🟢 Small | <a id="f-108-t04"></a>F-108-T04 — UI tests in English and Italian | — | 0 h | 1 h | Planned | [F-108-T03](#f-108-t03) | — | bricks-adoption | — |
+| 🟢 Small | <a id="f-108-t04"></a>F-108-T04 — UI tests in English and Italian | — | 0 h | 1 h | Implemented; verification pending | [F-108-T03](#f-108-t03) | — | bricks-adoption | [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 5 steps recorded) | 3 h | 3 of 5 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -257,7 +257,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-108-T01: [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded · F-108-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 · F-108-T03: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded · F-108-T05: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #136](https://github.com/voidbrain/FPVBuddy/pull/136) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16. — |
+| PR / evidence | Steps: F-108-T01: [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded · F-108-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 · F-108-T03: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded · F-108-T04: [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8 · F-108-T05: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #136](https://github.com/voidbrain/FPVBuddy/pull/136) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
