@@ -4,9 +4,10 @@
   "parent": "F-015",
   "title": "DIYFPV build import in the core",
   "goal": "A DIYFPV builder link becomes a stored build in FPVBuddy",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "The core checks a DIYFPV builder link and parses its page tables into a build as NERV's src/diyfpv-build.ts does; how the server reads the page (NERV uses a browser read) is named in the record; specs carried over from test/diyfpv-build.test.ts"
+    "The core checks a DIYFPV builder link and parses its page tables into a build as NERV's src/diyfpv-build.ts does; how the server reads the page (NERV uses a browser read) is named in the record; specs carried over from test/diyfpv-build.test.ts",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); src/fpv-core/diyfpv-build.ts with diyfpv-build.spec.ts"
   ],
   "dependsOn": [
     "F-015-T02"
@@ -30,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h",
-    "basis": "Estimated 2026-11-26: a 113-line parser and its test; reading the page server-side carries the uncertainty. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26: a 113-line parser and its test; reading the page server-side carries the uncertainty. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5

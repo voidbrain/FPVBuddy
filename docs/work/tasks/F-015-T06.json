@@ -4,10 +4,11 @@
   "parent": "F-015",
   "title": "Wiring-answer cases from cited sources, Italian and English",
   "goal": "Wiring answers are checked against the build and the manufacturer's documents",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposals 1 to 3 of the shared-asset review, solution:F-016-T05); same message: \"nerv and all modules will need to work with Italian\".",
-    "Cases in fpvbuddy-v1 give a build and manufacturer excerpts in the prompt and expect the answer with the cited source ids, and a decline when the sources do not say; Italian first (\"come collego il motore 2 all'ESC?\") and English; graded like research-v1 (gauntlet-protocol:F-025-T02; cited ids as a set, json-match once released)"
+    "Cases in fpvbuddy-v1 give a build and manufacturer excerpts in the prompt and expect the answer with the cited source ids, and a decline when the sources do not say; Italian first (\"come collego il motore 2 all'ESC?\") and English; graded like research-v1 (gauntlet-protocol:F-025-T02; cited ids as a set, json-match once released)",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); evals/gauntlet/fpvbuddy-v1.json wiring cases; npm run check:gauntlet runs in CI"
   ],
   "dependsOn": [
     "F-015-T03",
@@ -31,12 +32,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.0 h agent",
-    "basis": "About 8 cases from invented builds; waits on gauntlet-protocol:F-025-T02. Estimated 2026-11-26 at agent speed from the solution:F-016 shared-asset review. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "estimate": "0 remaining",
+    "basis": "About 8 cases from invented builds; waits on gauntlet-protocol:F-025-T02. Estimated 2026-11-26 at agent speed from the solution:F-016 shared-asset review. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
-    "estimateAgentHours": 1
+    "estimateAgentHours": 1,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [

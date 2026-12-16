@@ -4,10 +4,11 @@
   "parent": "F-016",
   "title": "Nightly snapshot and off-host copy of FPVBuddy's data",
   "goal": "FPVBuddy's server data survives a lost disk as well as NERV's does",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The server takes a consistent nightly snapshot that passes an integrity check before it replaces the previous file, keeps the agreed number, and copies it off the host as F-016-T01 names; a failure is logged once with its reason and retried; specs on a temporary store cover snapshot, integrity failure and retention",
-    "Owner 2026-12-14 in chat, asked where the off-host backup copies go: \"iCloud Drive\": `FPVBUDDY_BACKUP_DIRS` lists `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/`; tools/install-mcp-service.mjs writes it into the service plist; README and docs/mcp-tools.md name the folder; the owner turns on iCloud Drive and reloads the service in F-016-T05"
+    "Owner 2026-12-14 in chat, asked where the off-host backup copies go: \"iCloud Drive\": `FPVBUDDY_BACKUP_DIRS` lists `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/`; tools/install-mcp-service.mjs writes it into the service plist; README and docs/mcp-tools.md name the folder; the owner turns on iCloud Drive and reloads the service in F-016-T05",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); tools/fpvbuddy-backup.test.ts (restore from a copy, integrity failure keeps the previous snapshot, retention, missing parent); the installer run and service reload are F-016-T05, the owner's"
   ],
   "dependsOn": [
     "F-016-T02",
@@ -32,10 +33,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h",
-    "basis": "Estimated 2026-11-26: snapshot and retention as NERV's src/snapshots.ts; the off-host copy depends on the host and carries the uncertainty. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 3,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26: snapshot and retention as NERV's src/snapshots.ts; the off-host copy depends on the host and carries the uncertainty. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3

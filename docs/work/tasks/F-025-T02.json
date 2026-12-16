@@ -4,10 +4,11 @@
   "parent": "F-025",
   "title": "Cycles per week (and flights, once recorded) as a bricks bar chart",
   "goal": "The owner sees how much each pack is used",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A bar chart of charge cycles per week across the fleet or per pack; flights per week only if FPVBuddy records flights by then, otherwise noted in the record",
-    "Unit test for the weekly grouping"
+    "Unit test for the weekly grouping",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); src/fpv-core/battery-cycles-per-week.spec.ts and the bx-bar-chart in batteries.spec.ts"
   ],
   "dependsOn": [
     "F-025-T04"
@@ -33,12 +34,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "One grouping and one chart. Estimated 2026-11-26. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "estimate": "0 remaining",
+    "basis": "One grouping and one chart. Estimated 2026-11-26. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
-    "estimateAgentHours": 1
+    "estimateAgentHours": 1,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [

@@ -4,10 +4,11 @@
   "parent": "F-011",
   "title": "Drones and warehouse screens in FPVBuddy, built with bricks",
   "goal": "FPVBuddy has its own drones and warehouse (spares) screens for NERV to open",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "FPVBuddy gains a drones screen (drones, part slots and status, recent crashes) and a warehouse screen (spares by category, new and used counts) on the F-010 core, built with 🧱 bricks tokens, components and patterns from the start, with no local override",
-    "Pieces bricks lacks follow F-008's rule (a bricks PR, or listed as FPVBuddy-only in docs/STYLE-GUIDE.md); specs and build pass"
+    "Pieces bricks lacks follow F-008's rule (a bricks PR, or listed as FPVBuddy-only in docs/STYLE-GUIDE.md); specs and build pass",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); /drones and /warehouse routes with drones.spec.ts and warehouse.spec.ts; both are in the axe pass in CI"
   ],
   "dependsOn": [
     "F-010-T03",
@@ -33,10 +34,10 @@
   ],
   "effort": {
     "size": "large",
-    "estimate": "3 h",
-    "basis": "Estimated 2026-11-25: two list screens on the battery view's bricks patterns. Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 3,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: two list screens on the battery view's bricks patterns. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3

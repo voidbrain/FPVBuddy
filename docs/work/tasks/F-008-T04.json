@@ -4,11 +4,12 @@
   "parent": "F-008",
   "title": "Shell: header, panels and bottom navigation",
   "goal": "Header, LLM and vision panels use bricks card; the bottom nav uses bricks tabs if they fit",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Header and panels are bricks cards; the vision viewfinder and LIVE overlay stay FPVBuddy-only",
     "The bottom nav uses tabs, or is listed for a bricks PR in F-008-T06 with the reason",
-    "Specs pass"
+    "Specs pass",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); header is bx-card (header.spec.ts); the bottom nav is listed for F-008-T06 in docs/STYLE-GUIDE.md as the acceptance allows"
   ],
   "dependsOn": [
     "F-008-T03",
@@ -37,10 +38,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: four shell components. Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: four shell components. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

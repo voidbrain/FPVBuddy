@@ -4,11 +4,12 @@
   "parent": "F-027",
   "title": "Printed spares name the blueprint part, so a to-print item resolves to a file",
   "goal": "A printed spare (model, part, side, colour) carries its 🏗️ Blueprints part id, so a to-print item resolves to a file through Blueprints and its colour comes from the build",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-10 in chat: \"blueprints all yes\", yes to Q5 of the Blueprints evaluation (coordinator docs/ideas/blueprints.md, \"Evaluation (F-027-T05, 2026-12-10)\"): \"Printing stays in NERV, the file to print comes from the blueprint, and you enter the AOS 5 parts there instead of in NERV\"",
     "Serves blueprints:F-002-T01 (part_file): the printed spares of F-010-T08 gain an optional blueprint part id (id@revision); list_spares and the to-print list return it, and the colour comes from the build (F-028)",
-    "Tests committed failing first, with invented parts; a spare without a part id keeps working as today"
+    "Tests committed failing first, with invented parts; a spare without a part id keeps working as today",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); tests in tools/fpvbuddy-mcp.test.ts and src/fpv-core/fleet-spares.spec.ts"
   ],
   "dependsOn": [],
   "resources": [
@@ -29,12 +30,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-10 in the F-027-T05 evaluation; not a measurement.",
-    "reviewed": "2026-12-10",
-    "agentHours": 1,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 in the F-027-T05 evaluation; not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
-    "estimateAgentHours": 1
+    "estimateAgentHours": 1,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [

@@ -4,11 +4,12 @@
   "parent": "F-008",
   "title": "Batteries page: status rows and empty state",
   "goal": "The batteries page uses bricks status row or list row and empty state",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Battery rows with the status rail use status row or list row with a tone per state; sections keep their headings",
     "An empty list shows the empty state",
-    "Specs pass"
+    "Specs pass",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); batteries.spec.ts: bx-status-row per state with a tone, bx-empty-state when the registry is empty"
   ],
   "dependsOn": [
     "F-008-T04"
@@ -34,10 +35,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: one 142-line page (its filter bar was removed by F-023-T05). Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: one 142-line page (its filter bar was removed by F-023-T05). Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

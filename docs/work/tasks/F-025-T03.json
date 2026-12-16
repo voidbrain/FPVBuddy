@@ -4,11 +4,12 @@
   "parent": "F-025",
   "title": "Battery detail route with its resistance series",
   "goal": "The app reaches one battery and its chart data",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner in chat 2026-12-14: \"ok split\": the registry-to-app wiring plus a detail route, split from F-025-T01",
     "A battery detail route in src/app reads the battery and its resistance history from the registry and computes `buildCellResistanceSeries`; a link from the battery list opens it",
-    "Specs for the route and the wiring, including a battery with no reading"
+    "Specs for the route and the wiring, including a battery with no reading",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); battery-detail.spec.ts covers the route, the wiring and a battery with no reading"
   ],
   "dependsOn": [
     "F-025-T01",
@@ -34,12 +35,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Split 2026-12-14 from F-025-T01 (owner \"ok split\"). Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 1,
+    "estimate": "0 remaining",
+    "basis": "Split 2026-12-14 from F-025-T01 (owner \"ok split\"). Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
-    "estimateAgentHours": 1
+    "estimateAgentHours": 1,
+    "ownerHours": 0
   },
   "category": "code",
   "areas": [

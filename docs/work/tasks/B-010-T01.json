@@ -4,9 +4,10 @@
   "parent": "B-010",
   "title": "Failing test, then exact (or unambiguous) component matching in answerWiring",
   "goal": "Failing test, then exact (or unambiguous) component matching in answerWiring",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "A spec in src/fpv-core/build-docs.spec.ts: a partial or ambiguous model answers known: false; an exact normalized model still answers."
+    "A spec in src/fpv-core/build-docs.spec.ts: a partial or ambiguous model answers known: false; an exact normalized model still answers.",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); spec in src/fpv-core/build-docs.spec.ts, committed failing first (22ecfca)"
   ],
   "dependsOn": [],
   "resources": [
@@ -24,10 +25,11 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-15",
-    "agentHours": 2
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [

@@ -4,9 +4,10 @@
   "parent": "B-011",
   "title": "Failing test, then key once() by tool name and requestId",
   "goal": "Failing test, then key once() by tool name and requestId",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "A test in tools/fpvbuddy-mcp.test.ts: the same requestId on two different tools applies both; a repeat on the same tool still returns the first result."
+    "A test in tools/fpvbuddy-mcp.test.ts: the same requestId on two different tools applies both; a repeat on the same tool still returns the first result.",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); test in tools/fpvbuddy-mcp.test.ts (same requestId on two tools applies both)"
   ],
   "dependsOn": [],
   "resources": [
@@ -24,10 +25,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-15",
-    "agentHours": 1
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [
