@@ -13,7 +13,8 @@
   ],
   "dependsOn": [
     "F-024-T03",
-    "F-017-T03"
+    "F-017-T03",
+    "nerv:F-101-T08"
   ],
   "resources": [
     "docs/work/records/F-024.md"
@@ -46,6 +47,10 @@
     {
       "pr": 65,
       "note": "owner check became agent work"
+    },
+    {
+      "pr": 142,
+      "note": "recorded"
     }
   ]
 }
