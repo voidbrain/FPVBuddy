@@ -4,9 +4,10 @@
   "parent": "F-014",
   "title": "MCP tool: blackbox report",
   "goal": "NERV's fpv.blackbox_report has a path through FPVBuddy",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "A read-only MCP tool takes a blackbox log (inline text with a stated size cap, refused above it) and returns the F-014-T01 report; nothing is written or kept; specs cover a report, an oversize log and a malformed one; the consumer tool table lists it"
+    "A read-only MCP tool takes a blackbox log (inline text with a stated size cap, refused above it) and returns the F-014-T01 report; nothing is written or kept; specs cover a report, an oversize log and a malformed one; the consumer tool table lists it",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); blackbox_report tool; tools/fpvbuddy-mcp.test.ts covers a report, an oversize log and a malformed one"
   ],
   "dependsOn": [
     "F-014-T01",
@@ -31,10 +32,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h",
-    "basis": "Estimated 2026-11-26: one stateless tool; how a large log reaches the server carries the uncertainty. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26: one stateless tool; how a large log reaches the server carries the uncertainty. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1

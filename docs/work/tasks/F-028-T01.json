@@ -4,12 +4,13 @@
   "parent": "F-028",
   "title": "The to-print list names the drone's colour",
   "goal": "A printed part comes out in its drone's colour",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-05 in a NERV chat: \"butter preferred (not mandatory) color is teal, smoke orange, supernova golden\"",
     "A to-print item for a printed part of a drone with a preferred colour names that colour when the spare names none; a spare's own colour wins",
     "Specs committed failing first",
-    "Owner 2026-12-15 in chat: \"none, just print the filament found\" = when same-model drones prefer different colours, the to-print item has no colour and prints with whatever filament is loaded; the assumption is the decision"
+    "Owner 2026-12-15 in chat: \"none, just print the filament found\" = when same-model drones prefer different colours, the to-print item has no colour and prints with whatever filament is loaded; the assumption is the decision",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); to-print colour specs in src/fpv-core/fleet-spares.spec.ts, committed failing first"
   ],
   "dependsOn": [
     "F-012-T05"
@@ -33,12 +34,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Rough 2026-12-05 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-05",
-    "agentHours": 1,
+    "estimate": "0 remaining",
+    "basis": "Rough 2026-12-05 at agent speed. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
-    "estimateAgentHours": 1
+    "estimateAgentHours": 1,
+    "ownerHours": 0
   },
   "category": "code",
   "areas": [

@@ -4,10 +4,11 @@
   "parent": "F-009",
   "title": "Battery tools return surface-typed data for bricks surface cards",
   "goal": "NERV renders FPVBuddy's battery data as a 🧱 bricks surface card in chat",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Each tool meant for chat returns structured data with a surface type from the bricks genUI catalogue, validated by a spec against the `@voidbrain/bricks` surface schemas (bricks:F-002-T02, the four surfaces with their schemas), not NERV's shared/surface.ts",
-    "A surface type bricks lacks is a bricks proposal, named here"
+    "A surface type bricks lacks is a bricks proposal, named here",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); tools/fpvbuddy-mcp.test.ts validates each chat tool's surface with validateSurfaceResult from @voidbrain/bricks/contract"
   ],
   "dependsOn": [
     "F-009-T02",
@@ -31,10 +32,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: mapping two or three tools to existing surface types. Acceptance changed 2026-11-26 to validate against the bricks schemas (cross-project audit proposal 8, accepted by the owner in chat 2026-11-26 (\"accept all 17 proposals\")). Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: mapping two or three tools to existing surface types. Acceptance changed 2026-11-26 to validate against the bricks schemas (cross-project audit proposal 8, accepted by the owner in chat 2026-11-26 (\"accept all 17 proposals\")). Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

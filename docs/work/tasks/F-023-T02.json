@@ -4,12 +4,13 @@
   "parent": "F-023",
   "title": "Remove the footer assistant and the vision demo from the UI",
   "goal": "The footer no longer shows the assistant or the camera demo",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"A\" (retire the on-device assistant and the vision demo), with \"vision capabilities ideally on nerv too\".",
     "src/app/shared/UI/llm-ui/ and src/app/shared/UI/vision-ui/ are deleted with their templates; footer.ts and footer.html no longer import or render them",
     "No other component references them; app.spec.ts still passes",
-    "Italian: the removed assistant had an English-only keyword gate; nothing Italian-facing remains in the footer, so no Italian case is owed (stated in F-023)"
+    "Italian: the removed assistant had an English-only keyword gate; nothing Italian-facing remains in the footer, so no Italian case is owed (stated in F-023)",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); llm-ui and vision-ui are deleted; app.spec.ts passes; screenshots in docs/acceptance/f-023-t02/"
   ],
   "dependsOn": [
     "F-023-T01"
@@ -37,12 +38,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Two standalone components (about 600 lines) and a footer edit. Estimated 2026-11-26 at agent speed (single-PR removal near 0.25–0.5 h). Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0.5,
+    "estimate": "0 remaining",
+    "basis": "Two standalone components (about 600 lines) and a footer edit. Estimated 2026-11-26 at agent speed (single-PR removal near 0.25–0.5 h). Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
-    "estimateAgentHours": 0.5
+    "estimateAgentHours": 0.5,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [

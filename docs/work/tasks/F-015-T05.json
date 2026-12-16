@@ -4,9 +4,10 @@
   "parent": "F-015",
   "title": "MCP tools: import build, add doc, wiring answer",
   "goal": "NERV's fpv.import_build, fpv.add_doc and fpv.wiring_answer have a path through FPVBuddy",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "MCP tools import a build and add a manufacturer doc (writes, with the F-012-T01 annotation so NERV gates them with approval) and answer a wiring question (read-only); specs cover each; the consumer tool table lists them"
+    "MCP tools import a build and add a manufacturer doc (writes, with the F-012-T01 annotation so NERV gates them with approval) and answer a wiring question (read-only); specs cover each; the consumer tool table lists them",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); tools/fpvbuddy-mcp.test.ts covers import_build, add_doc and the wiring answer; docs/mcp-tools.md lists them"
   ],
   "dependsOn": [
     "F-015-T03",
@@ -33,10 +34,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-26: three tools on the F-015 core and the existing write pattern. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26: three tools on the F-015 core and the existing write pattern. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

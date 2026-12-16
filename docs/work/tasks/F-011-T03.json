@@ -4,10 +4,11 @@
   "parent": "F-011",
   "title": "Fleet tools return surface-typed data for bricks surface cards",
   "goal": "NERV renders drones, spares and crashes as 🧱 bricks surface cards in chat",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Each read-only fleet tool returns structured data with a surface type from the bricks genUI catalogue (the same contract as F-009-T03), validated by a spec against that schema",
-    "A surface type bricks lacks is a bricks proposal, named here"
+    "A surface type bricks lacks is a bricks proposal, named here",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); tools/fpvbuddy-mcp.test.ts validates each fleet tool's surface with bricks' own contract"
   ],
   "dependsOn": [
     "F-011-T02",
@@ -31,10 +32,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: mapping four tools to existing surface types, following the battery tools. Not a measurement.",
-    "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: mapping four tools to existing surface types, following the battery tools. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2

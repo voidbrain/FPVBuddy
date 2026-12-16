@@ -4,9 +4,10 @@
   "parent": "F-027",
   "title": "One form for blueprintPart: id and revision normalised like BlueprintRef",
   "goal": "The same Blueprints part is one value however it is typed",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "blueprintPart is normalised on upsert and import the way F-027-T01's BlueprintRef is (lower-case id, one revision form), with tests for mixed case and the revision forms; the record states the convention"
+    "blueprintPart is normalised on upsert and import the way F-027-T01's BlueprintRef is (lower-case id, one revision form), with tests for mixed case and the revision forms; the record states the convention",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); blueprintPart normalised in src/fpv-core (preflight.ts, diyfpv-build.ts) with specs for case and revision forms"
   ],
   "dependsOn": [
     "F-027-T03"
@@ -29,12 +30,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Found in the F-027-T03 review 2026-12-14. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.5,
+    "estimate": "0 remaining",
+    "basis": "Found in the F-027-T03 review 2026-12-14. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
-    "estimateAgentHours": 0.5
+    "estimateAgentHours": 0.5,
+    "ownerHours": 0
   },
   "category": "code",
   "areas": [
