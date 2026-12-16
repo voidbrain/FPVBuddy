@@ -1133,6 +1133,47 @@ Current work ledger, reviewed 14 December 2026 against main `ab7073a`. Closing s
 
 ---
 
+### <a id="f-112"></a>[✨ F-112](#top)
+
+**Reconcile Harness 14.5.2 -> 14.8.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-112-T01 — Copy the changed files from v14.8.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.3 to v14.8.0 (2026-12-15/16, agent speed): checks read git and gh answers over 1 MiB, record notes and style guide entries are one file each, the lander reruns a gate and waits on superseded runs, a newer push cancels a PR's older CI run, new.mjs can take live-index record numbers, records-json.md and parallel-work-tasks.md split out. This repository is on 14.5.2 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.8.0; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-112-t01"></a>F-112-T01 — Copy the changed files from v14.8.0, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | [PR #131](https://github.com/voidbrain/FPVBuddy/pull/131) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-112.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-112-T01: [PR #131](https://github.com/voidbrain/FPVBuddy/pull/131) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Pending |
+| Reviewed | 2026-12-16 |
+
+</details>
+
+---
+
 ### <a id="f-013"></a>[✨ F-013](#top)
 
 **Battery storage reminders as FPVBuddy alerts**
