@@ -52,6 +52,10 @@
     {
       "pr": 133,
       "note": "checked in queue QA3: waits on Blueprints F-005-T02"
+    },
+    {
+      "pr": 142,
+      "note": "recorded"
     }
   ]
 }
