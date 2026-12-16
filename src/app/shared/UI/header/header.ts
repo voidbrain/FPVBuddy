@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
-import { BxCard } from '@voidbrain/bricks/components';
+import { Component, inject } from '@angular/core';
+import { BxCard, BxLanguageSwitch, DEFAULT_LANGUAGE_OPTIONS } from '@voidbrain/bricks/components';
+import { LocaleService } from '../../../services/locale.service';
 
-/** The app header: a 🧱 Bricks card (F-008-T04). */
+/** The app header: a 🧱 Bricks card (F-008-T04) with the 🧱 Bricks language switch (F-108-T03). */
 @Component({
   selector: 'app-header',
-  imports: [BxCard],
+  imports: [BxCard, BxLanguageSwitch],
   templateUrl: './header.html',
 })
-export class Header {}
+export class Header {
+  protected readonly i18n = inject(LocaleService);
+  protected readonly languages = DEFAULT_LANGUAGE_OPTIONS;
+}

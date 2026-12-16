@@ -11,7 +11,7 @@ describe('Header (F-008-T04)', () => {
     expect(card?.querySelector('section[role="region"]')?.getAttribute('aria-label')).toBe(
       'FPVBuddy',
     );
-    expect(card?.querySelector('h1')?.textContent).toContain('TELEMETRY');
+    expect(card?.querySelector('h1')?.textContent).toContain('Telemetry');
   });
 
   it('uses no literal colours', () => {

@@ -1,15 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
-import type { SpareRecord } from '../../../fpv-core/index';
+import type { MessageKey, SpareRecord } from '../../../fpv-core/index';
 import { FleetService, fleetLabel } from '../../services/fleet.service';
+import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
 import { Footer } from '../../shared/UI/footer/footer';
 
 /** Stock in words and its tone; the words carry the state, never the tone alone. */
-function stock(spare: SpareRecord): { status: string; tone: 'ok' | 'warn' | 'danger' } {
-  if (spare.newCount > 0) return { status: 'In stock', tone: 'ok' };
-  if (spare.usedCount > 0) return { status: 'Used only', tone: 'warn' };
-  return { status: 'None left', tone: 'danger' };
+function stock(spare: SpareRecord): { status: MessageKey; tone: 'ok' | 'warn' | 'danger' } {
+  if (spare.newCount > 0) return { status: 'stock.inStock', tone: 'ok' };
+  if (spare.usedCount > 0) return { status: 'stock.usedOnly', tone: 'warn' };
+  return { status: 'stock.noneLeft', tone: 'danger' };
 }
 
 /** Spares by category with new and used counts (F-011-T04). */
@@ -20,6 +21,7 @@ function stock(spare: SpareRecord): { status: string; tone: 'ok' | 'warn' | 'dan
 })
 export class Warehouse {
   private readonly spares = inject(FleetService).fleet.listSpares();
+  protected readonly i18n = inject(LocaleService);
 
   protected readonly categories = [...new Set(this.spares.map((s) => s.category))].map(
     (category) => {
@@ -28,11 +30,11 @@ export class Warehouse {
       const usedCount = spares.reduce((sum, s) => sum + s.usedCount, 0);
       return {
         category,
-        title: `${fleetLabel(category)}: ${newCount} new, ${usedCount} used`,
+        totals: { category: fleetLabel(category), new: newCount, used: usedCount },
         spares: spares.map((s) => ({
           id: s.id,
           model: s.componentModel,
-          detail: `${s.newCount} new · ${s.usedCount} used`,
+          counts: { new: s.newCount, used: s.usedCount },
           ...stock(s),
         })),
       };

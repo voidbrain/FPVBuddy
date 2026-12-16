@@ -1,6 +1,6 @@
 <app-header
-  title="Battery Management"
-  subtitle="Overview of all batteries and their statuses"
+  [title]="i18n.t('batteries.title')"
+  [attr.subtitle]="i18n.t('batteries.subtitle')"
 ></app-header>
 
 <main
@@ -8,17 +8,17 @@
   style="max-height: calc(100vh - 80px)"
 >
   @if (groups.length === 0 && retired.length === 0) {
-    <bx-empty-state title="No batteries yet" hint="Register a pack to see it here." />
+    <bx-empty-state [title]="i18n.t('batteries.empty')" [hint]="i18n.t('batteries.emptyHint')" />
   } @else {
     <div class="space-y-10">
       <bx-bar-chart
-        label="Charge cycles per week"
-        description="Charge cycles across the fleet, by the week starting on the date shown"
+        [label]="i18n.t('batteries.chart')"
+        [description]="i18n.t('batteries.chartDescription')"
         orientation="vertical"
-        categoryHeader="Week of"
-        valueHeader="Cycles"
-        tableLabel="Charge cycles per week"
-        emptyText="No dated charge cycle yet."
+        [categoryHeader]="i18n.t('batteries.chartWeek')"
+        [valueHeader]="i18n.t('batteries.chartCycles')"
+        [tableLabel]="i18n.t('batteries.chart')"
+        [emptyText]="i18n.t('batteries.chartEmpty')"
         [bars]="cyclesPerWeek"
       />
       @for (group of groups; track group.state) {
@@ -27,14 +27,14 @@
             class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2"
             [class]="group.titleClass"
           >
-            {{ group.title }}
+            {{ i18n.t(group.title) }}
           </h2>
           <div class="space-y-3">
             @for (battery of group.batteries; track battery.id) {
               <a [routerLink]="['/batteries', battery.id]" class="block">
                 <bx-status-row
-                  [label]="'Battery #' + battery.packNumber"
-                  [status]="group.status"
+                  [label]="i18n.t('battery.title', { number: battery.packNumber })"
+                  [status]="i18n.t(group.status)"
                   [tone]="group.tone"
                   [detail]="description(battery)"
                 />
@@ -48,13 +48,13 @@
           <h2
             class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
           >
-            Status: Retired
+            {{ i18n.t('batteries.retired') }}
           </h2>
           <div class="space-y-3">
             @for (battery of retired; track battery.id) {
               <bx-status-row
-                [label]="'Battery #' + battery.packNumber"
-                status="Retired"
+                [label]="i18n.t('battery.title', { number: battery.packNumber })"
+                [status]="i18n.t('state.retired')"
                 tone="neutral"
                 [detail]="battery.brand + ' ' + battery.batteryType"
               />

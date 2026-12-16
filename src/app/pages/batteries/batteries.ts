@@ -6,16 +6,18 @@ import {
   countCyclesPerWeek,
   type BatteryChargeState,
   type BatteryRecord,
+  type MessageKey,
 } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
+import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
 import { Footer } from '../../shared/UI/footer/footer';
 
 interface BatteryGroup {
   state: BatteryChargeState;
-  title: string;
+  title: MessageKey;
   /** The badge text: the state in words, never carried by the tone alone. */
-  status: string;
+  status: MessageKey;
   tone: 'ok' | 'info' | 'warn';
   titleClass: string;
   batteries: BatteryRecord[];
@@ -24,22 +26,22 @@ interface BatteryGroup {
 const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
   {
     state: 'charged',
-    title: 'Status: Charged',
-    status: 'Charged',
+    title: 'batteries.charged',
+    status: 'state.charged',
     tone: 'ok',
     titleClass: 'text-secondary',
   },
   {
     state: 'stored',
-    title: 'Status: Stored',
-    status: 'Stored',
+    title: 'batteries.stored',
+    status: 'state.stored',
     tone: 'info',
     titleClass: 'text-primary-container',
   },
   {
     state: 'discharged',
-    title: 'Status: Discharged',
-    status: 'Discharged',
+    title: 'batteries.discharged',
+    status: 'state.discharged',
     tone: 'warn',
     titleClass: 'text-tertiary',
   },
@@ -52,6 +54,7 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
   styleUrl: './batteries.css',
 })
 export class Batteries {
+  protected readonly i18n = inject(LocaleService);
   private readonly registry = inject(BatteryRegistryService).registry;
   private readonly all = this.registry.list();
 
