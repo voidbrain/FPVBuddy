@@ -7,7 +7,7 @@
   "status": "implemented",
   "acceptance": [
     "the known part and spare categories (PART_CATEGORIES, SPARE_CATEGORIES) and the quad positions have en and it names in src/fpv-core/messages.ts; fleetLabel's callers on the drones and warehouse pages read them in the chosen language; an unknown category or position still shows its fleetLabel words; found in F-108-T03 (2026-12-16), which left them English to keep its scope",
-    "2026-12-16, implemented (queue QB5, branch queue/qb5-1216): 18 category keys (`category.*`, the 11 PART_CATEGORIES plus the 7 extended spare ones) and 5 position keys (`position.*`: the four QUAD_POSITIONS and `main`) in src/fpv-core/messages.ts, en and it; `fleetName` reads them and `LocaleService.name()` falls back to the fleetLabel words for an unknown value; the drones page (part rows, crashes) and the warehouse totals read them in the chosen language; tests in messages.spec.ts, drones.spec.ts, warehouse.spec.ts; screenshots at 390 px in docs/acceptance/F-108-T05/. User data stays as entered."
+    "2026-12-16, implemented (queue QB5, branch queue/qb5-1216, #136): 18 category keys (`category.*`, the 11 PART_CATEGORIES plus the 7 extended spare ones) and 5 position keys (`position.*`: the four QUAD_POSITIONS and `main`) in src/fpv-core/messages.ts, en and it; `fleetName` reads them and `LocaleService.name()` falls back to the fleetLabel words for an unknown value; the drones page (part rows, crashes) and the warehouse totals read them in the chosen language; tests in messages.spec.ts, drones.spec.ts, warehouse.spec.ts; screenshots at 390 px in docs/acceptance/F-108-T05/. User data stays as entered."
   ],
   "dependsOn": [
     "F-108-T03"
@@ -37,6 +37,10 @@
     {
       "pr": 135,
       "note": "recorded"
+    },
+    {
+      "pr": 136,
+      "note": "implemented"
     }
   ],
   "areas": [
