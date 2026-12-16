@@ -76,6 +76,29 @@ const en = {
   'stock.inStock': 'In stock',
   'stock.usedOnly': 'Used only',
   'stock.noneLeft': 'None left',
+  'category.frame': 'Frame',
+  'category.motor': 'Motor',
+  'category.prop': 'Prop',
+  'category.arm': 'Arm',
+  'category.fc': 'FC',
+  'category.esc': 'ESC',
+  'category.vtx': 'VTX',
+  'category.camera': 'Camera',
+  'category.rx': 'RX',
+  'category.antenna': 'Antenna',
+  'category.gps': 'GPS',
+  'category.frame-plate': 'Frame plate',
+  'category.hardware': 'Hardware',
+  'category.connector': 'Connector',
+  'category.consumable': 'Consumable',
+  'category.accessory': 'Accessory',
+  'category.printed': 'Printed',
+  'category.buzzer': 'Buzzer',
+  'position.rear-right': 'Rear right',
+  'position.front-right': 'Front right',
+  'position.rear-left': 'Rear left',
+  'position.front-left': 'Front left',
+  'position.main': 'Main',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -146,6 +169,29 @@ const it: Record<MessageKey, string> = {
   'stock.inStock': 'Disponibile',
   'stock.usedOnly': 'Solo usati',
   'stock.noneLeft': 'Esaurito',
+  'category.frame': 'Telaio',
+  'category.motor': 'Motore',
+  'category.prop': 'Elica',
+  'category.arm': 'Braccio',
+  'category.fc': 'FC',
+  'category.esc': 'ESC',
+  'category.vtx': 'VTX',
+  'category.camera': 'Telecamera',
+  'category.rx': 'RX',
+  'category.antenna': 'Antenna',
+  'category.gps': 'GPS',
+  'category.frame-plate': 'Piastra del telaio',
+  'category.hardware': 'Minuteria',
+  'category.connector': 'Connettore',
+  'category.consumable': 'Consumabile',
+  'category.accessory': 'Accessorio',
+  'category.printed': 'Stampato',
+  'category.buzzer': 'Cicalino',
+  'position.rear-right': 'Posteriore destro',
+  'position.front-right': 'Anteriore destro',
+  'position.rear-left': 'Posteriore sinistro',
+  'position.front-left': 'Anteriore sinistro',
+  'position.main': 'Principale',
 };
 
 export const messages: Record<Locale, Record<MessageKey, string>> = { en, it };
@@ -159,6 +205,15 @@ export function translate(
   return messages[locale][key].replace(/\{(\w+)\}/g, (hole, name: string) =>
     name in params ? String(params[name]) : hole,
   );
+}
+
+/** The catalogue name of a known part or spare category or quad position in `locale`; undefined for an unknown one. */
+export function fleetName(locale: Locale, value: string): string | undefined {
+  for (const group of ['category', 'position']) {
+    const key = `${group}.${value}`;
+    if (key in messages[locale]) return messages[locale][key as MessageKey];
+  }
+  return undefined;
 }
 
 export function parseLocale(value: unknown): Locale | undefined {

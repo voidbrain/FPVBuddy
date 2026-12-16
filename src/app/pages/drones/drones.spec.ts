@@ -76,3 +76,32 @@ describe('drones page on Bricks (F-011-T04)', () => {
     expect(empty).toEqual([expect.stringContaining('No log entries')]);
   });
 });
+
+describe('drones page names in Italian (F-108-T05)', () => {
+  it('shows known category and position names in Italian and keeps an unknown one in words', () => {
+    localStorage.setItem('fpvbuddy.locale', 'it');
+    try {
+      const fleet = new FleetStore();
+      fleet.addDrone({ id: 'd-1', name: 'Plover', createdAt: '2026-02-01T08:00:00.000Z' });
+      fleet.setPart({
+        droneIdOrName: 'Plover',
+        category: 'motor',
+        position: 'front-left',
+        componentModel: 'Example Motor 2207',
+        installedAt: '2026-02-02T08:00:00.000Z',
+      });
+      fleet.setPart({
+        droneIdOrName: 'Plover',
+        category: 'landing-gear',
+        position: 'under-belly',
+        componentModel: 'Example Skids',
+        installedAt: '2026-02-02T08:00:00.000Z',
+      });
+      const rows = Array.from(render(fleet).querySelectorAll('bx-status-row')).map(text);
+      expect(rows.some((r) => r.includes('Motore · Anteriore sinistro'))).toBe(true);
+      expect(rows.some((r) => r.includes('Landing gear · Under belly'))).toBe(true);
+    } finally {
+      localStorage.removeItem('fpvbuddy.locale');
+    }
+  });
+});

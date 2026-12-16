@@ -1,14 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
 import type { DroneLogKind, MessageKey, PartStatus } from '../../../fpv-core/index';
-import { FleetService, fleetLabel } from '../../services/fleet.service';
+import { FleetService } from '../../services/fleet.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
 import { Footer } from '../../shared/UI/footer/footer';
 
 interface PartRow {
   id: string;
-  label: string;
+  category: string;
+  position: string;
   status: MessageKey;
   tone: 'ok' | 'danger' | 'neutral';
   model: string;
@@ -47,7 +48,8 @@ export class Drones {
     parts: this.fleet.listParts(drone.id).map(
       (part): PartRow => ({
         id: part.id,
-        label: `${fleetLabel(part.category)} · ${fleetLabel(part.position)}`,
+        category: part.category,
+        position: part.position,
         model: part.componentModel,
         ...PART_STATUS[part.status],
       }),
@@ -65,7 +67,9 @@ export class Drones {
     .slice(0, RECENT_CRASHES)
     .map((crash) => ({
       id: crash.id,
-      label: `${this.all.find((d) => d.id === crash.droneId)?.name ?? crash.droneId}: ${fleetLabel(crash.category)} · ${fleetLabel(crash.position)}`,
+      drone: this.all.find((d) => d.id === crash.droneId)?.name ?? crash.droneId,
+      category: crash.category,
+      position: crash.position,
       detail: `${crash.crashedAt.slice(0, 10)} · ${crash.damage}`,
     }));
 }
