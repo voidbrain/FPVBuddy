@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 3 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 8 | 7 |
@@ -813,6 +813,332 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+## Closed 2026-12-16
+
+### B-010
+
+**answerWiring matches a component by substring, so a short model answers with another part's wiring**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | answerWiring (src/fpv-core/build-docs.ts) keeps a saved wiring row when the normalized component name includes the asked model; a short or partial model (e.g. 'f4' or 'esc') matches other components and returns known: true with their pads. Safety: a wrong pad answer can damage hardware. Found in the review of PR #127. |
+| **Reproduce** | Save a build with wiring between 'Speedybee F405 V4' and 'Speedybee BLS 55A ESC', then call answerWiring with fromModel 'f4' and toModel 'esc': it answers known: true with those pads. |
+| **Check** | A spec in src/fpv-core/build-docs.spec.ts: a partial or ambiguous model answers known: false; an exact normalized model still answers. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15: B-010-T01 implemented on branch `queue/fp2-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127)): `answerWiring` keeps a saved wiring row only when the component's normalized name equals the asked model (trim, lower case, single spaces), no longer when it contains it. Specs in `src/fpv-core/build-docs.spec.ts`, committed failing first (22ecfca): 'f4' to 'esc' answers known: false; an exact model with other case and spacing still answers. 2026-12-15: opened; first step B-010-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### B-011
+
+**MCP write tools share one requestId space, so a reused requestId returns another tool's result**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | once() in tools/fpvbuddy-mcp.ts keys applied results by requestId alone; the same requestId sent to a different write tool returns the first tool's cached result and the second write never runs. Found in the review of PR #127. |
+| **Reproduce** | Call import_build with requestId 'r1', then add_doc with requestId 'r1': add_doc returns the import_build result and no doc is saved. |
+| **Check** | A test in tools/fpvbuddy-mcp.test.ts: the same requestId on two different tools applies both; a repeat on the same tool still returns the first result. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15: B-011-T01 implemented on branch `queue/fp2-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127)): `once()` in `tools/fpvbuddy-mcp.ts` keys applied results by `<tool>:<requestId>`, so the same `requestId` on another write tool applies; a repeat on the same tool still returns the first result. Test in `tools/fpvbuddy-mcp.test.ts`, committed failing first (e2b1839). The F-012-T02 test read journaled keys by bare `requestId`; its expectation now names the tool, because the key deliberately changed (B-011). Entries journaled before this change keep their bare key; after the review of #127, `once()` also reads the bare `requestId` when the tool-scoped key is missing, so a retry of such a write after the update and the service restart still applies once (test committed failing first, 40dab81; it failed with the cycle counted twice). Left as is: an old bare entry also answers the same `requestId` on another tool, as before B-011, only for writes made before the update. docs/mcp-tools.md says the scope. 2026-12-15: opened; first step B-011-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-014
+
+**Blackbox report over MCP**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV's `fpv.blackbox_report` analyzes a blackbox log for vibration (`src/blackbox.ts`, a pure analyzer that stores nothing). It moves to FPVBuddy as a stateless MCP tool. This record is the FPVBuddy side of nerv:F-101-T10 for that tool. |
+| **Reproduce** | FPVBuddy has no blackbox analyzer and no tool for it. |
+| **Check** | The core's analyzer matches NERV's on carried-over specs; a read-only MCP tool returns the report for a log under a stated size cap and keeps nothing; specs, build and CI pass. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15: F-014-T02 implemented on branch `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)): read-only MCP tool `blackbox_report` (input `csv`, inline text capped at 2 MiB of UTF-8, `BLACKBOX_REPORT_MAX_BYTES`; larger logs are refused before parsing) returns the F-014-T01 report and writes nothing; a malformed log comes back as a tool error. Specs in `tools/fpvbuddy-mcp.test.ts` (a report, an oversize log, a malformed one, nothing stored); `docs/mcp-tools.md` lists it in the tool table and the read grants. NERV's side (`fpv.blackbox_report` calling it) is NERV's backlog. 2026-12-14: F-014-T01 implemented on branch `queue/f-fpvbuddy-2026-12-14` ([#121](https://github.com/voidbrain/FPVBuddy/pull/121)): `src/fpv-core/blackbox.ts` (`parseBlackboxCsv`, `analyzeBlackboxVibration`) is NERV's `src/blackbox.ts` unchanged (Prettier only), exported from the core; it stores nothing. `blackbox.spec.ts` carries over NERV's invented-log tests (frame resonance, motor/bearing, the B-109 settings preamble) plus the missing-columns and too-few-samples errors; NERV's tool-wiring test stays in NERV. Comparison (2026-12-14): openbando's src/app/core/flight/log-parser.ts reads a Blackbox CSV for flight replay: it needs GPS latitude and longitude columns (it throws without them), keeps only rows where the GPS fix changes and returns GPS points plus a telemetry block; analysis.ts finds lift-off, flips and yaw flicks. Neither gives per-sample gyro and motor columns or a spectrum, so nothing is reused: NERV's src/blackbox.ts is ported unchanged. One openbando difference noted, not taken: it accepts ';' and tab delimiters; NERV's parser reads commas only, kept identical as the step asks. Next: F-014-T02. 2026-11-26: planned up front from the owner decision above: F-014-T01, F-014-T02. Unblocks nerv:F-101-T10 (blackbox). 2026-11-26: cross-project audit proposal 15, accepted by the owner in chat 2026-11-26 ("accept all 17 proposals"): F-014-T01 first compares NERV's blackbox analyser with openbando's existing parser (src/app/core/flight/log-parser.ts) and records reuse or why not, before porting. PR [#24](https://github.com/voidbrain/FPVBuddy/pull/24). PR / evidence: [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#24](https://github.com/voidbrain/FPVBuddy/pull/24) (CI 45791229262 green)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### F-015
+
+**Builds, manufacturer docs and wiring answers**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV's `fpv.import_build`, `fpv.add_doc` and `fpv.wiring_answer` keep FPV builds, their components and wiring, manufacturer docs and answer wiring questions (`src/fpv-builds.ts`, `src/diyfpv-build.ts`). nerv:F-101-T10 moves them to FPVBuddy. **Scope pending owner confirmation (2026-11-26):** this goes beyond batteries, fleet, spares and crashes (roadmap M1/M2), so F-015-T01 asks the owner first. |
+| **Reproduce** | FPVBuddy has no builds, manufacturer docs or wiring answers. |
+| **Check** | The owner's scope decision is recorded; within it, the core stores builds, components, wiring and manufacturer docs, imports a DIYFPV builder link and answers wiring questions with NERV's behaviour; MCP tools expose them, the writes gated as approvals in NERV; specs, build and CI pass. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15: F-015-T05 implemented on branch `queue/fp-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127)): MCP tools `import_build` and `add_doc` (writes with the F-012-T01 annotation and `requestId` applied once, on the journaled `store.builds` and `store.docs` from F-015-T07) and `wiring_answer` (read-only, the core's `answerWiring`), with NERV's argument shapes (`fpv.import_build`, `fpv.add_doc`, `fpv.wiring_answer` in NERV's `src/executors.ts`). A spec covers each, refused input writing nothing and a reopened store keeping the build and doc (`tools/fpvbuddy-mcp.test.ts`, committed failing first). docs/mcp-tools.md lists them with their grants. Like NERV's `fpv.import_build`, `import_build` takes structured input: `parseDiyfpvBuild` (F-015-T04) still has no tool caller. NERV switching its `fpv.*` tools to these is NERV's work. The owner restarts the service and grants them in NERV. 2026-12-15: F-015-T06 implemented on branch `queue/fp-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127)): eight wiring cases in `evals/gauntlet/fpvbuddy-v1.json` (area `research`), each giving an invented build and manufacturer excerpts as numbered sources and expecting `{"answer": <pad label>, "sources": [ids]}`, or `{"answer": null, "sources": []}` when the sources do not say. Four topics (motor to ESC pad, receiver UART pad, VTX power pad, not in the sources), each once in Italian and once in English across the regression and holdout splits; the Italian regression case asks "Come collego il motore 2 all'ESC?". Graded like research-v1: exact `json`, cited ids in ascending order so the set has one form, because the pinned gauntlet-protocol 0.11.1 has no `json-match`; moving them to `json-match` with `unordered` sources is F-022-T04 (pin 0.12.0, recorded here). `npm run check:gauntlet` passes (10 cases). No model run in this step. 2026-12-15: F-015-T07 implemented on branch `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)): the durable store (`tools/fpvbuddy-store.ts`) journals `BuildStore` and `ManufacturerDocStore` storages as kinds `build` and `doc` and exposes them as `store.builds` and `store.docs`; an import or re-import is one `saveBuild` journal line; a failed import throws before `saveBuild`, so nothing is written. Storage lookups named `find…` are no longer taken for changes (no battery or fleet storage method had that prefix, so existing journals replay unchanged). Specs on a temporary directory in `tools/fpvbuddy-store.test.ts`, committed failing first (3ef21f4). The MCP tools that use them are F-015-T05. 2026-11-26: owner "ok to all" in chat (shared-asset review, solution:F-016-T05) accepted F-015-T06, wiring-answer cases from cited sources in Italian and English (1 h agent; part of F-022, fpvbuddy-v1); same message: "nerv and all modules will need to work with Italian". 2026-11-26: planned up front from the owner decision above; 2026-11-26 the owner confirmed the scope in chat (option A, "Builds and manufacturer docs move too ok"), F-015-T01 closed ([#19](https://github.com/voidbrain/FPVBuddy/pull/19)). Earlier: F-015-T01 (owner decision: A move all, B move some, C leave in NERV or drop and cancel this record) … F-015-T05. Unblocks nerv:F-101-T10 (builds, docs, wiring) and the builds and docs part of nerv:F-101-T08 (F-017-T01 maps them only if F-015-T01 keeps them). 2026-12-14: F-015-T02 implemented in [#94](https://github.com/voidbrain/FPVBuddy/pull/94): `BuildStore` with `BuildStorage` and `createInMemoryBuildStorage` (`src/fpv-core/builds.ts`), NERV's import, re-import, listing, validation and `bld_`/`cmp_`/`wir_` ids; specs carried over with invented data, failing specs first. Durable storage (one transaction per build) is F-015-T07. 2026-12-14: F-015-T03 implemented in [#106](https://github.com/voidbrain/FPVBuddy/pull/106): `ManufacturerDocStore.registerManufacturerDoc` and `answerWiring` (`src/fpv-core/build-docs.ts`) with NERV's `src/fpv-builds.ts` shapes (PinoutEntry `signal`; WiringAnswer `known`, `connections`, `citations`, `reason`), NERV's cases carried over with invented data, failing spec first. Started by NERV API job coding-f-015-t03-591b7085 (its own answer shape was replaced). Durable storage did not come with it: F-015-T07, which F-015-T05 now waits on. 2026-12-14: F-015-T04 implemented in [#107](https://github.com/voidbrain/FPVBuddy/pull/107): `parseDiyfpvBuild` (`src/fpv-core/diyfpv-build.ts`) ported from NERV's `src/diyfpv-build.ts` with its cases and invented data, failing spec first. How the server reads the page: the core takes the page's table data (title, headings, tables); the fetch stays in the MCP layer (F-015-T05), as NERV keeps its browser read outside the parser. Unlike NERV, the citations drop a link's query and fragment. PR / evidence: [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record); [#19](https://github.com/voidbrain/FPVBuddy/pull/19) (F-015-T01); [#31](https://github.com/voidbrain/FPVBuddy/pull/31) (F-015-T06, green CI); [#94](https://github.com/voidbrain/FPVBuddy/pull/94) (F-015-T02); [#106](https://github.com/voidbrain/FPVBuddy/pull/106) (F-015-T03); [#107](https://github.com/voidbrain/FPVBuddy/pull/107) (F-015-T04)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### F-017
+
+**Import NERV's FPV export**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. nerv:F-101-T08 moves batteries, resistance readings, cycles, fleet, spares, crashes with their battery-damage links, builds, manufacturer docs and photo links from NERV into FPVBuddy once, checked by per-table counts on both sides and a field-by-field sample. FPVBuddy needs the receiving end: a defined format, an import that runs once, and a report to compare. Owner data, the export file and the ID map never enter Git. |
+| **Reproduce** | FPVBuddy has no import for NERV's data (the core's `one-more-battery` import covers batteries from that app only). |
+| **Check** | A documented, validated export format; an import with a dry run, one transaction, a run-once guard and an ID map written outside the repository; a report of counts and a sample keyed by both ids; specs on invented data, build and CI pass. The real run and the comparison with NERV's counts are nerv:F-101-T08's. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15: F-017-T03 implemented on branch `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)): `nervImportReport` and `--report <id map> [--sample table:nervId,…]` on `tools/fpvbuddy-nerv-import.ts`: per-table counts (rows in the export, ids in the ID map, mapped ids FPVBuddy holds now; `null` with a reason for tables not imported and for model links, which keep no FPVBuddy id) and a field-by-field sample keyed by NERV and FPVBuddy ids (references compared through the ID map). Read-only, stdout only: the report holds owner data and is never written into the repository. Specs on the invented fixture in `tools/fpvbuddy-nerv-import.test.ts` (counts, chosen and default sample, a field changed after the import, an unknown id refused, journal unchanged); documented in `docs/architecture/nerv-export.md`. 2026-12-14: F-017-T02 implemented on branch `queue/f-fpvbuddy-2026-12-14` ([#121](https://github.com/voidbrain/FPVBuddy/pull/121)): a command on the server host (`tools/fpvbuddy-nerv-import.ts`; F-009-T01 leaves host access, so no MCP write tool), over a pure plan in the core (`planNervImport`, `src/fpv-core/nerv-import.ts`). Dry run reports per-table counts and writes nothing; the import writes every row in one fleet-storage transaction (battery writes included: one journal write) with an `import` journal entry keyed by `exportedAt`, so a second run is refused; clashes with existing data are refused by name; the ID map goes to `<data dir>/imports/`, never inside the repository. Gap found: builds, components, wiring and manufacturer docs have no durable storage in the service yet (F-015-T07), so they are counted and not imported; photos are counted only. Their import, after F-015-T07, needs its own run-once key. Specs on the invented fixture (`tools/fixtures/nerv-export.json`, the rows of `nerv-export.spec.ts`): `tools/fpvbuddy-nerv-import.test.ts`. The real import still waits on F-016 being in place and is the owner's to run. 2026-12-14: F-017-T01 implemented in [#100](https://github.com/voidbrain/FPVBuddy/pull/100) (a NERV API job started it, a steward reworked the build tables): format `nerv-export` v1, validator `parseNervExport` (`src/fpv-core/nerv-export.ts`), invented fixture in its spec, documented in `docs/architecture/nerv-export.md`. Builds, components, wiring and manufacturer docs mirror NERV's `src/fpv-builds.ts` and FPVBuddy's build records (F-015-T02, #94): wiring names components and pads, as NERV does, not row ids; docs carry their pinouts. Photos are carried as NERV photo ids and links only (assumption in the doc). Depends on F-015-T02 too. 2026-11-26: planned up front from the owner decision above: F-017-T01 … F-017-T03. Waits on F-005-T02, F-010-T04 and F-009-T02; the real import waits on F-016-T02 (durability accepted). Unblocks nerv:F-101-T08. PR / evidence: [#18](https://github.com/voidbrain/FPVBuddy/pull/18) (record)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-023
+
+**Retire the on-device assistant and vision demo**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | `src/app/shared/UI/llm-ui/llm-ui.ts` and `vision-ui/vision-ui.ts` put a 450M model (`lfm2-vl-450m-q4_0`) in the app footer on `main` with no record: an assistant that calls `chargeBattery`, `dischargeBattery` and `storeBattery` whose handlers only log, gated by an English-only keyword list (an Italian phrase such as "carica la batteria" is not let through), and a camera-frame description demo (`src/workers/vlm-worker.ts`). Neither has a Gauntlet case or a recorded skip. Options in plain words: [decision page](https://github.com/voidbrain/FPVBuddy/blob/main/docs/decisions/on-device-assistant.md). Owner decision 2026-11-26 in chat: "ok to all" (accepts proposals 1 to 3 of the shared-asset review, solution:F-016-T05); same message: "nerv and all modules will need to work with Italian". **Owner decision 2026-11-26 in chat: "A"** (retire the on-device assistant and the vision demo), with "vision capabilities ideally on nerv too" (nerv:F-142, Vision in chat). |
+| **Reproduce** | Open the app, the footer assistant answers "carica la batteria" with nothing (keyword gate) and "charge the battery" with a logged call only. |
+| **Check** | Decision A (2026-11-26) is carried out with no dead code: the footer assistant and vision demo components (F-023-T02), `model.service.ts`, `runanywhere.ts`, the VLM worker, the `@runanywhere/*` dependencies, the wasm asset, `build:worker` and any stored model state (F-023-T03) are gone; docs no longer describe them and a browser check shows the app working without them (F-023-T04). The inert scaffold controls from commit 6b75548 go too (owner 2026-11-26, "1 remove"): the footer Scan QR and camera buttons and the header battery-filter checkboxes, which have no handler or binding (F-023-T05). Italian: the removed assistant had an English-only gate; no Italian-facing model feature remains in FPVBuddy, and image understanding moves to NERV (nerv:F-142). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15: F-023-T04 implemented on branch `queue/fp2-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127)): `docs/agents/areas.md` drops the ModelService/runanywhere line, the cross-origin header note and the VLM Worker section (Services now names `BatteryRegistryService` and `FleetService`); the `vlm-worker-bundle` impact row leaves `.harness.json` (project content, not the template) and `docs/agents/impact-map.md` is regenerated (`node tools/impact-map.mjs`); `docs/agents/coverage.md` and `coverage.json` are regenerated (`npm run coverage`), so the removed files are gone from them; AGENTS.md (project lines: stack, services, worker, its procedure row and the area table) and README.md (`build:worker`) drop the removed parts; `docs/decisions/on-device-assistant.md` records the outcome (A, 2026-11-26) and the owner's note that vision belongs in NERV (nerv:F-142). Verification (Browser), 2026-12-15, agent: the production build served locally (`scripts/serve-dist.mjs`) in system Chrome through Playwright: `/batteries` loads with 5 battery rows, the footer holds only the bottom navigation (no assistant), the console has no error and no wasm or worker message (only the service worker's registration log), and no request failed. Not a phone check. After the review of #127: the F-007-T04 phone check (`docs/acceptance/f-007-t04-phone-check.md`) no longer asks for the model load and camera steps of the removed assistant (two steps left), noted in F-007. 2026-12-15: F-023-T03 implemented on branch `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)): deleted `src/app/services/model.service.ts`, `src/workers/vlm-worker.ts`, `src/app/services/workers/vlm-worker.js`, `public/workers/vlm-worker.js` and `public/wasm/` (`src/app/services/runanywhere.ts` was already gone); `package.json` drops `@runanywhere/web`, `@runanywhere/web-llamacpp`, `@runanywhere/web-onnx` and `build:worker`; `package-lock.json` regenerated (`npm ci` passes); `angular.json` drops the wasm asset. Dev-server headers: `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` were there only for the wasm worker's SharedArrayBuffer; nothing else in `src/`, `public/` or `tools/` uses SharedArrayBuffer or cross-origin isolation, so they are removed. Stored model state: the model files the runtime downloaded live in the browser's origin-private file system (OPFS) under the model ids; that is browser storage only (cleared with the site's data), and the service worker (`public/sw.js`, cache `fpvbuddy-v1`) caches only `/`, `index.html` and `manifest.json`, so no cleanup code is added. Production bundle: initial chunks 340.58 kB raw / 91.24 kB transfer before and after (the runtime left the bundle with F-023-T02); the output folder `dist/FPVBuddy/browser` went from 17,124 KB to 8,684 KB (wasm 8,420 KB and worker 20 KB gone). Kept on purpose: `scripts/check-core-pack.mjs` still refuses `@runanywhere/` in the core pack (a safeguard). Found: AGENTS.md, README.md and the `.harness.json` impact row still name the removed files; added to F-023-T04. 2026-11-26: opened from the shared-asset review of solution:F-016 ([page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-fpvbuddy.md)), accepted by the owner in chat. Planning only: no code changed. Next: F-023-T01.<br />2026-11-26: F-023-T01 closed: owner decision in chat "A" (retire the on-device assistant and the vision demo), with "vision capabilities ideally on nerv too" (followed in nerv:F-142). Removal planned as F-023-T02 (UI), F-023-T03 (runtime, worker, dependencies, state), F-023-T04 (docs and browser check). Planning only: no code changed.<br />2026-11-26: F-023-T05 added: owner "1 remove" on the hidden-code sweep (coordinator `docs/reviews/2026-11-26-hidden-code.md`) removes the scaffold leftovers `actions-bar` and `batteries-filters`. Planning only: no code changed.<br />2026-12-14: F-023-T05 implemented in #93 (started by a NERV API job; awaiting CI): `actions-bar` and `batteries-filters` deleted, footer and header no longer import or render them; coverage and style-guide rows dropped (the battery-filter rows and the toggle/chip filter-kind gap too); F-008-T05 no longer names the filter bar or its folder.<br />2026-12-14: F-023-T02 implemented in [#108](https://github.com/voidbrain/FPVBuddy/pull/108) (NERV API job, stewarded; screenshots in docs/acceptance/f-023-t02): `llm-ui` and `vision-ui` deleted, footer renders only the nav; coverage and style-guide rows dropped. 2026-12-14: the dead `@runanywhere` mocks in the battery-detail spec were dropped after the footer assistant went ([#116](https://github.com/voidbrain/FPVBuddy/pull/116)). PR / evidence: [#31](https://github.com/voidbrain/FPVBuddy/pull/31) (plan, green CI); decision A and removal plan: [#33](https://github.com/voidbrain/FPVBuddy/pull/33) (green CI); scaffold removal plan (T05): [#34](https://github.com/voidbrain/FPVBuddy/pull/34) (green CI); [review page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-fpvbuddy.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### F-028
+
+**Printed parts take their drone's colour**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-05 in a 𖣂 NERV chat: "butter preferred (not mandatory) color is teal, smoke orange, supernova golden". F-012-T05 stores a preferred colour per drone (`DroneRecord.colour`), meant for its printed parts, but the to-print list and printed spares do not read it yet. |
+| **Reproduce** | Set a drone's colour with `set_drone_colour`, empty a printed spare of that drone's model: the to-print item has no colour unless the spare names one. |
+| **Check** | A to-print item for a drone's printed part names the drone's preferred colour when the spare names none, and a spare's own colour still wins; specs committed failing first. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15, owner answer on the open question (chat, PR #124): "none, just print the filament found" = when drones of one model prefer different colours, the to-print item has no colour and prints with whatever filament is loaded. The assumption above is now the decision. 2026-12-15: F-028-T01 implemented on branch `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)): `FleetStore.toPrintList` fills a to-print item's colour from the drone when the spare names none; a spare's own colour wins. The printed part's model is matched (case ignored) to a drone's name or to its linked drone model's name. Assumption (cheap to undo): when the drones of one model prefer different colours (the owner's AOS 5 V5.1 case: Butter teal, Smoke orange, Supernova golden), the item names none, because a spare belongs to a model, not to one drone; owner question still open: should such an item list the colours, or should a printed spare name its drone? Specs in `fleet-spares.spec.ts`, committed failing first (741367d). 2026-12-05: recorded as the follow-up of F-012-T05. PR / evidence: [#68](https://github.com/voidbrain/FPVBuddy/pull/68)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-05 |
+| Verification | Pending |
+| Reviewed | 2026-12-05 |
+
+</details>
+
+---
+
+### F-111
+
+**Reconcile Harness 14.4.0 -> 14.5.2**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.0, v14.5.1 and v14.5.2 (2026-12-15) are a minor and two patches released at agent speed: a new tools/worktree-sweep.mjs frees installs in idle worktrees and guards free disk, deps:install refuses below the free-disk threshold, check-freshness lists worktrees holding installs, the brief says a lane frees its installs (14.5.0); the lander lands ready PRs while another keeps getting new heads (14.5.1); 15 copied tools compare real paths, so started through a symlinked path they no longer print nothing and exit 0 (14.5.2). This repository is on 14.4.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-15: opened; first step F-111-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-112
+
+**Reconcile Harness 14.5.2 -> 14.8.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.3 to v14.8.0 (2026-12-15/16, agent speed): checks read git and gh answers over 1 MiB, record notes and style guide entries are one file each, the lander reruns a gate and waits on superseded runs, a newer push cancels a PR's older CI run, new.mjs can take live-index record numbers, records-json.md and parallel-work-tasks.md split out. This repository is on 14.5.2 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.8.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: All steps closed 2026-12-16 in the closing sweep: PRs merged, main CI green (40 of 40 recent CI runs on main), per-step evidence in each step. 2026-12-16: opened; first step F-112-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Pending |
+| Reviewed | 2026-12-16 |
 
 </details>
 

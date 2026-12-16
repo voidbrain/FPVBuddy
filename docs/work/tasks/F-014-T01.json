@@ -4,11 +4,12 @@
   "parent": "F-014",
   "title": "Blackbox vibration analyzer in the core",
   "goal": "The core analyzes a blackbox log without storing it",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Before porting, compare NERV's src/blackbox.ts analyser with openbando's existing Blackbox parser (voidbrain/openbando, src/app/core/flight/log-parser.ts and analysis.ts; checkout ~/Projects/openbando) and record the comparison in this step: reuse, or why not. Not a blocks case: neither project imports the other",
     "The F-005 core parses a blackbox CSV and returns the vibration report (axis spectra, motor summary, candidates) with behaviour identical to NERV's src/blackbox.ts, unless the comparison names a difference to keep; it stores nothing; specs carried over from NERV's test/blackbox.test.ts with invented logs",
-    "Comparison (2026-12-14): openbando's src/app/core/flight/log-parser.ts reads a Blackbox CSV for flight replay: it needs GPS latitude and longitude columns (it throws without them), keeps only rows where the GPS fix changes and returns GPS points plus a telemetry block; analysis.ts finds lift-off, flips and yaw flicks. Neither gives per-sample gyro and motor columns or a spectrum, so nothing is reused: NERV's src/blackbox.ts is ported unchanged. One openbando difference noted, not taken: it accepts ';' and tab delimiters; NERV's parser reads commas only, kept identical as the step asks."
+    "Comparison (2026-12-14): openbando's src/app/core/flight/log-parser.ts reads a Blackbox CSV for flight replay: it needs GPS latitude and longitude columns (it throws without them), keeps only rows where the GPS fix changes and returns GPS points plus a telemetry block; analysis.ts finds lift-off, flips and yaw flicks. Neither gives per-sample gyro and motor columns or a spectrum, so nothing is reused: NERV's src/blackbox.ts is ported unchanged. One openbando difference noted, not taken: it accepts ';' and tab delimiters; NERV's parser reads commas only, kept identical as the step asks.",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); src/fpv-core/blackbox.ts with blackbox.spec.ts; the openbando comparison is recorded in the step"
   ],
   "dependsOn": [
     "F-005-T02"
@@ -32,10 +33,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-26: a 325-line pure module and its test, moved as is; the comparison with openbando's parser added 2026-11-26 (cross-project audit proposal 15, accepted by the owner in chat 2026-11-26 (\"accept all 17 proposals\"); +0.5 h). Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26: a 325-line pure module and its test, moved as is; the comparison with openbando's parser added 2026-11-26 (cross-project audit proposal 15, accepted by the owner in chat 2026-11-26 (\"accept all 17 proposals\"); +0.5 h). Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 2

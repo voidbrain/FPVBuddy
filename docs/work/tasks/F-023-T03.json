@@ -4,13 +4,14 @@
   "parent": "F-023",
   "title": "Remove the model runtime, worker, dependencies and their state",
   "goal": "No on-device model code, worker, wasm asset or dependency is left (no dead code)",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "src/app/services/model.service.ts and src/app/services/runanywhere.ts are deleted; src/workers/vlm-worker.ts, src/app/services/workers/vlm-worker.js and public/workers/vlm-worker.js are deleted",
     "package.json drops @runanywhere/web, @runanywhere/web-llamacpp, @runanywhere/web-onnx and the build:worker script; package-lock.json regenerated",
     "angular.json drops the node_modules/@runanywhere/web-llamacpp/wasm asset; public/wasm/ is deleted; the dev-server Cross-Origin-Opener-Policy / Cross-Origin-Embedder-Policy headers are removed only if nothing else needs them (checked and stated in F-023)",
     "Any stored model state (cached model files, settings keys) the app wrote is named and either cleaned up on first run or stated as browser cache only",
-    "The production bundle size before and after is recorded in F-023"
+    "The production bundle size before and after is recorded in F-023",
+    "2026-12-16, closed (closing sweep): its PR is merged and main's CI is green (40 of 40 recent runs); model runtime, worker and @runanywhere dependencies are gone from the tree; build passes in CI"
   ],
   "dependsOn": [
     "F-023-T02"
@@ -44,12 +45,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.75 h agent",
-    "basis": "Two services, three worker files, three dependencies, a wasm asset and possibly the dev headers; the header check and model-state cleanup add uncertainty. Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0.75,
+    "estimate": "0 remaining",
+    "basis": "Two services, three worker files, three dependencies, a wasm asset and possibly the dev headers; the header check and model-state cleanup add uncertainty. Estimated 2026-11-26 at agent speed. Not a measurement. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 0.75,
-    "estimateAgentHours": 0.75
+    "estimateAgentHours": 0.75,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [
