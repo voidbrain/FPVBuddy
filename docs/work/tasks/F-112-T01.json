@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-112-T01",
+  "parent": "F-112",
+  "title": "Copy the changed files from v14.8.0, reconcile the adapted ones and move the stamp",
+  "goal": "Copy the changed files from v14.8.0, reconcile the adapted ones and move the stamp",
+  "status": "implemented",
+  "acceptance": [
+    "check-harness --strict matches v14.8.0; checks and CI green",
+    "2026-12-16, implemented: 14.5.2 -> 14.8.0 (14.5.3 to 14.8.0); check-harness --strict matches v14.8.0. Copied byte for byte from the tag: tools/behaviour.mjs, check-backlog.mjs, check-conflict-markers.mjs, check-freshness.mjs, check-harness.mjs, check-pr-record.mjs, check-source-sizes.mjs, coverage-table.mjs, merge-backlog.mjs, merge-when-green.mjs, new.mjs, overlap.mjs, reconcile-draft.mjs, reconcile-preview.mjs, verification.mjs, work-items.mjs, worktree-sweep.mjs, docs/agents/parallel-work.md and procedures.md; new copied docs/agents/parallel-work-tasks.md; new adapted docs/backlog/records-json.md (taken whole: records are JSON here, no project lines) with records.md's stub. Adapted by hand: AGENTS.md style guide line (npm run new -- style-guide; project fonts and tokens kept), BACKLOG-RULES.md (note fragments), STYLE-GUIDE.md (## Components with the <!-- style-entries --> line; the template's 'Keeping it in step' section was never adopted here, left out), CI concurrency block (14.7.0). Skipped: liveIndex.repo (optional, not adopted), lander.gateJobs (one CI job, no gate). No project reader of ## Notes in src/ or scripts/ (14.6.0 note). Maintenance review recorded."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}

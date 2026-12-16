@@ -94,3 +94,7 @@ Merge train #117: #107, #111, #112, #114, merged together from main and tested b
 ## 2026-12-14 — merge train #122
 
 Merge train #122: #121, #120, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-16 — harness v14.8.0
+
+Harness reconciled from v14.5.2 to v14.8.0 (F-112-T01): 19 copied files byte-identical to the tag, parallel-work-tasks.md newly copied, records-json.md newly adapted; AGENTS.md, BACKLOG-RULES.md, STYLE-GUIDE.md, records.md and the CI workflow reconciled by hand; no forks; liveIndex.repo and lander.gateJobs not set. Maintenance review recorded. CI pending at this entry.
