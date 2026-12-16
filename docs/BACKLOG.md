@@ -321,7 +321,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🔴 Large | 4.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-108-T02 — Language switch in Bricks (Planned).
+💻 **→** Next: F-108-T02 — Language switch in Bricks (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -333,7 +333,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-108-t02"></a>F-108-T02 — Language switch in Bricks | — | 0 h | 1.5 h | Planned | — | [F-108-T03](#f-108-t03) | bricks-adoption | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded |
+| 🟡 Medium | <a id="f-108-t02"></a>F-108-T02 — Language switch in Bricks | — | 0 h | 1.5 h | Implemented; verification pending | — | [F-108-T03](#f-108-t03) | bricks-adoption | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented |
 | 🟡 Medium | <a id="f-108-t03"></a>F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue | — | 0 h | 2 h | Planned | [F-108-T02](#f-108-t02) | [F-108-T04](#f-108-t04) | bricks-adoption | — |
 | 🟢 Small | <a id="f-108-t04"></a>F-108-T04 — UI tests in English and Italian | — | 0 h | 1 h | Planned | [F-108-T03](#f-108-t03) | — | bricks-adoption | — |
 | 🔴 Large | **Total** | — | 0 h (0 of 4 steps recorded) | 4.5 h | 1 of 4 completed | | | | |
@@ -353,7 +353,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-108-T01: [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded · F-108-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded. — |
+| PR / evidence | Steps: F-108-T01: [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded · F-108-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
@@ -789,7 +789,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-008-t06"></a>F-008-T06 — Contribute missing generic pieces to bricks | 3 h | 0 h | 3 h | Planned | — | [F-008-T08](#f-008-t08) | bricks-adoption | 🤖 | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded |
+| 🟡 Medium | <a id="f-008-t06"></a>F-008-T06 — Contribute missing generic pieces to bricks | 3 h | 0 h | 3 h | Planned | — | [F-008-T08](#f-008-t08) | bricks-adoption | 🤖 | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded |
 | 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-008-T06](#f-008-t06) | — | bricks-adoption | ⏳ 🧑‍🔧 | — |
 | 🟡 Medium | **Total** | 12.5 h | 0 h (0 of 8 steps recorded) | 3 h agent + 0.5 h owner | 6 of 8 completed | | | | | |
 
@@ -813,7 +813,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision. — |
+| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
