@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-16T00:28:31.246Z",
+  "reviewed": "2026-12-16T00:31:18.768Z",
   "policy": "368919bf6d73d8c2494b0d24ba7cc8dff6af12247e0ea4209597701b939d04c2",
   "inputs": {
     "AGENTS.md": "22e90119e66a6e9c34ad0383b26615b8ecc43eff56a04262d3af9f8d3fff76be",
@@ -135,6 +135,12 @@
       "disposition": "no-change",
       "target": "docs/agents/skills.md",
       "evidence": "F-106-T01: Harness 14.1.0 -> 14.2.0 copied docs/agents/skills.md (Adopted external skills: modern-web-guidance pinned 1.0.4, telemetry off) and tools/behaviour.mjs (grader fix) byte for byte; no project rule changes."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "tools/work-items.mjs",
+      "evidence": "F-107-T01: Harness 14.2.0 -> 14.2.1 copied tools/work-items.mjs (work:pr refuses a record ID unless --all-steps), tools/verification.mjs (JSDoc) and docs/agents/pull-requests.md byte for byte; no project rule changes."
     }
   ]
 }
