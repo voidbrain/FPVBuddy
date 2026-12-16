@@ -108,3 +108,7 @@ Named here, no record did: #105, #115, #117, #122 (closing sweep and merge train
 Closed, 32 steps: B-010-T01, B-011-T01, F-008-T03, F-008-T04, F-008-T05, F-009-T03, F-011-T03, F-011-T04, F-014-T01, F-014-T02, F-015-T03 to T07, F-016-T03, F-017-T02, F-017-T03, F-022-T01, F-022-T02, F-022-T04, F-023-T02 to T04, F-025-T02, F-025-T03, F-027-T03, F-027-T04, F-028-T01, F-108-T01, F-111-T01, F-112-T01. Records closed, 9: B-010, B-011, F-014, F-015, F-017, F-023, F-028, F-111, F-112.
 
 Kept implemented, for the owner: F-013-T05 (the fallback writes a log line, not an app notice: assumption to confirm), F-025-T04 (chart screenshots to look at), F-030-T02 (the UI-baseline half waits on Bricks ui-roles.json, F-105-T02).
+
+## 2026-12-16 - Harness 14.8.1
+
+Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195, #137): tools/work-items.mjs copied from the v14.8.1 tag; .harness.json lists records-json.md as adapted and parallel-work-tasks.md as copied. Maintenance review recorded; check-harness --strict matches v14.8.1.
