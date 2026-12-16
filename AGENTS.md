@@ -2,12 +2,11 @@
 
 ## Project conventions (FPVBuddy)
 
-The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`. Angular project: `FPVBuddy` (Angular v21 with Tailwind CSS v4, Vitest unit tests, and `@runanywhere/web` local LLM/VLM worker inference).
+The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`. Angular project: `FPVBuddy` (Angular v21 with Tailwind CSS v4 and Vitest unit tests).
 
 ### Architecture
 
-- `src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusable presentation components; `src/app/services/` holds singleton Angular services (`ModelService`, `runanywhere`).
-- `src/workers/vlm-worker.ts` is bundled into `public/workers/vlm-worker.js` via `npm run build:worker` whenever the worker changes.
+- `src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusable presentation components; `src/app/services/` holds singleton Angular services (`BatteryRegistryService`, `FleetService`).
 - `eslint.config.mjs` and `npm run check:conventions` enforce TypeScript, Angular, and accessibility lint rules.
 
 ### Style guide
@@ -19,7 +18,6 @@ The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPV
 
 - **Page or UI component**: add under `src/app/pages/` or `src/app/shared/UI/` following [Angular rules](docs/agents/angular.md), register routes in `src/app/app.routes.ts` with lazy loading, and add Vitest tests (`*.spec.ts`).
 - **A UI component or view**: first search the solution's shared UI library, 🧱 Bricks, and this project's own parts (the style guide's Components and UI families). Reuse or extend what exists, in the library first; a project-local copy needs its reason recorded: in the work's record, and in the UI families table.
-- **VLM worker change**: edit `src/workers/vlm-worker.ts` and rebuild `public/workers/vlm-worker.js` with `npm run build:worker`.
 
 ### Checks before you finish
 
@@ -31,7 +29,7 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 - Asks first: material changes to an adopted upfront feature plan (BACKLOG-RULES, "Optional upfront feature plans"); a decision or check a record marks 🧑; repository settings (branch protection, required checks, secrets) and dismissing a code-scanning alert; rewriting published history or force-pushing; deleting what it did not create; a harness change it cannot place as project or template ("Changing a harness file").
 - Before it ends a session or removes a worktree, it stops every process it started there (tests, watchers, servers, landers such as `merge-when-green`): a process left running holds the folder, the ports and the machine for the next session.
 - Never: merge with a failing or pending check, or bypass the branch protection. A project narrows this list with a project line.
-- Optional push guard: `node tools/guard.mjs install` makes git refuse a push to `main`, a force-push and an archive rewrite, citing these rules (APPLY.md, "Push guard"; a Claude Code adapter does the same before the command runs). A refused operation the owner approves runs once with `HARNESS_GUARD_ALLOW=<rule>`; never set it without that approval.
+- Optional push guard: `node tools/guard.mjs install` makes git refuse a push to `main`, a force-push and an archive rewrite, citing these rules (APPLY.md, "Push guard"; a Claude Code adapter does the same before the command runs, and also refuses an agent briefed without `npm run new -- brief`, a PR updated from `main` and a merge outside the lander). A refused operation the owner approves runs once with `HARNESS_GUARD_ALLOW=<rule>`; never set it without that approval.
 - Never remove a safeguard (an ownership, evidence, privacy or safety rule) because it is old or rarely triggered, and never rewrite governing rules unattended: consolidating rules keeps every requirement ([rule review](docs/agents/rule-review.md), "Periodic rule consolidation").
 <!-- safety:end -->
 
@@ -75,7 +73,7 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 | change Angular code (`src/app/`) | [Angular rules](docs/agents/angular.md) <!-- project --> |
 | update or close a backlog record | [backlog rules](docs/BACKLOG-RULES.md) (it names the one file a change needs) |
 | write or change documentation | [documentation](docs/backlog/documentation.md) |
-| change something an output is derived from (`src/workers/vlm-worker.ts`) | [change impact](docs/agents/change-impact.md); do each row `check:freshness` lists, or record why not <!-- project --> |
+| change something an output is derived from (`docs/work/**` for `docs/BACKLOG.md`) | [change impact](docs/agents/change-impact.md); do each row `check:freshness` lists, or record why not <!-- project --> |
 | change tests or coverage | [coverage guide](docs/agents/coverage-guide.md) |
 | switch tasks or hand off context | [task context](docs/agents/task-context.md) |
 | work in parallel: claimed tasks, branches, model assignments | [parallel work](docs/agents/parallel-work.md) (claims inside) |
@@ -100,8 +98,7 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 | Area | Covers |
 |---|---|
 | Pages & UI | `src/app/pages/`, `src/app/shared/UI/` |
-| Services | `src/app/services/` (`ModelService`, `runanywhere`) |
-| VLM Worker | `src/workers/vlm-worker.ts` and `public/workers/vlm-worker.js` |
+| Services | `src/app/services/` (`BatteryRegistryService`, `FleetService`) |
 
 ## Privacy
 

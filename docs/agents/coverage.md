@@ -6,9 +6,9 @@ How much of the code the unit tests run, per folder. It says what ran, not that 
 
 | Folder | Files | Lines | Statements | Branches | Functions |
 |---|---|---|---|---|---|
-| `src/app/` | 13 | 0.8 % | 2.2 % | 10.9 % | 2.9 % |
-| **all** | 15 | 0.8 % | 2.1 % | 10.7 % | 2.6 % |
+| `src/app/` | 12 | 96.6 % | 96.5 % | 97.2 % | 90.7 % |
+| **all** | 30 | 90.7 % | 88.4 % | 80.5 % | 91.6 % |
 
 ## Files no unit test runs
 
-- `src/app/`: `app.config.ts`, `app.routes.ts`, `pages/batteries/batteries.ts`, `services/model.service.ts`, `services/runanywhere.ts`, `shared/UI/footer/footer.ts`, `shared/UI/header/header.ts`, `shared/UI/nav/nav.ts`
+- `src/app/`: `app.config.ts`

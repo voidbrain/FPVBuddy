@@ -4,7 +4,7 @@
   "parent": "F-015",
   "title": "MCP tools: import build, add doc, wiring answer",
   "goal": "NERV's fpv.import_build, fpv.add_doc and fpv.wiring_answer have a path through FPVBuddy",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "MCP tools import a build and add a manufacturer doc (writes, with the F-012-T01 annotation so NERV gates them with approval) and answer a wiring question (read-only); specs cover each; the consumer tool table lists them"
   ],
@@ -44,5 +44,11 @@
   "category": "code",
   "areas": [
     "fleet-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 127,
+      "note": "recorded"
+    }
   ]
 }

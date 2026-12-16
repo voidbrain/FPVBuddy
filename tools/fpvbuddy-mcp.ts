@@ -4,9 +4,12 @@ import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
 import {
   analyzeBlackboxVibration,
+  answerWiring,
   assessPreflight,
   BatteryRegistry,
+  BuildStore,
   FleetStore,
+  ManufacturerDocStore,
   initialStorageReminderFallback,
   recordStorageAlertsRead,
   storageAlertsEnvelope,
@@ -14,7 +17,15 @@ import {
 } from '../src/fpv-core/index.js';
 import { normalizeSparePlace } from '../src/fpv-core/fleet.js';
 import type { DroneRecord, SpareRecord } from '../src/fpv-core/fleet-storage.js';
-import { batteryDetailSurface, batteryListSurface } from './fpvbuddy-surfaces.js';
+import { PINOUT_SIGNALS } from '../src/fpv-core/build-docs.js';
+import {
+  batteryDetailSurface,
+  batteryListSurface,
+  crashListSurface,
+  droneDetailSurface,
+  droneListSurface,
+  spareListSurface,
+} from './fpvbuddy-surfaces.js';
 import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
 import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
 
@@ -41,6 +52,9 @@ function result<T extends Record<string, unknown>>(value: T) {
 export interface FpvBuddyMcpOptions {
   registry: BatteryRegistry;
   fleet?: FleetStore;
+  /** F-015-T05: builds and manufacturer docs (durable in the service). */
+  builds?: BuildStore;
+  docs?: ManufacturerDocStore;
   /** Results of applied writes by requestId (F-026: durable in the service). */
   requests?: RequestLog<ToolResult>;
   allowedHost: string;
@@ -113,13 +127,18 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   }
 
   const fleet = options.fleet ?? new FleetStore();
-  // Results of applied writes by requestId, shared by every request this handler serves (same lifetime as the registry).
+  const builds = options.builds ?? new BuildStore();
+  const docs = options.docs ?? new ManufacturerDocStore();
+  // Results of applied writes by tool and requestId, shared by every request this handler serves (same lifetime as the registry).
+  // B-011: keyed by tool too, so the same requestId on another write tool still applies.
   const applied = options.requests ?? new Map<string, ToolResult>();
-  const once = (requestId: string, apply: () => ToolResult): ToolResult => {
-    const previous = applied.get(requestId);
+  const once = (tool: string, requestId: string, apply: () => ToolResult): ToolResult => {
+    const key = `${tool}:${requestId}`;
+    // A write journaled before B-011 kept the bare requestId: a retry of it after the update still applies once.
+    const previous = applied.get(key) ?? applied.get(requestId);
     if (previous) return previous;
     const outcome = apply();
-    if (!outcome.isError) applied.set(requestId, outcome);
+    if (!outcome.isError) applied.set(key, outcome);
     return outcome;
   };
 
@@ -256,7 +275,10 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         inputSchema: z.object({}),
         annotations: readOnly,
       },
-      async () => result({ drones: fleet.listDrones().map(publicDrone) }),
+      async () => {
+        const drones = fleet.listDrones().map(publicDrone);
+        return result({ drones, surface: droneListSurface(drones) });
+      },
     );
     server.registerTool(
       'get_drone',
@@ -270,7 +292,8 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       async ({ drone: key }) => {
         const drone = fleet.getDrone(key) ?? fleet.getDroneByName(key);
         if (!drone) return { content: [{ type: 'text', text: `Drone not found: ${key}` }], isError: true };
-        return result({ drone: publicDrone(drone), parts: fleet.listParts(drone.id) });
+        const parts = fleet.listParts(drone.id);
+        return result({ drone: publicDrone(drone), parts, surface: droneDetailSurface(drone, parts) });
       },
     );
     server.registerTool(
@@ -301,7 +324,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           total.newCount += spare.newCount;
           total.usedCount += spare.usedCount;
         }
-        return result({ spares, totals });
+        return result({ spares, totals, surface: spareListSurface(category, totals) });
       },
     );
     server.registerTool(
@@ -319,7 +342,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           .listCrashes(drone ? { droneName: drone } : {})
           .slice(0, limit ?? 10)
           .map((crash) => ({ ...crash, droneName: names.get(crash.droneId) ?? crash.droneId }));
-        return result({ crashes });
+        return result({ crashes, surface: crashListSurface(crashes) });
       },
     );
     server.registerTool(
@@ -337,7 +360,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ batteryId, state, requestId, recordedAt }) =>
-        once(requestId, () => {
+        once('set_battery_charge_state', requestId, () => {
           try {
             return result({ battery: options.registry.recordState(batteryId, state, recordedAt) });
           } catch (error) {
@@ -360,7 +383,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ batteryId, valuesMohm, requestId, recordedAt }) =>
-        once(requestId, () => {
+        once('record_battery_resistance', requestId, () => {
           try {
             const entry = options.registry.recordResistance(batteryId, valuesMohm, recordedAt);
             return result({
@@ -387,7 +410,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ batteryId, count, requestId }) =>
-        once(requestId, () => {
+        once('record_battery_cycle', requestId, () => {
           try {
             return result({ battery: options.registry.recordCycle(batteryId, count) });
           } catch (error) {
@@ -426,7 +449,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ lines, requestId }) =>
-        once(requestId, () => {
+        once('add_spares', requestId, () => {
           try {
             return result({ added: fleet.addSpares(lines).map(spareLine) });
           } catch (error) {
@@ -449,7 +472,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ model, place, condition, requestId }) =>
-        once(requestId, () => {
+        once('take_spare', requestId, () => {
           try {
             const spare = fleet.takeSpare(model, place, condition);
             return result({
@@ -478,7 +501,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ drone, category, position, damage, spareUsed, crashedAt, requestId }) =>
-        once(requestId, () => {
+        once('log_crash', requestId, () => {
           try {
             const crash = fleet.recordCrash({ droneName: drone, category, position, damage, spareUsed, crashedAt });
             const owner = fleet.getDrone(crash.droneId);
@@ -487,6 +510,81 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
             return failure(error);
           }
         }),
+    );
+    const text = (max: number) => z.string().trim().min(1).max(max);
+    server.registerTool(
+      'import_build',
+      {
+        title: 'Import a build',
+        description:
+          'Save an FPV drone build note: its name, the citation it comes from, its components (role and model) and optionally its cited wiring (from component and pad to component and pad, UART, verified). Importing a build with the same name again replaces its components and wiring. A write: retry with the same requestId and it applies once. Italiano: salva una build FPV con nome, fonte citata, componenti (ruolo e modello) ed eventualmente i collegamenti citati; reimportarla con lo stesso nome la sostituisce.',
+        inputSchema: {
+          name: text(200),
+          sourceRef: text(500),
+          notes: z.string().max(2000).optional(),
+          components: z.array(z.object({ role: text(50), model: text(200), sourceRef: text(500).optional(), notes: z.string().max(500).optional() })).min(1).max(50),
+          wiring: z
+            .array(
+              z.object({
+                fromComponent: text(200),
+                fromPad: text(50),
+                toComponent: text(200),
+                toPad: text(50),
+                uart: z.string().max(20).optional(),
+                sourceRef: text(500).optional(),
+                verified: z.boolean().optional(),
+                notes: z.string().max(500).optional(),
+              }),
+            )
+            .max(100)
+            .optional(),
+          requestId: text(200),
+        },
+        annotations: write,
+      },
+      async ({ requestId, ...input }) =>
+        once('import_build', requestId, () => {
+          try {
+            return result({ ...builds.importBuild(input) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'add_doc',
+      {
+        title: 'Add a manufacturer doc',
+        description:
+          'Register a cited manufacturer pinout document for an FPV component model: title, citation and pads with their signal (tx, rx, power_5v, power_vbat, gnd, boot, sbus, video, other) and optional UART. Adding a doc for the same model again replaces it. A write: retry with the same requestId and it applies once. Italiano: registra il documento del produttore con la piedinatura di un componente FPV (pad, segnale, UART), con la fonte citata.',
+        inputSchema: {
+          model: text(200),
+          title: text(200),
+          sourceRef: text(500),
+          pinouts: z.array(z.object({ pad: text(50), signal: z.enum(PINOUT_SIGNALS), uart: z.string().max(20).optional(), notes: z.string().max(500).optional() })).max(200),
+          requestId: text(200),
+        },
+        annotations: write,
+      },
+      async ({ requestId, ...input }) =>
+        once('add_doc', requestId, () => {
+          try {
+            return result({ ...docs.registerManufacturerDoc(input) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'wiring_answer',
+      {
+        title: 'Wiring answer',
+        description:
+          'Answer how to wire two FPV components (by model), from a saved build\'s cited wiring when buildName is given, else from two cited manufacturer docs; when neither says, known is false and nothing is guessed. Italiano: rispondi come collegare due componenti FPV dai collegamenti citati di una build salvata o da due documenti del produttore; se le fonti non lo dicono, known è false e non si indovina.',
+        inputSchema: { buildName: text(200).optional(), fromModel: text(200), toModel: text(200) },
+        annotations: readOnly,
+      },
+      async (query) => result({ ...answerWiring(builds, docs, query) }),
     );
     server.registerTool(
       'add_drone_like',
@@ -504,7 +602,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ name, like, model, colour, requestId }) =>
-        once(requestId, () => {
+        once('add_drone_like', requestId, () => {
           try {
             const built = fleet.addDroneLike({ name, like, model, colour });
             return result({
@@ -532,7 +630,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ drone, colour, requestId }) =>
-        once(requestId, () => {
+        once('set_drone_colour', requestId, () => {
           try {
             return result({ drone: publicDrone(fleet.setDroneColour(drone, colour)) });
           } catch (error) {
@@ -582,7 +680,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
         annotations: write,
       },
       async ({ drone, text, kind, part, date, requestId }) =>
-        once(requestId, () => {
+        once('add_drone_log', requestId, () => {
           try {
             const entry = fleet.addDroneLog({ drone, text, kind, part, date });
             const owner = fleet.getDrone(entry.droneId);

@@ -34,7 +34,10 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 |---|---|---|---|
 | Panel (header) | 🧱 Bricks `BxCard` in `shared/UI/header` (F-008-T04) | — | The fixed top position and the Material Symbols icon stay local |
 | Item row (battery) | 🧱 Bricks `BxStatusRow` in `pages/batteries` (F-008-T05) | Tones `ok` (charged), `info` (stored), `warn` (discharged), `neutral` (retired) | The row link (`<a>` around the row) and the section headings stay local |
+| Item row (drone part, crash) | 🧱 Bricks `BxStatusRow` in `pages/drones` (F-011-T04) | Part tones `ok` (installed), `danger` (damaged), `neutral` (removed); crash rows `warn` with the word Crash | The section headings (drone name and frame, Recent crashes) stay local |
+| Item row (spare) | 🧱 Bricks `BxStatusRow` in `pages/warehouse` (F-011-T04) | Tones `ok` (In stock), `warn` (Used only), `danger` (None left) | The category headings with new and used totals stay local |
 | Status mark (battery state) | 🧱 Bricks `BxStatusRow`'s badge (F-008-T05) | The state in words plus the tone | — |
+| Chart | 🧱 Bricks `BxLineChart` (battery detail, F-025-T04), `BxBarChart` (batteries page, F-025-T02) | Line: one series per cell, `danger` retirement band; bar: vertical, one column per week | — |
 | Empty list | 🧱 Bricks `BxEmptyState` (F-008-T05) | Title and hint | — |
 | Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). The vision buttons size to their text until Bricks has a full-width button (🧱 Bricks:F-009-T03) |
 | Bottom navigation | `nav` | three route links | Missing in Bricks 0.33.0 (F-008-T06): `BxTabs` is an in-page tablist, not a route bar (checked in F-008-T04) |

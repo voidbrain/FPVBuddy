@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.2.2",
+  "version": "14.5.2",
   "stacks": [
     "core",
     "angular"
@@ -83,7 +83,8 @@
     ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml",
     "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
     "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
-    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md"
+    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
+    "tools/worktree-sweep.mjs": "core/tools/worktree-sweep.mjs"
   },
   "forked": {},
   "freshness": {
@@ -92,20 +93,6 @@
     "backlogDays": 1
   },
   "impact": [
-    {
-      "id": "vlm-worker-bundle",
-      "when": [
-        "src/workers/vlm-worker.ts"
-      ],
-      "then": "public/workers/vlm-worker.js",
-      "run": "npm run build:worker",
-      "checked": "CI build",
-      "inputs": [
-        "src/workers/vlm-worker.ts"
-      ],
-      "couplings": [],
-      "outside": []
-    },
     {
       "id": "work-items",
       "when": [

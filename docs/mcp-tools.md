@@ -68,7 +68,7 @@ launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
 
 ## Data (F-026)
 
-The service keeps its batteries, fleet, spares, crashes and applied write `requestId`s in one append-only journal, `fpvbuddy.jsonl`, in `FPVBUDDY_DATA_DIR` (an absolute path; default `~/.fpvbuddy/data`, created with owner-only permissions). Each change is one JSON line written and synced before the tool answers; at start the service replays the journal, and a last line torn by a crash is dropped. A line that is not a valid change stops the start with its line number: fix or move the file, never edit it while the service runs. The start log names the data directory.
+The service keeps its batteries, fleet, spares, crashes and applied write `requestId`s (per tool: the same `requestId` on another write tool still applies) in one append-only journal, `fpvbuddy.jsonl`, in `FPVBUDDY_DATA_DIR` (an absolute path; default `~/.fpvbuddy/data`, created with owner-only permissions). Each change is one JSON line written and synced before the tool answers; at start the service replays the journal, and a last line torn by a crash is dropped. A line that is not a valid change stops the start with its line number: fix or move the file, never edit it while the service runs. The start log names the data directory.
 
 To load a fleet or spares file (`FleetImportFile`, `{ "version": 1, "drones": [], "spares": [...] }`), build, import, then restart so the running service reads it:
 
@@ -99,10 +99,11 @@ nerv tools grant fpvbuddy/list_spares --effect read
 nerv tools grant fpvbuddy/list_crashes --effect read
 nerv tools grant fpvbuddy/list_drone_log --effect read
 nerv tools grant fpvbuddy/blackbox_report --effect read
+nerv tools grant fpvbuddy/wiring_answer --effect read
 nerv tools
 ```
 
-The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour", "fpvbuddy.log_crash", "fpvbuddy.record_battery_resistance", "fpvbuddy.record_battery_cycle"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
+The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour", "fpvbuddy.log_crash", "fpvbuddy.record_battery_resistance", "fpvbuddy.record_battery_cycle", "fpvbuddy.import_build", "fpvbuddy.add_doc"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
 
 ```sh
 nerv tools grant fpvbuddy/set_battery_charge_state --effect write-external
@@ -114,6 +115,8 @@ nerv tools grant fpvbuddy/add_drone_like --effect write-external
 nerv tools grant fpvbuddy/set_drone_colour --effect write-external
 nerv tools grant fpvbuddy/add_drone_log --effect write-external
 nerv tools grant fpvbuddy/log_crash --effect write-external
+nerv tools grant fpvbuddy/import_build --effect write-external
+nerv tools grant fpvbuddy/add_doc --effect write-external
 ```
 
 Expected results: the first command confirms the endpoint was added; each grant confirms only the named read tool; the final `nerv tools` listing shows `list_batteries`, `get_battery`, `list_drones`, `get_drone`, `list_spares` and `list_crashes`, with no write tools. Call `list_batteries` and expect an empty battery list until FPVBuddy connects this service to durable storage. For the later owner-data check, expect battery summaries; call `get_battery` with an existing battery ID and expect its record, usage history, resistance history and health advice, with notes omitted.
@@ -124,10 +127,10 @@ Expected results: the first command confirms the endpoint was added; each grant 
 |---|---|---|---|
 | `list_batteries` | none | Battery records with identifiers and current status, and a `surface` (`nerv-status-card` summary) | Read-only |
 | `get_battery` | `batteryId` | One battery, usage history, resistance history and health advice, and a `surface` (`nerv-status-card`: status from the worst health level) | Read-only |
-| `list_drones` | none | Drones (`id`, `name`, optional `frame`, optional `colour`, `createdAt`); notes omitted | Read-only |
-| `get_drone` | `drone` (id or name) | One drone (notes omitted) and its `parts`: `category`, `position`, `componentModel`, `status` (`installed` \| `damaged` \| `removed`), `installedAt` | Read-only |
-| `list_spares` | optional `category` (for example `motor`) | `spares` (`componentModel`, `category`, `newCount`, `usedCount`, optional `compatibleWith`) and per-category `totals`; "spare motors left" is `{ "category": "motor" }` | Read-only |
-| `list_crashes` | optional `drone` (name), `limit` (1–50, default 10) | `crashes` newest first: `droneId`, `droneName`, `category`, `position`, optional `componentModel`, `damage`, optional `spareUsed` (`new` \| `used`), `crashedAt` | Read-only |
+| `list_drones` | none | Drones (`id`, `name`, optional `frame`, optional `colour`, `createdAt`); notes omitted; a `surface` (`nerv-status-card` summary) | Read-only |
+| `get_drone` | `drone` (id or name) | One drone (notes omitted) and its `parts`: `category`, `position`, `componentModel`, `status` (`installed` \| `damaged` \| `removed`), `installedAt`; a `surface` (`nerv-status-card`: `error` when a part is damaged, listing it) | Read-only |
+| `list_spares` | optional `category` (for example `motor`) | `spares` (`componentModel`, `category`, `newCount`, `usedCount`, optional `compatibleWith`) and per-category `totals`; "spare motors left" is `{ "category": "motor" }`; a `surface` (`nerv-status-card` with the totals) | Read-only |
+| `list_crashes` | optional `drone` (name), `limit` (1–50, default 10) | `crashes` newest first: `droneId`, `droneName`, `category`, `position`, optional `componentModel`, `damage`, optional `spareUsed` (`new` \| `used`), `crashedAt`; a `surface` (`nerv-status-card` summary) | Read-only |
 | `list_drone_log` | optional `drone` (name or id), `kind` (`check` \| `repair` \| `note`), `limit` (1–100, default 20) | `entries` newest first: `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text` | Read-only |
 | `list_storage_alerts` | optional `language` (`it` \| `en`), `timeZone` | Open battery storage reminder alerts in the `alerts/1` envelope (`producer: "fpvbuddy"`; each alert `key` `battery:<id>:storage`, `level: "warn"`, `message`, one `since` per episode, `repeat {n, at}` from the five-day reminder on, `subject {type: "battery", id}`, `announceClear: false`), newest first | Read-only |
 | `fpv_preflight` | optional `date` (ISO date/timestamp), `timeZone` (strict; unknown arguments refused) | Deterministic pre-flight assessment (`assessedAt`, `overallVerdict`, bilingual `labels`, `batteries`, `drones`, `spares`) with `ok` / `attenzione` / `bloccante` verdicts and Italian + English reasons | Read-only |
@@ -141,6 +144,9 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `add_drone_like` | `name`, `like` (the drone it is built like, by name or id), optional `model` (must be that drone's), optional `colour`, `requestId` | `drone` (with `colour`), `model`, `parts` (`category`, `position`, `componentModel`) copied from the source's current parts and `partCount`; no spare is taken from home or the field bag; an unknown source drone, another model or a name already taken is refused and changes nothing | **Write**, as above |
 | `set_drone_colour` | `drone` (name or id), `colour`, `requestId` | `drone` with its preferred colour (used for its printed parts) | **Write**, as above |
 | `add_drone_log` | `drone` (name or id), `text`, optional `kind` (`check` \| `repair` \| `note`, default `note`), optional `part`, optional `date`, `requestId` | `entry` with `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text`; retry with the same `requestId` applies once | **Write**, as above |
+| `import_build` | `name`, `sourceRef` (the citation), `components` (1–50: `role`, `model`, optional `sourceRef`, `notes`), optional `wiring` (`fromComponent`, `fromPad`, `toComponent`, `toPad`, optional `uart`, `sourceRef`, `verified` (default true), `notes`), optional `notes`, `requestId` | `buildId`, `name`, `shareable` (false), `componentCount`, `wiringCount`; a build with the same name (any case or spacing) is replaced; retry with the same `requestId` applies once; no component or invalid input comes back as a tool error and changes nothing | **Write**, as above |
+| `add_doc` | `model`, `title`, `sourceRef` (the citation), `pinouts` (`pad`, `signal`: `tx` \| `rx` \| `power_5v` \| `power_vbat` \| `gnd` \| `boot` \| `sbus` \| `video` \| `other`, optional `uart`, `notes`), `requestId` | `docId`, `model`, `sourceRef`; a doc for the same model is replaced; retry with the same `requestId` applies once; an unknown signal comes back as a tool error and changes nothing | **Write**, as above |
+| `wiring_answer` | optional `buildName`, `fromModel`, `toModel` | `known`, `connections` (`fromComponent`, `fromPad`, `toComponent`, `toPad`, optional `uart`, `citation`), `citations`, `reason`: from the saved build's wiring first, else from the two models' docs; `known: false` with the reason when the sources do not say or the build's wiring is unverified, never a guess | Read-only |
 
 ### Storage reminders when NERV stops reading (F-013-T05)
 
