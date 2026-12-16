@@ -55,6 +55,10 @@
     {
       "pr": 123,
       "note": "implemented in queue FPV (records only)"
+    },
+    {
+      "pr": 139,
+      "note": "closing sweep 2026-12-16"
     }
   ]
 }

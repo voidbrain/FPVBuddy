@@ -42,6 +42,10 @@
     {
       "pr": 121,
       "note": "implemented in queue F"
+    },
+    {
+      "pr": 139,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [

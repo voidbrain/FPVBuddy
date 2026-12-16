@@ -112,3 +112,9 @@ Kept implemented, for the owner: F-013-T05 (the fallback writes a log line, not 
 ## 2026-12-16 - Harness 14.8.1
 
 Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195, #137): tools/work-items.mjs copied from the v14.8.1 tag; .harness.json lists records-json.md as adapted and parallel-work-tasks.md as copied. Maintenance review recorded; check-harness --strict matches v14.8.1.
+
+## 2026-12-16 — main `d169282`
+
+Closing sweep #139, records only, after derived-closing #138: F-108-T02 and F-108-T05 closed; B-009, F-029, F-107, F-109 and F-110 archived.
+
+F-013-T05, F-022-T03 and F-030-T02 stay implemented with dated notes; F-025-T04 and F-108-T03 wait on the owner's screenshots.
