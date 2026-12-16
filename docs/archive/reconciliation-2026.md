@@ -101,7 +101,7 @@ Harness reconciled from v14.5.2 to v14.8.0 (F-112-T01, #131): 19 copied files by
 
 ## 2026-12-16 — main `461301f`
 
-Closing sweep, records only: PRs #99–#131 merged on green CI (CI on main succeeded in 40 of 40 recent runs, no flake). PRs named by no record until this entry, all closing sweeps and merge trains: #105 (closing sweep 2026-12-14), #115, #117 and #122 (merge trains of 2026-12-14).
+Closing sweep, records only ([#132](https://github.com/voidbrain/FPVBuddy/pull/132)): PRs #99–#131 merged on green CI (CI on main succeeded in 40 of 40 recent runs, no flake). PRs named by no record until this entry, all closing sweeps and merge trains: #105 (closing sweep 2026-12-14), #115, #117 and #122 (merge trains of 2026-12-14).
 
 Closed, 32 steps: B-010-T01, B-011-T01, F-008-T03, F-008-T04, F-008-T05, F-009-T03, F-011-T03, F-011-T04, F-014-T01, F-014-T02, F-015-T03 to T07, F-016-T03, F-017-T02, F-017-T03, F-022-T01, F-022-T02, F-022-T04, F-023-T02 to T04, F-025-T02, F-025-T03, F-027-T03, F-027-T04, F-028-T01, F-108-T01, F-111-T01, F-112-T01. Records closed, 9: B-010, B-011, F-014, F-015, F-017, F-023, F-028, F-111, F-112.
 
