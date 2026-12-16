@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 15 | 4 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 8 | 7 |
@@ -1283,6 +1283,42 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-15 |
 | Verification | Pending |
 | Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-029
+
+**Per-drone maintenance and check log**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-029-T01 F-029-T02 F-029-T03), each with its own dated evidence; PRs #71, #123, #133, #138, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-06 asked why NERV did not log a drone check ("Ricordami di controllare il braccio anteriore sinistro di supernova"; "Dovrebbe segnarlo nel log"): FPVBuddy has no per-drone log. |
+| **Reproduce** | Look at `FleetStore` (`src/fpv-core/fleet.ts`) and `tools/fpvbuddy-mcp.ts`: drones have crashes and parts, but no general check/repair/note log and no MCP tools to record or read log entries. |
+| **Check** | `@fpvbuddy/fpv-core` stores a per-drone log (date, text, optional part, kind `check`/`repair`/`note`), persisted through the durable store; MCP tools `add_drone_log` (write, idempotent via `requestId`) and `list_drone_log` (read-only) expose it with Italian and English descriptions; the drone page displays the log; unit, MCP and CI checks pass with invented data only. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-029-T01 F-029-T02 F-029-T03), each with its own dated evidence; PRs #71, #123, #133, #138, merged on green CI. 2026-12-16: F-029-T03 implemented on branch `queue/qa3-1216` ([#133](https://github.com/voidbrain/FPVBuddy/pull/133), queue QA3): the drones page (the app's drone view, F-011-T04) shows each drone's log under a Log heading, newest first, as Bricks `BxStatusRow` rows (text; kind word Check, Repair or Note as the badge; date and optional part as the detail), with an empty state when the drone has none. The demo fleet gains one invented entry per drone. Tests committed failing first. 2026-12-15: F-029-T03 skipped in queue `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)): the app has no drone page yet (only the battery list and detail routes); the drones screen is F-011-T04, now named in `dependsOn`. 2026-12-06: recorded from owner feedback with steps F-029-T01 (core log), F-029-T02 (MCP `add_drone_log` and `list_drone_log`, unblocking `nerv:F-101-T12`), and F-029-T03 (drone page UI). PR / evidence: [#71](https://github.com/voidbrain/FPVBuddy/pull/71) (record, F-029-T01, F-029-T02)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-06 |
+| Verification | Pending |
+| Reviewed | 2026-12-06 |
 
 </details>
 
