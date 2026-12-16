@@ -10,7 +10,8 @@
   ],
   "dependsOn": [
     "F-009-T02",
-    "F-008-T05"
+    "F-008-T05",
+    "nerv:F-234-T03"
   ],
   "resources": [
     "src/**",
@@ -47,6 +48,10 @@
   "prs": [
     {
       "pr": 127,
+      "note": "recorded"
+    },
+    {
+      "pr": 126,
       "note": "recorded"
     }
   ]
