@@ -37,7 +37,7 @@ describe('language switch across header, nav and page (F-108-T03)', () => {
     ).toBe('Lingua');
     expect(text(el.querySelector('app-nav nav'))).toContain('Panoramica');
     const headings = Array.from(el.querySelectorAll('h2')).map(text);
-    expect(headings).toContain('Prop: 8 nuovi, 2 usati');
+    expect(headings).toContain('Elica: 8 nuovi, 2 usati');
     expect(text(el.querySelector('main'))).toContain('Disponibile');
     expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('it');
     expect(document.documentElement.lang).toBe('it');
