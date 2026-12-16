@@ -120,9 +120,9 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-029-T03 — Show the per-drone log on the drone page (Planned).
+💻 **→** Next: F-029-T03 — Show the per-drone log on the drone page (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -134,7 +134,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — Show the per-drone log on the drone page | 1 h | 0 h | 1 h | Planned | fleet-and-mcp | [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) skipped in queue FPV: waits on F-011-T04 |
+| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — Show the per-drone log on the drone page | 1 h | 0 h | 1 h | Implemented; verification pending | fleet-and-mcp | [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) skipped in queue FPV: waits on F-011-T04; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) implemented in queue QA3 |
 | 🟢 Small | **Total** | 3 h | 0 h (0 of 3 steps recorded) | 1 h | 2 of 3 completed | | |
 
 <details><summary>Done steps (2)</summary>
@@ -153,7 +153,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-029-T01: [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T01 · F-029-T02: [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T02 · F-029-T03: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) skipped in queue FPV: waits on F-011-T04. — |
+| PR / evidence | Steps: F-029-T01: [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T01 · F-029-T02: [PR #71](https://github.com/voidbrain/FPVBuddy/pull/71) F-029-T02 · F-029-T03: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) skipped in queue FPV: waits on F-011-T04; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) implemented in queue QA3. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-06 |
@@ -219,9 +219,9 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-022-T03 — Fleet, spares and crash cases, Italian and English (Planned).
+💻 **→** Next: F-022-T03 — Fleet, spares and crash cases, Italian and English (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -233,7 +233,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — Fleet, spares and crash cases, Italian and English | 1.25 h | 0 h | 1.25 h | Planned | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan |
+| 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — Fleet, spares and crash cases, Italian and English | 1.25 h | 0 h | 1.25 h | Implemented; verification pending | maintenance | [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) implemented in queue QA3 |
 | 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 4 steps recorded) | 1.25 h | 3 of 4 completed | | |
 
 <details><summary>Done steps (3)</summary>
@@ -253,7 +253,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-022-T01: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-022-T02: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-022-T03: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan · F-022-T04: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded. — |
+| PR / evidence | Steps: F-022-T01: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-022-T02: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-022-T03: [PR #31](https://github.com/voidbrain/FPVBuddy/pull/31) plan; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) implemented in queue QA3 · F-022-T04: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -950,7 +950,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | `coordinator:F-027-T05` | — | fleet-and-mcp | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded |
+| 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | `coordinator:F-027-T05` | — | fleet-and-mcp | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02 |
 | 🟡 Medium | **Total** | 6 h | 0 h (0 of 4 steps recorded) | 3 h | 3 of 4 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -970,7 +970,7 @@ Current work ledger, reviewed 16 December 2026 against main `461301f`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward · F-027-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
+| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02 · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward · F-027-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |

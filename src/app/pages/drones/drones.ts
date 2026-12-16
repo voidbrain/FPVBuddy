@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
-import type { PartStatus } from '../../../fpv-core/index';
+import type { DroneLogKind, PartStatus } from '../../../fpv-core/index';
 import { FleetService, fleetLabel } from '../../services/fleet.service';
 import { Header } from '../../shared/UI/header/header';
 import { Footer } from '../../shared/UI/footer/footer';
@@ -20,9 +20,16 @@ const PART_STATUS: Record<PartStatus, Pick<PartRow, 'status' | 'tone'>> = {
   removed: { status: 'Removed', tone: 'neutral' },
 };
 
+/** The log kind in words and its tone hint; the word carries the kind (F-029-T03). */
+const LOG_KIND: Record<DroneLogKind, { kind: string; tone: 'info' | 'accent' | 'neutral' }> = {
+  check: { kind: 'Check', tone: 'info' },
+  repair: { kind: 'Repair', tone: 'accent' },
+  note: { kind: 'Note', tone: 'neutral' },
+};
+
 const RECENT_CRASHES = 5;
 
-/** Drones with their part slots and status, and the recent crashes (F-011-T04). */
+/** Drones with their part slots and status and their log (F-029-T03), and the recent crashes (F-011-T04). */
 @Component({
   selector: 'app-drones',
   imports: [Header, Footer, BxStatusRow, BxEmptyState],
@@ -43,6 +50,12 @@ export class Drones {
         ...PART_STATUS[part.status],
       }),
     ),
+    log: this.fleet.listDroneLog({ drone: drone.id }).map((entry) => ({
+      id: entry.id,
+      text: entry.text,
+      detail: entry.part ? `${entry.date.slice(0, 10)} · ${entry.part}` : entry.date.slice(0, 10),
+      ...LOG_KIND[entry.kind],
+    })),
   }));
 
   protected readonly crashes = this.fleet
