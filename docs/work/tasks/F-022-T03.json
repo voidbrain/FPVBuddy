@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposals 1 to 3 of the shared-asset review, solution:F-016-T05); same message: \"nerv and all modules will need to work with Italian\".",
     "Cases (when F-011 registers its tools) cover drone detail, spares by category, a crash log and spares in and out, Italian first: \"ho crashato Smoke, motore sinistro inferiore rotto … quanti ne sono rimasti di scorta (nuovi/usati)?\"; a spare count changes only when the phrase says a spare was used; English equivalents",
-    "The pack is tagged so NERV can run it (nerv:F-120-T11)"
+    "The pack is tagged so NERV can run it (nerv:F-120-T11)",
+    "2026-12-16, kept implemented (closing sweep): #133 merged green and tag fpvbuddy-v1-1.1.0 is on main with the 34 cases, but evals/gauntlet/fpvbuddy-v1.json inside that tag still says version 1.0.0, the same id@version as the 2-case fpvbuddy-v1-1.0.0. The pack version needs a bump to 1.1.0 and a retag so NERV can tell them apart"
   ],
   "dependsOn": [
     "F-022-T02",
@@ -51,6 +52,10 @@
     {
       "pr": 133,
       "note": "implemented in queue QA3"
+    },
+    {
+      "pr": 139,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [
