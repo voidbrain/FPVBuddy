@@ -199,6 +199,7 @@ export {
   LOCALES,
   LOCALE_STORAGE_KEY,
   loadLocale,
+  fleetName,
   messages,
   parseLocale,
   saveLocale,

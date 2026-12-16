@@ -65,7 +65,12 @@ export const SPARE_CATEGORIES: readonly string[] = [
 ];
 
 /** Betaflight motor order: M1 rear right, M2 front right, M3 rear left, M4 front left (F-027-T01). */
-const QUAD_POSITIONS: readonly string[] = ['rear-right', 'front-right', 'rear-left', 'front-left'];
+export const QUAD_POSITIONS: readonly string[] = [
+  'rear-right',
+  'front-right',
+  'rear-left',
+  'front-left',
+];
 
 const CATEGORY_WORDS: Readonly<Record<string, string>> = {
   motore: 'motor',

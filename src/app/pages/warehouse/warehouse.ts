@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
 import type { MessageKey, SpareRecord } from '../../../fpv-core/index';
-import { FleetService, fleetLabel } from '../../services/fleet.service';
+import { FleetService } from '../../services/fleet.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
 import { Footer } from '../../shared/UI/footer/footer';
@@ -30,7 +30,7 @@ export class Warehouse {
       const usedCount = spares.reduce((sum, s) => sum + s.usedCount, 0);
       return {
         category,
-        totals: { category: fleetLabel(category), new: newCount, used: usedCount },
+        totals: { new: newCount, used: usedCount },
         spares: spares.map((s) => ({
           id: s.id,
           model: s.componentModel,

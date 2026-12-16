@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { PART_CATEGORIES, QUAD_POSITIONS, SPARE_CATEGORIES } from './fleet.js';
 import {
   DEFAULT_LOCALE,
   LOCALES,
   LOCALE_STORAGE_KEY,
+  fleetName,
   loadLocale,
   messages,
   parseLocale,
@@ -84,5 +86,23 @@ describe('F-108-T01 locale choice', () => {
     };
     expect(loadLocale(broken)).toBe('en');
     expect(() => saveLocale(broken, 'it')).not.toThrow();
+  });
+});
+
+describe('F-108-T05 category and position names', () => {
+  it('names every known category and quad position in both languages', () => {
+    for (const locale of LOCALES) {
+      for (const value of [...SPARE_CATEGORIES, ...QUAD_POSITIONS, 'main']) {
+        expect(fleetName(locale, value), `${locale}.${value}`).toBeTruthy();
+      }
+    }
+    expect(PART_CATEGORIES.every((c) => SPARE_CATEGORIES.includes(c))).toBe(true);
+  });
+
+  it('reads Italian where it differs and gives nothing for an unknown value', () => {
+    expect(fleetName('en', 'motor')).toBe('Motor');
+    expect(fleetName('it', 'motor')).toBe('Motore');
+    expect(fleetName('it', 'front-left')).toBe('Anteriore sinistro');
+    expect(fleetName('it', 'landing-gear')).toBeUndefined();
   });
 });
