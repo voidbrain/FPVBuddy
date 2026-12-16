@@ -1251,6 +1251,7 @@ describe('FPVBuddy MCP HTTP server', () => {
       pack.cases.forEach((c) => walk(c.id, c.expected.value));
 
       assert.ok(calls.some((c) => c.tool === 'set_battery_charge_state'), 'the pack names the battery write tools');
+      assert.ok(calls.some((c) => c.tool === 'log_crash'), 'the pack names the fleet write tools (F-022-T03)');
       for (const call of calls) {
         const known = properties.get(call.tool);
         assert.ok(known, `${call.id}: tool "${call.tool}" is not registered`);
