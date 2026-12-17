@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-012-T01",
+  "parent": "B-012",
+  "title": "The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool",
+  "goal": "The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool",
+  "status": "planned",
+  "acceptance": [
+    "After a merge to main the service is rebuilt and restarted (or a check flags a dist older than main's last change to src or tools within a day); failing test first."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-17 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-17",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 144,
+      "note": "record"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
