@@ -14,6 +14,48 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 
 ---
 
+### <a id="b-012"></a>[🐞 B-012](#top)
+
+**The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-012-T01 — The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool (Planned).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-17: com.voidbrain.fpvbuddy-mcp ran dist/ built 2026-12-05 from a checkout 16 commits behind main, so F-027-T01 (a drone names its blueprint) and later merges were not live. Linking Smoke, Supernova and Butter to blueprints aos-5 5.1 (owner) needed a hand rebuild (npm run mcp:build, restart) and a script calling FleetStore.setDroneBlueprint with the service stopped; no MCP tool sets the link. |
+| **Reproduce** | Merge an FPVBuddy change; the running service keeps the old dist until someone rebuilds and restarts it; ls -la dist/mcp/tools/fpvbuddy-mcp.js shows the old date. |
+| **Check** | After a merge to main the service is rebuilt and restarted (or a check flags a dist older than main's last change to src or tools within a day); failing test first. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-012-t01"></a>B-012-T01 — The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool | — | 0 h | 2 h | Planned | maintenance | [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record |
+| 🟡 Medium | <a id="b-012-t02"></a>B-012-T02 — An approval-gated MCP tool links a drone to its blueprint | — | 0 h | 1.5 h | Planned | maintenance | — |
+| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-012.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-012-T01: [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-17 |
+| Verification | Pending |
+| Reviewed | 2026-12-17 |
+
+</details>
+
+---
+
 ### <a id="f-024"></a>[✨ F-024](#top)
 
 **fpv_preflight: a read-only pre-flight assessment over MCP**
@@ -86,7 +128,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-105-t02"></a>F-105-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Planned | bricks-adoption | [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded |
+| 🟢 Small | <a id="f-105-t02"></a>F-105-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Planned | bricks-adoption | [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #145](https://github.com/voidbrain/FPVBuddy/pull/145) |
 | 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -104,7 +146,7 @@ Current work ledger, reviewed 16 December 2026 against main `d169282`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-105-T01: [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile · F-105-T02: [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded. — |
+| PR / evidence | Steps: F-105-T01: [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile · F-105-T02: [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #145](https://github.com/voidbrain/FPVBuddy/pull/145). — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |

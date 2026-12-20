@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-012-T02",
+  "parent": "B-012",
+  "title": "An approval-gated MCP tool links a drone to its blueprint",
+  "goal": "An approval-gated MCP tool links a drone to its blueprint",
+  "status": "planned",
+  "acceptance": [
+    "set_drone_blueprint {drone, blueprint, version} over MCP, gated as a write needing approval like the other writes; failing test first through the MCP server and the journal."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-17 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-17",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
