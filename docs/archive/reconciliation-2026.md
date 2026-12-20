@@ -118,3 +118,7 @@ Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195, #137): tools/work-items.mjs co
 Closing sweep #139, records only, after derived-closing #138: F-108-T02 and F-108-T05 closed; B-009, F-029, F-107, F-109 and F-110 archived.
 
 F-013-T05, F-022-T03 and F-030-T02 stay implemented with dated notes; F-025-T04 and F-108-T03 wait on the owner's screenshots.
+
+## 2026-12-20 — merge train #146
+
+Merge train #146: #145, #144, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
