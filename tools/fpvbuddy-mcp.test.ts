@@ -77,6 +77,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'record_battery_cycle',
         'record_battery_resistance',
         'set_battery_charge_state',
+        'set_drone_blueprint',
         'set_drone_colour',
         'take_spare',
         'wiring_answer',
@@ -90,6 +91,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'take_spare',
         'add_drone_like',
         'set_drone_colour',
+        'set_drone_blueprint',
         'add_drone_log',
         'log_crash',
         'import_build',
@@ -636,6 +638,63 @@ describe('FPVBuddy MCP HTTP server', () => {
       await client.close();
     }
   });
+  it('links a drone to its blueprint as a durable write applied once, and refuses an unknown drone or a bad version (B-012-T02)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-b012-t02-'));
+    const store = openFpvBuddyStore(dir);
+    store.fleet.addDrone({ name: 'Ember', frame: 'Example 5in' });
+    const handler = createFpvBuddyMcpHandler({
+      registry: store.registry,
+      fleet: store.fleet,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-blueprint-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const { tools } = await client.listTools();
+      const tool = tools.find((t) => t.name === 'set_drone_blueprint');
+      assert.deepEqual(tool?.annotations, { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false });
+      assert.match(tool?.description ?? '', /Italiano:/);
+
+      const args = { requestId: 'req-blueprint-1', drone: 'Ember', blueprint: 'Example-Frame', version: 'v5.1' };
+      const first = await client.callTool({ name: 'set_drone_blueprint', arguments: args });
+      assert.equal(first.isError, undefined);
+      assert.deepEqual((first.structuredContent as { drone: { blueprint: unknown } }).drone.blueprint, { id: 'example-frame', version: '5.1' });
+
+      // A retry with the same requestId applies once: a later change is not undone by it.
+      await client.callTool({ name: 'set_drone_blueprint', arguments: { ...args, requestId: 'req-blueprint-2', version: '5.2' } });
+      const retry = await client.callTool({ name: 'set_drone_blueprint', arguments: args });
+      assert.deepEqual(retry.structuredContent, first.structuredContent);
+      assert.deepEqual(store.fleet.listDrones().find((d) => d.name === 'Ember')?.blueprint, { id: 'example-frame', version: '5.2' });
+
+      const unknown = await client.callTool({ name: 'set_drone_blueprint', arguments: { ...args, requestId: 'req-blueprint-3', drone: 'Nobody' } });
+      assert.equal(unknown.isError, true);
+      assert.match(JSON.stringify(unknown.content), /Drone not found: Nobody/);
+      const badVersion = await client.callTool({ name: 'set_drone_blueprint', arguments: { ...args, requestId: 'req-blueprint-4', version: 'latest' } });
+      assert.equal(badVersion.isError, true);
+      assert.match(JSON.stringify(badVersion.content), /Blueprint version must be a number/);
+      const noRequest = await client.callTool({ name: 'set_drone_blueprint', arguments: { drone: 'Ember', blueprint: 'other', version: '1' } });
+      assert.equal(noRequest.isError, true);
+      assert.deepEqual(store.fleet.listDrones().find((d) => d.name === 'Ember')?.blueprint, { id: 'example-frame', version: '5.2' });
+
+      const detail = await client.callTool({ name: 'get_drone', arguments: { drone: 'Ember' } });
+      assert.match(JSON.stringify(detail.structuredContent), /"blueprint":\{"id":"example-frame","version":"5.2"\}/);
+
+      // The journal join: the link and the applied requestId survive a restart.
+      const reopened = openFpvBuddyStore(dir);
+      assert.deepEqual(reopened.fleet.listDrones().find((d) => d.name === 'Ember')?.blueprint, { id: 'example-frame', version: '5.2' });
+      assert.ok(reopened.requests.get('set_drone_blueprint:req-blueprint-1'));
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('adds buzzers compatible with another model and lists the compatibility (F-012-T04)', async () => {
     const fleet = new FleetStore();
     fleet.upsertSpare({ componentModel: 'Example Mini Buzzer', category: 'accessory', places: { home: 0, fieldBag: 0 } });
