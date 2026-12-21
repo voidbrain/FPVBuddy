@@ -66,6 +66,17 @@ The Node service is a LaunchAgent with `RunAtLoad` and `KeepAlive`, so it restar
 launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
 ```
 
+**Stale build check (B-012-T01).** A merge does not reach the service by itself: the service runs the `dist/` built in its checkout. `npm run mcp:build` stamps `dist/mcp/build.json` with the checkout's commit, and the start line in `~/Library/Logs/fpvbuddy-mcp.log` names it (`build <commit> of <time>`, or `not stamped`). Once an hour the service fetches `origin main` in its checkout and, when main has changes to `src/` or `tools/` the running build lacks, writes one `stale build: …` line to `~/Library/Logs/fpvbuddy-mcp-error.log` (again only when what is missing changes; a fetch that fails writes `build check failed: …` once). To bring it up to date, in the service's checkout (on `main`, no local changes):
+
+```sh
+git fetch && git merge --ff-only origin/main
+npm ci
+npm run mcp:build
+launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
+```
+
+Expected: the new start line names main's latest commit, and no new `stale build` line follows within the hour.
+
 ## Data (F-026)
 
 The service keeps its batteries, fleet, spares, crashes and applied write `requestId`s (per tool: the same `requestId` on another write tool still applies) in one append-only journal, `fpvbuddy.jsonl`, in `FPVBUDDY_DATA_DIR` (an absolute path; default `~/.fpvbuddy/data`, created with owner-only permissions). Each change is one JSON line written and synced before the tool answers; at start the service replays the journal, and a last line torn by a crash is dropped. A line that is not a valid change stops the start with its line number: fix or move the file, never edit it while the service runs. The start log names the data directory.
