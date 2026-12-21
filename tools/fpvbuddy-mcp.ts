@@ -638,6 +638,30 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
           }
         }),
     );
+    // B-012-T02: the link F-027-T01 stores, until now set only by a script with the service stopped.
+    server.registerTool(
+      'set_drone_blueprint',
+      {
+        title: 'Link a drone to its blueprint',
+        description:
+          'Name the 🏗️ Blueprints blueprint and version a drone (by id or name) is built from: the blueprint id (a slug such as example-frame) and a version number such as 5.1. Setting it again replaces the link. A write: retry with the same requestId and it applies once. Italiano: indica il blueprint e la versione da cui è costruito un drone (per esempio example-frame, versione 5.1); impostarlo di nuovo sostituisce il collegamento.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          blueprint: z.string().min(1).max(100),
+          version: z.string().min(1).max(20),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ drone, blueprint, version, requestId }) =>
+        once('set_drone_blueprint', requestId, () => {
+          try {
+            return result({ drone: publicDrone(fleet.setDroneBlueprint(drone, { id: blueprint, version })) });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
     server.registerTool(
       'list_drone_log',
       {

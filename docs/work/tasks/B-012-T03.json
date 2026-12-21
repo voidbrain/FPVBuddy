@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "B-012-T03",
+  "parent": "B-012",
+  "title": "Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin",
+  "goal": "Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin",
+  "status": "planned",
+  "acceptance": [
+    "After B-012-T02 has landed and main CI is green: an annotated tag fpvbuddy-v1-1.2.0 on that merge commit, whose evals/gauntlet/fpvbuddy-v1.json says version 1.2.0 (36 cases, with fleet-drone-blueprint-it-regression and fleet-drone-blueprint-en-holdout); npm run check:gauntlet passes there; the record names the tag for NERV's pin (nerv:F-120-T11), which NERV moves under its own rules"
+  ],
+  "dependsOn": [
+    "B-012-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed, like F-022-T05. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}

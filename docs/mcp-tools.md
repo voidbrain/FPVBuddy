@@ -103,7 +103,7 @@ nerv tools grant fpvbuddy/wiring_answer --effect read
 nerv tools
 ```
 
-The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour", "fpvbuddy.log_crash", "fpvbuddy.record_battery_resistance", "fpvbuddy.record_battery_cycle", "fpvbuddy.import_build", "fpvbuddy.add_doc"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
+The write tools are granted one by one, as changes outside NERV; to have the owner approve every call on a card, also list them in `~/.nerv/scrolls.json` under `blue` (for example `{ "blue": ["fpvbuddy.add_spares", "fpvbuddy.take_spare", "fpvbuddy.add_drone_like", "fpvbuddy.set_drone_colour", "fpvbuddy.set_drone_blueprint", "fpvbuddy.log_crash", "fpvbuddy.record_battery_resistance", "fpvbuddy.record_battery_cycle", "fpvbuddy.import_build", "fpvbuddy.add_doc"] }`, mode 600) and restart NERV (`nerv service stop && nerv service start`):
 
 ```sh
 nerv tools grant fpvbuddy/set_battery_charge_state --effect write-external
@@ -113,6 +113,7 @@ nerv tools grant fpvbuddy/add_spares --effect write-external
 nerv tools grant fpvbuddy/take_spare --effect write-external
 nerv tools grant fpvbuddy/add_drone_like --effect write-external
 nerv tools grant fpvbuddy/set_drone_colour --effect write-external
+nerv tools grant fpvbuddy/set_drone_blueprint --effect write-external
 nerv tools grant fpvbuddy/add_drone_log --effect write-external
 nerv tools grant fpvbuddy/log_crash --effect write-external
 nerv tools grant fpvbuddy/import_build --effect write-external
@@ -143,6 +144,7 @@ Expected results: the first command confirms the endpoint was added; each grant 
 | `log_crash` | `drone` (name), `category`, `position`, `damage` (up to 500 characters), optional `spareUsed` (`new` \| `used`), optional `crashedAt` (ISO timestamp), `requestId` | `crash` (`id`, `droneId`, `droneName`, `category`, `position`, optional `componentModel`, `damage`, optional `spareUsed`, `crashedAt`); the part is marked damaged and a spare used is counted out; retry with the same `requestId` applies once; an unknown drone, a missing part or spare, or invalid input comes back as a tool error and changes nothing | **Write**, as above |
 | `add_drone_like` | `name`, `like` (the drone it is built like, by name or id), optional `model` (must be that drone's), optional `colour`, `requestId` | `drone` (with `colour`), `model`, `parts` (`category`, `position`, `componentModel`) copied from the source's current parts and `partCount`; no spare is taken from home or the field bag; an unknown source drone, another model or a name already taken is refused and changes nothing | **Write**, as above |
 | `set_drone_colour` | `drone` (name or id), `colour`, `requestId` | `drone` with its preferred colour (used for its printed parts) | **Write**, as above |
+| `set_drone_blueprint` | `drone` (name or id), `blueprint` (the 🏗️ Blueprints id, a slug), `version` (a number such as `5.1`; a leading `v` is dropped), `requestId` | `drone` with its `blueprint` (`id` lower-cased, `version`); setting it again replaces the link; retry with the same `requestId` applies once; an unknown drone, a bad id or a version that is not a number comes back as a tool error and changes nothing (B-012-T02) | **Write**, as above |
 | `add_drone_log` | `drone` (name or id), `text`, optional `kind` (`check` \| `repair` \| `note`, default `note`), optional `part`, optional `date`, `requestId` | `entry` with `id`, `droneId`, `droneName`, `date`, `kind`, optional `part`, `text`; retry with the same `requestId` applies once | **Write**, as above |
 | `import_build` | `name`, `sourceRef` (the citation), `components` (1–50: `role`, `model`, optional `sourceRef`, `notes`), optional `wiring` (`fromComponent`, `fromPad`, `toComponent`, `toPad`, optional `uart`, `sourceRef`, `verified` (default true), `notes`), optional `notes`, `requestId` | `buildId`, `name`, `shareable` (false), `componentCount`, `wiringCount`; a build with the same name (any case or spacing) is replaced; retry with the same `requestId` applies once; no component or invalid input comes back as a tool error and changes nothing | **Write**, as above |
 | `add_doc` | `model`, `title`, `sourceRef` (the citation), `pinouts` (`pad`, `signal`: `tx` \| `rx` \| `power_5v` \| `power_vbat` \| `gnd` \| `boot` \| `sbus` \| `video` \| `other`, optional `uart`, `notes`), `requestId` | `docId`, `model`, `sourceRef`; a doc for the same model is replaced; retry with the same `requestId` applies once; an unknown signal comes back as a tool error and changes nothing | **Write**, as above |
