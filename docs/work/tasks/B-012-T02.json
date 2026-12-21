@@ -4,7 +4,7 @@
   "parent": "B-012",
   "title": "An approval-gated MCP tool links a drone to its blueprint",
   "goal": "An approval-gated MCP tool links a drone to its blueprint",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "set_drone_blueprint {drone, blueprint, version} over MCP, gated as a write needing approval like the other writes; failing test first through the MCP server and the journal."
   ],
@@ -30,7 +30,12 @@
     "agentHours": 1.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 148,
+      "note": "set ready"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
