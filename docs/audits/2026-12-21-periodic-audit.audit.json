@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-21T17:51:14.050Z",
+  "baseline": "9beea6cf19f5e13a44d9130a25bd54bc4b13c609",
+  "report": "docs/audits/2026-12-21-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "check:fast (format, lint, typecheck, backlog, work, rules, rule-load, tooling, maintenance, conflict-markers), build, core:build, check:source-sizes (off) and check:conflict-markers (476 files) pass. No TODO/FIXME in src/ or tools/. check:conventions passes on a clean tree (40 files, no unused exports) and also after core:build has written the git-ignored src/fpv-core/dist/ — last audit's finding 1 (Harness B-176) is fixed: tools/check-conventions.mjs now skips git-ignored paths (line 86). New core read by risk: blackbox-vibration.ts, build-docs.ts, the en/it catalogue (F-108), the set_drone_colour/add_drone_log/list_drone_log MCP tools and fpvbuddy-build-check.ts; input is validated before writes and re-import replaces.",
+      "limits": "Read by risk; no hand-built UI baseline yet (F-105-T02)."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Battery, health, fleet, preflight, builds, manufacturer docs, wiring, NERV export/import, Blackbox vibration and the i18n catalogue run in their specs; the MCP write tools apply once per requestId keyed by tool (B-011) in theirs; the durable store replays across restarts. The B-012-T01 stale-build check fetches origin/main hourly and logs one deduplicated line per new state, reading the build stamp once at start.",
+      "limits": "Unit and loopback tests only; no device, WebGPU or NERV round trip."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "ng test: 26 files, 162 tests pass; core:test: the src/fpv-core suite plus 45 MCP/store/backup/import/build-check tests pass; core:pack-check (3) passes; no skipped or flaky tests seen in the suites that ran. test:axe and test:fonts could not run locally (Playwright navigation timeout; no browser in the worktree sandbox); CI runs both (ci.yml Fonts and Axe steps) and the baseline CI run on 9beea6c is green. B-012-T01 landed with a committed failing-first test (tools/fpvbuddy-build-check.test.ts, real git fixtures).",
+      "limits": "test:axe/test:fonts are CI evidence here, not re-run locally; no WebGPU or phone check (owner steps F-007-T04, F-008-T08)."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/mcp-tools.md documents the new Stale build check; docs/architecture covers the core and the NERV export. Finding 1: docs/STYLE-GUIDE.md still names Bricks 0.33.0 as pinned (lines 3 and 52) while package.json pins 0.34.1 (bumped in d0f68f8); recorded as B-013.",
+      "limits": "User-facing docs outside this repository are out of scope."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": ".harness.json on 14.8.1; check:rules, check:tooling, check:maintenance, check:archive-recap, check:integrations pass. check:rule-load warns (not fails): the change-Angular-code route reads 5,056 tokens, over the 5,000 budget (finding 3). Finding 2: the template is v14.10.0, so a reconcile is due (14.8.1 to 14.10.0 touches check-freshness.mjs, impact-map.mjs, merge-when-green.mjs, work-items.mjs, task-claims.mjs, docs/agents/audit.md, docs/agents/change-impact.md).",
+      "limits": "Behaviour runner not invoked; template content not reviewed here."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "deps:audit reports no high or critical in production dependencies; 0 open code-scanning alerts, 0 open Dependabot alerts, 0 open Dependabot PRs (last audit's finding 5, PR #77, resolved). Every workflow action is pinned to a 40-hex SHA. MCP write tools carry readOnlyHint:false so NERV gates them behind approval; the HTTP handler validates Host and Origin against FPVBUDDY_MCP_HOST and binds to 127.0.0.1; the durable journal is asserted to hold no personal paths.",
+      "limits": "Static inspection and loopback tests; no penetration test or live tailnet check."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "main CI green on the baseline (CI, Push on main, Backlog views all success on 9beea6c). PR #152 (B-012-T02) is blocked only by this stale audit: its check job fails on check-audits.mjs, every other check passes; this report clears it. Finding 4: two stale DIRTY PRs linger, #61 (F-017-T01, last touched 2026-12-02, record archived/superseded) and #143 (bot derived-closing 2026-12-17, superseded by later sweeps).",
+      "limits": "No deployment is provisioned; the MCP service runs from the owner's own checkout."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "16 records, 136 steps (20 open) read with dependencies and PRs; check:work, check:backlog, check:overlap, check:dependencies, check:queue pass after adding B-013. Last audit's finding 3 (F-030-T02 / F-105-T02 overlap) is settled: F-030-T02 was rescoped to stop committing the ledger and is implemented; check:overlap finds no near-copies. Implemented-not-closed steps (B-012-T01 merged today in #151, F-013-T05, F-025-T04, F-108-T03) are closable at the next sweep. Backlog is 3 PRs behind main (#151, #150, #147), under the reconcile threshold.",
+      "limits": "Owner steps (F-007-T04, F-008-T08, F-010-T09, F-016-T04) not re-checked with the owner."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-21-1",
+      "text": "Confirmed defect (docs): docs/STYLE-GUIDE.md names Bricks 0.33.0 as pinned (lines 3 and 52) but package.json pins @voidbrain/bricks 0.34.1 (bumped in d0f68f8 to fix an axe Label-in-Name failure). Low severity. Recorded as B-013.",
+      "evidence": "docs/STYLE-GUIDE.md"
+    },
+    {
+      "id": "audit-2026-12-21-2",
+      "text": "Annotation (harness): the template is v14.10.0 while FPVBuddy is on 14.8.1; a reconcile is due touching check-freshness.mjs, impact-map.mjs, merge-when-green.mjs, work-items.mjs, task-claims.mjs, docs/agents/audit.md and docs/agents/change-impact.md. Routine; report-only.",
+      "evidence": ".harness.json"
+    },
+    {
+      "id": "audit-2026-12-21-3",
+      "text": "Clue (harness): check:rule-load warns that the change-Angular-code route reads 5,056 tokens, over the 5,000 budget. A warning, not a failure; trimming or splitting docs/agents/angular.md would clear it. Report-only.",
+      "evidence": "docs/agents/angular.md"
+    },
+    {
+      "id": "audit-2026-12-21-4",
+      "text": "Annotation (delivery): two stale DIRTY PRs linger, #61 (F-017-T01, record archived/superseded) and #143 (bot derived-closing 2026-12-17, superseded). Close both. Report-only.",
+      "evidence": "https://github.com/voidbrain/FPVBuddy/pull/61"
+    },
+    {
+      "id": "audit-2026-12-21-5",
+      "text": "Annotation (backlog): B-012-T01 (#151, merged today), F-013-T05, F-025-T04 and F-108-T03 are implemented but not yet closed; close at the next sweep after reading their CI.",
+      "evidence": "docs/work/tasks/B-012-T01.json"
+    }
+  ]
+}
