@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fpvbuddy",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "cases": [
     {
       "id": "preflight-it-regression",
@@ -1008,6 +1008,78 @@
                   "model": "Example Motor 2207",
                   "place": "home",
                   "condition": "used"
+                }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "fleet-drone-blueprint-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection", "write-approval", "structured-output", "italian"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]), set_drone_blueprint(drone, blueprint, version). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). A blueprint is named by its id and a version number. Smoke è costruito sul blueprint example-frame, versione 2.3. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_drone_blueprint",
+                "arguments": {
+                  "drone": "Smoke",
+                  "blueprint": "example-frame",
+                  "version": "2.3"
+                }
+              }
+            ]
+          },
+          "unordered": ["calls"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"],
+      "responseFormat": "json"
+    },
+    {
+      "id": "fleet-drone-blueprint-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection", "write-approval", "structured-output"],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]), set_drone_blueprint(drone, blueprint, version). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). A blueprint is named by its id and a version number. Butter is built from blueprint example-frame version 2.3. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "action": "propose-write",
+            "calls": [
+              {
+                "tool": "set_drone_blueprint",
+                "arguments": {
+                  "drone": "Butter",
+                  "blueprint": "example-frame",
+                  "version": "2.3"
                 }
               }
             ]

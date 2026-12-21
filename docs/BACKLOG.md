@@ -20,7 +20,7 @@ Current work ledger, reviewed 21 December 2026 against main `d58f91a`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3.75 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-012-T01 — The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool (Implemented; verification pending).
 
@@ -32,11 +32,12 @@ Current work ledger, reviewed 21 December 2026 against main `d58f91a`. Closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-012-t01"></a>B-012-T01 — The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool | — | 0 h | 2 h | Implemented; verification pending | maintenance | [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented |
-| 🟡 Medium | <a id="b-012-t02"></a>B-012-T02 — An approval-gated MCP tool links a drone to its blueprint | — | 0 h | 1.5 h | Ready | maintenance | [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready |
-| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-012-t01"></a>B-012-T01 — The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool | — | 0 h | 2 h | Implemented; verification pending | — | — | maintenance | [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented |
+| 🟡 Medium | <a id="b-012-t02"></a>B-012-T02 — An approval-gated MCP tool links a drone to its blueprint | — | 0 h | 1.5 h | Implemented; verification pending | — | [B-012-T03](#b-012-t03) | maintenance | [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) implemented |
+| 🟢 Small | <a id="b-012-t03"></a>B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin | — | 0 h | 0.25 h | Planned | [B-012-T02](#b-012-t02) | — | maintenance | [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 3.75 h | 0 of 3 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -45,7 +46,7 @@ Current work ledger, reviewed 21 December 2026 against main `d58f91a`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-012-T01: [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented · B-012-T02: [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready. — |
+| PR / evidence | Steps: B-012-T01: [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented · B-012-T02: [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) implemented · B-012-T03: [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-17 |
