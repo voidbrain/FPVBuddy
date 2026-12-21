@@ -9,11 +9,13 @@
     "Owner 2026-12-03 in a 𖣂 NERV session (\"Blueprints only supplies the drawing. approve\"; \"broken arm is a crash\"; \"M1 use betaflight order\")",
     "Loads the blueprint's drawing through 🏗️ Blueprints' read tools (wiring, top view, 3D) and draws the drone's state: damaged parts in red, replaced parts marked, with links to the crash and the spare; the blueprint stores no build state",
     "Uses bricks surfaces (board surface bricks:F-021-T07 for wiring); axe clean; Italian and English",
-    "Tests committed failing first"
+    "Tests committed failing first",
+    "2026-12-21: coordinator:F-027-T05 met (externalMet): the Blueprints evaluation is closed and 🏗️ Blueprints exists (2026-12-21 Coordinator gap review, checked in the closing sweep). The step still waits on 🏗️ Blueprints:F-005-T02 (blueprint_drawing read tool, planned on Blueprints' main), named in the notes since 2026-12-14 and now in dependsOn"
   ],
   "dependsOn": [
     "F-027-T01",
-    "coordinator:F-027-T05"
+    "coordinator:F-027-T05",
+    "blueprints:F-005-T02"
   ],
   "resources": [
     "tools/**",
@@ -56,6 +58,13 @@
     {
       "pr": 142,
       "note": "recorded"
+    },
+    {
+      "pr": 147,
+      "note": "closing sweep 2026-12-21"
     }
+  ],
+  "externalMet": [
+    "coordinator:F-027-T05"
   ]
 }
