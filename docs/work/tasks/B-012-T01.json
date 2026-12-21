@@ -4,7 +4,7 @@
   "parent": "B-012",
   "title": "The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool",
   "goal": "The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "After a merge to main the service is rebuilt and restarted (or a check flags a dist older than main's last change to src or tools within a day); failing test first."
   ],
@@ -34,6 +34,10 @@
     {
       "pr": 144,
       "note": "record"
+    },
+    {
+      "pr": 148,
+      "note": "set ready"
     }
   ],
   "areas": [
