@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner in chat 2026-12-14: \"ok split\": the chart view, split from F-025-T01",
     "The battery detail view shows each cell's resistance against cycle count as a 🧱 Bricks `bx-line-chart`, the retirement line as its target band; the empty state for `no_records`",
-    "Uses the Bricks release with the charts (bricks:F-014-T07); a screenshot in the PR for the owner"
+    "Uses the Bricks release with the charts (bricks:F-014-T07); a screenshot in the PR for the owner",
+    "2026-12-21, kept implemented (closing sweep): visual: the owner's look at the chart screenshot is open"
   ],
   "dependsOn": [
     "F-025-T03"
@@ -48,6 +49,10 @@
     {
       "pr": 121,
       "note": "implemented in queue F"
+    },
+    {
+      "pr": 147,
+      "note": "closing sweep 2026-12-21"
     }
   ]
 }

@@ -8,7 +8,8 @@
   "acceptance": [
     "Proposal 11 of 🚦 Coordinator:F-018-T03 (docs/proposals/alert-contract-side-changes.md), accepted. Owner 2026-12-14 in 🚦 Coordinator:F-018-T03: \"alert-contract ok\" (to \"ok alerts = all the recommendations, with yes on 4 and 5\"). Issue: FPVBuddy's storage reminders reach the owner only through NERV, so a stopped NERV silences them.",
     "Check: FPVBuddy stores lastReadAt durably on each successful list_storage_alerts call; after 30 minutes without one, the app shows the open storage reminders itself at the next 21:00, with no notice at night (they are minor); one line when reads return; an unread reminder is never dropped; tests with a fake clock",
-    "2026-12-16, kept implemented (closing sweep): #121 merged green, and the tick runs every minute in startFpvBuddyMcpServer (tools/fpvbuddy-mcp.ts). The reminders go only to the service log as 'storage reminder: ...' lines (docs/mcp-tools.md). That is an agent assumption, and the acceptance says the app shows them; it needs confirming (or moving into the app) before close"
+    "2026-12-16, kept implemented (closing sweep): #121 merged green, and the tick runs every minute in startFpvBuddyMcpServer (tools/fpvbuddy-mcp.ts). The reminders go only to the service log as 'storage reminder: ...' lines (docs/mcp-tools.md). That is an agent assumption, and the acceptance says the app shows them; it needs confirming (or moving into the app) before close",
+    "2026-12-21, kept implemented (closing sweep): owner check: the reminders still reach only the service log, and the acceptance says the app shows them; the owner confirms the log is enough or the work moves into the app"
   ],
   "dependsOn": [
     "F-013-T04"
@@ -46,6 +47,10 @@
     {
       "pr": 139,
       "note": "closing sweep 2026-12-16"
+    },
+    {
+      "pr": 147,
+      "note": "closing sweep 2026-12-21"
     }
   ],
   "areas": [
