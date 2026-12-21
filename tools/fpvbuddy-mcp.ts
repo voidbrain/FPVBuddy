@@ -1,4 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
@@ -27,6 +29,7 @@ import {
   spareListSurface,
 } from './fpvbuddy-surfaces.js';
 import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
+import { BUILD_STAMP, createBuildCheck, readBuildStamp } from './fpvbuddy-build-check.js';
 import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
 
 /** F-014-T02: the largest decoded Blackbox CSV `blackbox_report` reads inline (UTF-8 bytes). */
@@ -724,13 +727,18 @@ export function startFpvBuddyMcpServer(): void {
   const handler = createFpvBuddyMcpHandler(options);
   // F-016-T03: the nightly checked snapshot and its off-host copies.
   const snapshot = createSnapshotSchedule({ dataDir, backupDirs: resolveBackupDirs(process.env), log: (line) => process.stderr.write(`${line}\n`) });
+  // B-012-T01: the checkout this build came from (dist/mcp/tools/ -> the repository root); its stamp is read once, at start.
+  const repository = fileURLToPath(new URL('../../..', import.meta.url));
+  const stamp = readBuildStamp(join(repository, BUILD_STAMP));
+  const buildCheck = createBuildCheck({ repository, stamp, log: (line) => process.stderr.write(`${line}\n`) });
   setInterval(() => {
     tickStorageReminderFallback(options);
     snapshot(new Date());
+    buildCheck(new Date());
   }, 60_000).unref();
   const server = createServer((request, response) => void handler(request, response));
   server.listen(port, '127.0.0.1', () => {
-    process.stdout.write(`FPVBuddy MCP listening on 127.0.0.1:${port}/fpvbuddy/mcp for ${allowedHost}, data in ${dataDir}\n`);
+    process.stdout.write(`FPVBuddy MCP listening on 127.0.0.1:${port}/fpvbuddy/mcp for ${allowedHost}, data in ${dataDir}, build ${stamp ? `${stamp.commit.slice(0, 7)} of ${stamp.builtAt}` : 'not stamped'}\n`);
   });
 }
 
