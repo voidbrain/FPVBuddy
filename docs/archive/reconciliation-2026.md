@@ -122,3 +122,9 @@ F-013-T05, F-022-T03 and F-030-T02 stay implemented with dated notes; F-025-T04 
 ## 2026-12-20 — merge train #146
 
 Merge train #146: #145, #144, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-21 — main `d58f91a`
+
+Closing sweep, records only, against PRs #139, #140, #141, #142 and merge train #146 (#144, #145), all merged on green CI: F-022-T03, F-022-T05 and F-108-T04 closed; F-022 archived. #142, #144 and #145 only record checks and a new record (B-012, F-105-T02 still waits on Bricks).
+
+Kept implemented: F-013-T05 (owner check: reminders reach only the service log), F-025-T04 and F-108-T03 (owner's look at screenshots), F-030-T02 (no docs/ui-baseline.json until F-105-T02). Audit not due: check:audits reads every area fresh (last full report 2026-12-14).

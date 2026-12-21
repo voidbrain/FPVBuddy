@@ -4,10 +4,11 @@
   "parent": "F-108",
   "title": "UI tests in English and Italian",
   "goal": "A test fails when a screen shows a missing or untranslated label in either language",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "component tests render the main pages in en and it and assert the labels; a test across the switch and the page (choose it, see Italian); app.spec.ts passes",
-    "2026-12-16, implemented (queue QB8, branch queue/qb8-1216, #141): src/app/pages-locale.spec.ts renders batteries, battery detail (found, no reading, not found), drones and warehouse in en and it and fails on a raw message key, an unfilled {hole}, or a catalogue label of the other language as a whole text node (user data is not matched); a test switches to Italian on each open page; every catalogue key is non-empty in both languages. src/app/language-switch.spec.ts keeps the switch, header and nav case. Local run: ng test on src/app, 38 passed."
+    "2026-12-16, implemented (queue QB8, branch queue/qb8-1216, #141): src/app/pages-locale.spec.ts renders batteries, battery detail (found, no reading, not found), drones and warehouse in en and it and fails on a raw message key, an unfilled {hole}, or a catalogue label of the other language as a whole text node (user data is not matched); a test switches to Italian on each open page; every catalogue key is non-empty in both languages. src/app/language-switch.spec.ts keeps the switch, header and nav case. Local run: ng test on src/app, 38 passed.",
+    "2026-12-21, closed (closing sweep): #141 merged 2026-12-16 on green CI (every PR check green; main CI run 49756473839 on the merge 0ff2d4d7 green); the en and it page tests run in every CI. Flake history: the one failed run on queue/qb8-1216 (49756073758) was the PR-record check, not a test; no failed CI run on main in the last 25"
   ],
   "dependsOn": [
     "F-108-T03"
@@ -28,9 +29,9 @@
   "effort": {
     "size": "small",
     "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 1
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: closed by the 2026-12-21 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

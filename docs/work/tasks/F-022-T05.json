@@ -4,10 +4,11 @@
   "parent": "F-022",
   "title": "Bump the fpvbuddy-v1 pack version to 1.1.0, then retag",
   "goal": "Bump the fpvbuddy-v1 pack version to 1.1.0, then retag",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "evals/gauntlet/fpvbuddy-v1.json says version 1.1.0 (it says 1.0.0 inside tag fpvbuddy-v1-1.1.0, the same id@version as the 2-case 1.0.0 pack); npm run check:gauntlet passes; a new annotated tag on main carries the bumped pack (fpvbuddy-v1-1.1.1, or fpvbuddy-v1-1.1.0 moved only with the owner's OK, since moving a published tag rewrites history); NERV's pin is told in the record",
-    "2026-12-16, implemented (queue QB8, branch queue/qb8-1216, #141): evals/gauntlet/fpvbuddy-v1.json says version 1.1.0; npm run check:gauntlet valid (34 cases). The annotated tag fpvbuddy-v1-1.1.1 goes on the main merge commit once #141 has landed and main CI is green (fpvbuddy-v1-1.1.0 is left where it is: it holds the 1.0.0 id@version). NERV's pin (nerv:F-120-T11) takes fpvbuddy-v1-1.1.1."
+    "2026-12-16, implemented (queue QB8, branch queue/qb8-1216, #141): evals/gauntlet/fpvbuddy-v1.json says version 1.1.0; npm run check:gauntlet valid (34 cases). The annotated tag fpvbuddy-v1-1.1.1 goes on the main merge commit once #141 has landed and main CI is green (fpvbuddy-v1-1.1.0 is left where it is: it holds the 1.0.0 id@version). NERV's pin (nerv:F-120-T11) takes fpvbuddy-v1-1.1.1.",
+    "2026-12-21, closed (closing sweep): #141 merged on green CI (main CI run 49756473839); the annotated tag fpvbuddy-v1-1.1.1 is on origin at the #141 merge 0ff2d4d7 and its evals/gauntlet/fpvbuddy-v1.json says version 1.1.0; NERV's pin (nerv:F-120-T11) is named above"
   ],
   "dependsOn": [
     "F-022-T03"
@@ -28,9 +29,9 @@
   "effort": {
     "size": "small",
     "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-16",
-    "agentHours": 0.5
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement. No actual: closed by the 2026-12-21 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
