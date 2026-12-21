@@ -130,3 +130,7 @@ Closing sweep #147, records only, against PRs #139, #140, #141, #142 and merge t
 Kept implemented: F-013-T05 (owner check: reminders reach only the service log), F-025-T04 and F-108-T03 (owner's look at screenshots), F-030-T02 (no docs/ui-baseline.json until F-105-T02). Audit not due: check:audits reads every area fresh (last full report 2026-12-14).
 
 From the 2026-12-21 Coordinator gap review, checked in #147: F-027-T02 records coordinator:F-027-T05 as met (`externalMet`) and now depends on Blueprints:F-005-T02 (blueprint_drawing, planned), the blocker its notes have named since 2026-12-14.
+
+## 2026-12-21 — merge train #150
+
+Merge train #150: #148, #149, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
