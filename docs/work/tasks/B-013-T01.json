@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-013-T01",
+  "parent": "B-013",
+  "title": "Update the style guide's Bricks version references to match the package.json pin",
+  "goal": "Update the style guide's Bricks version references to match the package.json pin",
+  "status": "planned",
+  "acceptance": [
+    "docs/STYLE-GUIDE.md names the same Bricks version package.json pins; a failing check or test guards the drift if feasible, else the correction is verified by reading both after the fix."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 153,
+      "note": "record (opened by the 2026-12-21 audit)"
+    }
+  ],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

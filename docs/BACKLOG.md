@@ -56,6 +56,47 @@ Current work ledger, reviewed 21 December 2026 against main `d58f91a`. Closing s
 
 ---
 
+### <a id="b-013"></a>[🐞 B-013](#top)
+
+**docs/STYLE-GUIDE.md names Bricks 0.33.0 but package.json pins 0.34.1**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-013-T01 — Update the style guide's Bricks version references to match the package.json pin (Planned).
+
+| | |
+|---|---|
+| **Issue** | docs/STYLE-GUIDE.md line 3 states the pinned Bricks version is `0.33.0`, and line 52 says "Missing in Bricks 0.33.0", but package.json pins @voidbrain/bricks 0.34.1 (bumped in d0f68f8 to fix an axe Label-in-Name failure on the cycles bar chart). A reader following the style guide cites the wrong version. |
+| **Reproduce** | grep for 0.33.0 in docs/STYLE-GUIDE.md and compare with the @voidbrain/bricks pin in package.json: 0.33.0 versus 0.34.1. |
+| **Check** | docs/STYLE-GUIDE.md names the same Bricks version package.json pins; a failing check or test guards the drift if feasible, else the correction is verified by reading both after the fix. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Update the style guide's Bricks version references to match the package.json pin | — | 0 h | 1 h | Planned | bricks-adoption | [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit) |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-013.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-013-T01: [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit). — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Pending |
+| Reviewed | 2026-12-21 |
+
+</details>
+
+---
+
 ### <a id="f-105"></a>[✨ F-105](#top)
 
 **Reconcile Harness v14.1.0 (hand-built UI baseline)**
