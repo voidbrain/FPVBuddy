@@ -7,9 +7,12 @@
   "status": "planned",
   "acceptance": [
     "Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass",
-    "2026-12-22, checked (#156): @voidbrain/bricks 0.40.0 ships no ui-roles.json; still waits on bricks:F-062-T01"
+    "2026-12-22, checked (#156): @voidbrain/bricks 0.40.0 ships no ui-roles.json; still waits on bricks:F-062-T01",
+    "2026-12-22 (#165): the wait is now readable: dependsOn names bricks:F-062-T01, and F-105 is on hold, because the queues count that step's status (implemented) as done although no published version carries it (0.40.0 does not). When a published @voidbrain/bricks has ui-roles.json in its package, remove the hold and list bricks:F-062-T01 in externalMet"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "bricks:F-062-T01"
+  ],
   "resources": [
     "AGENTS.md"
   ],
@@ -50,6 +53,10 @@
     {
       "pr": 156,
       "note": "checked"
+    },
+    {
+      "pr": 165,
+      "note": "wait made readable"
     }
   ],
   "areas": [
