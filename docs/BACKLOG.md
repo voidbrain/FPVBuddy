@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog refresh #156, records only, against PRs #147, #150, #151, #152 and #153, all merged on green CI. #150 is the merge train of #148 and #149, which their own records name.
+Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, records and one owner page. The owner reinstalled the MCP service: closed B-014-T01, B-014-T02 and B-012-T01, archived B-014. B-012 stays open for B-012-T03.
 
 ## Lifecycle
 
@@ -14,55 +14,13 @@ Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog r
 
 ---
 
-### <a id="b-014"></a>[🐞 B-014](#top)
-
-**The MCP service cannot start again: its LaunchAgent names a Node binary a Homebrew upgrade removed**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h agent + 0.25 h owner | — | [B-012-T01](#b-012-t01), [F-016-T05](#f-016-t05) | 🤖 | 🧑‍🔧 | — |
-
-💻 **→** Next: B-014-T01 — The MCP service installer writes a Node path that survives a Homebrew upgrade (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 2026-12-22 (audit, read-only look at the Mac that runs the service): the LaunchAgent com.voidbrain.fpvbuddy-mcp runs /opt/homebrew/Cellar/node/26.13.1_4/bin/node, which Homebrew removed when it installed 26.15.1_1 on 2026-12-21. The service answers only because the process started on 2026-12-17 still holds the deleted binary: a restart, a crash, a logout or a reboot leaves it down, and so do the update commands in docs/mcp-tools.md (launchctl kickstart -k) and step 2 of F-016-T05. Cause: tools/install-mcp-service.mjs writes process.execPath, the versioned Cellar path. The same plist dates from 2026-11-28, before F-016-T03, so it has no FPVBUDDY_BACKUP_DIRS either: nothing would reach iCloud Drive after F-016-T05 as written. |
-| **Reproduce** | On the service's Mac: ls "$(plutil -extract ProgramArguments.0 raw ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist)" answers No such file or directory. In any checkout, with a throwaway HOME: HOME=<empty folder> FPVBUDDY_MCP_HOST=example.ts.net /opt/homebrew/bin/node tools/install-mcp-service.mjs writes a /opt/homebrew/Cellar/node/<version>/bin/node path. |
-| **Check** | The installer writes a Node path that a Homebrew upgrade does not remove (failing test first); the service on this Mac starts from an existing Node, on main's build, with the backup folder in its plist, and its start line names main's commit. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — The MCP service installer writes a Node path that survives a Homebrew upgrade | — | 0 h | 0.25 h | Implemented; verification pending | — | — | fleet-and-mcp | 🤖 | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #158](https://github.com/voidbrain/FPVBuddy/pull/158) implemented |
-| 🟢 Small | <a id="b-014-t02"></a>B-014-T02 — Owner: reinstall the MCP service on main's build and an existing Node | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-012-T01](#b-012-t01), [F-016-T05](#f-016-t05) | fleet-and-mcp | [🧑‍🔧](acceptance/b-014-t02-service-reinstall.md) | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #160](https://github.com/voidbrain/FPVBuddy/pull/160) owner page |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-014.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-014-T01: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #158](https://github.com/voidbrain/FPVBuddy/pull/158) implemented · B-014-T02: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #160](https://github.com/voidbrain/FPVBuddy/pull/160) owner page. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="b-012"></a>[🐞 B-012](#top)
 
 **The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.5 h | [B-014-T02](#b-014-t02) | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin (Ready).
 
@@ -74,16 +32,16 @@ Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog r
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-012-t01"></a>B-012-T01 — The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool | — | 0 h | 0.25 h | Implemented; verification pending | [B-014-T02](#b-014-t02) | — | maintenance | [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
-| 🟢 Small | <a id="b-012-t03"></a>B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin | — | 0 h | 0.25 h | Ready | — | — | maintenance | [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready |
-| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.5 h | 1 of 3 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-012-t03"></a>B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin | — | 0 h | 0.25 h | Ready | maintenance | [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready |
+| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
+| — | <a id="b-012-t01"></a>B-012-T01 — The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool | — | 0 h | Completed | [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #161](https://github.com/voidbrain/FPVBuddy/pull/161) closed |
 | — | <a id="b-012-t02"></a>B-012-T02 — An approval-gated MCP tool links a drone to its blueprint | — | 0 h | Completed | [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
 
 </details>
@@ -95,7 +53,7 @@ Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog r
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-012-T01: [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · B-012-T02: [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · B-012-T03: [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready. — |
+| PR / evidence | Steps: B-012-T01: [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #161](https://github.com/voidbrain/FPVBuddy/pull/161) closed · B-012-T02: [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · B-012-T03: [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-17 |
@@ -232,58 +190,6 @@ Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog r
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-016"></a>[✨ F-016](#top)
-
-**Backup of FPVBuddy's server data**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h owner | [B-014-T02](#b-014-t02) | — | — | ⏳ 🧑‍🔧 | — |
-
-💻 **→** Next: F-016-T04 — Owner: restore drill (Planned).
-
-| | |
-|---|---|
-| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV's FPV data moves into FPVBuddy (nerv:F-101-T08), whose acceptance needs FPVBuddy's data to be at least as durable as NERV's store: a nightly integrity-checked snapshot (7 kept) and a replicated standby store on a second machine (NERV-01 to NERV-02), or a gap the owner accepts before the import. FPVBuddy is an offline PWA today; where its server and data live is F-009-T01. |
-| **Reproduce** | FPVBuddy has no server-side store, snapshot or off-host copy. |
-| **Check** | A backup plan as good as NERV's, or a recorded owner-accepted gap; with a plan, nightly snapshots pass an integrity check, are retained and copied off the host, and the owner restores one in a drill; specs, build and CI pass. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder | — | 0 h | 0 h agent + 0.25 h owner | Planned | [B-014-T02](#b-014-t02) | [F-016-T04](#f-016-t04) | fleet-and-mcp | ⏳ 🧑‍🔧 | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02 |
-| 🟢 Small | <a id="f-016-t04"></a>F-016-T04 — Owner: restore drill | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-016-T05](#f-016-t05) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | **Total** | 4 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.75 h owner | 3 of 5 completed | | | | | |
-
-<details><summary>Done steps (3)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-016-t01"></a>F-016-T01 — Plan FPVBuddy's data backup against NERV's | 1 h | 0 h | Completed | [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) |
-| — | <a id="f-016-t02"></a>F-016-T02 — Owner: accept the backup plan or the recorded gap | 0 h | 0 h | Completed | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded |
-| — | <a id="f-016-t03"></a>F-016-T03 — Nightly snapshot and off-host copy of FPVBuddy's data | 3 h | 0 h | Completed | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-016.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -439,6 +345,58 @@ Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog r
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-016"></a>[✨ F-016](#top)
+
+**Backup of FPVBuddy's server data**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h owner | — | — | — | 🧑‍🔧 | — |
+
+🧑 **→** Next: [🧑‍🔧](decisions/data-backup.md) F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV's FPV data moves into FPVBuddy (nerv:F-101-T08), whose acceptance needs FPVBuddy's data to be at least as durable as NERV's store: a nightly integrity-checked snapshot (7 kept) and a replicated standby store on a second machine (NERV-01 to NERV-02), or a gap the owner accepts before the import. FPVBuddy is an offline PWA today; where its server and data live is F-009-T01. |
+| **Reproduce** | FPVBuddy has no server-side store, snapshot or off-host copy. |
+| **Check** | A backup plan as good as NERV's, or a recorded owner-accepted gap; with a plan, nightly snapshots pass an integrity check, are retained and copied off the host, and the owner restores one in a drill; specs, build and CI pass. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T04](#f-016-t04) | fleet-and-mcp | [🧑‍🔧](decisions/data-backup.md) | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02 |
+| 🟢 Small | <a id="f-016-t04"></a>F-016-T04 — Owner: restore drill | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-016-T05](#f-016-t05) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
+| 🟢 Small | **Total** | 4 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.75 h owner | 3 of 5 completed | | | | | |
+
+<details><summary>Done steps (3)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-016-t01"></a>F-016-T01 — Plan FPVBuddy's data backup against NERV's | 1 h | 0 h | Completed | [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) |
+| — | <a id="f-016-t02"></a>F-016-T02 — Owner: accept the backup plan or the recorded gap | 0 h | 0 h | Completed | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded |
+| — | <a id="f-016-t03"></a>F-016-T03 — Nightly snapshot and off-host copy of FPVBuddy's data | 3 h | 0 h | Completed | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-016.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
 

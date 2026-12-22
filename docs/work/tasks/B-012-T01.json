@@ -4,10 +4,11 @@
   "parent": "B-012",
   "title": "The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool",
   "goal": "The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "After a merge to main the service is rebuilt and restarted (or a check flags a dist older than main's last change to src or tools within a day); failing test first.",
-    "2026-12-22, kept implemented (#156): #151 merged with green CI, but the running service is the build of 2026-12-17, made before the check existed: no dist/mcp/build.json, no stale-build line, two merges to src or tools behind. So the acceptance does not hold on the real service yet. It closes when B-014-T02's start line names main's commit"
+    "2026-12-22, kept implemented (#156): #151 merged with green CI, but the running service is the build of 2026-12-17, made before the check existed: no dist/mcp/build.json, no stale-build line, two merges to src or tools behind. So the acceptance does not hold on the real service yet. It closes when B-014-T02's start line names main's commit",
+    "2026-12-22, closed (#161): after B-014-T02 the running service's start line names main's commit (`build 4db148d of 2026-12-22T12:00:15.994Z`), so the stale-build check of #151 now runs on the real service. No stale-build line has been needed or seen there yet; its behaviour is covered by tools/fpvbuddy-build-check.test.ts"
   ],
   "dependsOn": [
     "B-014-T02"
@@ -30,7 +31,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-17 at agent speed. Not a measurement.",
     "reviewed": "2026-12-17",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -49,6 +50,10 @@
     {
       "pr": 156,
       "note": "backlog refresh 2026-12-22"
+    },
+    {
+      "pr": 161,
+      "note": "closed"
     }
   ],
   "areas": [
