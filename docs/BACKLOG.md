@@ -505,47 +505,6 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 ---
 
-### <a id="f-115"></a>[✨ F-115](#top)
-
-**Reconcile 🦺 Harness 14.8.1 to 14.12.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | [F-113-T01](#f-113-t01) | 🤖 | — | — |
-
-💻 **→** Next: F-115-T01 — Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness 14.12.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. FPVBuddy is on 14.8.1. |
-| **Reproduce** | npm run check:freshness lists the template files changed since v14.8.1. |
-| **Check** | check-harness --strict matches v14.12.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-115-t01"></a>F-115-T01 — Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-113-T01](#f-113-t01) | maintenance | [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-115.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-115-T01: [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="f-009"></a>[✨ F-009](#top)
 
 **Show FPVBuddy's batteries in NERV over MCP**
@@ -604,7 +563,7 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | [F-115-T01](#f-115-t01) | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-113-T01 — A PR that changes only records skips the heavy CI steps (Implemented; verification pending).
 
@@ -616,10 +575,10 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-113-t01"></a>F-113-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 1 h | Implemented; verification pending | [F-115-T01](#f-115-t01) | — | maintenance | [PR #155](https://github.com/voidbrain/FPVBuddy/pull/155) recorded; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) prerequisite met; [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-113-t01"></a>F-113-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 1 h | Implemented; verification pending | maintenance | [PR #155](https://github.com/voidbrain/FPVBuddy/pull/155) recorded; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) prerequisite met; [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -629,6 +588,55 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-113-T01: [PR #155](https://github.com/voidbrain/FPVBuddy/pull/155) recorded; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) prerequisite met; [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-115"></a>[✨ F-115](#top)
+
+**Reconcile 🦺 Harness 14.8.1 to 14.12.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-115-T02 — Harness 14.12.0 to 14.13.0 (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.12.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. FPVBuddy is on 14.8.1. |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.8.1. |
+| **Check** | check-harness --strict matches v14.12.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-115-t02"></a>F-115-T02 — Harness 14.12.0 to 14.13.0 | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-115-t01"></a>F-115-T01 — Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-115.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-115-T01: [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded · F-115-T02: [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

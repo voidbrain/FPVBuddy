@@ -4,11 +4,12 @@
   "parent": "F-115",
   "title": "Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp",
   "goal": "Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "check-harness --strict matches v14.12.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green.",
     "2026-12-22, implemented: 14.8.1 -> 14.12.0; check-harness --strict matches v14.12.0. 29 copied files byte for byte; 13 adapted files carry the template diff with every project line kept: .github/workflows/ci.yml, AGENTS.md, docs/BACKLOG-RULES.md, docs/agents/angular.md, docs/archive/README.md, closure.md, ledger-header.md, ordering.md, records-json.md, records.md, review.md, step-fields.md, steps.md. .harness.json: version, three new copied files, the records level of the planner (F-113-T01)",
-    "2026-12-22, docs/entities.json: check:conventions now names a shared import the registry misses (project-harness:F-157-T01); three concepts added (battery-registry, fleet-store, battery-storage-alert) and six names of app wiring, text catalogue and shared UI allow-listed with a reason"
+    "2026-12-22, docs/entities.json: check:conventions now names a shared import the registry misses (project-harness:F-157-T01); three concepts added (battery-registry, fleet-store, battery-storage-alert) and six names of app wiring, text catalogue and shared UI allow-listed with a reason",
+    "2026-12-22, closed: #166 merged with every check green; main CI green at 71ba43e and again at ce7713b; check-harness --strict matched v14.12.0. The next release is F-115-T02"
   ],
   "dependsOn": [],
   "resources": [
@@ -32,7 +33,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
