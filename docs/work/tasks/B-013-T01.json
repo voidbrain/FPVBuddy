@@ -4,9 +4,10 @@
   "parent": "B-013",
   "title": "Update the style guide's Bricks version references to match the package.json pin",
   "goal": "Update the style guide's Bricks version references to match the package.json pin",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "docs/STYLE-GUIDE.md names the same Bricks version package.json pins; a failing check or test guards the drift if feasible, else the correction is verified by reading both after the fix."
+    "docs/STYLE-GUIDE.md names the same Bricks version package.json pins; a failing check or test guards the drift if feasible, else the correction is verified by reading both after the fix.",
+    "2026-12-22, closed (derived closing, F-034-T02): #153 merged 2026-12-21 and #154 merged 2026-12-22, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,7 +28,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
     "reviewed": "2026-12-21",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
