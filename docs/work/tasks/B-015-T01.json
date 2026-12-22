@@ -4,13 +4,18 @@
   "parent": "B-015",
   "title": "Give the fixtures and the Gauntlet cases invented drone names",
   "goal": "Give the fixtures and the Gauntlet cases invented drone names",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "The fixtures and the pack use invented drone names; check:gauntlet, core:test and CI pass; the published tags stay as they are."
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "evals/gauntlet/fpvbuddy-v1.json",
+    "src/fpv-core/fleet.spec.ts",
+    "tools/fpvbuddy-mcp.test.ts",
+    "docs/work/records/B-015.md",
+    "docs/work/records/B-012.md",
+    "docs/work/tasks/B-012-T03.json"
   ],
   "capabilities": [
     "bounded-edit"
