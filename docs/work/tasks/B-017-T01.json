@@ -7,7 +7,8 @@
   "status": "implemented",
   "acceptance": [
     "README describes the three pages, the core and the MCP service, says the app shows demo data, and every command in it exists; AGENTS.md, mcp-tools.md and areas.json are corrected in words only.",
-    "2026-12-23, implemented: README rewritten from src/app/app.routes.ts, the page templates, package.json and docs/mcp-tools.md; Angular v22 in AGENTS.md, the read-only claim in mcp-tools.md and the roadmap words in areas.json corrected. Nothing reads the areas' scope text by exact match (searched in coordinator, NERV, project-harness and here)."
+    "2026-12-23, implemented: README rewritten from src/app/app.routes.ts, the page templates, package.json and docs/mcp-tools.md; Angular v22 in AGENTS.md, the read-only claim in mcp-tools.md and the roadmap words in areas.json corrected. Nothing reads the areas' scope text by exact match (searched in coordinator, NERV, project-harness and here).",
+    "2026-12-23, review of e0c1502b: docs/mcp-tools.md no longer says the service keeps batteries only in memory with a read-only contract; the same page describes its durable journal (tools/fpvbuddy-store.ts, F-026)."
   ],
   "dependsOn": [],
   "resources": [
