@@ -1,6 +1,6 @@
 # FPVBuddy MCP service
 
-The MCP endpoint exposes read-only battery data through Streamable HTTP. It listens only on `127.0.0.1:8787`; Tailscale Serve publishes it over HTTPS to the tailnet. With the `/fpvbuddy` Serve mount below, Tailscale removes that mount prefix before forwarding, so the service accepts `/mcp` for forwarded requests and `/fpvbuddy/mcp` for direct requests. Do not use Tailscale Funnel or bind the Node server to a LAN interface. The service rejects a missing or foreign `Host`, and rejects a present `Origin` unless it is exactly the configured `https://<tailnet-host>` origin. Non-browser MCP clients may omit `Origin`.
+The MCP endpoint exposes the battery, fleet and spares tools below, some read-only and some that write, through Streamable HTTP. It listens only on `127.0.0.1:8787`; Tailscale Serve publishes it over HTTPS to the tailnet. With the `/fpvbuddy` Serve mount below, Tailscale removes that mount prefix before forwarding, so the service accepts `/mcp` for forwarded requests and `/fpvbuddy/mcp` for direct requests. Do not use Tailscale Funnel or bind the Node server to a LAN interface. The service rejects a missing or foreign `Host`, and rejects a present `Origin` unless it is exactly the configured `https://<tailnet-host>` origin. Non-browser MCP clients may omit `Origin`.
 
 ## Install on the Mac
 
@@ -171,7 +171,5 @@ Each successful `list_storage_alerts` call is stored durably in the journal (the
 
 - **Italiano**: `"Posso volare sabato?"` → chiama `fpv_preflight` (`{ "date": "2026-12-05" }`), legge `overallVerdict` e le sezioni `batteries` (*Batterie*), `drones` (*Droni*) e `spares` (*Ricambi*) con `verdict` (`ok` / `attenzione` / `bloccante`) e `reasonIt`.
 - **English**: `"Am I ready to fly Saturday?"` → calls `fpv_preflight` (`{ "date": "2026-12-05" }`), reading `overallVerdict`, `batteries`, `drones`, and `spares` with `verdict` and `reasonEn`. Full rules and schema: [`docs/decisions/fpv-preflight.md`](decisions/fpv-preflight.md).
-
-The service currently creates the core's in-memory `BatteryRegistry` at process start. It demonstrates the read-only MCP contract and returns an empty list in the installed service until the durable storage adapter and backup plan are implemented. Do not enter real battery data into this in-memory service; records disappear when the process restarts. See [the F-016 storage work](BACKLOG.md#f-016).
 
 References: [MCP Streamable HTTP transport specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http), [Tailscale Serve CLI](https://tailscale.com/docs/reference/tailscale-cli/serve) (including the `--set-path` mount and local proxy target), and [Apple launchd jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html).

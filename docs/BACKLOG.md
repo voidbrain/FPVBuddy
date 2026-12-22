@@ -194,6 +194,47 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 ---
 
+### <a id="b-017"></a>[🐞 B-017](#top)
+
+**README says what FPVBuddy does and how to run it**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-017-T01 — README says what FPVBuddy does and how to run it (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | README.md is mostly the Angular template: it does not say what the app shows, it names ng e2e although angular.json has no such target, and it calls the MCP tools read-only although some write. AGENTS.md says Angular v21 (package.json: 22), docs/mcp-tools.md opens with the same read-only claim, and docs/areas.json names an archived roadmap. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with src/app/app.routes.ts, angular.json and docs/mcp-tools.md. |
+| **Check** | README describes the three pages, the core and the MCP service, says the app shows demo data, and every command in it exists; AGENTS.md, mcp-tools.md and areas.json are corrected in words only. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — README says what FPVBuddy does and how to run it | — | 0 h | 0.25 h | Implemented; verification pending | fleet-and-mcp | [PR #170](https://github.com/voidbrain/FPVBuddy/pull/170) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-017.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-017-T01: [PR #170](https://github.com/voidbrain/FPVBuddy/pull/170) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-024"></a>[✨ F-024](#top)
 
 **fpv_preflight: a read-only pre-flight assessment over MCP**
