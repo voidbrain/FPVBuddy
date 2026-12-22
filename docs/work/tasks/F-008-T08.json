@@ -9,7 +9,8 @@
     "The owner says it looks right, or lists what differs; differences become steps or records"
   ],
   "dependsOn": [
-    "F-008-T06"
+    "F-008-T06",
+    "F-008-T09"
   ],
   "resources": [
     "package.json",
@@ -43,5 +44,11 @@
   "category": "owner-check",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 156,
+      "note": "also after F-008-T09"
+    }
   ]
 }

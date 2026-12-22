@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-014-T02",
+  "parent": "B-014",
+  "title": "Owner: reinstall the MCP service on main's build and an existing Node",
+  "goal": "The service on this Mac can restart, runs main's build and has its backup folder",
+  "status": "planned",
+  "acceptance": [
+    "The commands of docs/acceptance/b-014-t02-service-reinstall.md, each with its expected result: the start line names main's commit, the plist's Node exists and FPVBUDDY_BACKUP_DIRS is set",
+    "Until this is done nobody restarts the service: a restart leaves it down"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The output the owner pastes, recorded here with the date"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-22: four pasted commands. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 156,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "fleet-and-mcp"
+  ],
+  "ownerLink": "docs/acceptance/b-014-t02-service-reinstall.md"
+}

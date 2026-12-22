@@ -134,3 +134,15 @@ From the 2026-12-21 Coordinator gap review, checked in #147: F-027-T02 records c
 ## 2026-12-21 — merge train #150
 
 Merge train #150: #148, #149, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-22 — main `39eb524`
+
+Backlog refresh #156, records only, against PRs #147, #150, #151, #152 and #153, all merged on green CI. #150 is the merge train of #148 and #149, which their own records name.
+
+Closed B-012-T02 and the 20 steps that were verified with no work left (F-009-T01/T02, F-010-T01 to T08, F-011-T01/T02, F-013-T01 to T03, F-019-T03, F-024-T01 to T04); F-019 archived.
+
+Kept implemented: B-012-T01 (the running service predates the check; B-014-T02), F-013-T05 (owner decision), F-025-T04 and F-108-T03 (owner's look), F-030-T02 (waits on F-105-T02 and bricks:F-062-T01). Opened B-014, B-015 and F-008-T09. Full audit not due (2026-12-21); a scoped look at the running MCP service is in [the report](../audits/2026-12-22-mcp-service-live.md).
+
+## 2026-12-22 — merge train #157
+
+Merge train #157: #156, #154, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.

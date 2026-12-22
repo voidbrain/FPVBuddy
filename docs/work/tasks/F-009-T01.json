@@ -4,9 +4,10 @@
   "parent": "F-009",
   "title": "Plan FPVBuddy's MCP server: where it runs, its data and tools",
   "goal": "Where the MCP server runs and what it reads are known before code",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
-    "The record names the owner-approved host (Mac beside NERV-01), how the server reads BatteryRegistry through BatteryStorage (F-005), and the read-only battery tools it exposes; no new host or owner hardware is assumed"
+    "The record names the owner-approved host (Mac beside NERV-01), how the server reads BatteryRegistry through BatteryStorage (F-005), and the read-only battery tools it exposes; no new host or owner hardware is assumed",
+    "2026-12-22, closed (#156): was verified with no work left; #40 merged with green CI (ci:status)"
   ],
   "dependsOn": [
     "F-005-T02"
@@ -41,6 +42,10 @@
   "prs": [
     {
       "pr": 40
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }

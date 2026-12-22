@@ -9,7 +9,8 @@
     "Owner in chat 2026-12-14: \"ok split\": the chart view, split from F-025-T01",
     "The battery detail view shows each cell's resistance against cycle count as a 🧱 Bricks `bx-line-chart`, the retirement line as its target band; the empty state for `no_records`",
     "Uses the Bricks release with the charts (bricks:F-014-T07); a screenshot in the PR for the owner",
-    "2026-12-21, kept implemented (closing sweep): visual: the owner's look at the chart screenshot is open"
+    "2026-12-21, kept implemented (closing sweep): visual: the owner's look at the chart screenshot is open",
+    "2026-12-22, kept implemented (#156): the code is done; the owner's look is now marked as an owner step, with the screenshots on the linked page"
   ],
   "dependsOn": [
     "F-025-T03"
@@ -37,9 +38,11 @@
     "estimate": "1 h agent",
     "basis": "Split 2026-12-14 from F-025-T01 (owner \"ok split\"). Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
-    "estimateAgentHours": 1
+    "estimateAgentHours": 1,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
   },
   "category": "code",
   "areas": [
@@ -53,6 +56,11 @@
     {
       "pr": 147,
       "note": "closing sweep 2026-12-21"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
-  ]
+  ],
+  "ownerLink": "docs/acceptance/screens-2026-12-22.md#f-025-t04-resistance-chart"
 }
