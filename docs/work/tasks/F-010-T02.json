@@ -4,10 +4,11 @@
   "parent": "F-010",
   "title": "Spares and warehouse in the core",
   "goal": "The core keeps spare counts per component model, new and used, as NERV does",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
     "The spares data and its operations (upsert, adjust, set counts, get, find by text and category, list by category, replace a part using a new or used spare) move into src/fpv-core, behaviour unchanged, counts never below zero",
-    "Tests carried over or rewritten with invented component models, including the replace-part transaction"
+    "Tests carried over or rewritten with invented component models, including the replace-part transaction",
+    "2026-12-22, closed (#156): was verified with no work left; #49 merged with green CI (ci:status)"
   ],
   "dependsOn": [
     "F-010-T01"
@@ -44,6 +45,10 @@
     {
       "pr": 49,
       "note": "implemented and verified"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }

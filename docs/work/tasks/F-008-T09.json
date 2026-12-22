@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-008-T09",
+  "parent": "F-008",
+  "title": "Take the route bar and the display font from Bricks 0.36.0 or later",
+  "goal": "Take the route bar and the display font from Bricks 0.36.0 or later",
+  "status": "planned",
+  "acceptance": [
+    "Bricks 0.36.0 released bx-nav-bar (bricks:F-009-T04) and the --bx-font-display token (bricks:F-009-T05); 0.40.0 is on npm (checked 2026-12-22). The pin moves to a release that has both; the bottom navigation is bx-nav-bar and the headline font reads the Bricks token, so the local nav and the --fb-font-headline alias go; docs/STYLE-GUIDE.md names the new pin and parts",
+    "Specs, axe and fonts checks pass; screenshots at 390 px in the PR"
+  ],
+  "dependsOn": [
+    "F-008-T05"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 156,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

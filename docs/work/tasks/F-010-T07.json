@@ -4,11 +4,12 @@
   "parent": "F-010",
   "title": "Spares: home stock and the field bag, with refill and shopping lists",
   "goal": "The owner knows what to put back in the field bag and what to buy",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-11-29 in the 𖣂 nerv chat, from the real spares list: \"plates top too\" (approving the additions proposed there).",
     "Each spare has a count per place (home stock, field bag) and an optional minimum per place; using one from the bag yields a refill-from-stock item, and stock below its minimum (or a consumable at reorder) yields a shopping item; ordered spares are left out of the shopping list",
-    "Pure functions with tests; the MCP and screens that show these lists are F-011's"
+    "Pure functions with tests; the MCP and screens that show these lists are F-011's",
+    "2026-12-22, closed (#156): was verified with no work left; #46, #50 merged with green CI (ci:status)"
   ],
   "dependsOn": [
     "F-010-T06"
@@ -48,6 +49,10 @@
     {
       "pr": 50,
       "note": "implemented; verified by green CI"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }

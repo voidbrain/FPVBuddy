@@ -4,10 +4,11 @@
   "parent": "F-019",
   "title": "First token and skills reviews",
   "goal": "docs/reviews/token/<date>.md and docs/reviews/skills/<date>.md",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
     "Token review per rule-review \"Periodic token review\"",
-    "Skills review per skills \"Skill discovery review\""
+    "Skills review per skills \"Skill discovery review\"",
+    "2026-12-22, closed (#156): was verified with no work left; #40 merged with green CI (ci:status); both reviews are in docs/reviews"
   ],
   "dependsOn": [],
   "resources": [
@@ -39,6 +40,10 @@
   "prs": [
     {
       "pr": 40
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }
