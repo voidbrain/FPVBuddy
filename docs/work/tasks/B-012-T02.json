@@ -4,9 +4,10 @@
   "parent": "B-012",
   "title": "An approval-gated MCP tool links a drone to its blueprint",
   "goal": "An approval-gated MCP tool links a drone to its blueprint",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "set_drone_blueprint {drone, blueprint, version} over MCP, gated as a write needing approval like the other writes; failing test first through the MCP server and the journal."
+    "set_drone_blueprint {drone, blueprint, version} over MCP, gated as a write needing approval like the other writes; failing test first through the MCP server and the journal.",
+    "2026-12-22, closed (#156): #152 merged with green CI, main CI green on 39eb524; the failing test (c7e1ab7) precedes the tool (0635345) and covers the MCP server, the write annotation, a retry and the reopened journal. Not live yet: B-014-T02 brings the service to main, and NERV grants the tool"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,7 +28,7 @@
     "estimate": "1.5 h agent",
     "basis": "Estimated 2026-12-17 at agent speed. Not a measurement.",
     "reviewed": "2026-12-17",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -38,6 +39,10 @@
     {
       "pr": 152,
       "note": "implemented"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ],
   "areas": [

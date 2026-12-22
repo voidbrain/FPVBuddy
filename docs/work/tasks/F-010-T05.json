@@ -4,9 +4,10 @@
   "parent": "F-010",
   "title": "Document the fleet, spares and crash API",
   "goal": "Consumers know the core's fleet, spares and crash operations",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
-    "The core's public API document (F-005-T03) gains the fleet, spares, crash, damage-link and import operations, with the data shapes and errors"
+    "The core's public API document (F-005-T03) gains the fleet, spares, crash, damage-link and import operations, with the data shapes and errors",
+    "2026-12-22, closed (#156): was verified with no work left; #50 merged with green CI (ci:status)"
   ],
   "dependsOn": [
     "F-010-T03",
@@ -43,6 +44,10 @@
     {
       "pr": 50,
       "note": "implemented; verified by green CI"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }

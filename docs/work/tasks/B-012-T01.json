@@ -6,9 +6,12 @@
   "goal": "The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool",
   "status": "implemented",
   "acceptance": [
-    "After a merge to main the service is rebuilt and restarted (or a check flags a dist older than main's last change to src or tools within a day); failing test first."
+    "After a merge to main the service is rebuilt and restarted (or a check flags a dist older than main's last change to src or tools within a day); failing test first.",
+    "2026-12-22, kept implemented (#156): #151 merged with green CI, but the running service is the build of 2026-12-17, made before the check existed: no dist/mcp/build.json, no stale-build line, two merges to src or tools behind. So the acceptance does not hold on the real service yet. It closes when B-014-T02's start line names main's commit"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "B-014-T02"
+  ],
   "resources": [
     "AGENTS.md"
   ],
@@ -27,7 +30,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-17 at agent speed. Not a measurement.",
     "reviewed": "2026-12-17",
-    "agentHours": 2
+    "agentHours": 0.25
   },
   "category": "code",
   "prs": [
@@ -42,6 +45,10 @@
     {
       "pr": 151,
       "note": "implemented"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ],
   "areas": [

@@ -12,10 +12,12 @@
     "1. Paste in Terminal: `ls -d \"$HOME/Library/Mobile Documents/com~apple~CloudDocs\"`. Expected: the path is printed. If it says `No such file or directory`: System Settings > your name > iCloud > iCloud Drive > turn on (sign in with your Apple ID first if asked), wait a minute, paste again",
     "2. Paste: `mkdir -p \"$HOME/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy\" && launchctl bootout gui/$(id -u)/com.voidbrain.fpvbuddy-mcp; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist && launchctl kickstart -k gui/$(id -u)/com.voidbrain.fpvbuddy-mcp`. Expected: no error; if macOS asks whether node may access iCloud Drive, click Allow",
     "3. The next morning, paste: `ls \"$HOME/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy\"`. Expected: `fpvbuddy-<yesterday or today>.jsonl` is listed",
-    "Tell the agent in an FPVBuddy session: `F-016-T05 done` and paste the listing; the agent records it here"
+    "Tell the agent in an FPVBuddy session: `F-016-T05 done` and paste the listing; the agent records it here",
+    "2026-12-22, now after B-014-T02 (#156): the installed LaunchAgent has no FPVBUDDY_BACKUP_DIRS and names a removed Node, so step 2 as written would stop the service and copy nothing. Once B-014-T02 has rewritten it, the steps above work unchanged. iCloud Drive's folder still does not exist on this Mac"
   ],
   "dependsOn": [
-    "F-016-T03"
+    "F-016-T03",
+    "B-014-T02"
   ],
   "resources": [
     "docs/**"
@@ -49,6 +51,10 @@
     {
       "pr": 112,
       "note": "owner answer 2026-12-14 recorded"
+    },
+    {
+      "pr": 156,
+      "note": "now depends on B-014-T02"
     }
   ]
 }

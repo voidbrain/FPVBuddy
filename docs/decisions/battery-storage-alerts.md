@@ -47,3 +47,11 @@ FPVBuddy does not change NERV; the NERV-side poller work must handle two differe
 
 1. **Identifier & quiet hours**: accept `batteryId` in place of Grover's `roomId`/`potId`, and classify `storage:*` as minor during quiet hours (`22:00`–`07:00`; note `21:00` local falls outside quiet hours).
 2. **Superseded stage episodes**: when an alert arrives with an already-open `(server, alert_key)` and a strictly newer `since` (for example `same_day` → `five_days`, or day `k` → day `k + 1` in `daily`), NERV should close the superseded `(server, alert_key, old_since)` episode silently without emitting a clear delivery, so each follow-up delivers once without a spurious "cleared" message between stages. When `storage:<batteryId>` disappears completely (battery stored or retired), NERV delivers one clear as usual.
+
+## Open for the owner: where a missed reminder shows (`F-013-T05`)
+
+When NERV has not read the storage reminders for 30 minutes, FPVBuddy shows them itself at the next 21:00. Today "shows" means a line in the service's log on the Mac, which nobody reads unless they look for it. Proposal 11 said the app shows them; the app has no connection to the service yet. Pick one, in chat:
+
+- `F-013-T05 log`: the log line is enough; the step closes. With NERV stopped, a reminder stays unseen.
+- `F-013-T05 mac`: the service also raises a macOS notification at 21:00 on the Mac it runs on (a new small step). Suggested: it is the smallest change that reaches you while NERV is down.
+- `F-013-T05 app`: wait until the app reads the service's data, then show them there (a new step after F-009-T04).
