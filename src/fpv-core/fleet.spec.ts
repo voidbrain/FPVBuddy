@@ -73,34 +73,35 @@ describe('FleetStore — drones, parts, models (F-010-T01)', () => {
 
   it('marks the arm damaged when a crash names it by M number (F-027-T01)', () => {
     const store = new FleetStore(createInMemoryFleetStorage());
-    store.addDrone({ name: 'Smoke' });
+    store.addDrone({ name: 'Pixel' });
     store.setPart({
-      droneIdOrName: 'Smoke',
+      droneIdOrName: 'Pixel',
       category: 'arm',
       position: 'front-left',
       componentModel: 'AOS 5 arm',
     });
     const { category, position } = resolvePartName('M4 arm')!;
-    store.recordCrash({ droneName: 'Smoke', category, position, damage: 'broken arm' });
-    expect(store.listParts('Smoke').find((p) => p.category === 'arm')?.status).toBe('damaged');
+    store.recordCrash({ droneName: 'Pixel', category, position, damage: 'broken arm' });
+    expect(store.listParts('Pixel').find((p) => p.category === 'arm')?.status).toBe('damaged');
   });
 
   it('lets a drone name its blueprint and version (F-027-T01)', () => {
     const store = new FleetStore(createInMemoryFleetStorage());
-    store.addDrone({ name: 'Smoke', blueprint: { id: 'aos-5', version: 'v5.1' } });
-    store.addDrone({ name: 'Supernova' });
-    expect(store.getDroneByName('Smoke')?.blueprint).toEqual({ id: 'aos-5', version: '5.1' });
-    expect(store.getDroneByName('Supernova')?.blueprint).toBeUndefined();
+    store.addDrone({ name: 'Pixel', blueprint: { id: 'aos-5', version: 'v5.1' } });
+    store.addDrone({ name: 'Comet' });
+    expect(store.getDroneByName('Pixel')?.blueprint).toEqual({ id: 'aos-5', version: '5.1' });
+    expect(store.getDroneByName('Comet')?.blueprint).toBeUndefined();
 
-    expect(store.setDroneBlueprint('Supernova', { id: 'AOS-5', version: '5.1' }).blueprint).toEqual(
-      { id: 'aos-5', version: '5.1' },
-    );
-    expect(store.getDroneByName('Supernova')?.blueprint).toEqual({ id: 'aos-5', version: '5.1' });
+    expect(store.setDroneBlueprint('Comet', { id: 'AOS-5', version: '5.1' }).blueprint).toEqual({
+      id: 'aos-5',
+      version: '5.1',
+    });
+    expect(store.getDroneByName('Comet')?.blueprint).toEqual({ id: 'aos-5', version: '5.1' });
   });
 
   it('refuses an invalid blueprint reference (F-027-T01)', () => {
     const store = new FleetStore(createInMemoryFleetStorage());
-    store.addDrone({ name: 'Smoke' });
+    store.addDrone({ name: 'Pixel' });
     expect(() => store.setDroneBlueprint('Nobody', { id: 'aos-5', version: '5.1' })).toThrow(
       /Drone not found/,
     );
@@ -112,12 +113,12 @@ describe('FleetStore — drones, parts, models (F-010-T01)', () => {
       { id: 'aos-5', version: 'latest' },
       { id: 'aos-5', version: '5.' },
     ]) {
-      expect(() => store.setDroneBlueprint('Smoke', bad), JSON.stringify(bad)).toThrow(
+      expect(() => store.setDroneBlueprint('Pixel', bad), JSON.stringify(bad)).toThrow(
         /blueprint/i,
       );
       expect(() => store.addDrone({ name: 'X', blueprint: bad })).toThrow(/blueprint/i);
     }
-    expect(store.getDroneByName('Smoke')?.blueprint).toBeUndefined();
+    expect(store.getDroneByName('Pixel')?.blueprint).toBeUndefined();
     expect(store.getDroneByName('X')).toBeUndefined();
   });
 

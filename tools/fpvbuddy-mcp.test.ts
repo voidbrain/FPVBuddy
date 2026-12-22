@@ -1321,6 +1321,15 @@ describe('FPVBuddy MCP HTTP server', () => {
     }
   });
 
+  it('uses only invented drone names in the gauntlet pack (B-015)', () => {
+    const invented = ['Pixel', 'Comet', 'Mango'];
+    const pack = readFileSync(new URL('../../../evals/gauntlet/fpvbuddy-v1.json', import.meta.url), 'utf8');
+    const rosters = [...pack.matchAll(/Drones: ([^.]*)\./g)].map((m) => m[1]);
+    assert.ok(rosters.length, 'the fleet cases list their drones');
+    for (const roster of rosters) assert.equal(roster, invented.join(', '));
+    for (const [, drone] of pack.matchAll(/"drone": "([^"]*)"/g)) assert.ok(invented.includes(drone), drone);
+  });
+
   it('serves a read-only blackbox report, refusing an oversize or malformed log and keeping nothing (F-014-T02)', async () => {
     const registry = new BatteryRegistry();
     const fleet = new FleetStore();

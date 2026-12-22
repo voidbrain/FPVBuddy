@@ -14,15 +14,56 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 ---
 
+### <a id="b-015"></a>[🐞 B-015](#top)
+
+**Test fixtures and the Gauntlet pack use the owner's real drone names**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | [B-012-T03](#b-012-t03) | 🤖 | — | — |
+
+💻 **→** Next: B-015-T01 — Give the fixtures and the Gauntlet cases invented drone names (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-22 (audit): AGENTS.md says test data is neutral and invented, but 16 of the 36 cases of evals/gauntlet/fpvbuddy-v1.json (since tag fpvbuddy-v1-1.1.0, F-022-T03) and src/fpv-core/fleet.spec.ts (F-027-T01) use the names of the owner's three real drones. The repository is public. Low impact: names only, no serial, place or person. |
+| **Reproduce** | git grep -c Supernova -- evals src, compared with coordinator:F-027-T05, which names the owner's drones. |
+| **Check** | The fixtures and the pack use invented drone names; check:gauntlet, core:test and CI pass; the published tags stay as they are. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Give the fixtures and the Gauntlet cases invented drone names | — | 0 h | 0.25 h | Implemented; verification pending | — | [B-012-T03](#b-012-t03) | maintenance | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) implemented |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-015.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-015-T01: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="b-012"></a>[🐞 B-012](#top)
 
 **The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h | [B-015-T01](#b-015-t01) | — | ⏳ | — | — |
 
-💻 **→** Next: B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin (Ready).
+💻 **→** Next: B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.1 on main and name it for NERV's pin (Planned).
 
 | | |
 |---|---|
@@ -32,10 +73,10 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-012-t03"></a>B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.0 on main and name it for NERV's pin | — | 0 h | 0.25 h | Ready | maintenance | [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready |
-| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-012-t03"></a>B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.1 on main and name it for NERV's pin | — | 0 h | 0.25 h | Planned | [B-015-T01](#b-015-t01) | — | maintenance | [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) now 1.2.1, after B-015-T01 |
+| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -53,7 +94,7 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-012-T01: [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #161](https://github.com/voidbrain/FPVBuddy/pull/161) closed · B-012-T02: [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · B-012-T03: [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready. — |
+| PR / evidence | Steps: B-012-T01: [PR #144](https://github.com/voidbrain/FPVBuddy/pull/144) record; [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #151](https://github.com/voidbrain/FPVBuddy/pull/151) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #161](https://github.com/voidbrain/FPVBuddy/pull/161) closed · B-012-T02: [PR #148](https://github.com/voidbrain/FPVBuddy/pull/148) set ready; [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) implemented; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · B-012-T03: [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) now 1.2.1, after B-015-T01. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-17 |
@@ -100,47 +141,6 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 | Opened | 2026-12-21 |
 | Verification | Pending |
 | Reviewed | 2026-12-21 |
-
-</details>
-
----
-
-### <a id="b-015"></a>[🐞 B-015](#top)
-
-**Test fixtures and the Gauntlet pack use the owner's real drone names**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-015-T01 — Give the fixtures and the Gauntlet cases invented drone names (Planned).
-
-| | |
-|---|---|
-| **Issue** | 2026-12-22 (audit): AGENTS.md says test data is neutral and invented, but 16 of the 36 cases of evals/gauntlet/fpvbuddy-v1.json (since tag fpvbuddy-v1-1.1.0, F-022-T03) and src/fpv-core/fleet.spec.ts (F-027-T01) use the names of the owner's three real drones. The repository is public. Low impact: names only, no serial, place or person. |
-| **Reproduce** | git grep -c Supernova -- evals src, compared with coordinator:F-027-T05, which names the owner's drones. |
-| **Check** | The fixtures and the pack use invented drone names; check:gauntlet, core:test and CI pass; the published tags stay as they are. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Give the fixtures and the Gauntlet cases invented drone names | — | 0 h | 0.5 h | Planned | maintenance | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-015.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-015-T01: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 
