@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-115-T02",
+  "parent": "F-115",
+  "title": "Harness 14.12.0 to 14.13.0",
+  "goal": "FPVBuddy runs the same release as the other projects",
+  "status": "implemented",
+  "acceptance": [
+    "check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green",
+    "2026-12-22, implemented: 14.12.0 -> 14.13.0; check-harness --strict matches v14.13.0. 8 copied files byte for byte; 4 adapted files carry the template diff with every project line kept: AGENTS.md, feature-plans.md, records-json.md, records.md. .harness.json: version"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md",
+    "contract:agents-md",
+    ".harness.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
