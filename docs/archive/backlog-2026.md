@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 0 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 1 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
@@ -1397,6 +1397,42 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### B-014
+
+**The MCP service cannot start again: its LaunchAgent names a Node binary a Homebrew upgrade removed**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #158 merged with green CI (stable Node path, failing test first); the owner's reinstall on 2026-12-22 (B-014-T02): start line `build 4db148d of 2026-12-22T12:00:15.994Z`, LaunchAgent on /opt/homebrew/opt/node/bin/node with the backup folder set.
+
+| | |
+|---|---|
+| **Issue** | 2026-12-22 (audit, read-only look at the Mac that runs the service): the LaunchAgent com.voidbrain.fpvbuddy-mcp runs /opt/homebrew/Cellar/node/26.13.1_4/bin/node, which Homebrew removed when it installed 26.15.1_1 on 2026-12-21. The service answers only because the process started on 2026-12-17 still holds the deleted binary: a restart, a crash, a logout or a reboot leaves it down, and so do the update commands in docs/mcp-tools.md (launchctl kickstart -k) and step 2 of F-016-T05. Cause: tools/install-mcp-service.mjs writes process.execPath, the versioned Cellar path. The same plist dates from 2026-11-28, before F-016-T03, so it has no FPVBUDDY_BACKUP_DIRS either: nothing would reach iCloud Drive after F-016-T05 as written. |
+| **Reproduce** | On the service's Mac: ls "$(plutil -extract ProgramArguments.0 raw ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist)" answers No such file or directory. In any checkout, with a throwaway HOME: HOME=<empty folder> FPVBUDDY_MCP_HOST=example.ts.net /opt/homebrew/bin/node tools/install-mcp-service.mjs writes a /opt/homebrew/Cellar/node/<version>/bin/node path. |
+| **Check** | The installer writes a Node path that a Homebrew upgrade does not remove (failing test first); the service on this Mac starts from an existing Node, on main's build, with the backup folder in its plist, and its start line names main's commit. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #158 merged with green CI (stable Node path, failing test first); the owner's reinstall on 2026-12-22 (B-014-T02): start line `build 4db148d of 2026-12-22T12:00:15.994Z`, LaunchAgent on /opt/homebrew/opt/node/bin/node with the backup folder set. 2026-12-22 ([#161](https://github.com/voidbrain/FPVBuddy/pull/161)): the owner reinstalled the service with the page's steps 1 to 4; its start line ends with `build 4db148d of 2026-12-22T12:00:15.994Z`, and the LaunchAgent names Homebrew's own link and the backup folder. B-014-T01 and B-014-T02 closed. A real Homebrew upgrade with the new link has not happened yet; whether iCloud Drive receives the snapshots is F-016-T05. Test: tools/install-mcp-service.test.mjs. 2026-12-22: B-014-T02's page made safer to paste ([#160](https://github.com/voidbrain/FPVBuddy/pull/160)), from the review of #158: steps 2 to 4 in one go, step 4 only on the exact Node path, a copy of the old LaunchAgent, and what to do when the new start line does not appear. 2026-12-22: B-014-T01 implemented on branch `fix/b-014-t01-stable-node` ([#158](https://github.com/voidbrain/FPVBuddy/pull/158)). The service on the Mac is unchanged and still cannot restart until B-014-T02, which works best once #158 is on main: the reinstall then writes the lasting path. 2026-12-22: opened in [#156](https://github.com/voidbrain/FPVBuddy/pull/156); first step B-014-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#158](https://github.com/voidbrain/FPVBuddy/pull/158), [#160](https://github.com/voidbrain/FPVBuddy/pull/160), [#161](https://github.com/voidbrain/FPVBuddy/pull/161); Test: tools/install-mcp-service.test.mjs |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Unit/integration 2026-12-22 (#158, CI green); Real-device 2026-12-22: the owner's reinstall, start line `build 4db148d`, LaunchAgent read afterwards |
+| Reviewed | 2026-12-22 |
 
 </details>
 
