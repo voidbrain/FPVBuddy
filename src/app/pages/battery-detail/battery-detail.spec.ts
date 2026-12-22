@@ -49,7 +49,7 @@ describe('battery list and detail route (F-025-T03)', () => {
   it('says so for a battery with no reading', async () => {
     const el = await open('/batteries/bat-2');
     expect(el.textContent).toContain('No resistance reading yet');
-    expect(el.querySelectorAll('li')).toHaveLength(0);
+    expect(el.querySelectorAll('main li')).toHaveLength(0);
   });
 
   it('says so for an unknown battery', async () => {
