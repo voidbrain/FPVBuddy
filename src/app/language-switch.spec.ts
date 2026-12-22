@@ -35,7 +35,7 @@ describe('language switch across header, nav and page (F-108-T03)', () => {
     expect(
       el.querySelector('bx-language-switch [role="radiogroup"]')?.getAttribute('aria-label'),
     ).toBe('Lingua');
-    expect(text(el.querySelector('app-nav nav'))).toContain('Panoramica');
+    expect(text(el.querySelector('app-nav nav'))).toContain('Magazzino');
     const headings = Array.from(el.querySelectorAll('h2')).map(text);
     expect(headings).toContain('Elica: 8 nuovi, 2 usati');
     expect(text(el.querySelector('main'))).toContain('Disponibile');
