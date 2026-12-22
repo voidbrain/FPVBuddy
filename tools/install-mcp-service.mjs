@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -11,7 +12,9 @@ if (!host || !/^[a-z0-9.-]+$/.test(host) || host.startsWith('.') || host.endsWit
 // F-016-T03: the nightly snapshots are also copied here (owner 2026-12-14: iCloud Drive); FPVBUDDY_BACKUP_DIRS overrides it.
 const backupDirs = process.env['FPVBUDDY_BACKUP_DIRS'] || join(homedir(), 'Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy');
 const repository = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const node = process.execPath;
+// B-014-T01: Homebrew removes Cellar/node/<version> on an upgrade; its opt/node link moves to the new one.
+const link = process.execPath.replace(/\/Cellar\/([^/]+)\/[^/]+\/bin\/node$/, '/opt/$1/bin/node');
+const node = existsSync(link) ? link : process.execPath;
 const program = join(repository, 'dist/mcp/tools/fpvbuddy-mcp.js');
 const label = 'com.voidbrain.fpvbuddy-mcp';
 const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');

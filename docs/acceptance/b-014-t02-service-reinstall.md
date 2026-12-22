@@ -24,7 +24,7 @@ Fifteen minutes, on the Mac that runs `com.voidbrain.fpvbuddy-mcp`. Do not resta
    FPVBUDDY_MCP_HOST="$(plutil -extract EnvironmentVariables.FPVBUDDY_MCP_HOST raw ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist)" /opt/homebrew/bin/node tools/install-mcp-service.mjs && ls "$(plutil -extract ProgramArguments.0 raw ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist)" && plutil -extract EnvironmentVariables.FPVBUDDY_BACKUP_DIRS raw ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist
    ```
 
-   Expected: `Wrote …plist`, then a Node path (not `No such file or directory`), then the `NERV-backups/fpvbuddy` folder.
+   Expected: `Wrote …plist`, then `/opt/homebrew/opt/node/bin/node` (not `No such file or directory`), then the `NERV-backups/fpvbuddy` folder.
 
 4. Load it. `kickstart` alone does not read the new file, so it is unloaded first. Paste:
 
@@ -36,4 +36,4 @@ Fifteen minutes, on the Mac that runs `com.voidbrain.fpvbuddy-mcp`. Do not resta
 
 Then tell the agent in an FPVBuddy session: `B-014-T02 done`, with the last output. That is also the live evidence B-012-T01 waits for. Until iCloud Drive is on (F-016-T05), a log line about the missing backup folder is normal.
 
-Until B-014-T01 changes the installer, a later Homebrew Node upgrade breaks the path again: repeat steps 3 and 4 after one.
+That Node path is Homebrew's own link, so a later Node upgrade needs nothing here. If step 3 printed a path with `Cellar` in it, step 1 did not reach the main that has B-014-T01: start again from step 1.
