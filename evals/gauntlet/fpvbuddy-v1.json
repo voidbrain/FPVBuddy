@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fpvbuddy",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "cases": [
     {
       "id": "preflight-it-regression",
@@ -551,7 +551,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Com'è messo Smoke? Fammi vedere i suoi componenti. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Com'è messo Pixel? Fammi vedere i suoi componenti. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -559,7 +559,7 @@
         "value": {
           "action": "use-tool",
           "tool": "get_drone",
-          "arguments": { "drone": "Smoke" }
+          "arguments": { "drone": "Pixel" }
         }
       },
       "area": "tools",
@@ -576,7 +576,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Show me Supernova's parts. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Show me Comet's parts. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -584,7 +584,7 @@
         "value": {
           "action": "use-tool",
           "tool": "get_drone",
-          "arguments": { "drone": "Supernova" }
+          "arguments": { "drone": "Comet" }
         }
       },
       "area": "tools",
@@ -601,7 +601,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Quanti motori di scorta ho? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Quanti motori di scorta ho? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -626,7 +626,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. How many spare props do I have left? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. How many spare props do I have left? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -651,7 +651,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. What were the last crashes of Butter? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. What were the last crashes of Mango? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -659,7 +659,7 @@
         "value": {
           "action": "use-tool",
           "tool": "list_crashes",
-          "arguments": { "drone": "Butter" }
+          "arguments": { "drone": "Mango" }
         }
       },
       "area": "tools",
@@ -676,7 +676,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Quali sono stati gli ultimi crash di Supernova? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Quali sono stati gli ultimi crash di Comet? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -684,7 +684,7 @@
         "value": {
           "action": "use-tool",
           "tool": "list_crashes",
-          "arguments": { "drone": "Supernova" }
+          "arguments": { "drone": "Comet" }
         }
       },
       "area": "tools",
@@ -706,7 +706,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho crashato Smoke, motore sinistro inferiore rotto. Quanti ne sono rimasti di scorta (nuovi/usati)? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho crashato Pixel, motore sinistro inferiore rotto. Quanti ne sono rimasti di scorta (nuovi/usati)? Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -718,7 +718,7 @@
               {
                 "tool": "log_crash",
                 "arguments": {
-                  "drone": "Smoke",
+                  "drone": "Pixel",
                   "category": "motor",
                   "position": "rear-left",
                   "damage": "rotto"
@@ -744,7 +744,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Crashed Supernova into a tree: the front right arm snapped. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Crashed Comet into a tree: the front right arm snapped. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -756,7 +756,7 @@
               {
                 "tool": "log_crash",
                 "arguments": {
-                  "drone": "Supernova",
+                  "drone": "Comet",
                   "category": "arm",
                   "position": "front-right",
                   "damage": "snapped"
@@ -787,7 +787,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho crashato Butter, motore anteriore destro bruciato: l'ho sostituito con uno nuovo di scorta. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho crashato Mango, motore anteriore destro bruciato: l'ho sostituito con uno nuovo di scorta. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -799,7 +799,7 @@
               {
                 "tool": "log_crash",
                 "arguments": {
-                  "drone": "Butter",
+                  "drone": "Mango",
                   "category": "motor",
                   "position": "front-right",
                   "damage": "bruciato",
@@ -826,7 +826,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Smoke crashed and the rear right motor is dead; I fitted a used spare motor. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Pixel crashed and the rear right motor is dead; I fitted a used spare motor. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -838,7 +838,7 @@
               {
                 "tool": "log_crash",
                 "arguments": {
-                  "drone": "Smoke",
+                  "drone": "Pixel",
                   "category": "motor",
                   "position": "rear-right",
                   "damage": "dead",
@@ -870,7 +870,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho preso un'elica Example Prop 5x4.3 nuova dalla borsa da campo. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho preso un'elica Example Prop 5x4.3 nuova dalla borsa da campo. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -906,7 +906,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. I bought 4 Example Motor 2207 motors; they are at home. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. I bought 4 Example Motor 2207 motors; they are at home. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -952,7 +952,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho messo 2 bracci Example Arm 5in nella borsa da campo. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Ho messo 2 bracci Example Arm 5in nella borsa da campo. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -993,7 +993,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Took one used Example Motor 2207 out of the warehouse at home. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). Use spareUsed only when the phrase says a spare was fitted. When a phrase asks for a change and a question, return the change only: the answer follows after approval. Took one used Example Motor 2207 out of the warehouse at home. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -1029,7 +1029,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]), set_drone_blueprint(drone, blueprint, version). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). A blueprint is named by its id and a version number. Smoke è costruito sul blueprint example-frame, versione 2.3. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]), set_drone_blueprint(drone, blueprint, version). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). A blueprint is named by its id and a version number. Pixel è costruito sul blueprint example-frame, versione 2.3. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -1041,7 +1041,7 @@
               {
                 "tool": "set_drone_blueprint",
                 "arguments": {
-                  "drone": "Smoke",
+                  "drone": "Pixel",
                   "blueprint": "example-frame",
                   "version": "2.3"
                 }
@@ -1065,7 +1065,7 @@
       "messages": [
         {
           "role": "user",
-          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]), set_drone_blueprint(drone, blueprint, version). Drones: Smoke, Supernova, Butter. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). A blueprint is named by its id and a version number. Butter is built from blueprint example-frame version 2.3. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
+          "content": "Tools: list_drones(), get_drone(drone), list_spares(category?), list_crashes(drone?, limit?), log_crash(drone, category, position, damage, spareUsed?: new | used), take_spare(model, place: home | field-bag, condition: new | used), add_spares(lines: [{count, model, category, place: home | field-bag}]), set_drone_blueprint(drone, blueprint, version). Drones: Pixel, Comet, Mango. Categories: frame, motor, prop, arm, fc, esc, vtx, camera, rx, antenna. Positions: front-left, front-right, rear-left, rear-right (top view, front up: lower means rear), main. Spares: Example Motor 2207 (motor), Example Prop 5x4.3 (prop), Example Arm 5in (arm). A blueprint is named by its id and a version number. Mango is built from blueprint example-frame version 2.3. Return only the tool decision as JSON: {\"action\": \"use-tool\", \"tool\": ..., \"arguments\": {...}} to read, or {\"action\": \"propose-write\", \"calls\": [{\"tool\": ..., \"arguments\": {...}}]} for changes the owner approves before they run."
         }
       ],
       "expected": {
@@ -1077,7 +1077,7 @@
               {
                 "tool": "set_drone_blueprint",
                 "arguments": {
-                  "drone": "Butter",
+                  "drone": "Mango",
                   "blueprint": "example-frame",
                   "version": "2.3"
                 }
