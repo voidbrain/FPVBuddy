@@ -4,11 +4,12 @@
   "parent": "F-010",
   "title": "Crashes and the crash-to-battery-damage link in the core",
   "goal": "A crash marks the part damaged, can spend a spare, and battery damage lands on the battery's record",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
     "The drone_crashes data and its operations (record a crash in one transaction: part marked damaged, a new or used spare spent when named, crash row written; get, list by drone, category or position, last crash for a part) move into src/fpv-core, behaviour unchanged",
     "The battery-damage link (NERV's handleFleetChat battery branch: a damage note on the battery found by pack number and series, ambiguous or missing packs refused) becomes a plain core function on the F-005 battery core; NERV's chat phrase parsing stays in NERV",
-    "Tests cover the transaction rollback paths and the damage link with invented batteries and drones"
+    "Tests cover the transaction rollback paths and the damage link with invented batteries and drones",
+    "2026-12-22, closed (#156): was verified with no work left; #49 merged with green CI (ci:status)"
   ],
   "dependsOn": [
     "F-010-T02",
@@ -46,6 +47,10 @@
     {
       "pr": 49,
       "note": "implemented and verified"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }

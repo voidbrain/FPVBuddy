@@ -4,11 +4,12 @@
   "parent": "F-010",
   "title": "Fleet import in the core",
   "goal": "A whole fleet file loads in one transaction as NERV's fleet import does",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
     "parseFleetImport (unknown fields refused) and importFleet move into src/fpv-core for drones, parts and spares: missing drones and slots created, existing drones kept, each component model gets a spares row at 0 new and 0 used unless one exists, a report of what changed",
     "Printed-part and print-job fields stay out (see F-010's scope); a file carrying them is refused or ignored as the record decides, with a test",
-    "Tests carried over or rewritten from NERV's test/fleet-import.test.ts with an invented fleet file"
+    "Tests carried over or rewritten from NERV's test/fleet-import.test.ts with an invented fleet file",
+    "2026-12-22, closed (#156): was verified with no work left; #49 merged with green CI (ci:status)"
   ],
   "dependsOn": [
     "F-010-T01",
@@ -46,6 +47,10 @@
     {
       "pr": 49,
       "note": "implemented and verified"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }

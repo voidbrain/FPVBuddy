@@ -4,9 +4,10 @@
   "parent": "F-013",
   "title": "Plan storage alerts against NERV's alert contract",
   "goal": "How FPVBuddy raises storage reminders as alerts NERV delivers once is settled before code",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
-    "The record names the alert shape (nerv:F-122's contract: key, level warn|bad, message, numeric since; what replaces Grover's roomId/potId for FPV), the key and since of each stage so 21:00 the same day, after 5 days and then daily each reach the owner once, how a stored or retired battery clears it, the Italian and English wording carried over from NERV's src/battery-storage-reminders.ts, and where the schedule state lives; a contract change NERV must make is named as NERV's, never done here"
+    "The record names the alert shape (nerv:F-122's contract: key, level warn|bad, message, numeric since; what replaces Grover's roomId/potId for FPV), the key and since of each stage so 21:00 the same day, after 5 days and then daily each reach the owner once, how a stored or retired battery clears it, the Italian and English wording carried over from NERV's src/battery-storage-reminders.ts, and where the schedule state lives; a contract change NERV must make is named as NERV's, never done here",
+    "2026-12-22, closed (#156): was verified with no work left; #51 merged with green CI (ci:status)"
   ],
   "dependsOn": [
     "F-005-T02"
@@ -40,6 +41,10 @@
     {
       "pr": 51,
       "note": "implemented; verified by green CI"
+    },
+    {
+      "pr": 156,
+      "note": "backlog refresh 2026-12-22"
     }
   ]
 }
