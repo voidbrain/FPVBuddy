@@ -111,9 +111,9 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-013-T01 — Update the style guide's Bricks version references to match the package.json pin (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -123,10 +123,17 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Update the style guide's Bricks version references to match the package.json pin | — | 0 h | 1 h | Implemented; verification pending | bricks-adoption | [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit); [PR #154](https://github.com/voidbrain/FPVBuddy/pull/154) opened by NERV |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-013-t01"></a>B-013-T01 — Update the style guide's Bricks version references to match the package.json pin | — | 0 h | Completed | [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit); [PR #154](https://github.com/voidbrain/FPVBuddy/pull/154) opened by NERV; [PR #164](https://github.com/voidbrain/FPVBuddy/pull/164) derived closing 2026-12-22 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -135,7 +142,7 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-013-T01: [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit); [PR #154](https://github.com/voidbrain/FPVBuddy/pull/154) opened by NERV. — |
+| PR / evidence | Steps: B-013-T01: [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit); [PR #154](https://github.com/voidbrain/FPVBuddy/pull/154) opened by NERV; [PR #164](https://github.com/voidbrain/FPVBuddy/pull/164) derived closing 2026-12-22. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
