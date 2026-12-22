@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-114",
+  "kind": "feature",
+  "title": "FPVBuddy's app runs installed on the Mac and shows the owner's own data",
+  "priority": "P2",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}
