@@ -146,3 +146,7 @@ Kept implemented: B-012-T01 (the running service predates the check; B-014-T02),
 ## 2026-12-22 — merge train #157
 
 Merge train #157: #156, #154, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-22 — main `4db148d`
+
+#161, records and one owner page. The owner reinstalled the MCP service: closed B-014-T01, B-014-T02 and B-012-T01, archived B-014. B-012 stays open for B-012-T03.

@@ -4,14 +4,20 @@
   "parent": "B-014",
   "title": "Owner: reinstall the MCP service on main's build and an existing Node",
   "goal": "The service on this Mac can restart, runs main's build and has its backup folder",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The commands of docs/acceptance/b-014-t02-service-reinstall.md, each with its expected result: the start line names main's commit, the plist's Node exists and FPVBUDDY_BACKUP_DIRS is set",
-    "Until this is done nobody restarts the service: a restart leaves it down"
+    "Until this is done nobody restarts the service: a restart leaves it down",
+    "2026-12-22, done by the owner, closed (#161): steps 1 to 4 of the page; the pasted start line ends with `build 4db148d of 2026-12-22T12:00:15.994Z`, main's newest commit. Read on the Mac afterwards, read only: the LaunchAgent names /opt/homebrew/opt/node/bin/node, which exists, launchd reports the service running from it, and FPVBUDDY_BACKUP_DIRS names the NERV-backups/fpvbuddy folder"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "docs/work/records/B-012.md",
+    "docs/work/records/B-014.md",
+    "docs/work/tasks/B-012-T01.json",
+    "docs/work/tasks/B-014-T01.json",
+    "docs/acceptance/b-014-t02-service-reinstall.md",
+    "docs/archive/backlog-2026.md"
   ],
   "capabilities": [
     "bounded-edit"
@@ -29,7 +35,7 @@
     "basis": "Estimated 2026-12-22: four pasted commands. Not a measurement.",
     "reviewed": "2026-12-22",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "procedure"
   },
   "category": "owner-check",
@@ -41,6 +47,10 @@
     {
       "pr": 160,
       "note": "owner page"
+    },
+    {
+      "pr": 161,
+      "note": "closed"
     }
   ],
   "areas": [
