@@ -1,6 +1,6 @@
 # FPVBuddy Style Guide
 
-Colours, the text font and radii are 🧱 bricks tokens (`@voidbrain/bricks` `0.34.1`, pinned): `src/fpvbuddy-theme.css` is the FPVBuddy theme (`<body data-bx-theme="fpvbuddy">`, dark only) and sets bricks semantic tokens (`--bx-*`) to the palette below, plus `--fb-*` tokens for the steps bricks has no semantic token for. `src/styles.css` loads bricks tokens, the theme and bricks foundations, and its Tailwind CSS 4 `@theme` maps each colour and radius name the templates use to those tokens, never a literal. A new colour is a theme token first. Local `@font-face` declarations keep the offline PWA free of CDN links.
+Colours, the text font and radii are 🧱 bricks tokens (`@voidbrain/bricks` `0.40.0`, pinned): `src/fpvbuddy-theme.css` is the FPVBuddy theme (`<body data-bx-theme="fpvbuddy">`, dark only) and sets bricks semantic tokens (`--bx-*`) to the palette below, plus `--fb-*` tokens for the steps bricks has no semantic token for. `src/styles.css` loads bricks tokens, the theme and bricks foundations, and its Tailwind CSS 4 `@theme` maps each colour and radius name the templates use to those tokens, never a literal. A new colour is a theme token first. Local `@font-face` declarations keep the offline PWA free of CDN links.
 
 ## Colour tokens (`src/fpvbuddy-theme.css`)
 
@@ -20,7 +20,7 @@ Radii: `rounded-lg` reads `--bx-radius` (0.25rem), `rounded-xl` `--bx-radius-lg`
 ## Typography
 
 - Text: `Inter` (`font-body`, and the body through bricks foundations): `--bx-font` = `'Inter Variable', var(--bx-font-sans)` in the FPVBuddy theme.
-- Headings and display text: `Space Grotesk` (`font-headline`): `--fb-font-headline` = `'Space Grotesk Variable', var(--bx-font-sans)`.
+- Headings and display text: `Space Grotesk` (`font-headline`, and Bricks card and dialog titles): `--bx-font-display` = `'Space Grotesk Variable', var(--bx-font-sans)` in the FPVBuddy theme (F-008-T09).
 - Both are local files from `@fontsource-variable/inter` and `@fontsource-variable/space-grotesk` (OFL-1.1, imported in `src/styles.css`), never a CDN, so the PWA works offline. Owner decision 2026-12-14 (B-009); `npm run test:fonts` checks them in the browser.
 - Icons: `Material Symbols Outlined` (`src/assets/fonts/MaterialSymbolsOutlined-Variable.woff2`)
 
@@ -49,7 +49,7 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Chart | 🧱 Bricks `BxLineChart` (battery detail, F-025-T04), `BxBarChart` (batteries page, F-025-T02) | Line: one series per cell, `danger` retirement band; bar: vertical, one column per week | — |
 | Empty list | 🧱 Bricks `BxEmptyState` (F-008-T05) | Title and hint | — |
 | Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). The vision buttons size to their text until Bricks has a full-width button (🧱 Bricks:F-009-T03) |
-| Bottom navigation | `nav` | three route links | Missing in Bricks 0.34.1 (F-008-T06): `BxTabs` is an in-page tablist, not a route bar (checked in F-008-T04) |
+| Bottom navigation | 🧱 Bricks `BxNavBar` in `shared/UI/nav` (F-008-T09) | Batteries, Drones, Warehouse; the page you are on is marked, a battery's detail counts as Batteries | The fixed bottom position stays local. Bricks has no battery, drone or stock icon, so the icons are Material Symbols code points passed as text symbols (`.nav-symbols` adds the icon font after Inter) |
 
 ## Accessibility
 
@@ -70,19 +70,21 @@ Checked on 2026-12-06 against the published `@voidbrain/bricks` `v0.11.0` public
 | `--color-tertiary`, `--color-error` | Token | `--bx-warn`, `--bx-danger`, `--bx-on-status` (`SEMANTIC_TOKENS`) | — |
 | `--color-outline`, `--color-outline-variant` | Token | `--bx-border` (`SEMANTIC_TOKENS`) | — |
 | `--font-family-body`, `--font-family-label` (`Inter`) | Token | `--bx-font` (`styles/tokens.css`) | FPVBuddy theme sets it to `Inter Variable` (local, `@fontsource-variable/inter`); Tailwind `--font-body` reads it |
-| `--font-family-headline` (`Space Grotesk`) | Token | Missing in `0.11.0` (listed for `F-008-T06`) | Theme alias `--fb-font-headline` (`Space Grotesk Variable`, local); Tailwind `--font-headline` reads it; a bricks display font token is still listed for `F-008-T06` |
+| `--font-family-headline` (`Space Grotesk`) | Token | `--bx-font-display` (since `0.36.0`) | FPVBuddy theme sets it to `Space Grotesk Variable` (local); Tailwind `--font-headline` reads it (F-008-T09) |
 | `--radius-*` | Token | `--bx-radius`, `--bx-radius-badge`, `--bx-radius-0`/`sm`/`md`/`lg` | Mapped in FPVBuddy theme |
 | Vision and LLM buttons | Primitive | `BxButton` (`bx-button`, `@voidbrain/bricks/components`) | Variants `primary`, `secondary`, `danger`, `ghost`; sizes `md`, `sm` |
 | LLM text input | Primitive | `BxInput` (`bx-input`) + `BxFormField` (`bx-form-field`, `@voidbrain/bricks/components`) | — |
 | Battery state labels | Primitive | `BxBadge` (`bx-badge`, `@voidbrain/bricks/components`) | Tones `accent`, `ok`, `warn`, `danger`, `info`, `neutral` |
 | Header, LLM and vision panels | Component | `BxCard` (`bx-card`, `@voidbrain/bricks/components`) | — |
-| Bottom navigation bar (three route links) | Component | Missing in `0.11.0` (listed for `F-008-T06`) | `BxTabs` (`bx-tabs` + `BxTabPanel`) is an ARIA `role="tablist"` over in-page panels, not a `<nav>` route bar with `--bx-safe-bottom` |
+| Bottom navigation bar (three route links) | Component | `BxNavBar` (`bx-nav-bar`, `@voidbrain/bricks/components`, since `0.36.0`) | Adopted in F-008-T09 |
 | Battery rows with status rail | Pattern | `BxStatusRow` (`bx-status-row`, `@voidbrain/bricks/patterns`) / `BxListRow` (`bx-list-row`, `@voidbrain/bricks/components`) | — |
 | Empty lists | Pattern | `BxEmptyState` (`bx-empty-state`, `@voidbrain/bricks/patterns`) | — |
 | `Material Symbols Outlined` local icon font | FPVBuddy-only | — | Offline PWA icon font; bricks `BxIcon` uses its own SVG icon registry |
 | Page layout / mobile PWA shell | FPVBuddy-only | — | App-specific responsive PWA layout; uses `--bx-space-*` and `--bx-safe-*` tokens |
 
-### Pieces `@voidbrain/bricks` `0.11.0` lacks (for `F-008-T06`)
+### Pieces `@voidbrain/bricks` `0.11.0` lacked (for `F-008-T06`)
+
+Both were released in `0.36.0` and adopted in F-008-T09.
 
 1. **Bottom navigation bar component:** a mobile `<nav>` bar with route links, icon + label slots, active-route state, and `--bx-safe-bottom` inset (`BxTabs` is an in-page tablist and does not fit).
 2. **Display / headline font token (optional):** bricks defines `--bx-font` (`--bx-font-sans`) and `--bx-font-mono`; a separate display/headline font token would let themes set `Space Grotesk` without a project-only token.

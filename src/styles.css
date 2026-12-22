@@ -30,7 +30,7 @@
   --color-outline-variant: var(--bx-border);
 
   --font-body: var(--bx-font);
-  --font-headline: var(--fb-font-headline);
+  --font-headline: var(--bx-font-display);
 
   --radius-lg: var(--bx-radius);
   --radius-xl: var(--bx-radius-lg);
@@ -62,6 +62,10 @@ body[data-bx-theme] {
     'wght' 400,
     'GRAD' 0,
     'opsz' 24;
+}
+/* The route bar draws its icons as text: letters are Inter, the icon code points fall through to the icon font. */
+.nav-symbols {
+  font-family: var(--bx-font), 'Material Symbols Outlined';
 }
 .glass-panel {
   background: rgba(55, 57, 59, 0.6);
