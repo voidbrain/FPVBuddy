@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-114-T01",
+  "parent": "F-114",
+  "title": "The pages read the service's store instead of the invented data",
+  "goal": "The pages read the service's store instead of the invented data",
+  "status": "planned",
+  "acceptance": [
+    "The batteries, drones and warehouse pages read the store the MCP tools read, through a read-only answer on the loopback address for the app's own page; the invented packs and fleet stay only in tests and are never shown as the owner's",
+    "Two programs never write one store: the page writes nothing in this step; the MCP tools, their address and their access stay as they are",
+    "An unreachable or empty store shows its own state in words, in Italian and English; axe clean",
+    "A test across the store, the read answer and the page, failing first, with an invented fleet"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/services",
+    "tools/fpvbuddy-mcp.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2.5 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Two seeded services to replace and one read route. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 2.5,
+    "baselineAgentHours": 2.5,
+    "estimateAgentHours": 2.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}
