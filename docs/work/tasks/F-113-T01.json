@@ -12,7 +12,8 @@
     "2026-12-22, implemented with the reconcile to 14.12.0 (F-115-T01): verification is on at the records level; the unit tests, coverage table, type check, build, fonts and axe browser checks and the core package step take the plan's and the tree's condition. All but the two browser checks were run without docs/work, docs/archive, docs/audits and docs/BACKLOG.md and passed; the two browser checks name no docs/ path, so notRecords is empty. Open: one CI run of each kind"
   ],
   "dependsOn": [
-    "project-harness:F-164-T01"
+    "project-harness:F-164-T01",
+    "F-115-T01"
   ],
   "resources": [
     "AGENTS.md"
