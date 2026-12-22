@@ -36,7 +36,12 @@
     "estimateAgentHours": 2.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 163,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "fleet-and-mcp"
   ]
