@@ -4,14 +4,19 @@
   "parent": "B-014",
   "title": "Owner: reinstall the MCP service on main's build and an existing Node",
   "goal": "The service on this Mac can restart, runs main's build and has its backup folder",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "The commands of docs/acceptance/b-014-t02-service-reinstall.md, each with its expected result: the start line names main's commit, the plist's Node exists and FPVBUDDY_BACKUP_DIRS is set",
     "Until this is done nobody restarts the service: a restart leaves it down"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "docs/work/records/B-012.md",
+    "docs/work/records/B-014.md",
+    "docs/work/tasks/B-012-T01.json",
+    "docs/work/tasks/B-014-T01.json",
+    "docs/acceptance/b-014-t02-service-reinstall.md",
+    "docs/archive/backlog-2026.md"
   ],
   "capabilities": [
     "bounded-edit"
