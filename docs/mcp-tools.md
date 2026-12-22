@@ -1,6 +1,6 @@
 # FPVBuddy MCP service
 
-The MCP endpoint exposes read-only battery data through Streamable HTTP. It listens only on `127.0.0.1:8787`; Tailscale Serve publishes it over HTTPS to the tailnet. With the `/fpvbuddy` Serve mount below, Tailscale removes that mount prefix before forwarding, so the service accepts `/mcp` for forwarded requests and `/fpvbuddy/mcp` for direct requests. Do not use Tailscale Funnel or bind the Node server to a LAN interface. The service rejects a missing or foreign `Host`, and rejects a present `Origin` unless it is exactly the configured `https://<tailnet-host>` origin. Non-browser MCP clients may omit `Origin`.
+The MCP endpoint exposes the battery, fleet and spares tools below, some read-only and some that write, through Streamable HTTP. It listens only on `127.0.0.1:8787`; Tailscale Serve publishes it over HTTPS to the tailnet. With the `/fpvbuddy` Serve mount below, Tailscale removes that mount prefix before forwarding, so the service accepts `/mcp` for forwarded requests and `/fpvbuddy/mcp` for direct requests. Do not use Tailscale Funnel or bind the Node server to a LAN interface. The service rejects a missing or foreign `Host`, and rejects a present `Origin` unless it is exactly the configured `https://<tailnet-host>` origin. Non-browser MCP clients may omit `Origin`.
 
 ## Install on the Mac
 

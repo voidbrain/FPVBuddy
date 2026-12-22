@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T19:15:16.787Z",
+  "reviewed": "2026-12-22T23:22:37.797Z",
   "policy": "368919bf6d73d8c2494b0d24ba7cc8dff6af12247e0ea4209597701b939d04c2",
   "inputs": {
-    "AGENTS.md": "7cae45093229986bb99fe17be71b28ce75781e86bece287f52420d682a429c77",
+    "AGENTS.md": "21c92a5b2cc283b36d8efe05c7430a74c488ba5fbcafa69ea8cac3ff874ba366",
     "docs/BACKLOG-RULES.md": "87f70c2d00deb031838e6d63f6d5114df42f66ac82dc942e77de959456363b4a",
     "docs/agents/architecture-review.md": "85b25c304497685212f58599b92df3d85bf0d947ec231736feab00ae63610fb6",
     "docs/agents/areas.md": "d26af4c8202b293221805e30bd05d9bd6cc87fe38f93485ba3d63fe950937c75",
@@ -101,64 +101,9 @@
   },
   "outcomes": [
     {
-      "kind": "rule",
-      "disposition": "implemented",
-      "target": "AGENTS.md",
-      "evidence": "F-115-T02: Harness to 14.13.0 from 14.12.0; copied files byte for byte, adapted files with the template diff, every project line kept. AGENTS.md: the optional guard's adapter also refuses an install in a shared primary checkout (B-218); backlog pages: a step can keep a landing history (F-155-T06). No other requirement added or removed"
-    },
-    {
-      "kind": "rule",
-      "disposition": "implemented",
-      "target": "AGENTS.md",
-      "evidence": "F-115-T01: Harness to 14.12.0; copied tools and pages byte for byte, adapted files with the template diff, every project line kept. AGENTS.md: re-read a procedure after a compaction (F-161) and the sweep may remove a finished coding job's detached worktree (B-200); backlog pages: evidence goes into the step's JSON (F-155). No other requirement added or removed"
-    },
-    {
-      "kind": "tool",
-      "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-16 (F-112-T01): Harness reconcile v14.5.2 -> v14.8.0: 19 copied tools and docs byte-identical to the v14.8.0 tag (check-harness --strict), parallel-work-tasks.md added to copied and records-json.md to adapted (both maintenance inputs); template diffs carried into AGENTS.md (style guide via npm run new -- style-guide), BACKLOG-RULES.md (note fragments), STYLE-GUIDE.md (Components with the style-entries line), records.md and the CI concurrency block. No project rule changed; liveIndex.repo and lander.gateJobs left unset (optional; one CI job, no gate)."
-    },
-    {
-      "kind": "rule",
-      "disposition": "implemented",
-      "target": "docs/agents/areas.md",
-      "evidence": "2026-12-15 (F-023-T04): project lines only: AGENTS.md (stack, services, the VLM worker lines, its impact procedure row and area table), docs/agents/areas.md (Services; VLM Worker section removed) and the .harness.json impact row vlm-worker-bundle drop the on-device assistant F-023-T03 removed. No template rule changed."
-    },
-    {
-      "kind": "tool",
-      "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-14 (F-105-T01): Harness reconcile v14.0.0 -> v14.1.0: copied files byte-identical to the v14.1.0 tag (check-harness), the split procedure pages (parallel-work-landing, parallel-work-queues, audit-outputs) added to copied, step-fields.md adapted, template diffs carried into BACKLOG-RULES.md and steps.md and docs/agents/angular.md."
-    },
-    {
-      "kind": "none",
-      "disposition": "backlog",
-      "target": "F-030",
-      "evidence": "The UI baseline waits on project-harness:F-139-T04 (planned, not in 13.1.1); the step stays open for it."
-    },
-    {
-      "kind": "none",
-      "disposition": "backlog",
-      "target": "F-105",
-      "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-105-T02 holds the step."
-    },
-    {
       "kind": "none",
       "disposition": "no-change",
-      "target": "docs/agents/skills.md",
-      "evidence": "F-106-T01: Harness 14.1.0 -> 14.2.0 copied docs/agents/skills.md (Adopted external skills: modern-web-guidance pinned 1.0.4, telemetry off) and tools/behaviour.mjs (grader fix) byte for byte; no project rule changes."
-    },
-    {
-      "kind": "none",
-      "disposition": "no-change",
-      "target": "tools/work-items.mjs",
-      "evidence": "F-107-T01: Harness 14.2.0 -> 14.2.1 copied tools/work-items.mjs (work:pr refuses a record ID unless --all-steps), tools/verification.mjs (JSDoc) and docs/agents/pull-requests.md byte for byte; no project rule changes."
-    },
-    {
-      "kind": "tool",
-      "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "Harness 14.8.0 -> 14.8.1 (B-195): tools/work-items.mjs copied byte for byte from the tag (a refused note's path is named in the error); docs/backlog/records-json.md is adapted; docs/agents/parallel-work-tasks.md is copied; no project rule changes."
+      "evidence": "B-017-T01 (2026-12-23): AGENTS.md changed by one version number in the project description (Angular v21 to v22, as package.json). No rule added, removed or changed. Measurements rebuilt from the primary checkout's friction log."
     }
   ]
 }
