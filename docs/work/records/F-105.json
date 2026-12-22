@@ -5,5 +5,9 @@
   "title": "Reconcile Harness v14.1.0 (hand-built UI baseline)",
   "priority": "P2",
   "opened": "2026-12-14",
-  "reviewed": "2026-12-14"
+  "hold": {
+    "state": "Blocked",
+    "why": "F-105-T02 waits for a published @voidbrain/bricks that has ui-roles.json (bricks:F-062-T01, merged but not in 0.40.0). Remove this hold when it is on npm"
+  },
+  "reviewed": "2026-12-22"
 }
