@@ -41,6 +41,68 @@
       "proposal": "Keep: the one preflight rule set.",
       "file": "src/fpv-core/preflight.ts",
       "names": ["PreflightAssessment", "assessPreflight"]
+    },
+    {
+      "id": "battery-registry",
+      "what": "The operations on the battery records: register, record a state or a resistance, retire, import",
+      "truth": "The battery store in the browser",
+      "module": "src/fpv-core/batteries.ts (BatteryRegistry)",
+      "repeats": [],
+      "proposal": "Keep: the one place that changes a battery record.",
+      "file": "src/fpv-core/batteries.ts",
+      "names": ["BatteryRegistry"]
+    },
+    {
+      "id": "fleet-store",
+      "what": "The operations on drones, parts, spares, crashes and the drone log",
+      "truth": "The fleet store in the browser",
+      "module": "src/fpv-core/fleet.ts (FleetStore)",
+      "repeats": [],
+      "proposal": "Keep: the one place that changes a fleet record.",
+      "file": "src/fpv-core/fleet.ts",
+      "names": ["FleetStore"]
+    },
+    {
+      "id": "battery-storage-alert",
+      "what": "An open alert that packs should go back to storage charge, in the shared alerts/1 shape",
+      "truth": "Derived from the battery records",
+      "module": "src/fpv-core/battery-storage-alerts.ts (BatteryStorageAlert)",
+      "repeats": [],
+      "proposal": "Keep: the one storage alert type.",
+      "file": "src/fpv-core/battery-storage-alerts.ts",
+      "names": ["BatteryStorageAlert"]
+    }
+  ],
+  "allow": [
+    {
+      "name": "MessageKey",
+      "file": "src/fpv-core/messages.ts",
+      "reason": "The key type of the one text catalogue, not a data concept"
+    },
+    {
+      "name": "LocaleService",
+      "file": "src/app/services/locale.service.ts",
+      "reason": "App wiring: the one language service; its texts come from the catalogue"
+    },
+    {
+      "name": "BatteryRegistryService",
+      "file": "src/app/services/battery-registry.service.ts",
+      "reason": "App wiring: the app's one instance of BatteryRegistry, listed as battery-registry"
+    },
+    {
+      "name": "FleetService",
+      "file": "src/app/services/fleet.service.ts",
+      "reason": "App wiring: the app's one instance of FleetStore, listed as fleet-store"
+    },
+    {
+      "name": "Header",
+      "file": "src/app/shared/UI/header/header.ts",
+      "reason": "The shared page header (shared/UI), not a data concept"
+    },
+    {
+      "name": "Footer",
+      "file": "src/app/shared/UI/footer/footer.ts",
+      "reason": "The shared page footer (shared/UI), not a data concept"
     }
   ]
 }
