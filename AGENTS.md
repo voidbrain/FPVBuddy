@@ -2,7 +2,7 @@
 
 ## Project conventions (FPVBuddy)
 
-The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`. Angular project: `FPVBuddy` (Angular v21 with Tailwind CSS v4 and Vitest unit tests).
+The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`. Angular project: `FPVBuddy` (Angular v22 with Tailwind CSS v4 and Vitest unit tests).
 
 ### Architecture
 
