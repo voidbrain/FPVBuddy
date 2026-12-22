@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped",
+  "reviewed": "2026-12-22T10:02:30.000Z",
+  "baseline": "39eb5248c44e378d951b4435edd0ac4a81953e7e",
+  "report": "docs/audits/2026-12-22-mcp-service-live.md",
+  "areas": {
+    "delivery": {
+      "result": "checked",
+      "evidence": "main CI, Push on main and Backlog views are green on 39eb524; in that CI run no step was skipped and axe (9), fonts (3) and the MCP suites (46) ran, which the 2026-12-21 report could not run locally. The installed LaunchAgent, the running process and its logs were read without changing them: the Node binary the LaunchAgent names is gone (finding 1), the build is of 2026-12-17 without a stamp (finding 2), no backup folder is set (finding 3). The installer half of finding 1 was reproduced with a throwaway HOME.",
+      "limits": "Read-only: the service was not restarted, so the failed start is deduced from the missing binary, not observed. NERV's calls to the service and the tailnet route were not tried."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-22-1",
+      "text": "Confirmed defect: the MCP service cannot start again. Its LaunchAgent names /opt/homebrew/Cellar/node/26.13.1_4/bin/node, removed by the Homebrew upgrade of 2026-12-21; the installer writes the versioned path. Severity high: the next restart or reboot takes the service down. B-014.",
+      "evidence": "tools/install-mcp-service.mjs"
+    },
+    {
+      "id": "audit-2026-12-22-2",
+      "text": "Confirmed defect, already B-012: the running build is of 2026-12-17 and predates the stale-build check, so nothing flags that it lacks #151 and #152. Severity medium. B-012-T01 stays implemented until B-014-T02.",
+      "evidence": "docs/work/records/B-012.md"
+    },
+    {
+      "id": "audit-2026-12-22-3",
+      "text": "Confirmed defect in an owner procedure: F-016-T05 as written restarts a service that cannot start and sets no backup folder, because the installed LaunchAgent predates F-016-T03. Severity medium. F-016-T05 now follows B-014-T02.",
+      "evidence": "docs/work/tasks/F-016-T05.json"
+    },
+    {
+      "id": "audit-2026-12-22-4",
+      "text": "Confirmed defect: the Gauntlet pack (16 of 36 cases) and fleet.spec.ts use the owner's real drone names, against the rule that test data is invented. Severity low. B-015.",
+      "evidence": "evals/gauntlet/fpvbuddy-v1.json"
+    },
+    {
+      "id": "audit-2026-12-22-5",
+      "text": "Correction to the 2026-12-21 report, finding 5: B-012-T01, F-013-T05, F-025-T04 and F-108-T03 were not closable on CI. The first waits on the real service, the other three on the owner.",
+      "evidence": "docs/audits/2026-12-21-periodic-audit.md"
+    }
+  ]
+}

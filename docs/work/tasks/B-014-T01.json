@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "B-014-T01",
+  "parent": "B-014",
+  "title": "The MCP service installer writes a Node path that survives a Homebrew upgrade",
+  "goal": "A Homebrew Node upgrade does not stop the MCP service at its next start",
+  "status": "implemented",
+  "acceptance": [
+    "The plist names a Node path that still exists after `brew upgrade node` (for example /opt/homebrew/bin/node when process.execPath is that link's target), and falls back to process.execPath when there is no such path; a committed failing test first, with a throwaway HOME",
+    "docs/mcp-tools.md, \"Stale build check\": the update commands say when the LaunchAgent must be written again, and unload and load it (kickstart does not read a changed plist)",
+    "2026-12-22, implemented (#158): the installer names Homebrew's opt link of the formula it runs under (/opt/homebrew/opt/node/bin/node) and else process.execPath; tools/install-mcp-service.test.mjs, in mcp:test, was committed failing first. Run with the real Homebrew Node and a throwaway HOME, it wrote that link and the link runs v26.15.1. The live LaunchAgent changes only with B-014-T02"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 156,
+      "note": "recorded"
+    },
+    {
+      "pr": 158,
+      "note": "implemented"
+    }
+  ],
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

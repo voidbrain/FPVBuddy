@@ -77,6 +77,8 @@ launchctl kickstart -k "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"
 
 Expected: the new start line names main's latest commit, and no new `stale build` line follows within the hour.
 
+`kickstart` starts the LaunchAgent as macOS last read it. When `tools/install-mcp-service.mjs` changed, or the plist names a Node that is gone (`plutil -extract ProgramArguments.0 raw` on it prints the path), write it again and load it: [the reinstall steps](acceptance/b-014-t02-service-reinstall.md). The installer names Homebrew's `opt/node` link, which an upgrade moves instead of removing (B-014-T01); a Node from elsewhere, such as nvm, is named by its own path.
+
 ## Data (F-026)
 
 The service keeps its batteries, fleet, spares, crashes and applied write `requestId`s (per tool: the same `requestId` on another write tool still applies) in one append-only journal, `fpvbuddy.jsonl`, in `FPVBUDDY_DATA_DIR` (an absolute path; default `~/.fpvbuddy/data`, created with owner-only permissions). Each change is one JSON line written and synced before the tool answers; at start the service replays the journal, and a last line torn by a crash is dropped. A line that is not a valid change stops the start with its line number: fix or move the file, never edit it while the service runs. The start log names the data directory.

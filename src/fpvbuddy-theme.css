@@ -27,8 +27,10 @@
   --bx-series-orange: #ffb3ae;
   --bx-series-blue: #1493ff;
   --bx-series-violet: #a78bfa;
+  --bx-series-neutral: var(--bx-text-muted);
   /* Inter for text, Space Grotesk for headings (owner, 2026-12-14, B-009); local files from @fontsource-variable. */
   --bx-font: 'Inter Variable', var(--bx-font-sans);
+  --bx-font-display: 'Space Grotesk Variable', var(--bx-font-sans);
   --bx-radius: 0.25rem;
   --bx-radius-badge: 0.125rem;
 
@@ -39,7 +41,6 @@
   --fb-primary-container: #1493ff;
   --fb-on-primary-container: #002a51;
   --fb-on-error: #690005;
-  --fb-font-headline: 'Space Grotesk Variable', var(--bx-font-sans);
   --fb-outline: #8a919f;
   --fb-radius-full: 0.75rem;
 }

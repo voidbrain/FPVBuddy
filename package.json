@@ -52,7 +52,7 @@
     "core:pack-check": "node scripts/check-core-pack.mjs && node --test scripts/check-core-pack.test.mjs",
     "typecheck": "npx tsc -p tsconfig.app.json --noEmit --noUnusedLocals --noUnusedParameters && npx tsc -p tsconfig.spec.json --noEmit && npx tsc -p src/fpv-core/tsconfig.spec.json",
     "mcp:build": "tsc -p tsconfig.mcp.json && node -e \"require('node:fs').writeFileSync('dist/mcp/package.json', '{\\\"type\\\":\\\"module\\\"}\\n')\" && node dist/mcp/tools/fpvbuddy-build-check.js",
-    "mcp:test": "npm run mcp:build && node --test dist/mcp/tools/fpvbuddy-mcp.test.js dist/mcp/tools/fpvbuddy-store.test.js dist/mcp/tools/fpvbuddy-backup.test.js dist/mcp/tools/fpvbuddy-nerv-import.test.js dist/mcp/tools/fpvbuddy-build-check.test.js",
+    "mcp:test": "npm run mcp:build && node --test tools/install-mcp-service.test.mjs dist/mcp/tools/fpvbuddy-mcp.test.js dist/mcp/tools/fpvbuddy-store.test.js dist/mcp/tools/fpvbuddy-backup.test.js dist/mcp/tools/fpvbuddy-nerv-import.test.js dist/mcp/tools/fpvbuddy-build-check.test.js",
     "deps:install": "node tools/install-deps.mjs",
     "worktree:sweep": "node tools/worktree-sweep.mjs",
     "deps:audit": "node tools/dependency-audit.mjs",
@@ -77,7 +77,7 @@
     "@fontsource-variable/space-grotesk": "5.3.1",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
-    "@voidbrain/bricks": "0.34.1",
+    "@voidbrain/bricks": "0.40.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zod": "4.6.7"

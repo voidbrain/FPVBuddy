@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 0 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
@@ -1348,6 +1348,44 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-21: Steps T01 to T05 merged on green CI (#127, #133, #141; main CI runs 49700324957 and 49756473839); pack fpvbuddy-v1 1.1.0 tagged fpvbuddy-v1-1.1.1 on origin; closing sweep 2026-12-21. 2026-12-16: F-022-T05 implemented in queue QB8 (branch `queue/qb8-1216`, [#141](https://github.com/voidbrain/FPVBuddy/pull/141)): pack version 1.1.0; tag `fpvbuddy-v1-1.1.1` follows on main after the merge, `fpvbuddy-v1-1.1.0` is not moved. 2026-12-16: F-022-T03 implemented on branch `queue/qa3-1216` ([#133](https://github.com/voidbrain/FPVBuddy/pull/133), queue QA3): fourteen fleet, spares and crash cases in `evals/gauntlet/fpvbuddy-v1.json` (area `tools`, seven Italian, seven English, regression and holdout splits): `get_drone`, `list_spares` by category and `list_crashes` reads (exact `json`, `use-tool`), and `log_crash`, `take_spare` and `add_spares` writes as a `propose-write` the owner approves (`json-match`, `unordered: ["calls"]`; the crash's free-text `damage` is ignored). The owner phrase "Ho crashato Smoke, motore sinistro inferiore rotto. Quanti ne sono rimasti di scorta (nuovi/usati)?" expects `log_crash` at `rear-left` with no `spareUsed`: a spare count changes only when the phrase says a spare was fitted (two crash cases say so, `new` and `used`; extra keys fail). The prompt lists the tools, drones, categories, positions (lower means rear) and invented spare models, and leaves out `requestId`, which NERV adds. The pack test in `tools/fpvbuddy-mcp.test.ts` now also requires a fleet write tool; every named tool and argument is registered. `npm run check:gauntlet` passes (34 cases). No model run. Not yet: the tag acceptance ("tagged so NERV can run it", nerv:F-120-T11) needs a new pack tag on main after this branch merges; `fpvbuddy-v1-1.0.0` carries only the first two cases. 2026-12-15: F-022-T02 implemented on branch `queue/fp2-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127)): ten battery cases in `evals/gauntlet/fpvbuddy-v1.json` (area `tools`, five Italian, five English, regression and holdout splits): `list_batteries` and `get_battery` reads (exact `json`, `use-tool`), and charge-state and resistance writes as a `propose-write` list of calls the owner approves, with colour series and two packs in one phrase ("carica le batterie 7 e 8 blu" first). Writes grade with `json-match` and `unordered: ["calls"]` (0.12.0, F-022-T04), so the cases no longer ask for sorted ids; resistance values stay ordered per cell. The prompt lists the invented packs (`bat-7-blue`, `bat-8-red`, …) and leaves out `requestId`, which NERV adds. A test in `tools/fpvbuddy-mcp.test.ts` fails when a case names a tool, or an argument, the MCP server does not register (checked by renaming one tool in the pack: it failed). `npm run check:gauntlet` passes (20 cases). No model run. 2026-12-15: F-022-T04 implemented on branch `queue/fp2-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127)). Owner 2026-12-15 in chat: "gauntlet 0.12: ok" (answers the question above: pin 0.12.0 here ahead of NERV and Grover). `@voidbrain/gauntlet-protocol` now pins `vendor/voidbrain-gauntlet-protocol-0.12.0.tgz`, `npm pack` of tag v0.12.0 (757b91a, release PR gauntlet-protocol#206, CI 49417828752; the release has no asset), sha256 a03d3d6b…; provenance in `vendor/gauntlet-protocol.json`; the 0.11.1 artifact is removed. The eight F-015-T06 wiring cases grade with `json-match` and `unordered: ["sources"]`, and their prompts no longer ask for the ids in ascending order. `npm run check:gauntlet` passes (10 cases). No model run. NERV and Grover still vendor 0.11.1: their move is their own work. 2026-12-15: F-022-T04 checked in queue FP2 (branch `queue/fp2-1215`), not started: the solution does not vendor 0.12.0 yet (NERV's and Grover's main still vendor `voidbrain-gauntlet-protocol-0.11.1.tgz`, no open PR moves them), and the step's escalation sends a pin the solution does not vendor to the owner first. 🧑 Owner question: pin 0.12.0 here ahead of NERV and Grover, or wait for NERV to vendor it? 2026-12-15: fpvbuddy-v1 first release: annotated tag [`fpvbuddy-v1-1.0.0`](https://github.com/voidbrain/FPVBuddy/releases/tag/fpvbuddy-v1-1.0.0) on main `9748c91e` (pack `fpvbuddy` 1.0.0, 2 cases, 1 Italian; `npm run check:gauntlet` valid on that commit, main CI green), so NERV can take the pack (nerv:F-120-T11); owner standing release OK 2026-12-15; recorded in [#128](https://github.com/voidbrain/FPVBuddy/pull/128). It does not carry the json-match wiring and battery cases of #127 and #127 (open): a later tag carries them, and F-022-T03's tag acceptance stays open for the full pack. 2026-12-15: F-022-T04 planned (recorded by F-015-T06 on branch `queue/fp-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127))): pin gauntlet-protocol 0.12.0 and grade the wiring cases' cited sources with `json-match` (`unordered`), instead of exact `json` with ids in ascending order. 2026-12-15: F-022-T01 implemented on branch `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)): `@voidbrain/gauntlet-protocol` pinned as an exact devDependency from `vendor/voidbrain-gauntlet-protocol-0.11.1.tgz` (the artifact NERV and Grover vendor, sha256 a225987a…, provenance in `vendor/gauntlet-protocol.json`; not on the npm registry); `npm run check:gauntlet` (`gauntlet validate --pack=evals/gauntlet/fpvbuddy-v1.json`) runs in CI after the type check (a project-only step in the adapted `ci.yml`; locally: `{"valid":true,"pack":"fpvbuddy","cases":2}`). Recorded skips, no model cases for: battery storage reminders (F-013: deterministic reminder rules), the Blackbox report (F-014: deterministic analyser, no model choice beyond calling `blackbox_report`), the import of NERV's export (F-017: no model in the path). 0.12.0 is out (2026-12-14); moving to it is a later pin bump, kept at the solution's 0.11.1 here. 2026-11-26: opened from the shared-asset review of solution:F-016 ([page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-fpvbuddy.md)), accepted by the owner in chat. Planning only: no code changed. Next: F-022-T01. PR / evidence: [#31](https://github.com/voidbrain/FPVBuddy/pull/31) (plan, green CI); [review page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-fpvbuddy.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+## Closed 2026-12-22
+
+### F-019
+
+**Turn on the dormant procedure settings: reviews, coverage enforcement, work usage, behaviour runner**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #25 and #40 merged on green CI; the first architecture, token and skills reviews are in docs/reviews; archived in the backlog refresh #156.
+
+| | |
+|---|---|
+| **Issue** | The 2026-11-26 dormant-checks sweep (coordinator `docs/audits/2026-11-26-dormant-checks.md`, rows S1, S2, S3, S5) found no periodic reviews (`reviews` unset), coverage regressions that only warn (`coverage.enforce` unset), work-usage measurement off and no `behaviour.runner`. |
+| **Reproduce** | `.harness.json` on `main` `6043323`: no `reviews`, no `coverage.enforce`, `workUsage.enabled: false`, `behaviour` `{times: 3}`. |
+| **Check** | `.harness.json` sets `reviews` (token, architecture, skills at 30 days), `coverage.enforce: true`, `workUsage.enabled: true` and `behaviour.runner`; the first architecture review with its outside-landscape comparison is `docs/reviews/architecture/2026-11-26.md`; CI passes with enforcement on (or a real drop is fixed or recorded). First token and skills reviews: F-019-T03. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #25 and #40 merged on green CI; the first architecture, token and skills reviews are in docs/reviews; archived in the backlog refresh #156. 2026-11-26: owner decisions in chat: "Accept all fixes", "coverage enforcement all", "work-usage all", and "ok" to the behaviour runner (Claude Code, `claude -p`). F-019-T01 (settings) and F-019-T02 (first architecture review) implemented. No behaviour campaign was run (each run costs agent time; it runs on demand). F-019-T03 reviews dated 2026-11-27: token review adopts stable reusable prefixes and actual usage measurement as implementation guidance only, with no rule changes; skills review records four candidates as Not a skill (MCP development, private device acceptance, cross-project coordination, and product APIs) because they are backlog product work or governed procedures. Usage counters remain unknown because the host exposes none. F-019-T03 verified from its dated review documents and the green #40 check set. Verification: Unit/integration · 2026-11-27 · F-019-T01 and F-019-T02 verified in #25 CI 45798003125 (coverage enforced, architecture review current); Documentation · 2026-11-27 · F-019-T03 review documents and #40 CI 46007127894 PR / evidence: [#25](https://github.com/voidbrain/FPVBuddy/pull/25) (CI 45798003125 green); [#40](https://github.com/voidbrain/FPVBuddy/pull/40) (F-019-T03 reviews; CI 46007127894 green)
 
 **Estimates:** No remaining effort.
 
