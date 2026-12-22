@@ -35,7 +35,7 @@ Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog r
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — The MCP service installer writes a Node path that survives a Homebrew upgrade | — | 0 h | 0.25 h | Implemented; verification pending | — | — | fleet-and-mcp | 🤖 | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #158](https://github.com/voidbrain/FPVBuddy/pull/158) implemented |
-| 🟢 Small | <a id="b-014-t02"></a>B-014-T02 — Owner: reinstall the MCP service on main's build and an existing Node | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-012-T01](#b-012-t01), [F-016-T05](#f-016-t05) | fleet-and-mcp | [🧑‍🔧](acceptance/b-014-t02-service-reinstall.md) | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded |
+| 🟢 Small | <a id="b-014-t02"></a>B-014-T02 — Owner: reinstall the MCP service on main's build and an existing Node | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-012-T01](#b-012-t01), [F-016-T05](#f-016-t05) | fleet-and-mcp | [🧑‍🔧](acceptance/b-014-t02-service-reinstall.md) | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #160](https://github.com/voidbrain/FPVBuddy/pull/160) owner page |
 | 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
 <details>
@@ -45,7 +45,7 @@ Current work ledger, reviewed 22 December 2026 against main `39eb524`. Backlog r
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-014-T01: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #158](https://github.com/voidbrain/FPVBuddy/pull/158) implemented · B-014-T02: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded. — |
+| PR / evidence | Steps: B-014-T01: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #158](https://github.com/voidbrain/FPVBuddy/pull/158) implemented · B-014-T02: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #160](https://github.com/voidbrain/FPVBuddy/pull/160) owner page. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
