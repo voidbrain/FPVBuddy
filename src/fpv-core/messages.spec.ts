@@ -40,8 +40,8 @@ describe('F-108-T01 message catalogue', () => {
   });
 
   it('really translates: the Italian text differs from English for the navigation labels', () => {
-    expect(translate('it', 'nav.overview')).toBe('Panoramica');
-    expect(translate('en', 'nav.overview')).toBe('Overview');
+    expect(translate('it', 'nav.warehouse')).toBe('Magazzino');
+    expect(translate('en', 'nav.warehouse')).toBe('Warehouse');
   });
 
   it('fills placeholders', () => {
