@@ -296,6 +296,48 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 ---
 
+### <a id="f-114"></a>[✨ F-114](#top)
+
+**FPVBuddy's app runs installed on the Mac and shows the owner's own data**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.75 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-114-T01 — The pages read the service's store instead of the invented data (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-22 in chat: "on nerv or standalone a dashboard to open apps? even run if npm not running?", then "launcher ok". NERV plans one Apps page (nerv:F-265) that starts, stops and opens each app without a terminal. Today the app runs only with `ng serve` and shows invented batteries and drones; the MCP service keeps the real store and runs without the page. |
+| **Reproduce** | Without a terminal, no page answers; with ng serve, the batteries page shows the invented packs, not the store's. |
+| **Check** | One command installs a built copy of the app outside the checkout; it starts and stops without npm, answers with its name, version and last use, and its batteries, drones and warehouse pages show the same data as the MCP tools. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-114-t01"></a>F-114-T01 — The pages read the service's store instead of the invented data | 2.5 h | 0 h | 2.5 h | Planned | — | [F-114-T02](#f-114-t02) | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded |
+| 🟡 Medium | <a id="f-114-t02"></a>F-114-T02 — Install, start and stop the app without ng serve | 1.25 h | 0 h | 1.25 h | Planned | [F-114-T01](#f-114-t01) | — | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded |
+| 🟡 Medium | **Total** | 3.75 h | 0 h (0 of 2 steps recorded) | 3.75 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-114.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-114-T01: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded · F-114-T02: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-010"></a>[✨ F-010](#top)
 
 **M2 core: fleet, spares and crashes**
