@@ -153,4 +153,4 @@ Merge train #157: #156, #154, merged together from main and tested by one CI run
 
 ## 2026-12-23 — main `1ebca11`
 
-Closing sweep #173, records only: B-015-T01, B-017-T01, F-008-T09 and F-115-T03 closed. Left implemented: owner looks and decisions (F-013-T05, F-025-T04, F-108-T03), F-030-T02 (UI baseline), F-113-T01 (CI runs).
+Closing sweep #173, records only: B-015-T01, B-017-T01, F-008-T09 and F-115-T03 closed. Left implemented: owner looks and decisions (F-013-T05, F-025-T04, F-108-T03), F-030-T02 (UI baseline). F-113-T01 closed on the CI runs of #173 and #171.
