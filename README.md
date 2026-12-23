@@ -1,75 +1,36 @@
 # FPVBuddy
 
-This project uses [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+FPVBuddy keeps track of an FPV pilot's gear: battery packs, drones and spare parts. It has three parts: a web app, a framework-free core with the rules, and an MCP service through which an assistant such as NERV reads and updates the data.
 
-## Development server
+## The app
 
-To start a local development server, run:
+Angular, in English and Italian, with shared parts from [Bricks](https://github.com/voidbrain/bricks).
 
-```bash
-ng serve
-```
+| Page | Shows |
+|---|---|
+| `/batteries` (the start page) | Every pack grouped by charge state, retired packs, and cycles per week; a pack opens its own page with cell resistance over its cycles |
+| `/drones` | Each drone's parts and their state, its log of checks and repairs, and the crashes |
+| `/warehouse` | Spare parts by category, with how many are new and used |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The app shows invented demo data: it does not read the MCP service's data yet, and nothing you see is saved.
 
-## Code scaffolding
+## Run it
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Node 24.
 
 ```bash
-ng generate --help
+npm ci
+npm start                        # http://localhost:4200
+npm test -- --watch=false        # unit tests (Vitest)
+npm run build                    # production build in dist/
+npm run test:axe                 # accessibility check of the built pages (needs Google Chrome)
+npm run core:build && npm run core:test   # the core package, then the MCP service's tests
 ```
 
-## Building
+## The core and the MCP service
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
-## FPV core package (`@fpvbuddy/fpv-core`)
-
-`src/fpv-core/` hosts the framework-free FPV battery-manager core (charge-state cycles, per-cell internal-resistance logs, due checks, and health evaluation):
-
-```bash
-npm run core:build
-npm run core:test
-```
-
-See the [FPV core public API reference](docs/architecture/fpv-core.md) for exported types, `BatteryRegistry` methods, storage adapter invariants, and usage examples.
-
-The [FPVBuddy MCP service](docs/mcp-tools.md) provides read-only battery tools over tailnet HTTPS. It snapshots its data nightly and copies each snapshot to iCloud Drive, `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/` ([backups](docs/mcp-tools.md)).
+- `src/fpv-core/` (`@fpvbuddy/fpv-core`) holds the rules in plain TypeScript: batteries and their health, drones and parts, spares, crashes and builds. See its [public API](docs/architecture/fpv-core.md).
+- The [MCP service](docs/mcp-tools.md) serves the tools over HTTPS inside a private Tailscale network. Some tools only read; others change data, such as a battery's charge state, the spares or the crash log. It backs its data up every night ([how](docs/mcp-tools.md)).
 
 ## Working on it
 
