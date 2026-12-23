@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, records and one owner page. The owner reinstalled the MCP service: closed B-014-T01, B-014-T02 and B-012-T01, archived B-014. B-012 stays open for B-012-T03.
+Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing sweep #173, records only: B-015-T01, B-017-T01, F-008-T09 and F-115-T03 closed. Left implemented: owner looks and decisions (F-013-T05, F-025-T04, F-108-T03), F-030-T02 (UI baseline). F-113-T01 closed on the CI runs of #173 and #171.
 
 ## Lifecycle
 
@@ -14,54 +14,13 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 ---
 
-### <a id="b-015"></a>[🐞 B-015](#top)
-
-**Test fixtures and the Gauntlet pack use the owner's real drone names**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | [B-012-T03](#b-012-t03) | 🤖 | — | — |
-
-💻 **→** Next: B-015-T01 — Give the fixtures and the Gauntlet cases invented drone names (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 2026-12-22 (audit): AGENTS.md says test data is neutral and invented, but 16 of the 36 cases of evals/gauntlet/fpvbuddy-v1.json (since tag fpvbuddy-v1-1.1.0, F-022-T03) and src/fpv-core/fleet.spec.ts (F-027-T01) use the names of the owner's three real drones. The repository is public. Low impact: names only, no serial, place or person. |
-| **Reproduce** | git grep -c Supernova -- evals src, compared with coordinator:F-027-T05, which names the owner's drones. |
-| **Check** | The fixtures and the pack use invented drone names; check:gauntlet, core:test and CI pass; the published tags stay as they are. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Give the fixtures and the Gauntlet cases invented drone names | — | 0 h | 0.25 h | Implemented; verification pending | — | [B-012-T03](#b-012-t03) | maintenance | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) implemented |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-015.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-015-T01: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="b-012"></a>[🐞 B-012](#top)
 
 **The MCP service ran a 12-day-old build: merges never reached it, and a drone's blueprint link has no MCP tool**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h | [B-015-T01](#b-015-t01) | — | ⏳ | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.1 on main and name it for NERV's pin (Planned).
 
@@ -73,10 +32,10 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-012-t03"></a>B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.1 on main and name it for NERV's pin | — | 0 h | 0.25 h | Planned | [B-015-T01](#b-015-t01) | — | maintenance | [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) now 1.2.1, after B-015-T01 |
-| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-012-t03"></a>B-012-T03 — Tag the fpvbuddy-v1 pack 1.2.1 on main and name it for NERV's pin | — | 0 h | 0.25 h | Planned | maintenance | [PR #152](https://github.com/voidbrain/FPVBuddy/pull/152) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) set ready; [PR #162](https://github.com/voidbrain/FPVBuddy/pull/162) now 1.2.1, after B-015-T01 |
+| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -184,47 +143,6 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-016-T01: [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-017"></a>[🐞 B-017](#top)
-
-**README says what FPVBuddy does and how to run it**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-017-T01 — README says what FPVBuddy does and how to run it (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | README.md is mostly the Angular template: it does not say what the app shows, it names ng e2e although angular.json has no such target, and it calls the MCP tools read-only although some write. AGENTS.md says Angular v21 (package.json: 22), docs/mcp-tools.md opens with the same read-only claim, and docs/areas.json names an archived roadmap. |
-| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with src/app/app.routes.ts, angular.json and docs/mcp-tools.md. |
-| **Check** | README describes the three pages, the core and the MCP service, says the app shows demo data, and every command in it exists; AGENTS.md, mcp-tools.md and areas.json are corrected in words only. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — README says what FPVBuddy does and how to run it | — | 0 h | 0.25 h | Implemented; verification pending | fleet-and-mcp | [PR #170](https://github.com/voidbrain/FPVBuddy/pull/170) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-017.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-017-T01: [PR #170](https://github.com/voidbrain/FPVBuddy/pull/170) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -639,97 +557,6 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 ---
 
-### <a id="f-113"></a>[✨ F-113](#top)
-
-**A PR that changes only records skips the heavy CI steps**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-113-T01 — A PR that changes only records skips the heavy CI steps (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | CI runs every step on every PR (1.3 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
-| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
-| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-113-t01"></a>F-113-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 1 h | Implemented; verification pending | maintenance | [PR #155](https://github.com/voidbrain/FPVBuddy/pull/155) recorded; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) prerequisite met; [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-113.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-113-T01: [PR #155](https://github.com/voidbrain/FPVBuddy/pull/155) recorded; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) prerequisite met; [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-115"></a>[✨ F-115](#top)
-
-**Reconcile 🦺 Harness 14.8.1 to 14.12.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-115-T03 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness 14.12.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. FPVBuddy is on 14.8.1. |
-| **Reproduce** | npm run check:freshness lists the template files changed since v14.8.1. |
-| **Check** | check-harness --strict matches v14.12.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-115-t03"></a>F-115-T03 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | [PR #171](https://github.com/voidbrain/FPVBuddy/pull/171) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.5 h | 2 of 3 completed | | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-115-t01"></a>F-115-T01 — Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded |
-| — | <a id="f-115-t02"></a>F-115-T02 — Harness 14.12.0 to 14.13.0 | — | 0 h | Completed | [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded; [PR #169](https://github.com/voidbrain/FPVBuddy/pull/169) derived closing 2026-12-23 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-115.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-115-T01: [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded · F-115-T02: [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded; [PR #169](https://github.com/voidbrain/FPVBuddy/pull/169) derived closing 2026-12-23 · F-115-T03: [PR #171](https://github.com/voidbrain/FPVBuddy/pull/171) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="f-011"></a>[✨ F-011](#top)
 
 **MCP tools for fleet, spares and crashes**
@@ -995,9 +822,9 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟣 Blocked | ◻️ P3 | 🟡 Medium | 3.25 h agent + 0.5 h owner | `bricks:F-009-T03` | — | 🤖 | ⏳ 🧑‍🔧 | — |
+| 🟣 Blocked | ◻️ P3 | 🟡 Medium | 3 h agent + 0.5 h owner | `bricks:F-009-T03` | — | ⏳ | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-008-T09 — Take the route bar and the display font from Bricks 0.36.0 or later (Implemented; verification pending).
+💻 **→** Next: F-008-T06 — Contribute missing generic pieces to bricks (Planned).
 
 | | |
 |---|---|
@@ -1009,12 +836,11 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-008-t09"></a>F-008-T09 — Take the route bar and the display font from Bricks 0.36.0 or later | — | 0 h | 0.25 h | Implemented; verification pending | — | [F-008-T08](#f-008-t08) | bricks-adoption | 🤖 | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented |
 | 🟡 Medium | <a id="f-008-t06"></a>F-008-T06 — Contribute missing generic pieces to bricks | 3 h | 0 h | 3 h | Planned | `bricks:F-009-T03` | [F-008-T08](#f-008-t08) | bricks-adoption | ⏳ 🤖 | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable |
-| 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-008-T06](#f-008-t06), [F-008-T09](#f-008-t09) | — | bricks-adoption | ⏳ 🧑‍🔧 | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09 |
-| 🟡 Medium | **Total** | 12.5 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 3.25 h agent + 0.5 h owner | 6 of 9 completed | | | | | |
+| 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-008-T06](#f-008-t06) | — | bricks-adoption | ⏳ 🧑‍🔧 | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09 |
+| 🟡 Medium | **Total** | 12.5 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 3 h agent + 0.5 h owner | 7 of 9 completed | | | | | |
 
-<details><summary>Done steps (6)</summary>
+<details><summary>Done steps (7)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -1024,6 +850,7 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 | — | <a id="f-008-t04"></a>F-008-T04 — Shell: header, panels and bottom navigation | 2 h | 0 h | Completed | [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
 | — | <a id="f-008-t05"></a>F-008-T05 — Batteries page: status rows and empty state | 2 h | 0 h | Completed | [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV |
 | — | <a id="f-008-t07"></a>F-008-T07 — Owner: battery and fleet views as a bricks pattern or a shared domain package | 0 h | 0 h | Completed | [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision |
+| — | <a id="f-008-t09"></a>F-008-T09 — Take the route bar and the display font from Bricks 0.36.0 or later | — | 0 h | Completed | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented; [PR #173](https://github.com/voidbrain/FPVBuddy/pull/173) closing sweep 2026-12-23 |
 
 </details>
 
@@ -1034,7 +861,7 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision · F-008-T08: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09 · F-008-T09: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented. — |
+| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision · F-008-T08: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09 · F-008-T09: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented; [PR #173](https://github.com/voidbrain/FPVBuddy/pull/173) closing sweep 2026-12-23. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
