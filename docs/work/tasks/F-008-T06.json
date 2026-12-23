@@ -4,12 +4,13 @@
   "parent": "F-008",
   "title": "Contribute missing generic pieces to bricks",
   "goal": "Generic pieces bricks lacked are bricks PRs FPVBuddy uses",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Each missing generic piece (bottom navigation bar if tabs did not fit, any other from F-008-T01) is a merged PR in voidbrain/bricks under its own rules, named here by number, and FPVBuddy uses the release with it",
     "2026-12-16, skipped in queue QB3 (branch queue/qb3-1216, #134; still planned): the pieces it names are checked against @voidbrain/bricks 0.34.1. Covered: the filter toggles (BxToggle, BxFilterChip). Missing, now Bricks steps (records on Bricks branch queue/qb3-records-1216): the bottom route bar (bricks:F-009-T04, bx-nav-bar) and the display font token (bricks:F-009-T05); the block button stays bricks:F-009-T03. FPVBuddy keeps its local nav and --fb-font-headline alias until those are released; no local copy.",
     "2026-12-22 (#156): the route bar and the display font are released in Bricks 0.36.0; taking them is F-008-T09. What is left here is the full-width button, bricks:F-009-T03 (planned)",
-    "2026-12-22 (#165): bricks:F-009-T03 (the full-width button) is now implemented on Bricks' main but not in a published version (0.40.0 does not have it), so F-008 is on hold. When a published version has it, remove the hold and list bricks:F-009-T03 in externalMet"
+    "2026-12-22 (#165): bricks:F-009-T03 (the full-width button) is now implemented on Bricks' main but not in a published version (0.40.0 does not have it), so F-008 is on hold. When a published version has it, remove the hold and list bricks:F-009-T03 in externalMet",
+    "2026-12-23, implemented: the three pieces are Bricks PRs, voidbrain/bricks#456 (route bar and display font, taken by F-008-T09) and voidbrain/bricks#526 (bx-button block, the full-width button); @voidbrain/bricks 0.41.0 is on npm with it and is pinned here. No page has a full-width action today: the vision panel that asked for it left with F-023-T02, so there is nothing to restyle"
   ],
   "dependsOn": [
     "F-008-T05",
@@ -66,6 +67,10 @@
     {
       "pr": 165,
       "note": "wait made readable"
+    },
+    {
+      "pr": 175,
+      "note": "recorded"
     }
   ],
   "relates": [
@@ -74,5 +79,8 @@
       "kind": "distinct",
       "why": "T09 takes the two released parts; T06 keeps the block button"
     }
+  ],
+  "externalMet": [
+    "bricks:F-009-T03"
   ]
 }

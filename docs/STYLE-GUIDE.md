@@ -1,6 +1,6 @@
 # FPVBuddy Style Guide
 
-Colours, the text font and radii are 🧱 bricks tokens (`@voidbrain/bricks` `0.40.0`, pinned): `src/fpvbuddy-theme.css` is the FPVBuddy theme (`<body data-bx-theme="fpvbuddy">`, dark only) and sets bricks semantic tokens (`--bx-*`) to the palette below, plus `--fb-*` tokens for the steps bricks has no semantic token for. `src/styles.css` loads bricks tokens, the theme and bricks foundations, and its Tailwind CSS 4 `@theme` maps each colour and radius name the templates use to those tokens, never a literal. A new colour is a theme token first. Local `@font-face` declarations keep the offline PWA free of CDN links.
+Colours, the text font and radii are 🧱 bricks tokens (`@voidbrain/bricks` `0.41.0`, pinned): `src/fpvbuddy-theme.css` is the FPVBuddy theme (`<body data-bx-theme="fpvbuddy">`, dark only) and sets bricks semantic tokens (`--bx-*`) to the palette below, plus `--fb-*` tokens for the steps bricks has no semantic token for. `src/styles.css` loads bricks tokens, the theme and bricks foundations, and its Tailwind CSS 4 `@theme` maps each colour and radius name the templates use to those tokens, never a literal. A new colour is a theme token first. Local `@font-face` declarations keep the offline PWA free of CDN links.
 
 ## Colour tokens (`src/fpvbuddy-theme.css`)
 
@@ -48,7 +48,7 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Status mark (battery state) | 🧱 Bricks `BxStatusRow`'s badge (F-008-T05) | The state in words plus the tone | — |
 | Chart | 🧱 Bricks `BxLineChart` (battery detail, F-025-T04), `BxBarChart` (batteries page, F-025-T02) | Line: one series per cell, `danger` retirement band; bar: vertical, one column per week | — |
 | Empty list | 🧱 Bricks `BxEmptyState` (F-008-T05) | Title and hint | — |
-| Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). The vision buttons size to their text until Bricks has a full-width button (🧱 Bricks:F-009-T03) |
+| Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). A full-width action takes `block` (since `0.41.0`, 🧱 Bricks:F-009-T03); no page has one today: the vision panel that asked for it left with F-023-T02 |
 | Bottom navigation | 🧱 Bricks `BxNavBar` in `shared/UI/nav` (F-008-T09) | Batteries, Drones, Warehouse; the page you are on is marked, a battery's detail counts as Batteries | The fixed bottom position stays local. Bricks has no battery, drone or stock icon, so the icons are Material Symbols code points passed as text symbols (`.nav-symbols` adds the icon font after Inter) |
 
 ## Accessibility
@@ -84,7 +84,7 @@ Checked on 2026-12-06 against the published `@voidbrain/bricks` `v0.11.0` public
 
 ### Pieces `@voidbrain/bricks` `0.11.0` lacked (for `F-008-T06`)
 
-Both were released in `0.36.0` and adopted in F-008-T09.
+Both were released in `0.36.0` and adopted in F-008-T09. The third piece, found by F-008-T03, is the full-width button: `bx-button` `block`, released in `0.41.0`.
 
 1. **Bottom navigation bar component:** a mobile `<nav>` bar with route links, icon + label slots, active-route state, and `--bx-safe-bottom` inset (`BxTabs` is an in-page tablist and does not fit).
 2. **Display / headline font token (optional):** bricks defines `--bx-font` (`--bx-font-sans`) and `--bx-font-mono`; a separate display/headline font token would let themes set `Space Grotesk` without a project-only token.

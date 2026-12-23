@@ -5,9 +5,5 @@
   "title": "Adopt 🧱 bricks",
   "priority": "P3",
   "opened": "2026-11-25",
-  "hold": {
-    "state": "Blocked",
-    "why": "F-008-T06 waits for a published @voidbrain/bricks that has the full-width button (bricks:F-009-T03, merged but not in 0.40.0), and F-008-T08 follows it. Remove this hold when it is on npm"
-  },
-  "reviewed": "2026-12-22"
+  "reviewed": "2026-12-23"
 }
