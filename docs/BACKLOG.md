@@ -64,6 +64,47 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 ---
 
+### <a id="b-018"></a>[🐞 B-018](#top)
+
+**Agent rules describe the project as it is on main**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-018-T01 — Agent rules describe the project as it is on main (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | AGENTS.md does not say that the live MCP service runs from the primary checkout's dist/, so an agent could break it; the area table misses the core and the MCP service, and the service guide names a checkout folder that no longer exists. |
+| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
+| **Check** | AGENTS.md names the service and what must not change in the primary checkout; both areas have a row and a section; the guide's path exists. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Agent rules describe the project as it is on main | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #174](https://github.com/voidbrain/FPVBuddy/pull/174) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-018.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-018-T01: [PR #174](https://github.com/voidbrain/FPVBuddy/pull/174) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
 ### <a id="b-013"></a>[🐞 B-013](#top)
 
 **docs/STYLE-GUIDE.md names Bricks 0.33.0 but package.json pins 0.34.1**
