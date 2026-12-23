@@ -4,11 +4,12 @@
   "parent": "F-105",
   "title": "Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json",
   "goal": "Hold hand-built UI to a baseline that every reconcile lowers (Harness F-139-T04)",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass",
     "2026-12-22, checked (#156): @voidbrain/bricks 0.40.0 ships no ui-roles.json; still waits on bricks:F-062-T01",
-    "2026-12-22 (#165): the wait is now readable: dependsOn names bricks:F-062-T01, and F-105 is on hold, because the queues count that step's status (implemented) as done although no published version carries it (0.40.0 does not). When a published @voidbrain/bricks has ui-roles.json in its package, remove the hold and list bricks:F-062-T01 in externalMet"
+    "2026-12-22 (#165): the wait is now readable: dependsOn names bricks:F-062-T01, and F-105 is on hold, because the queues count that step's status (implemented) as done although no published version carries it (0.40.0 does not). When a published @voidbrain/bricks has ui-roles.json in its package, remove the hold and list bricks:F-062-T01 in externalMet",
+    "2026-12-23, implemented: @voidbrain/bricks 0.41.0 ships ui-roles.json; conventions.uiRoles names it and conventions.uiTokenMap names src/fpvbuddy-theme.css, the theme that sets Bricks' tokens (25 assignments, the project's one token source). docs/ui-baseline.json is the first baseline, total 0: no hand-built tab list, switch, dialog, disclosure, menu, list box, combo box or toolbar, and no token set outside the theme; conventions.uiReconciled records 14.14.0 with it"
   ],
   "dependsOn": [
     "bricks:F-062-T01"
@@ -68,5 +69,8 @@
       "kind": "overlaps",
       "why": "F-030-T02 holds the UI baseline in the broader reconcile; this step is the part blocked on Bricks' role map"
     }
+  ],
+  "externalMet": [
+    "bricks:F-062-T01"
   ]
 }

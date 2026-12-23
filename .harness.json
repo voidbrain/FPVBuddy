@@ -268,7 +268,13 @@
         "src/fpv-core/",
         []
       ]
-    ]
+    ],
+    "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
+    "uiTokenMap": "src/fpvbuddy-theme.css",
+    "uiReconciled": {
+      "version": "14.14.0",
+      "total": 0
+    }
   },
   "coverage": {
     "summary": "coverage/FPVBuddy/coverage-summary.json",
