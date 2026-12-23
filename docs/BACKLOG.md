@@ -686,9 +686,9 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-115-T02 — Harness 14.12.0 to 14.13.0 (Implemented; verification pending).
+💻 **→** Next: F-115-T03 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -700,15 +700,15 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-115-t02"></a>F-115-T02 — Harness 14.12.0 to 14.13.0 | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded |
 | 🟢 Small | <a id="f-115-t03"></a>F-115-T03 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | [PR #171](https://github.com/voidbrain/FPVBuddy/pull/171) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 1 h | 1 of 3 completed | | |
+| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.5 h | 2 of 3 completed | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-115-t01"></a>F-115-T01 — Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded |
+| — | <a id="f-115-t02"></a>F-115-T02 — Harness 14.12.0 to 14.13.0 | — | 0 h | Completed | [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded; [PR #169](https://github.com/voidbrain/FPVBuddy/pull/169) derived closing 2026-12-23 |
 
 </details>
 
@@ -719,7 +719,7 @@ Current work ledger, reviewed 22 December 2026 against main `4db148d`. #161, rec
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-115-T01: [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded · F-115-T02: [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded · F-115-T03: [PR #171](https://github.com/voidbrain/FPVBuddy/pull/171) recorded. — |
+| PR / evidence | Steps: F-115-T01: [PR #166](https://github.com/voidbrain/FPVBuddy/pull/166) recorded · F-115-T02: [PR #167](https://github.com/voidbrain/FPVBuddy/pull/167) recorded; [PR #169](https://github.com/voidbrain/FPVBuddy/pull/169) derived closing 2026-12-23 · F-115-T03: [PR #171](https://github.com/voidbrain/FPVBuddy/pull/171) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
