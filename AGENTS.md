@@ -29,6 +29,7 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 - Asks first: material changes to an adopted upfront feature plan (BACKLOG-RULES, "Optional upfront feature plans"); a decision or check a record marks 🧑; repository settings (branch protection, required checks, secrets) and dismissing a code-scanning alert; rewriting published history or force-pushing; deleting what it did not create (except a clean, pushed, idle, unused, merged worktree the sweep removes, never the primary or a detached one other than a finished coding job's: [parallel work](docs/agents/parallel-work.md), "Free the lane's disk"); a harness change it cannot place as project or template ("Changing a harness file").
 - Before it ends a session or removes a worktree, it stops every process it started there (tests, watchers, servers, landers such as `merge-when-green`): a process left running holds the folder, the ports and the machine for the next session.
 - Never: merge with a failing or pending check, or bypass the branch protection. A project narrows this list with a project line.
+- The primary checkout `~/Projects/NERV/FPVBuddy` runs the live MCP service: the LaunchAgent `com.voidbrain.fpvbuddy-mcp` starts `dist/mcp/` from there and needs its `node_modules/`. Never switch its branch, edit it, or delete either folder there; it moves only through the update steps in [the service guide](docs/mcp-tools.md), "Stale build check". <!-- project -->
 - Optional push guard: `node tools/guard.mjs install` makes git refuse a push to `main`, a force-push and an archive rewrite, citing these rules (APPLY.md, "Push guard"; a Claude Code adapter does so before a command runs and also refuses an agent briefed without `npm run new -- brief`, a PR updated from `main`, a merge outside the lander and a primary-checkout install). A refused operation the owner approves runs once with `HARNESS_GUARD_ALLOW=<rule>`; never set it without that approval.
 - Never remove a safeguard (an ownership, evidence, privacy or safety rule) because it is old or rarely triggered, and never rewrite governing rules unattended: consolidating rules keeps every requirement ([rule review](docs/agents/rule-review.md), "Periodic rule consolidation").
 <!-- safety:end -->
@@ -99,6 +100,8 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 |---|---|
 | Pages & UI | `src/app/pages/`, `src/app/shared/UI/` |
 | Services | `src/app/services/` (`BatteryRegistryService`, `FleetService`) |
+| Core | `src/fpv-core/`: the rules for batteries, drones, parts, spares, crashes and builds |
+| MCP service | `tools/fpvbuddy-*.ts`, `tools/install-mcp-service.mjs`: the tools, the store, backups and the LaunchAgent |
 
 ## Privacy
 

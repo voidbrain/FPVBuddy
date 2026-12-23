@@ -7,7 +7,7 @@ The MCP endpoint exposes the battery, fleet and spares tools below, some read-on
 Run these commands in the FPVBuddy checkout on the Mac that currently sits beside NERV-01. The checkout must include merged PR #41; a checkout from before it has no `mcp:build` script. Check it out on `main` and fast-forward before installing dependencies. Stop if the worktree has local changes rather than switching or pulling over them.
 
 ```sh
-cd ~/Projects/FPVBuddy/FPVBuddy
+cd ~/Projects/NERV/FPVBuddy
 git status --short --branch
 ```
 

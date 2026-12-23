@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "B-018-T01",
+  "parent": "B-018",
+  "title": "Agent rules describe the project as it is on main",
+  "goal": "Agent rules describe the project as it is on main",
+  "status": "implemented",
+  "acceptance": [
+    "AGENTS.md names the service and what must not change in the primary checkout; both areas have a row and a section; the guide's path exists.",
+    "2026-12-23, implemented: each changed line was checked against the files, scripts, records or GitHub setting it describes, on main of this day; words only, no rule loosened."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md",
+    "contract:agents-md",
+    "docs/agents/areas.md",
+    "docs/agents/maintenance-review.json",
+    "docs/mcp-tools.md",
+    "docs/work/records/B-018.json",
+    "docs/work/records/B-018.md",
+    "docs/work/tasks/B-018-T01.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 174,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}

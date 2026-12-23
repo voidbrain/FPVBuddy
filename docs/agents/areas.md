@@ -8,3 +8,14 @@
 ## Services (`src/app/services/`)
 
 - `BatteryRegistryService` and `FleetService` hold the app's one battery registry and fleet store, seeded with invented demo data until the app reads the MCP service's store.
+
+## Core (`src/fpv-core/`)
+
+- Plain TypeScript with no Angular import: the app and the MCP service both use it. Its [public API](../architecture/fpv-core.md) is documented; a change to it updates that page.
+- Verify: `npm run core:build && npm run core:test`.
+
+## MCP service (`tools/fpvbuddy-*.ts`, `tools/install-mcp-service.mjs`)
+
+- Tools, data, backups, install and update: [the service guide](../mcp-tools.md). A change to a tool updates its entry there.
+- Work and test in a worktree, which builds its own `dist/`: the primary checkout's `dist/` is the live service (AGENTS.md, "Checks before you finish").
+- Verify: `npm run mcp:test`.

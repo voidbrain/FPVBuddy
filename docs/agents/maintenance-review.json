@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-23T06:13:39.115Z",
+  "reviewed": "2026-12-23T09:18:11.204Z",
   "policy": "368919bf6d73d8c2494b0d24ba7cc8dff6af12247e0ea4209597701b939d04c2",
   "inputs": {
-    "AGENTS.md": "21c92a5b2cc283b36d8efe05c7430a74c488ba5fbcafa69ea8cac3ff874ba366",
+    "AGENTS.md": "a672c9e9801a53ff80bc4ddad272339d3cd81b45324faac9df21cf6025a6321c",
     "docs/BACKLOG-RULES.md": "87f70c2d00deb031838e6d63f6d5114df42f66ac82dc942e77de959456363b4a",
     "docs/agents/architecture-review.md": "85b25c304497685212f58599b92df3d85bf0d947ec231736feab00ae63610fb6",
-    "docs/agents/areas.md": "d26af4c8202b293221805e30bd05d9bd6cc87fe38f93485ba3d63fe950937c75",
+    "docs/agents/areas.md": "d61be6750071e04c6e5c885da4a220e48ecf2acd68990faf3479664c0d1c0a6d",
     "docs/agents/audit-outputs.md": "2d760d4cef06075adf7dfccf05bd25316c367f839deeafa458c1d203e8ed8089",
     "docs/agents/audit.md": "1580298b4adbb8d0a9462b8bf0a2533c8dffea75a167e6fd7677fa9c020e61f5",
     "docs/agents/change-impact.md": "c6b7748bac2022ee9f860e6282f5039fe14ff5e1a82e97383221a703d3ff712b",
@@ -100,6 +100,12 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "B-018-T01 (2026-12-23): one project line added (the live MCP service runs from the primary checkout) and two area rows; no rule removed or loosened."
+    },
     {
       "kind": "none",
       "disposition": "no-change",
