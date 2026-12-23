@@ -17,7 +17,8 @@ The app is published nowhere, so the Mac serves it to the phone over the home Wi
 On the Mac:
 
 ```sh
-git clone --depth 1 https://github.com/voidbrain/FPVBuddy ~/Downloads/fpvbuddy-look && cd ~/Downloads/fpvbuddy-look && npm ci
+git clone --depth 1 https://github.com/voidbrain/FPVBuddy ~/Projects/NERV/previews/fpvbuddy/phone-look
+cd ~/Projects/NERV/previews/fpvbuddy/phone-look && npm ci
 echo "On the phone open http://$(ipconfig getifaddr en0):4280"
 npx ng serve --host 0.0.0.0 --port 4280
 ```
@@ -31,7 +32,11 @@ On the phone, on the same Wi-Fi, open that address in the browser:
 
 Expected: the bar marks the page you are on, the EN / IT switch changes every label, the last row of each list can be scrolled clear of the bar, the chart's lines and its legend can be told apart, and nothing needs sideways scrolling.
 
-When you are done, press Ctrl-C on the Mac and delete `~/Downloads/fpvbuddy-look`.
+When you are done, press Ctrl-C on the Mac and delete the copy:
+
+```sh
+cd ~ && rm -rf ~/Projects/NERV/previews/fpvbuddy/phone-look
+```
 
 Over plain http the browser doesn't install the app or keep it for offline use; that is F-007-T04's check.
 
