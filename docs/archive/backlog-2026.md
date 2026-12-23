@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 1 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 3 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 1 | 0 |
@@ -1432,6 +1432,152 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Decisions | — |
 | Opened | 2026-12-22 |
 | Verification | Unit/integration 2026-12-22 (#158, CI green); Real-device 2026-12-22: the owner's reinstall, start line `build 4db148d`, LaunchAgent read afterwards |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+## Closed 2026-12-23
+
+### B-015
+
+**Test fixtures and the Gauntlet pack use the owner's real drone names**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | 2026-12-22 (audit): AGENTS.md says test data is neutral and invented, but 16 of the 36 cases of evals/gauntlet/fpvbuddy-v1.json (since tag fpvbuddy-v1-1.1.0, F-022-T03) and src/fpv-core/fleet.spec.ts (F-027-T01) use the names of the owner's three real drones. The repository is public. Low impact: names only, no serial, place or person. |
+| **Reproduce** | git grep -c Supernova -- evals src, compared with coordinator:F-027-T05, which names the owner's drones. |
+| **Check** | The fixtures and the pack use invented drone names; check:gauntlet, core:test and CI pass; the published tags stay as they are. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: B-015-T01 implemented on branch `fix/b-015-t01-invented-names` ([#162](https://github.com/voidbrain/FPVBuddy/pull/162)): invented names in the pack (now 1.2.1) and the spec; what each case tests is unchanged. Test: tools/fpvbuddy-mcp.test.ts, "uses only invented drone names in the gauntlet pack", committed first, failing. No model was run on the renamed cases. The published tags, the Git history and the records that quote the owner keep the old names. 2026-12-22: opened in [#156](https://github.com/voidbrain/FPVBuddy/pull/156); first step B-015-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-017
+
+**README says what FPVBuddy does and how to run it**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | README.md is mostly the Angular template: it does not say what the app shows, it names ng e2e although angular.json has no such target, and it calls the MCP tools read-only although some write. AGENTS.md says Angular v21 (package.json: 22), docs/mcp-tools.md opens with the same read-only claim, and docs/areas.json names an archived roadmap. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with src/app/app.routes.ts, angular.json and docs/mcp-tools.md. |
+| **Check** | README describes the three pages, the core and the MCP service, says the app shows demo data, and every command in it exists; AGENTS.md, mcp-tools.md and areas.json are corrected in words only. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: opened; first step B-017-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-115
+
+**Reconcile 🦺 Harness 14.8.1 to 14.12.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.12.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. FPVBuddy is on 14.8.1. |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.8.1. |
+| **Check** | check-harness --strict matches v14.12.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: opened; first step F-115-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-113
+
+**A PR that changes only records skips the heavy CI steps**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its step is closed; CI runs of both kinds.
+
+| | |
+|---|---|
+| **Issue** | CI runs every step on every PR (1.3 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
+| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
+| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its step is closed; CI runs of both kinds. 2026-12-22 ([#165](https://github.com/voidbrain/FPVBuddy/pull/165)): the Harness release F-113-T01 waited for is out (v14.12.0), so its prerequisite is recorded as met. This repository is still on 14.8.1. 2026-12-22: opened; first step F-113-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
 | Reviewed | 2026-12-22 |
 
 </details>
