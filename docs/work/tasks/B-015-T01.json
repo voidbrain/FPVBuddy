@@ -4,10 +4,11 @@
   "parent": "B-015",
   "title": "Give the fixtures and the Gauntlet cases invented drone names",
   "goal": "Give the fixtures and the Gauntlet cases invented drone names",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The fixtures and the pack use invented drone names; check:gauntlet, core:test and CI pass; the published tags stay as they are.",
-    "2026-12-22, implemented (#162): Pixel, Comet and Mango replace the three names in the 16 cases and in fleet.spec.ts; the pack is 1.2.1. Compared with 1.2.0: the 36 cases are equal once the names are mapped, and the 31 expected tool calls and their other arguments are the same. check:gauntlet passes"
+    "2026-12-22, implemented (#162): Pixel, Comet and Mango replace the three names in the 16 cases and in fleet.spec.ts; the pack is 1.2.1. Compared with 1.2.0: the 36 cases are equal once the names are mapped, and the 31 expected tool calls and their other arguments are the same. check:gauntlet passes",
+    "2026-12-23, closed (closing sweep): #162 merged on green CI"
   ],
   "dependsOn": [],
   "resources": [
@@ -30,10 +31,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
