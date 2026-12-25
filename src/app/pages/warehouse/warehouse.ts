@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
 import type { MessageKey, SpareRecord } from '../../../fpv-core/index';
 import { FleetService } from '../../services/fleet.service';
@@ -20,12 +20,14 @@ function stock(spare: SpareRecord): { status: MessageKey; tone: 'ok' | 'warn' | 
   templateUrl: './warehouse.html',
 })
 export class Warehouse {
-  private readonly spares = inject(FleetService).fleet.listSpares();
+  private readonly service = inject(FleetService);
+  protected readonly status = this.service.status;
   protected readonly i18n = inject(LocaleService);
 
-  protected readonly categories = [...new Set(this.spares.map((s) => s.category))].map(
-    (category) => {
-      const spares = this.spares.filter((s) => s.category === category);
+  protected readonly categories = computed(() => {
+    const allSpares = this.service.fleet().listSpares();
+    return [...new Set(allSpares.map((s) => s.category))].map((category) => {
+      const spares = allSpares.filter((s) => s.category === category);
       const newCount = spares.reduce((sum, s) => sum + s.newCount, 0);
       const usedCount = spares.reduce((sum, s) => sum + s.usedCount, 0);
       return {
@@ -38,6 +40,6 @@ export class Warehouse {
           ...stock(s),
         })),
       };
-    },
-  );
+    });
+  });
 }

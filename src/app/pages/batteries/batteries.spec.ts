@@ -1,15 +1,27 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { BatteryRegistry } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
+import type { StoreStatus } from '../../services/store.service';
+import { createDemoBatteryRegistry } from '../../testing/demo-fixtures';
 import { Batteries } from './batteries';
 
-function render(registry?: BatteryRegistry): HTMLElement {
+function render(
+  registry: BatteryRegistry = createDemoBatteryRegistry(),
+  status: StoreStatus = 'ready',
+): HTMLElement {
   TestBed.configureTestingModule({
     imports: [Batteries],
     providers: [
       provideRouter([]),
-      ...(registry ? [{ provide: BatteryRegistryService, useValue: { registry } }] : []),
+      {
+        provide: BatteryRegistryService,
+        useValue: {
+          registry: signal(registry).asReadonly(),
+          status: signal(status).asReadonly(),
+        },
+      },
     ],
   });
   const fixture = TestBed.createComponent(Batteries);
@@ -65,5 +77,35 @@ describe('batteries page on Bricks (F-008-T05)', () => {
   it('shows no chart when there is no battery', () => {
     const el = render(new BatteryRegistry());
     expect(el.querySelector('bx-bar-chart')).toBeNull();
+  });
+
+  it('shows unreachable and empty states in EN and IT without invented packs (F-114-T01)', () => {
+    const unreachableEn = render(new BatteryRegistry(), 'unreachable');
+    expect(unreachableEn.querySelector('bx-status-row')).toBeNull();
+    expect(unreachableEn.querySelector('bx-bar-chart')).toBeNull();
+    expect(unreachableEn.querySelector('bx-empty-state')?.textContent).toContain(
+      'Store unreachable',
+    );
+    expect(unreachableEn.textContent).not.toContain('Tattu');
+
+    TestBed.resetTestingModule();
+    const loadingEn = render(new BatteryRegistry(), 'loading');
+    expect(loadingEn.querySelector('bx-empty-state')?.textContent).toContain('Loading store');
+
+    localStorage.setItem('fpvbuddy.locale', 'it');
+    try {
+      TestBed.resetTestingModule();
+      const unreachableIt = render(new BatteryRegistry(), 'unreachable');
+      expect(unreachableIt.querySelector('bx-empty-state')?.textContent).toContain(
+        'Archivio non raggiungibile',
+      );
+      TestBed.resetTestingModule();
+      const emptyIt = render(new BatteryRegistry(), 'ready');
+      expect(emptyIt.querySelector('bx-empty-state')?.textContent).toContain(
+        'Ancora nessuna batteria',
+      );
+    } finally {
+      localStorage.removeItem('fpvbuddy.locale');
+    }
   });
 });

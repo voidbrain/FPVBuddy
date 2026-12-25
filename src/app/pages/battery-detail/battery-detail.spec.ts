@@ -1,11 +1,29 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { BatteryRegistry } from '../../../fpv-core/index';
 import { routes } from '../../app.routes';
+import { BatteryRegistryService } from '../../services/battery-registry.service';
+import type { StoreStatus } from '../../services/store.service';
+import { createDemoBatteryRegistry } from '../../testing/demo-fixtures';
 
-async function open(url: string): Promise<HTMLElement> {
+async function open(
+  url: string,
+  registry: BatteryRegistry = createDemoBatteryRegistry(),
+  status: StoreStatus = 'ready',
+): Promise<HTMLElement> {
   TestBed.configureTestingModule({
-    providers: [provideRouter(routes, withComponentInputBinding())],
+    providers: [
+      provideRouter(routes, withComponentInputBinding()),
+      {
+        provide: BatteryRegistryService,
+        useValue: {
+          registry: signal(registry).asReadonly(),
+          status: signal(status).asReadonly(),
+        },
+      },
+    ],
   });
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl(url);
@@ -55,5 +73,24 @@ describe('battery list and detail route (F-025-T03)', () => {
   it('says so for an unknown battery', async () => {
     const el = await open('/batteries/nope');
     expect(el.textContent).toContain('Battery not found');
+  });
+
+  it('says when the store is unreachable or loading in EN and IT (F-114-T01)', async () => {
+    const unreachableEn = await open('/batteries/bat-1', new BatteryRegistry(), 'unreachable');
+    expect(unreachableEn.textContent).toContain('Store unreachable');
+    expect(unreachableEn.textContent).not.toContain('Battery not found');
+
+    TestBed.resetTestingModule();
+    const loadingEn = await open('/batteries/bat-1', new BatteryRegistry(), 'loading');
+    expect(loadingEn.textContent).toContain('Loading store');
+
+    localStorage.setItem('fpvbuddy.locale', 'it');
+    try {
+      TestBed.resetTestingModule();
+      const unreachableIt = await open('/batteries/bat-1', new BatteryRegistry(), 'unreachable');
+      expect(unreachableIt.textContent).toContain('Archivio non raggiungibile');
+    } finally {
+      localStorage.removeItem('fpvbuddy.locale');
+    }
   });
 });

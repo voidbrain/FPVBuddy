@@ -4,7 +4,7 @@
   "parent": "F-114",
   "title": "The pages read the service's store instead of the invented data",
   "goal": "The pages read the service's store instead of the invented data",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "The batteries, drones and warehouse pages read the store the MCP tools read, through a read-only answer on the loopback address for the app's own page; the invented packs and fleet stay only in tests and are never shown as the owner's",
     "Two programs never write one store: the page writes nothing in this step; the MCP tools, their address and their access stay as they are",

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BxBarChart, type BarChartDatum } from '@voidbrain/bricks/components';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
@@ -55,20 +55,27 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
 })
 export class Batteries {
   protected readonly i18n = inject(LocaleService);
-  private readonly registry = inject(BatteryRegistryService).registry;
-  private readonly all = this.registry.list();
+  private readonly service = inject(BatteryRegistryService);
+  protected readonly status = this.service.status;
+  private readonly all = computed(() => this.service.registry().list());
 
   /** Charge cycles per week across the fleet, retired packs included (F-025-T02). */
-  protected readonly cyclesPerWeek: BarChartDatum[] = countCyclesPerWeek(
-    this.all.flatMap((b) => this.registry.usageHistory(b.id)),
-  ).map((w) => ({ label: w.weekStart, value: w.cycles }));
+  protected readonly cyclesPerWeek = computed<BarChartDatum[]>(() => {
+    const registry = this.service.registry();
+    return countCyclesPerWeek(this.all().flatMap((b) => registry.usageHistory(b.id))).map((w) => ({
+      label: w.weekStart,
+      value: w.cycles,
+    }));
+  });
 
-  protected readonly groups: BatteryGroup[] = GROUPS.map((g) => ({
-    ...g,
-    batteries: this.all.filter((b) => !b.retiredAt && b.currentState === g.state),
-  })).filter((g) => g.batteries.length > 0);
+  protected readonly groups = computed<BatteryGroup[]>(() =>
+    GROUPS.map((g) => ({
+      ...g,
+      batteries: this.all().filter((b) => !b.retiredAt && b.currentState === g.state),
+    })).filter((g) => g.batteries.length > 0),
+  );
 
-  protected readonly retired = this.all.filter((b) => b.retiredAt);
+  protected readonly retired = computed(() => this.all().filter((b) => b.retiredAt));
 
   protected description(b: BatteryRecord): string {
     return `${b.brand} ${b.batteryType} ${b.capacityMah}mAh`;
