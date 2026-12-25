@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "rootDir": ".",
+    "outDir": "./dist/app",
+    "types": ["node"],
+    "declaration": false,
+    "sourceMap": true
+  },
+  "include": [
+    "tools/fpvbuddy-app.ts",
+    "tools/fpvbuddy-app-install.ts",
+    "tools/fpvbuddy-app-install.test.ts",
+    "tools/fpvbuddy-app-server.ts",
+    "tools/fpvbuddy-app-server.test.ts",
+    "tools/fpvbuddy-serve.ts",
+    "tools/fpvbuddy-read.ts",
+    "tools/fpvbuddy-store.ts",
+    "src/fpv-core/**/*.ts"
+  ],
+  "exclude": ["src/fpv-core/**/*.spec.ts", "src/fpv-core/dist/**"]
+}
