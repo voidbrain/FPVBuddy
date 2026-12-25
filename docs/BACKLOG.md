@@ -391,9 +391,9 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.75 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-114-T01 — The pages read the service's store instead of the invented data (Implemented; verification pending).
+💻 **→** Next: F-114-T02 — Install, start and stop the app without ng serve (Ready).
 
 | | |
 |---|---|
@@ -403,11 +403,18 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-114-t01"></a>F-114-T01 — The pages read the service's store instead of the invented data | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-114-T02](#f-114-t02) | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented |
-| 🟡 Medium | <a id="f-114-t02"></a>F-114-T02 — Install, start and stop the app without ng serve | 1.25 h | 0 h | 1.25 h | Planned | [F-114-T01](#f-114-t01) | — | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded |
-| 🟡 Medium | **Total** | 3.75 h | 0 h (0 of 2 steps recorded) | 3.75 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-114-t02"></a>F-114-T02 — Install, start and stop the app without ng serve | 1.25 h | 0 h | 1.25 h | Ready | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #181](https://github.com/voidbrain/FPVBuddy/pull/181) ready to build |
+| 🟡 Medium | **Total** | 3.75 h | 0 h (0 of 2 steps recorded) | 1.25 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-114-t01"></a>F-114-T01 — The pages read the service's store instead of the invented data | 2.5 h | 0 h | Completed | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -416,7 +423,7 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-114-T01: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented · F-114-T02: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded. — |
+| PR / evidence | Steps: F-114-T01: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented · F-114-T02: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #181](https://github.com/voidbrain/FPVBuddy/pull/181) ready to build. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

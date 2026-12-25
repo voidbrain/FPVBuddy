@@ -4,7 +4,7 @@
   "parent": "F-114",
   "title": "The pages read the service's store instead of the invented data",
   "goal": "The pages read the service's store instead of the invented data",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The batteries, drones and warehouse pages read the store the MCP tools read, through a read-only answer on the loopback address for the app's own page; the invented packs and fleet stay only in tests and are never shown as the owner's",
     "Two programs never write one store: the page writes nothing in this step; the MCP tools, their address and their access stay as they are",
@@ -31,7 +31,7 @@
     "estimate": "2.5 h agent",
     "basis": "Estimated 2026-12-22 at agent speed. Two seeded services to replace and one read route. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 2.5,
+    "agentHours": 0,
     "baselineAgentHours": 2.5,
     "estimateAgentHours": 2.5
   },
