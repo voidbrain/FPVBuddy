@@ -24,7 +24,18 @@ npm start                        # http://localhost:4200
 npm test -- --watch=false        # unit tests (Vitest)
 npm run build                    # production build in dist/
 npm run test:axe                 # accessibility check of the built pages (needs Google Chrome)
-npm run core:build && npm run core:test   # the core package, then the MCP service's tests
+npm run core:build && npm run core:test   # the core package, then the MCP service and app tests
+```
+
+## Installed app
+
+Install a built copy into `~/.fpvbuddy` that runs on demand through `launchd` on `http://127.0.0.1:4350` without a terminal or `npm`, reading the durable store (default `~/.fpvbuddy/data` or `FPVBUDDY_DATA_DIR`) in read-only mode without touching it or the MCP service:
+
+```bash
+npm run app -- install     # build, copy to ~/.fpvbuddy, verify and start
+npm run app -- start       # start via launchd
+npm run app -- stop        # stop via launchd
+npm run app -- uninstall   # stop and remove the installed copy; leaves the store untouched
 ```
 
 ## The core and the MCP service
