@@ -4,7 +4,7 @@
   "parent": "F-114",
   "title": "Install, start and stop the app without ng serve",
   "goal": "Install, start and stop the app without ng serve",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "One command installs a built copy outside the checkout with a launchd label; start and stop go through launchd, not at login (NERV starts it on the owner's tap), with no terminal and no npm once installed",
     "It listens on the loopback address only, on a port of its own, and answers only its own page there; no new address on the network",
