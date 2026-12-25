@@ -1,12 +1,26 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FleetStore } from '../../../fpv-core/index';
 import { FleetService } from '../../services/fleet.service';
+import type { StoreStatus } from '../../services/store.service';
+import { createDemoFleetStore } from '../../testing/demo-fixtures';
 import { Drones } from './drones';
 
-function render(fleet?: FleetStore): HTMLElement {
+function render(
+  fleet: FleetStore = createDemoFleetStore(),
+  status: StoreStatus = 'ready',
+): HTMLElement {
   TestBed.configureTestingModule({
     imports: [Drones],
-    providers: fleet ? [{ provide: FleetService, useValue: { fleet } }] : [],
+    providers: [
+      {
+        provide: FleetService,
+        useValue: {
+          fleet: signal(fleet).asReadonly(),
+          status: signal(status).asReadonly(),
+        },
+      },
+    ],
   });
   const fixture = TestBed.createComponent(Drones);
   fixture.detectChanges();
@@ -74,6 +88,31 @@ describe('drones page on Bricks (F-011-T04)', () => {
     const el = render(fleet);
     const empty = Array.from(el.querySelectorAll('[data-drone-log] bx-empty-state')).map(text);
     expect(empty).toEqual([expect.stringContaining('No log entries')]);
+  });
+
+  it('shows unreachable and empty states in EN and IT without invented drones (F-114-T01)', () => {
+    const unreachableEn = render(new FleetStore(), 'unreachable');
+    expect(unreachableEn.querySelectorAll('bx-status-row').length).toBe(0);
+    expect(text(unreachableEn.querySelector('bx-empty-state')!)).toContain('Store unreachable');
+    expect(text(unreachableEn)).not.toContain('Wren');
+
+    TestBed.resetTestingModule();
+    const loadingEn = render(new FleetStore(), 'loading');
+    expect(text(loadingEn.querySelector('bx-empty-state')!)).toContain('Loading store');
+
+    localStorage.setItem('fpvbuddy.locale', 'it');
+    try {
+      TestBed.resetTestingModule();
+      const unreachableIt = render(new FleetStore(), 'unreachable');
+      expect(text(unreachableIt.querySelector('bx-empty-state')!)).toContain(
+        'Archivio non raggiungibile',
+      );
+      TestBed.resetTestingModule();
+      const emptyIt = render(new FleetStore(), 'ready');
+      expect(text(emptyIt.querySelector('bx-empty-state')!)).toContain('Ancora nessun drone');
+    } finally {
+      localStorage.removeItem('fpvbuddy.locale');
+    }
   });
 });
 

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "batteries": [
+    {
+      "id": "fixture-pack-1",
+      "packNumber": 1,
+      "label": "Pack #1",
+      "brand": "VoltCraft",
+      "batteryType": "LiPo 6S",
+      "cellCount": 6,
+      "capacityMah": 1300,
+      "purchaseDate": "2026-04-01",
+      "currentState": "charged",
+      "cycles": 3,
+      "createdAt": "2026-04-01T10:00:00.000Z"
+    }
+  ],
+  "usageHistory": {
+    "fixture-pack-1": [
+      {
+        "id": "u-1",
+        "batteryId": "fixture-pack-1",
+        "state": "charged",
+        "recordedAt": "2026-05-04T08:00:00.000Z"
+      },
+      {
+        "id": "u-2",
+        "batteryId": "fixture-pack-1",
+        "state": "discharged",
+        "recordedAt": "2026-05-04T18:00:00.000Z"
+      }
+    ]
+  },
+  "resistanceHistory": {
+    "fixture-pack-1": [
+      {
+        "id": "r-1",
+        "batteryId": "fixture-pack-1",
+        "valuesMohm": [2.2, 2.3, 2.2, 2.4, 2.3, 2.2],
+        "cyclesAtRecord": 0,
+        "recordedAt": "2026-04-01T10:00:00.000Z"
+      }
+    ]
+  },
+  "drones": [
+    {
+      "id": "fixture-drone-1",
+      "name": "Zephyr",
+      "frame": "Nimbus 5",
+      "createdAt": "2026-04-01T10:00:00.000Z"
+    }
+  ],
+  "parts": {
+    "fixture-drone-1": [
+      {
+        "id": "part-1",
+        "droneId": "fixture-drone-1",
+        "category": "motor",
+        "position": "front-left",
+        "componentModel": "Nova 2207",
+        "status": "installed",
+        "installedAt": "2026-04-01T10:00:00.000Z"
+      }
+    ]
+  },
+  "spares": [
+    {
+      "id": "spare-1",
+      "componentModel": "Nova 2207",
+      "category": "motor",
+      "newCount": 2,
+      "usedCount": 1,
+      "updatedAt": "2026-04-01T10:00:00.000Z"
+    }
+  ],
+  "crashes": [],
+  "droneLog": []
+}

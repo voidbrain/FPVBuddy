@@ -1,9 +1,20 @@
 import { TestBed } from '@angular/core/testing';
 import { LOCALE_STORAGE_KEY } from '../fpv-core/index';
 import { Warehouse } from './pages/warehouse/warehouse';
+import { STORE_FETCHER, StoreService } from './services/store.service';
+import { createDemoStoreSnapshot, createJsonResponse } from './testing/demo-fixtures';
 
 async function render(): Promise<{ el: HTMLElement; settle: () => Promise<void> }> {
+  TestBed.configureTestingModule({
+    providers: [
+      {
+        provide: STORE_FETCHER,
+        useValue: () => Promise.resolve(createJsonResponse(createDemoStoreSnapshot())),
+      },
+    ],
+  });
   const fixture = TestBed.createComponent(Warehouse);
+  await TestBed.inject(StoreService).ready;
   await fixture.whenStable();
   return {
     el: fixture.nativeElement as HTMLElement,

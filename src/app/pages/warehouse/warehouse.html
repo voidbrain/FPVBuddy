@@ -4,11 +4,18 @@
   class="pt-20 pb-64 px-4 max-w-2xl mx-auto overflow-y-auto"
   style="max-height: calc(100vh - 60px)"
 >
-  @if (categories.length === 0) {
+  @if (status() === 'unreachable') {
+    <bx-empty-state
+      [title]="i18n.t('store.unreachable')"
+      [hint]="i18n.t('store.unreachableHint')"
+    />
+  } @else if (status() === 'loading') {
+    <bx-empty-state [title]="i18n.t('store.loading')" [hint]="i18n.t('store.loadingHint')" />
+  } @else if (categories().length === 0) {
     <bx-empty-state [title]="i18n.t('warehouse.empty')" [hint]="i18n.t('warehouse.emptyHint')" />
   } @else {
     <div class="space-y-10">
-      @for (group of categories; track group.category) {
+      @for (group of categories(); track group.category) {
         <section>
           <h2
             class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"

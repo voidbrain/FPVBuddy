@@ -41,11 +41,14 @@ export interface FallbackLog {
   set(state: StorageReminderFallbackState): void;
 }
 
-export interface FpvBuddyStore<T = unknown> {
+export interface FpvBuddyReadOnlyStore {
   registry: BatteryRegistry;
   fleet: FleetStore;
   builds: BuildStore;
   docs: ManufacturerDocStore;
+}
+
+export interface FpvBuddyStore<T = unknown> extends FpvBuddyReadOnlyStore {
   /** The journaled fleet storage; its transaction also batches battery writes into one journal write (F-017-T02). */
   fleetStorage: FleetStorage;
   /** F-017-T02: the exports already imported, so a second run over one is refused. */
@@ -93,16 +96,28 @@ function parseEntry(line: string, allowed: Record<Kind, Set<string>>): Entry {
   return { t: kind as Kind, m: entry['m'], a: entry['a'] };
 }
 
-export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T> {
-  mkdirSync(dataDir, { recursive: true, mode: 0o700 });
-  const path = join(dataDir, JOURNAL_FILE);
+function createRawStorages() {
   const raw = {
     battery: createInMemoryBatteryStorage(),
     fleet: createInMemoryFleetStorage(),
     build: createInMemoryBuildStorage(),
     doc: createInMemoryManufacturerDocStorage(),
   };
-  const allowed = { battery: mutators(raw.battery), fleet: mutators(raw.fleet), build: mutators(raw.build), doc: mutators(raw.doc) };
+  const allowed: Record<Kind, Set<string>> = {
+    battery: mutators(raw.battery),
+    fleet: mutators(raw.fleet),
+    build: mutators(raw.build),
+    doc: mutators(raw.doc),
+  };
+  return { raw, allowed };
+}
+
+function replayJournal<T>(
+  path: string,
+  raw: ReturnType<typeof createRawStorages>['raw'],
+  allowed: Record<Kind, Set<string>>,
+  truncatePartial: boolean,
+) {
   const requests = new Map<string, T>();
   let fallback: StorageReminderFallbackState | undefined;
   const imported = new Set<string>();
@@ -111,8 +126,10 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
     const text = readFileSync(path, 'utf8');
     const lines = text.split('\n');
     const last = lines.pop() ?? '';
-    // A crash mid-write leaves a last line without its newline: drop it before appending.
-    if (last !== '') truncateSync(path, Buffer.byteLength(text) - Buffer.byteLength(last));
+    // A crash mid-write leaves a last line without its newline: writers drop it before appending, readers skip it in memory.
+    if (last !== '' && truncatePartial) {
+      truncateSync(path, Buffer.byteLength(text) - Buffer.byteLength(last));
+    }
     lines.forEach((line, index) => {
       if (line === '') return;
       let entry: Entry;
@@ -127,6 +144,46 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
       else (raw[entry.t] as unknown as Record<string, (...args: unknown[]) => unknown>)[entry.m]!(...entry.a);
     });
   }
+
+  return { requests, fallback, imported };
+}
+
+/** Opens the journal read-only without creating files, truncating torn lines, or allowing writes (F-114-T01). */
+export function openFpvBuddyStoreReadOnly(dataDir: string): FpvBuddyReadOnlyStore {
+  const path = join(dataDir, JOURNAL_FILE);
+  const { raw, allowed } = createRawStorages();
+  replayJournal(path, raw, allowed, false);
+
+  function readOnly<S extends object>(kind: Kind, storage: S): S {
+    return new Proxy(storage, {
+      get(target, key, receiver) {
+        const value = Reflect.get(target, key, receiver) as unknown;
+        if (typeof value !== 'function' || typeof key !== 'string') return value;
+        if (key === 'transaction' || allowed[kind].has(key)) {
+          return () => {
+            throw new Error('FPVBuddy store is read-only.');
+          };
+        }
+        return value;
+      },
+    });
+  }
+
+  return {
+    registry: new BatteryRegistry(readOnly<BatteryStorage>('battery', raw.battery)),
+    fleet: new FleetStore(readOnly<FleetStorage>('fleet', raw.fleet)),
+    builds: new BuildStore(readOnly<BuildStorage>('build', raw.build)),
+    docs: new ManufacturerDocStore(readOnly<ManufacturerDocStorage>('doc', raw.doc)),
+  };
+}
+
+export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T> {
+  mkdirSync(dataDir, { recursive: true, mode: 0o700 });
+  const path = join(dataDir, JOURNAL_FILE);
+  const { raw, allowed } = createRawStorages();
+  const replayed = replayJournal<T>(path, raw, allowed, true);
+  const { requests, imported } = replayed;
+  let fallback = replayed.fallback;
 
   const fd = openSync(path, 'a', 0o600);
   let pending: Entry[] | undefined;

@@ -393,7 +393,7 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 3.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-114-T01 — The pages read the service's store instead of the invented data (Ready).
+💻 **→** Next: F-114-T01 — The pages read the service's store instead of the invented data (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -405,7 +405,7 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-114-t01"></a>F-114-T01 — The pages read the service's store instead of the invented data | 2.5 h | 0 h | 2.5 h | Ready | — | [F-114-T02](#f-114-t02) | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready |
+| 🟡 Medium | <a id="f-114-t01"></a>F-114-T01 — The pages read the service's store instead of the invented data | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-114-T02](#f-114-t02) | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented |
 | 🟡 Medium | <a id="f-114-t02"></a>F-114-T02 — Install, start and stop the app without ng serve | 1.25 h | 0 h | 1.25 h | Planned | [F-114-T01](#f-114-t01) | — | fleet-and-mcp | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded |
 | 🟡 Medium | **Total** | 3.75 h | 0 h (0 of 2 steps recorded) | 3.75 h | 0 of 2 completed | | | | |
 
@@ -416,7 +416,7 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-114-T01: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready · F-114-T02: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded. — |
+| PR / evidence | Steps: F-114-T01: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented · F-114-T02: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
