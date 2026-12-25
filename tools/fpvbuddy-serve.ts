@@ -19,9 +19,9 @@ const dataDir = resolveDataDir(process.env);
 const server = await startFpvBuddyAppServer({ pageDir, dataDir, port, version });
 process.stdout.write(`FPVBuddy ${version} on http://127.0.0.1:${port}\n`);
 
-// Finish any read in hand and drop idle keep-alive sockets; launchd allows 20 seconds on SIGTERM.
+// Finishes the read in hand, a small file; then drops every connection, also one whose request never ends.
 process.once('SIGTERM', () => {
   server.close(() => process.exit(0));
   server.closeIdleConnections();
-  setTimeout(() => server.closeAllConnections(), 15_000).unref();
+  setTimeout(() => server.closeAllConnections(), 1_000).unref();
 });

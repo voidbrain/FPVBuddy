@@ -247,7 +247,7 @@ describe('FPVBuddy installed app server (F-114-T02)', () => {
     assert.equal(moved.busy, false);
   });
 
-  it('ends cleanly on SIGTERM within 20 seconds even with an idle keep-alive socket', async () => {
+  it('ends cleanly on SIGTERM within 20 seconds even with a request that never ends', async () => {
     const dir = tempDir();
     const versionDir = join(dir, 'app');
     const serverDir = join(versionDir, 'server');
@@ -294,10 +294,12 @@ describe('FPVBuddy installed app server (F-114-T02)', () => {
       }
       assert.equal(ready, true, 'serve entrypoint should answer /app/health');
 
-      // Hold an idle TCP connection open; SIGTERM must drop idle sockets and exit promptly.
+      // A connection whose request never ends is not idle to Node; the exit must not wait for it.
       const idle = createConnection({ host: '127.0.0.1', port });
       await new Promise<void>((done) => idle.once('connect', done));
       idle.on('error', () => undefined);
+      idle.write('GET / HTTP/1.1\r\nHost: 127');
+      await new Promise((done) => setTimeout(done, 200));
 
       const startedAt = Date.now();
       const exitCode = await new Promise<number | null>((resolve) => {
