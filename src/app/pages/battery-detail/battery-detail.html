@@ -11,7 +11,14 @@
     {{ i18n.t('detail.back') }}
   </a>
 
-  @if (battery(); as b) {
+  @if (status() === 'unreachable') {
+    <bx-empty-state
+      [title]="i18n.t('store.unreachable')"
+      [hint]="i18n.t('store.unreachableHint')"
+    />
+  } @else if (status() === 'loading') {
+    <bx-empty-state [title]="i18n.t('store.loading')" [hint]="i18n.t('store.loadingHint')" />
+  } @else if (battery(); as b) {
     <h2 class="font-headline text-lg font-bold text-on-surface mt-4">
       {{ i18n.t('battery.title', { number: b.packNumber }) }}
     </h2>

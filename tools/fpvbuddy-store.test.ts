@@ -1,9 +1,12 @@
-import { appendFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer, request as httpRequest, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, it } from 'node:test';
+import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { openFpvBuddyStore, resolveDataDir } from './fpvbuddy-store.js';
+import { hydrateStoreSnapshot, parseStoreSnapshot } from '../src/fpv-core/index.js';
+import { openFpvBuddyStore, openFpvBuddyStoreReadOnly, resolveDataDir } from './fpvbuddy-store.js';
+import { createFpvBuddyReadHandler, isAllowedLoopbackRequest, READ_STORE_PATH } from './fpvbuddy-read.js';
 
 const battery = {
   id: 'battery-3',
@@ -191,5 +194,175 @@ describe('Builds and manufacturer docs in the durable store (F-015-T07)', () => 
     const saved = openFpvBuddyStore(dir).builds.getBuild('Example Five');
     assert.deepEqual(saved?.components.map((c) => c.model), ['Other FC']);
     assert.deepEqual(saved?.wiring, []);
+  });
+});
+
+describe('FPVBuddy read-only store and loopback read route (F-114-T01)', () => {
+  let server: Server | undefined;
+
+  afterEach(async () => {
+    if (server?.listening) {
+      await new Promise<void>((resolve, reject) => server!.close((err) => (err ? reject(err) : resolve())));
+    }
+    server = undefined;
+  });
+
+  function rawRequest(options: {
+    port: number;
+    method: string;
+    path: string;
+    headers?: Record<string, string>;
+  }): Promise<{ status: number; headers: Record<string, string | string[] | undefined>; body: string }> {
+    return new Promise((resolve, reject) => {
+      const req = httpRequest(
+        { host: '127.0.0.1', port: options.port, method: options.method, path: options.path, headers: options.headers },
+        (res) => {
+          const chunks: Buffer[] = [];
+          res.on('data', (chunk: Buffer) => chunks.push(chunk));
+          res.on('end', () =>
+            resolve({
+              status: res.statusCode ?? 0,
+              headers: res.headers,
+              body: Buffer.concat(chunks).toString('utf8'),
+            }),
+          );
+        },
+      );
+      req.on('error', reject);
+      req.end();
+    });
+  }
+
+  function assertNoCorsHeaders(headers: Record<string, string | string[] | undefined>): void {
+    const cors = Object.keys(headers).filter((name) => name.toLowerCase().startsWith('access-control-'));
+    assert.deepEqual(cors, []);
+  }
+
+  it('opens the journal read-only without creating missing dirs, truncating torn lines, or allowing writes', () => {
+    const missing = join(tempDir(), 'does-not-exist');
+    const empty = openFpvBuddyStoreReadOnly(missing);
+    assert.deepEqual(empty.registry.list(), []);
+    assert.deepEqual(empty.fleet.listDrones(), []);
+    assert.equal(existsSync(missing), false);
+
+    const dir = tempDir();
+    const writer = openFpvBuddyStore(dir);
+    writer.registry.register(battery);
+    const torn = '{"t":"battery","m":"insertUs';
+    appendFileSync(join(dir, 'fpvbuddy.jsonl'), torn);
+    const before = readFileSync(join(dir, 'fpvbuddy.jsonl'), 'utf8');
+
+    const reader = openFpvBuddyStoreReadOnly(dir);
+    assert.equal(reader.registry.list().length, 1);
+    assert.equal(readFileSync(join(dir, 'fpvbuddy.jsonl'), 'utf8'), before);
+    assert.throws(() => reader.registry.recordState('battery-3', 'charged'), /read-only/i);
+    assert.throws(() => reader.fleet.addDrone({ name: 'Nope' }), /read-only/i);
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('checks Host and Origin strictly for loopback requests', () => {
+    assert.equal(isAllowedLoopbackRequest('127.0.0.1:8788', undefined, '127.0.0.1', 8788), true);
+    assert.equal(isAllowedLoopbackRequest('127.0.0.1:8788', 'http://127.0.0.1:8788', '127.0.0.1', 8788), true);
+    assert.equal(isAllowedLoopbackRequest(undefined, undefined, '127.0.0.1', 8788), false);
+    assert.equal(isAllowedLoopbackRequest('attacker.example:8788', undefined, '127.0.0.1', 8788), false);
+    assert.equal(isAllowedLoopbackRequest('attacker@127.0.0.1:8788', undefined, '127.0.0.1', 8788), false);
+    assert.equal(isAllowedLoopbackRequest('127.0.0.1:9999', undefined, '127.0.0.1', 8788), false);
+    assert.equal(isAllowedLoopbackRequest('127.0.0.1:8788', 'https://attacker.example', '127.0.0.1', 8788), false);
+    assert.equal(isAllowedLoopbackRequest('127.0.0.1:8788', 'http://127.0.0.1:9999', '127.0.0.1', 8788), false);
+    assert.equal(isAllowedLoopbackRequest('127.0.0.1:8788', 'https://127.0.0.1:8788', '127.0.0.1', 8788), false);
+    assert.equal(isAllowedLoopbackRequest('127.0.0.1:8788', 'null', '127.0.0.1', 8788), false);
+  });
+
+  it('serves a live read-only snapshot of the durable store on 127.0.0.1 with GET only and no CORS header', async () => {
+    const dir = tempDir();
+    const writer = openFpvBuddyStore(dir);
+    writer.registry.register(battery);
+    writer.registry.recordState('battery-3', 'charged', '2026-02-02T10:00:00.000Z');
+    writer.registry.recordState('battery-3', 'discharged', '2026-02-02T18:00:00.000Z');
+    writer.fleet.addDrone({ id: 'drone-1', name: 'Zephyr', frame: 'Nimbus 5', notes: 'Private drone note', createdAt: '2026-02-01T00:00:00.000Z' });
+    writer.fleet.setPart({ droneIdOrName: 'Zephyr', category: 'motor', position: 'front-left', componentModel: 'Nova 2207', installedAt: '2026-02-01T00:00:00.000Z' });
+    writer.fleet.upsertSpare({ componentModel: 'Nova 2207', category: 'motor', newCount: 3, usedCount: 1, notes: 'Private spare note', updatedAt: '2026-02-01T00:00:00.000Z' });
+    writer.fleet.addDroneLog({ drone: 'Zephyr', kind: 'check', part: 'Front left motor', text: 'Checked bell', date: '2026-02-03T09:00:00.000Z' });
+    writer.fleet.recordCrash({ droneName: 'Zephyr', category: 'motor', position: 'front-left', damage: 'Bent shaft', crashedAt: '2026-02-04T10:00:00.000Z' });
+
+    let boundPort = 0;
+    const handler = createFpvBuddyReadHandler({ dataDir: dir, allowedHost: '127.0.0.1', allowedPort: () => boundPort });
+    server = createServer((req, res) => handler(req, res));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    boundPort = address.port;
+
+    const ok = await rawRequest({
+      port: boundPort,
+      method: 'GET',
+      path: READ_STORE_PATH,
+      headers: { host: `127.0.0.1:${boundPort}`, origin: `http://127.0.0.1:${boundPort}` },
+    });
+    assert.equal(ok.status, 200);
+    assert.match(String(ok.headers['content-type']), /^application\/json/);
+    assert.equal(ok.headers['cache-control'], 'no-store');
+    assertNoCorsHeaders(ok.headers);
+    assert.equal(ok.body.includes('Private drone note'), false);
+    assert.equal(ok.body.includes('Private spare note'), false);
+
+    // Join: parse and hydrate the exact HTTP answer back into core stores.
+    const hydrated = hydrateStoreSnapshot(parseStoreSnapshot(JSON.parse(ok.body)));
+    assert.deepEqual(hydrated.registry.list(), writer.registry.list());
+    assert.deepEqual(hydrated.registry.usageHistory('battery-3'), writer.registry.usageHistory('battery-3'));
+    assert.deepEqual(hydrated.registry.resistanceHistory('battery-3'), writer.registry.resistanceHistory('battery-3'));
+    assert.deepEqual(hydrated.fleet.listDrones().map((d) => [d.name, d.frame]), [['Zephyr', 'Nimbus 5']]);
+    assert.deepEqual(hydrated.fleet.listParts('drone-1'), writer.fleet.listParts('drone-1'));
+    assert.deepEqual(hydrated.fleet.listSpares().map((s) => [s.componentModel, s.newCount, s.usedCount]), [['Nova 2207', 3, 1]]);
+    assert.deepEqual(hydrated.fleet.listCrashes().map((c) => c.damage), ['Bent shaft']);
+    assert.deepEqual(hydrated.fleet.listDroneLog({ drone: 'drone-1' }).map((e) => e.text), ['Checked bell']);
+
+    // Sees a subsequent write from the durable store on the next GET without restart.
+    writer.fleet.addDrone({ id: 'drone-2', name: 'Kite', frame: 'Three-inch', createdAt: '2026-02-05T00:00:00.000Z' });
+    const fresh = await rawRequest({ port: boundPort, method: 'GET', path: READ_STORE_PATH, headers: { host: `127.0.0.1:${boundPort}` } });
+    assert.equal(fresh.status, 200);
+    assert.deepEqual(
+      hydrateStoreSnapshot(parseStoreSnapshot(JSON.parse(fresh.body))).fleet.listDrones().map((d) => d.name),
+      ['Kite', 'Zephyr'],
+    );
+
+    // Refuses non-GET methods, foreign Host, foreign Origin and unknown paths with no CORS header.
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'HEAD']) {
+      const denied = await rawRequest({ port: boundPort, method, path: READ_STORE_PATH, headers: { host: `127.0.0.1:${boundPort}` } });
+      assert.equal(denied.status, 405, method);
+      assert.equal(denied.headers['allow'], 'GET');
+      assertNoCorsHeaders(denied.headers);
+    }
+    const badHost = await rawRequest({ port: boundPort, method: 'GET', path: READ_STORE_PATH, headers: { host: 'attacker.example' } });
+    assert.equal(badHost.status, 403);
+    assertNoCorsHeaders(badHost.headers);
+    const badOrigin = await rawRequest({
+      port: boundPort,
+      method: 'GET',
+      path: READ_STORE_PATH,
+      headers: { host: `127.0.0.1:${boundPort}`, origin: 'https://attacker.example' },
+    });
+    assert.equal(badOrigin.status, 403);
+    assertNoCorsHeaders(badOrigin.headers);
+    for (const [site, status] of [['cross-site', 403], ['same-site', 403], ['same-origin', 200]] as const) {
+      const asked = await rawRequest({
+        port: boundPort,
+        method: 'GET',
+        path: READ_STORE_PATH,
+        headers: { host: `127.0.0.1:${boundPort}`, 'sec-fetch-site': site },
+      });
+      assert.equal(asked.status, status, site);
+    }
+    const notFound = await rawRequest({ port: boundPort, method: 'GET', path: '/fpvbuddy/mcp', headers: { host: `127.0.0.1:${boundPort}` } });
+    assert.equal(notFound.status, 404);
+    assertNoCorsHeaders(notFound.headers);
+
+    // Corrupt journal returns 503 with no CORS header.
+    writeFileSync(join(dir, 'fpvbuddy.jsonl'), 'not json\n');
+    const broken = await rawRequest({ port: boundPort, method: 'GET', path: READ_STORE_PATH, headers: { host: `127.0.0.1:${boundPort}` } });
+    assert.equal(broken.status, 503);
+    assertNoCorsHeaders(broken.headers);
+
+    rmSync(dir, { recursive: true, force: true });
   });
 });

@@ -5,6 +5,7 @@ import {
   type LineChartBand,
   type LineChartSeries,
 } from '@voidbrain/bricks/components';
+import { BxEmptyState } from '@voidbrain/bricks/patterns';
 import { buildCellResistanceSeries } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { LocaleService } from '../../services/locale.service';
@@ -14,23 +15,24 @@ import { Footer } from '../../shared/UI/footer/footer';
 /** One battery and its per-cell resistance against cycle count, with the retirement band (F-025-T04). */
 @Component({
   selector: 'app-battery-detail',
-  imports: [Header, Footer, RouterLink, BxLineChart],
+  imports: [Header, Footer, RouterLink, BxLineChart, BxEmptyState],
   templateUrl: './battery-detail.html',
 })
 export class BatteryDetail {
-  private readonly registry = inject(BatteryRegistryService).registry;
+  private readonly service = inject(BatteryRegistryService);
+  protected readonly status = this.service.status;
   protected readonly i18n = inject(LocaleService);
 
   /** The `:id` route parameter. */
   readonly id = input.required<string>();
 
-  protected readonly battery = computed(() => this.registry.get(this.id()));
+  protected readonly battery = computed(() => this.service.registry().get(this.id()));
 
   /** One line per cell; the band runs from the retirement line up, so a cell entering it must retire. */
   protected readonly chart = computed(() => {
     const battery = this.battery();
     const s = battery
-      ? buildCellResistanceSeries(battery, this.registry.resistanceHistory(battery.id))
+      ? buildCellResistanceSeries(battery, this.service.registry().resistanceHistory(battery.id))
       : null;
     if (!s || s.state !== 'ok') {
       return { series: [] as LineChartSeries[], bands: [] as LineChartBand[] };

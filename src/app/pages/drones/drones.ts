@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
 import type { DroneLogKind, MessageKey, PartStatus } from '../../../fpv-core/index';
 import { FleetService } from '../../services/fleet.service';
@@ -38,38 +38,46 @@ const RECENT_CRASHES = 5;
   templateUrl: './drones.html',
 })
 export class Drones {
-  private readonly fleet = inject(FleetService).fleet;
+  private readonly service = inject(FleetService);
+  protected readonly status = this.service.status;
   protected readonly i18n = inject(LocaleService);
-  private readonly all = this.fleet.listDrones();
+  private readonly all = computed(() => this.service.fleet().listDrones());
 
-  protected readonly drones = this.all.map((drone) => ({
-    id: drone.id,
-    title: drone.frame ? `${drone.name} · ${drone.frame}` : drone.name,
-    parts: this.fleet.listParts(drone.id).map(
-      (part): PartRow => ({
-        id: part.id,
-        category: part.category,
-        position: part.position,
-        model: part.componentModel,
-        ...PART_STATUS[part.status],
-      }),
-    ),
-    log: this.fleet.listDroneLog({ drone: drone.id }).map((entry) => ({
-      id: entry.id,
-      text: entry.text,
-      detail: entry.part ? `${entry.date.slice(0, 10)} · ${entry.part}` : entry.date.slice(0, 10),
-      ...LOG_KIND[entry.kind],
-    })),
-  }));
-
-  protected readonly crashes = this.fleet
-    .listCrashes()
-    .slice(0, RECENT_CRASHES)
-    .map((crash) => ({
-      id: crash.id,
-      drone: this.all.find((d) => d.id === crash.droneId)?.name ?? crash.droneId,
-      category: crash.category,
-      position: crash.position,
-      detail: `${crash.crashedAt.slice(0, 10)} · ${crash.damage}`,
+  protected readonly drones = computed(() => {
+    const fleet = this.service.fleet();
+    return this.all().map((drone) => ({
+      id: drone.id,
+      title: drone.frame ? `${drone.name} · ${drone.frame}` : drone.name,
+      parts: fleet.listParts(drone.id).map(
+        (part): PartRow => ({
+          id: part.id,
+          category: part.category,
+          position: part.position,
+          model: part.componentModel,
+          ...PART_STATUS[part.status],
+        }),
+      ),
+      log: fleet.listDroneLog({ drone: drone.id }).map((entry) => ({
+        id: entry.id,
+        text: entry.text,
+        detail: entry.part ? `${entry.date.slice(0, 10)} · ${entry.part}` : entry.date.slice(0, 10),
+        ...LOG_KIND[entry.kind],
+      })),
     }));
+  });
+
+  protected readonly crashes = computed(() => {
+    const fleet = this.service.fleet();
+    const all = this.all();
+    return fleet
+      .listCrashes()
+      .slice(0, RECENT_CRASHES)
+      .map((crash) => ({
+        id: crash.id,
+        drone: all.find((d) => d.id === crash.droneId)?.name ?? crash.droneId,
+        category: crash.category,
+        position: crash.position,
+        detail: `${crash.crashedAt.slice(0, 10)} · ${crash.damage}`,
+      }));
+  });
 }

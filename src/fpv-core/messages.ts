@@ -38,6 +38,10 @@ const en = {
   'batteries.discharged': 'Status: Discharged',
   'batteries.empty': 'No batteries yet',
   'batteries.emptyHint': 'Register a pack to see it here.',
+  'store.loading': 'Loading store',
+  'store.loadingHint': 'Reading batteries, drones and spares.',
+  'store.unreachable': 'Store unreachable',
+  'store.unreachableHint': 'Start the local store service to view your fleet.',
   'batteries.chart': 'Charge cycles per week',
   'batteries.chartDescription':
     'Charge cycles across the fleet, by the week starting on the date shown',
@@ -132,6 +136,10 @@ const it: Record<MessageKey, string> = {
   'batteries.discharged': 'Stato: scariche',
   'batteries.empty': 'Ancora nessuna batteria',
   'batteries.emptyHint': 'Registra un pacco per vederlo qui.',
+  'store.loading': 'Caricamento archivio',
+  'store.loadingHint': 'Lettura di batterie, droni e ricambi.',
+  'store.unreachable': 'Archivio non raggiungibile',
+  'store.unreachableHint': 'Avvia il servizio locale per vedere la tua flotta.',
   'batteries.chart': 'Cicli di carica a settimana',
   'batteries.chartDescription':
     'Cicli di carica di tutta la flotta, per settimana a partire dalla data indicata',

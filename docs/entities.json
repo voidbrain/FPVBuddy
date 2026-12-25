@@ -71,6 +71,16 @@
       "proposal": "Keep: the one storage alert type.",
       "file": "src/fpv-core/battery-storage-alerts.ts",
       "names": ["BatteryStorageAlert"]
+    },
+    {
+      "id": "store-snapshot",
+      "what": "Read-only JSON snapshot of batteries and fleet served to the app's pages",
+      "truth": "Derived from the durable store on read",
+      "module": "src/fpv-core/store-snapshot.ts (FpvBuddyStoreSnapshot)",
+      "repeats": [],
+      "proposal": "Keep: the one read-only snapshot contract shared by the loopback read route and the app.",
+      "file": "src/fpv-core/store-snapshot.ts",
+      "names": ["FpvBuddyStoreSnapshot"]
     }
   ],
   "allow": [
@@ -93,6 +103,11 @@
       "name": "FleetService",
       "file": "src/app/services/fleet.service.ts",
       "reason": "App wiring: the app's one instance of FleetStore, listed as fleet-store"
+    },
+    {
+      "name": "StoreService",
+      "file": "src/app/services/store.service.ts",
+      "reason": "App wiring: the one read-only loader for the loopback store snapshot"
     },
     {
       "name": "Header",

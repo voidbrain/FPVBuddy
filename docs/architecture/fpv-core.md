@@ -185,3 +185,12 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
 - `answerWiring(builds, docs, { buildName?, fromModel, toModel })` returns `{ known, connections, citations, reason }`. A named build's wiring between the two models comes first, each connection citing its row; any unverified row makes the answer unknown. Otherwise two docs pair TX to RX, RX to TX, 5 V and ground. A missing doc or no matching pad gives `known: false`: it never guesses a pad.
 
 Both stores are in-memory only so far; durable storage needs a step of its own. MCP tools are F-015-T05.
+
+## Read-only store snapshot (`F-114-T01`)
+
+`src/fpv-core/store-snapshot.ts` defines the read-only JSON snapshot shared by the loopback read route (`tools/fpvbuddy-read.ts`) and the Angular pages:
+
+- `FpvBuddyStoreSnapshot`: `{ version: 1, batteries, usageHistory, resistanceHistory, drones, parts, spares, crashes, droneLog }` (with private `notes` omitted from drones and spares).
+- `buildStoreSnapshot(registry, fleet)`: builds a `FpvBuddyStoreSnapshot` from a `BatteryRegistry` and `FleetStore`.
+- `parseStoreSnapshot(raw)`: validates an untrusted JSON payload as `FpvBuddyStoreSnapshot`, throwing on wrong version or shape.
+- `hydrateStoreSnapshot(snapshot)`: populates fresh in-memory `BatteryRegistry` and `FleetStore` instances from a validated snapshot, preserving history and newest-first ordering.

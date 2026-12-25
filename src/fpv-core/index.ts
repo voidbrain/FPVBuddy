@@ -235,3 +235,10 @@ export {
   type NervImportPlan,
   type NervImportWrites,
 } from './nerv-import.js';
+
+export {
+  buildStoreSnapshot,
+  hydrateStoreSnapshot,
+  parseStoreSnapshot,
+  type FpvBuddyStoreSnapshot,
+} from './store-snapshot.js';

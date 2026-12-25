@@ -3,6 +3,7 @@
 // Runs on the production build (`npm run build` first): node --test scripts/fonts.test.mjs. Uses the system Chrome.
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { URL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { serveDist } from './serve-dist.mjs';
 
@@ -13,7 +14,9 @@ let page;
 
 before(async () => {
   let origin;
-  ({ server, origin } = await serveDist());
+  ({ server, origin } = await serveDist({
+    '/api/store': new URL('./fixtures/store-sample.json', import.meta.url).pathname,
+  }));
   browser = await chromium.launch({ channel: 'chrome' });
   page = await browser.newPage();
   page.on('request', (r) => {

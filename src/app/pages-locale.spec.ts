@@ -4,6 +4,13 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { LOCALE_STORAGE_KEY, messages, type Locale } from '../fpv-core/index';
 import { routes } from './app.routes';
 import { LocaleService } from './services/locale.service';
+import { STORE_FETCHER, StoreService } from './services/store.service';
+import { createDemoStoreSnapshot, createJsonResponse } from './testing/demo-fixtures';
+
+const DEMO_STORE = {
+  provide: STORE_FETCHER,
+  useValue: () => Promise.resolve(createJsonResponse(createDemoStoreSnapshot())),
+};
 
 const PAGES = [
   '/batteries',
@@ -18,10 +25,11 @@ const OTHER: Record<Locale, Locale> = { en: 'it', it: 'en' };
 async function open(url: string, locale: Locale): Promise<HTMLElement> {
   localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   TestBed.configureTestingModule({
-    providers: [provideRouter(routes, withComponentInputBinding())],
+    providers: [provideRouter(routes, withComponentInputBinding()), DEMO_STORE],
   });
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl(url);
+  await TestBed.inject(StoreService).ready;
   harness.detectChanges();
   return harness.routeNativeElement as HTMLElement;
 }
@@ -83,10 +91,11 @@ describe('main pages in English and Italian (F-108-T04)', () => {
       TestBed.resetTestingModule();
       const harness = await (async () => {
         TestBed.configureTestingModule({
-          providers: [provideRouter(routes, withComponentInputBinding())],
+          providers: [provideRouter(routes, withComponentInputBinding()), DEMO_STORE],
         });
         const h = await RouterTestingHarness.create();
         await h.navigateByUrl(url);
+        await TestBed.inject(StoreService).ready;
         return h;
       })();
       harness.detectChanges();
