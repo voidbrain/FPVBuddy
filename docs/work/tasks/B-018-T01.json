@@ -4,10 +4,11 @@
   "parent": "B-018",
   "title": "Agent rules describe the project as it is on main",
   "goal": "Agent rules describe the project as it is on main",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "AGENTS.md names the service and what must not change in the primary checkout; both areas have a row and a section; the guide's path exists.",
-    "2026-12-23, implemented: each changed line was checked against the files, scripts, records or GitHub setting it describes, on main of this day; words only, no rule loosened."
+    "2026-12-23, implemented: each changed line was checked against the files, scripts, records or GitHub setting it describes, on main of this day; words only, no rule loosened.",
+    "2026-12-24, closed (derived closing, F-034-T02): #174 merged 2026-12-23, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -35,13 +36,17 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
     "reviewed": "2026-12-23",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
     {
       "pr": 174,
       "note": "recorded"
+    },
+    {
+      "pr": 178,
+      "note": "derived closing 2026-12-24"
     }
   ],
   "areas": [
