@@ -14,7 +14,8 @@
     "2026-12-16, kept implemented (closing sweep): the harness is at 14.8.1 with built views (docs/BACKLOG.md ignored, backlog-views.yml), but docs/ui-baseline.json does not exist on main, so the UI baseline part of the acceptance is not met",
     "2026-12-21, kept implemented (closing sweep): docs/ui-baseline.json is still not on main; it waits on F-105-T02 (Bricks ui-roles.json, not shipped in @voidbrain/bricks 0.34.1)",
     "2026-12-22, kept implemented (#156): still no docs/ui-baseline.json; bricks:F-062-T01 is planned and @voidbrain/bricks 0.40.0, the latest on npm, ships no ui-roles.json",
-    "2026-12-23, kept implemented: docs/ui-baseline.json exists now (F-105-T02), total 0. It counts the parts in Bricks' role map and tokens set outside the theme, not the plain buttons and inputs of the 2026-12-10 count"
+    "2026-12-23, kept implemented: docs/ui-baseline.json exists now (F-105-T02), total 0. It counts the parts in Bricks' role map and tokens set outside the theme, not the plain buttons and inputs of the 2026-12-10 count",
+    "2026-12-26, read on main: the step stays open. Left: A hand-built button is left in src/app/shared/UI/header/header.html:17 (empty, no action), and no check keeps plain button counts from rising."
   ],
   "dependsOn": [
     "F-030-T01",

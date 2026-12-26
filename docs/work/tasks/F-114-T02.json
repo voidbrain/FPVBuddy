@@ -4,14 +4,15 @@
   "parent": "F-114",
   "title": "Install, start and stop the app without ng serve",
   "goal": "Install, start and stop the app without ng serve",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "One command installs a built copy outside the checkout with a launchd label; start and stop go through launchd, not at login (NERV starts it on the owner's tap), with no terminal and no npm once installed",
     "It listens on the loopback address only, on a port of its own, and answers only its own page there; no new address on the network",
     "An update that does not answer leaves the version that ran before running; an install or uninstall never changes or deletes the owner's data",
     "NERV's app contract (nerv:F-265-T02) names the file and the health answer. This step does not wait for it: until it is written, the file and the answer hold the app's id, name, version, loopback address, launchd label and last use, an open page counting as use",
     "Tests first, with a fake launchctl and a scratch home; the real launchd once under a scratch label with invented data",
-    "The installed MCP service and its launchd job are not changed; this page's port is not 4200"
+    "The installed MCP service and its launchd job are not changed; this page's port is not 4200",
+    "2026-12-26, verified on main by a reader who did not build it, closed: fpvbuddy-app-install.test.ts:166, :223, :241, :292, :564 and app-server.test.ts:95, :162 (loopback Host, health, ping) pass, 24 of 24; port 4350. PR #182 records the real launchd run under a scratch label."
   ],
   "dependsOn": [
     "F-114-T01"
@@ -32,10 +33,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.25 h agent",
-    "basis": "Estimated 2026-12-22 at agent speed. Follows the shape of Hobo's service. Not a measurement.",
-    "reviewed": "2026-12-22",
-    "agentHours": 1.25,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-22 at agent speed. Follows the shape of Hobo's service. Not a measurement. Closed 2026-12-26 (verification).",
+    "reviewed": "2026-12-26",
+    "agentHours": 0,
     "baselineAgentHours": 1.25,
     "estimateAgentHours": 1.25
   },
