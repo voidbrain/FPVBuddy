@@ -4,13 +4,14 @@
   "parent": "F-027",
   "title": "A drone view: the blueprint's drawing with the drone's state drawn on it",
   "goal": "A drone's digital twin: its own state on its blueprint's drawing",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-03 in a 𖣂 NERV session (\"Blueprints only supplies the drawing. approve\"; \"broken arm is a crash\"; \"M1 use betaflight order\")",
     "Loads the blueprint's drawing through 🏗️ Blueprints' read tools (wiring, top view, 3D) and draws the drone's state: damaged parts in red, replaced parts marked, with links to the crash and the spare; the blueprint stores no build state",
     "Uses bricks surfaces (board surface bricks:F-021-T07 for wiring); axe clean; Italian and English",
     "Tests committed failing first",
-    "2026-12-21: coordinator:F-027-T05 met (externalMet): the Blueprints evaluation is closed and 🏗️ Blueprints exists (2026-12-21 Coordinator gap review, checked in the closing sweep). The step still waits on 🏗️ Blueprints:F-005-T02 (blueprint_drawing read tool, planned on Blueprints' main), named in the notes since 2026-12-14 and now in dependsOn"
+    "2026-12-21: coordinator:F-027-T05 met (externalMet): the Blueprints evaluation is closed and 🏗️ Blueprints exists (2026-12-21 Coordinator gap review, checked in the closing sweep). The step still waits on 🏗️ Blueprints:F-005-T02 (blueprint_drawing read tool, planned on Blueprints' main), named in the notes since 2026-12-14 and now in dependsOn",
+    "2026-12-27, /drones/<id> draws the drone on its blueprint's top view and wiring, read from 🏗️ Blueprints' blueprint_drawing (the app starts its MCP server for each question; FPVBUDDY_BLUEPRINTS says where it is, README). On the top view a damaged part is in the danger colour and a replaced one in blue, both also in words; each links to its crash and its spare. Tests committed first; tried once against Blueprints' main with an invented blueprint. Left: on the wiring only words say the state, for Bricks' board has no tone for a part (F-027-T05); no 3D view, for blueprint_drawing has none and the owner chose the assembled 3D view for later (Q7 of the Blueprints evaluation, 2026-12-10). AOS 5 v5.1 has no wiring.json yet (blueprints:F-005-T06), so a drone built from it shows that sentence and its parts and crashes. The app is dark only: light and dark look the same"
   ],
   "dependsOn": [
     "F-027-T01",
@@ -35,10 +36,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "3 h agent",
-    "basis": "Rough 2026-12-03 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-03",
-    "agentHours": 3,
+    "estimate": "0 remaining",
+    "basis": "Rough 2026-12-03 at agent speed. Not a measurement. Implemented 2026-12-27.",
+    "reviewed": "2026-12-27",
+    "agentHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
   },
@@ -65,6 +66,7 @@
     }
   ],
   "externalMet": [
-    "coordinator:F-027-T05"
+    "coordinator:F-027-T05",
+    "blueprints:F-005-T02"
   ]
 }
