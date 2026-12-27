@@ -26,6 +26,15 @@
     "typescript"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git.",
+  "history": [
+    {
+      "date": "2026-12-27",
+      "text": "Landed in a merge train",
+      "pr": 185,
+      "train": 186,
+      "commit": "7135892392b75b04073449f72aecff768ffdac8d"
+    }
+  ],
   "validation": [
     "npm run check:fast",
     "npm run core:test"
