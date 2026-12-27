@@ -1,6 +1,6 @@
 // Accessibility (F-020-T01): an axe pass on every main route, in the light and the dark colour scheme, fails on serious
 // and critical violations and lists moderate ones. A seeded test-only page (an unlabeled input) proves the pass fails
-// when a violation exists. Runs on the production build (`npm run build` first): npm run test:axe. Uses the system Chrome.
+// when a violation exists. Runs on the production build (`npm run build` first): npm run test:axe. Browser: launch-chrome.mjs.
 /* global document, localStorage -- page.evaluate and addInitScript callbacks run in the browser */
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';

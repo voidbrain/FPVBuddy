@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { URL } from 'node:url';
 import { chromium } from 'playwright-core';
-import { launchChrome } from './launch-chrome.mjs';
+import { browserToStart, launchChrome } from './launch-chrome.mjs';
 
 const LIST = '--disable-features=';
 
@@ -27,7 +27,7 @@ test('Chrome starts without its copy, and keeps what Playwright switches off', a
   const args = ['--enable-automation'];
   // Playwright's own list comes first; the second one only keeps this start from making a copy too.
   const [byPlaywright] = await featureLists(() =>
-    chromium.launch({ channel: 'chrome', args: [...args, `${LIST}MacAppCodeSignClone`] }),
+    chromium.launch({ ...browserToStart(), args: [...args, `${LIST}MacAppCodeSignClone`] }),
   );
   assert.ok(byPlaywright.length > 1);
   const lists = await featureLists(() => launchChrome({ args }));
