@@ -18,6 +18,8 @@ const PAGES = [
   '/batteries/bat-2',
   '/batteries/nope',
   '/drones',
+  '/drones/drone-1',
+  '/drones/nope',
   '/warehouse',
 ];
 const OTHER: Record<Locale, Locale> = { en: 'it', it: 'en' };

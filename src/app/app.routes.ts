@@ -21,6 +21,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/drones/drones').then((m) => m.Drones),
   },
   {
+    path: 'drones/:id',
+    loadComponent: () => import('./pages/drone-view/drone-view').then((m) => m.DroneView),
+  },
+  {
     path: 'warehouse',
     loadComponent: () => import('./pages/warehouse/warehouse').then((m) => m.Warehouse),
   },

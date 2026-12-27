@@ -22,6 +22,12 @@
           >
             {{ drone.title }}
           </h2>
+          <a
+            [routerLink]="['/drones', drone.id]"
+            class="inline-block px-2 pb-3 font-body text-xs text-on-surface-variant underline"
+          >
+            {{ i18n.t('drones.open', { name: drone.name }) }}
+          </a>
           @if (drone.parts.length === 0) {
             <bx-empty-state
               [title]="i18n.t('drones.noParts')"

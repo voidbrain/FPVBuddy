@@ -9,6 +9,12 @@ import { createJsonResponse } from '../../testing/demo-fixtures';
 
 const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
+/** A card's name and its state, which stand on two lines. */
+const cardText = (el: Element | null) =>
+  Array.from(el?.querySelectorAll('strong, p') ?? [])
+    .map(text)
+    .join(' ');
+
 async function open(
   options: {
     url?: string;
@@ -55,13 +61,13 @@ describe("a drone on its blueprint's drawing (F-027-T02)", () => {
     const card = (id: string) =>
       el.querySelector<SVGGElement>(`bx-board-card [data-board-id="${id}"]`)!;
     const colour = (id: string) => card(id).style.getPropertyValue('--bx-board-item');
-    expect(text(card('motor-m4'))).toBe('Motor M4 Damaged');
+    expect(cardText(card('motor-m4'))).toBe('Motor M4 Damaged');
     expect(colour('motor-m4')).toBe('var(--bx-danger)');
-    expect(text(card('arm-m4'))).toBe('Arm M4 Damaged');
+    expect(cardText(card('arm-m4'))).toBe('Arm M4 Damaged');
     expect(colour('arm-m4')).toBe('var(--bx-danger)');
-    expect(text(card('motor-m1'))).toBe('Motor M1 Replaced');
+    expect(cardText(card('motor-m1'))).toBe('Motor M1 Replaced');
     expect(colour('motor-m1')).toBe('var(--bx-series-blue)');
-    expect(text(card('motor-m2'))).toBe('Motor M2');
+    expect(cardText(card('motor-m2'))).toBe('Motor M2');
     expect(colour('motor-m2')).toBe('');
   });
 
@@ -98,7 +104,7 @@ describe("a drone on its blueprint's drawing (F-027-T02)", () => {
 
   it('reads in Italian, the boards included', async () => {
     const { el } = await open({ locale: 'it' });
-    expect(text(el.querySelector('[data-board-id="motor-m4"]'))).toBe('Motore M4 Danneggiato');
+    expect(cardText(el.querySelector('[data-board-id="motor-m4"]'))).toBe('Motore M4 Danneggiato');
     expect(text(el)).toContain('Vista dall’alto');
     expect(text(el)).toContain('Cablaggio');
     expect(text(el)).toContain('Fase motore');

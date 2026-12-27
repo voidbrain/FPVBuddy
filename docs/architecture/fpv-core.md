@@ -194,3 +194,13 @@ Both stores are in-memory only so far; durable storage needs a step of its own. 
 - `buildStoreSnapshot(registry, fleet)`: builds a `FpvBuddyStoreSnapshot` from a `BatteryRegistry` and `FleetStore`.
 - `parseStoreSnapshot(raw)`: validates an untrusted JSON payload as `FpvBuddyStoreSnapshot`, throwing on wrong version or shape.
 - `hydrateStoreSnapshot(snapshot)`: populates fresh in-memory `BatteryRegistry` and `FleetStore` instances from a validated snapshot, preserving history and newest-first ordering.
+
+## A drone on its blueprint's drawing (`F-027-T02`)
+
+`src/fpv-core/drone-drawing.ts` joins the drawing 🏗️ Blueprints gives with the state this store keeps. The drawing holds no state, and nothing is written back.
+
+- `parseBlueprintDrawing(raw)`: validates the answer of Blueprints' `blueprint_drawing` as `{ parts, wires, layout? }`, throwing on anything else.
+- `dronePartStates(fleet, droneId)`: the parts that are `damaged` or `replaced`, damaged first, each with its latest crash and the spares of its model. A crash on a slot with no recorded part counts as damage. A part is replaced when another was removed from its slot, or when it was installed after a crash there.
+- `drawnPartSlots(drawing)`: what each drawn part is on a drone. A motor's corner is read from the pads it is wired to (`M4A` to `M4C`), never from its number. A part that cannot be told from another of its category is left out.
+- `drawnPartState(states, slot)`: the state of one drawn part, or `undefined`.
+- `QUAD_POSITIONS`: the four corners in Betaflight order, M1 to M4.

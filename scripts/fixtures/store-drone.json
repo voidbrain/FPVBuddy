@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "batteries": [],
+  "usageHistory": {},
+  "resistanceHistory": {},
+  "drones": [
+    {
+      "id": "drone-7",
+      "name": "Plover",
+      "blueprint": {
+        "id": "example-frame",
+        "version": "1.0"
+      },
+      "createdAt": "2026-02-01T08:00:00.000Z"
+    }
+  ],
+  "parts": {
+    "drone-7": [
+      {
+        "id": "part-8",
+        "droneId": "drone-7",
+        "category": "arm",
+        "position": "front-left",
+        "componentModel": "Example arm",
+        "status": "damaged",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-4",
+        "droneId": "drone-7",
+        "category": "arm",
+        "position": "front-right",
+        "componentModel": "Example arm",
+        "status": "installed",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-6",
+        "droneId": "drone-7",
+        "category": "arm",
+        "position": "rear-left",
+        "componentModel": "Example arm",
+        "status": "installed",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-2",
+        "droneId": "drone-7",
+        "category": "arm",
+        "position": "rear-right",
+        "componentModel": "Example arm",
+        "status": "installed",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-9",
+        "droneId": "drone-7",
+        "category": "fc",
+        "position": "main",
+        "componentModel": "Example flight controller",
+        "status": "installed",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-7",
+        "droneId": "drone-7",
+        "category": "motor",
+        "position": "front-left",
+        "componentModel": "Example Motor 2207",
+        "status": "damaged",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-3",
+        "droneId": "drone-7",
+        "category": "motor",
+        "position": "front-right",
+        "componentModel": "Example Motor 2207",
+        "status": "installed",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-5",
+        "droneId": "drone-7",
+        "category": "motor",
+        "position": "rear-left",
+        "componentModel": "Example Motor 2207",
+        "status": "installed",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-1",
+        "droneId": "drone-7",
+        "category": "motor",
+        "position": "rear-right",
+        "componentModel": "Example Motor 2207",
+        "status": "removed",
+        "installedAt": "2026-02-01T08:00:00.000Z"
+      },
+      {
+        "id": "part-12",
+        "droneId": "drone-7",
+        "category": "motor",
+        "position": "rear-right",
+        "componentModel": "Example Motor 2207",
+        "status": "installed",
+        "installedAt": "2026-04-11T10:00:00.000Z"
+      }
+    ]
+  },
+  "spares": [
+    {
+      "id": "spare-10",
+      "componentModel": "Example Motor 2207",
+      "category": "motor",
+      "newCount": 1,
+      "usedCount": 1,
+      "updatedAt": "2026-04-11T10:00:00.000Z"
+    }
+  ],
+  "crashes": [
+    {
+      "id": "crash-14",
+      "droneId": "drone-7",
+      "partId": "part-8",
+      "category": "arm",
+      "position": "front-left",
+      "componentModel": "Example arm",
+      "damage": "Snapped at the root",
+      "crashedAt": "2026-05-03T16:20:00.000Z"
+    },
+    {
+      "id": "crash-13",
+      "droneId": "drone-7",
+      "partId": "part-7",
+      "category": "motor",
+      "position": "front-left",
+      "componentModel": "Example Motor 2207",
+      "damage": "Bent shaft",
+      "crashedAt": "2026-05-03T16:20:00.000Z"
+    },
+    {
+      "id": "crash-11",
+      "droneId": "drone-7",
+      "partId": "part-1",
+      "category": "motor",
+      "position": "rear-right",
+      "componentModel": "Example Motor 2207",
+      "damage": "Bell cracked",
+      "crashedAt": "2026-04-10T15:00:00.000Z"
+    }
+  ],
+  "droneLog": []
+}

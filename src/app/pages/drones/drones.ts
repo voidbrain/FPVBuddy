@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
 import type { DroneLogKind, MessageKey, PartStatus } from '../../../fpv-core/index';
 import { FleetService } from '../../services/fleet.service';
@@ -34,7 +35,7 @@ const RECENT_CRASHES = 5;
 /** Drones with their part slots and status and their log (F-029-T03), and the recent crashes (F-011-T04). */
 @Component({
   selector: 'app-drones',
-  imports: [Header, Footer, BxStatusRow, BxEmptyState],
+  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState],
   templateUrl: './drones.html',
 })
 export class Drones {
@@ -47,6 +48,7 @@ export class Drones {
     const fleet = this.service.fleet();
     return this.all().map((drone) => ({
       id: drone.id,
+      name: drone.name,
       title: drone.frame ? `${drone.name} · ${drone.frame}` : drone.name,
       parts: fleet.listParts(drone.id).map(
         (part): PartRow => ({

@@ -27,6 +27,8 @@
           <div class="space-y-3">
             @for (spare of group.spares; track spare.id) {
               <bx-status-row
+                class="scroll-mt-24"
+                [id]="'spare-' + spare.id"
                 [label]="spare.model"
                 [status]="i18n.t(spare.status)"
                 [tone]="spare.tone"

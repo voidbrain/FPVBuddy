@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { createDrawingHandler, DRAWING_PATH, type Blueprints } from './fpvbuddy-drawing.js';
 import { createFpvBuddyReadHandler, READ_STORE_PATH } from './fpvbuddy-read.js';
 
 export const APP_ID = 'fpvbuddy';
@@ -12,6 +13,8 @@ export interface AppServerOptions {
   /** Durable store folder; read only via `tools/fpvbuddy-read.ts`. */
   dataDir: string;
   port: number;
+  /** Where 🏗️ Blueprints' MCP server is, for the drone view's drawing; without it the page says so. */
+  blueprints?: Blueprints;
   version?: string;
   now?: () => Date;
 }
@@ -83,7 +86,7 @@ function isFile(filePath: string): boolean {
 }
 
 /**
- * Serves the built FPVBuddy page, `GET /api/store` (read-only), `GET /app/health` and `POST /app/ping`
+ * Serves the built FPVBuddy page, `GET /api/store` and `GET /api/drawing` (read-only), `GET /app/health` and `POST /app/ping`
  * on 127.0.0.1 only. Resolves once the server is listening.
  */
 export function startFpvBuddyAppServer(options: AppServerOptions): Promise<Server> {
@@ -93,11 +96,9 @@ export function startFpvBuddyAppServer(options: AppServerOptions): Promise<Serve
   let lastUse = now();
   let boundPort = options.port;
 
-  const readStore = createFpvBuddyReadHandler({
-    dataDir: options.dataDir,
-    allowedHost: '127.0.0.1',
-    allowedPort: () => boundPort,
-  });
+  const address = { allowedHost: '127.0.0.1', allowedPort: () => boundPort };
+  const readStore = createFpvBuddyReadHandler({ dataDir: options.dataDir, ...address });
+  const readDrawing = createDrawingHandler(options.blueprints, address);
 
   const server = createServer((req, res) => {
     // Never allow framing: a hidden frame on another site would ping as same-origin and keep the app awake.
@@ -121,6 +122,11 @@ export function startFpvBuddyAppServer(options: AppServerOptions): Promise<Serve
 
     if (path === READ_STORE_PATH) {
       readStore(req, res);
+      return;
+    }
+
+    if (path === DRAWING_PATH) {
+      void readDrawing(req, res);
       return;
     }
 
