@@ -4,18 +4,31 @@
   "parent": "B-019",
   "title": "The store tests remove their temporary folders",
   "goal": "The store tests remove their temporary folders",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "After the test file has ended the temporary folder holds no new `fpvbuddy-store-*` folder, also when a test fails."
+    "After the test file has ended the temporary folder holds no new `fpvbuddy-store-*` folder, also when a test fails.",
+    "2026-12-27, tools/fpvbuddy-store.test.ts removes its folders when it ends. tools/fpvbuddy-store-temp.test.ts, failing first, runs it with an empty temporary folder, once passing and once with a comparison made to fail: 19 folders left when it passed before the change, none in both cases after. A run killed halfway still leaves its folders"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "tools/fpvbuddy-store.test.ts",
+    "tools/fpvbuddy-store-temp.test.ts",
+    "tsconfig.mcp.json",
+    "package.json"
   ],
   "capabilities": [
     "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "history": [
+    {
+      "date": "2026-12-27",
+      "text": "Landed in a merge train",
+      "pr": 184,
+      "train": 186,
+      "commit": "0888e15b7d317cd91adad8711d63b482e2c87b6d"
+    }
+  ],
   "validation": [
     "The checks in AGENTS.md, \"Checks before you finish\"; CI"
   ],
@@ -24,15 +37,21 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-27.",
+    "reviewed": "2026-12-27",
+    "agentHours": 0,
+    "baselineAgentHours": 0.25,
+    "estimateAgentHours": 0.25
   },
   "category": "code",
   "prs": [
     {
       "pr": 177,
+      "note": "recorded"
+    },
+    {
+      "pr": 184,
       "note": "recorded"
     }
   ],

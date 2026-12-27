@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "F-027-T05",
+  "parent": "F-027",
+  "title": "Damaged and replaced parts in colour on the drone view's wiring",
+  "goal": "The wiring marks a part as the top view does",
+  "status": "planned",
+  "acceptance": [
+    "On a Bricks release with bricks:F-043-T04 (a tone per part on bx-wiring-board), a damaged part on the drone view's wiring is in the danger tone and a replaced one marked, the words staying beside its name; axe clean; the exception in the style guide's Drawing row goes"
+  ],
+  "dependsOn": [
+    "F-027-T02",
+    "bricks:F-043-T04"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "history": [
+    {
+      "date": "2026-12-27",
+      "text": "Landed in a merge train",
+      "pr": 185,
+      "train": 186,
+      "commit": "7135892392b75b04073449f72aecff768ffdac8d"
+    }
+  ],
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-27 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-27",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 185,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "fleet-and-mcp"
+  ]
+}

@@ -38,6 +38,14 @@ npm run app -- stop        # stop via launchd
 npm run app -- uninstall   # stop and remove the installed copy; leaves the store untouched
 ```
 
+A drone's page draws it on its blueprint, with the damaged and replaced parts marked. The drawing comes from 🏗️ [Blueprints](https://github.com/voidbrain/Blueprints)' MCP server, which the app starts for each question and asks only its read tool `blueprint_drawing`. Say once where it is, at an install; later installs keep it, and an empty value takes it away:
+
+```bash
+FPVBUDDY_BLUEPRINTS='["<Blueprints checkout>/src/mcp.ts", "<data folder>", "<files folder>"]' npm run app -- install
+```
+
+Without it, or for a drone with no blueprint, the page says so and still lists the parts and crashes. `npm start` serves no drawing.
+
 ## The core and the MCP service
 
 - `src/fpv-core/` (`@fpvbuddy/fpv-core`) holds the rules in plain TypeScript: batteries and their health, drones and parts, spares, crashes and builds. See its [public API](docs/architecture/fpv-core.md).

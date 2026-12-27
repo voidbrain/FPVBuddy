@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { URL } from 'node:url';
 import { AxeBuilder } from '@axe-core/playwright';
-import { chromium } from 'playwright-core';
+import { launchChrome } from './launch-chrome.mjs';
 import { serveDist } from './serve-dist.mjs';
 
 // Each main route and the page it lands on, so a changed redirect fails instead of scanning the wrong page.
@@ -26,7 +26,7 @@ before(async () => {
   ({ server, origin } = await serveDist({
     [FIXTURE]: new URL('./fixtures/axe-seeded.html', import.meta.url).pathname,
   }));
-  browser = await chromium.launch({ channel: 'chrome' });
+  browser = await launchChrome();
 });
 
 after(async () => {
@@ -135,5 +135,28 @@ test('unreachable and empty store states are axe-clean in English and Italian wi
     }
   } finally {
     empty.server.close();
+  }
+});
+
+test("a drone on its blueprint's drawing is axe-clean, light and dark, in English and Italian (F-027-T02)", async () => {
+  const fixture = (name) => new URL(`./fixtures/${name}`, import.meta.url).pathname;
+  const drone = await serveDist({
+    '/api/store': fixture('store-drone.json'),
+    '/api/drawing': fixture('drawing-sample.json'),
+  });
+  try {
+    for (const [locale, scheme, expected] of [
+      ['en', 'light', ['Top view', 'Wiring', 'Motor M4']],
+      ['it', 'dark', ['Vista dall’alto', 'Cablaggio', 'Motore M4']],
+    ]) {
+      const { blocking, bodyText } = await scan('/drones/drone-7', scheme, '/drones/drone-7', {
+        origin: drone.origin,
+        locale,
+      });
+      assert.deepEqual(list(blocking), []);
+      for (const words of expected) assert.ok(bodyText.includes(words), `${locale}: "${words}"`);
+    }
+  } finally {
+    drone.server.close();
   }
 });
