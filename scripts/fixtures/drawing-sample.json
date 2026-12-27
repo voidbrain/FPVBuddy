@@ -1,0 +1,308 @@
+{
+  "blueprint": "example-frame",
+  "version": "1.0",
+  "wiring": {
+    "schema": 1,
+    "parts": [
+      {
+        "id": "fc",
+        "name": "Example flight controller",
+        "pads": [
+          {
+            "id": "bat",
+            "label": "BAT"
+          },
+          {
+            "id": "gnd",
+            "label": "GND"
+          },
+          {
+            "id": "s1",
+            "label": "S1"
+          },
+          {
+            "id": "t2",
+            "label": "T2"
+          },
+          {
+            "id": "r2",
+            "label": "R2"
+          }
+        ]
+      },
+      {
+        "id": "esc",
+        "name": "Example ESC",
+        "pads": [
+          {
+            "id": "bat",
+            "label": "BAT"
+          },
+          {
+            "id": "gnd",
+            "label": "GND"
+          },
+          {
+            "id": "s1",
+            "label": "S1"
+          },
+          {
+            "id": "m4a",
+            "label": "M4A"
+          },
+          {
+            "id": "m4b",
+            "label": "M4B"
+          },
+          {
+            "id": "m4c",
+            "label": "M4C"
+          },
+          {
+            "id": "m2a",
+            "label": "M2A"
+          },
+          {
+            "id": "m2b",
+            "label": "M2B"
+          },
+          {
+            "id": "m2c",
+            "label": "M2C"
+          },
+          {
+            "id": "m3a",
+            "label": "M3A"
+          },
+          {
+            "id": "m3b",
+            "label": "M3B"
+          },
+          {
+            "id": "m3c",
+            "label": "M3C"
+          },
+          {
+            "id": "m1a",
+            "label": "M1A"
+          },
+          {
+            "id": "m1b",
+            "label": "M1B"
+          },
+          {
+            "id": "m1c",
+            "label": "M1C"
+          }
+        ]
+      },
+      {
+        "id": "receiver",
+        "name": "Example receiver",
+        "pads": [
+          {
+            "id": "tx",
+            "label": "TX"
+          },
+          {
+            "id": "rx",
+            "label": "RX"
+          }
+        ]
+      },
+      {
+        "id": "motor-1",
+        "name": "Example Motor 2207",
+        "pads": [
+          {
+            "id": "a",
+            "label": "A"
+          },
+          {
+            "id": "b",
+            "label": "B"
+          },
+          {
+            "id": "c",
+            "label": "C"
+          }
+        ]
+      },
+      {
+        "id": "motor-2",
+        "name": "Example Motor 2207",
+        "pads": [
+          {
+            "id": "a",
+            "label": "A"
+          },
+          {
+            "id": "b",
+            "label": "B"
+          },
+          {
+            "id": "c",
+            "label": "C"
+          }
+        ]
+      },
+      {
+        "id": "motor-3",
+        "name": "Example Motor 2207",
+        "pads": [
+          {
+            "id": "a",
+            "label": "A"
+          },
+          {
+            "id": "b",
+            "label": "B"
+          },
+          {
+            "id": "c",
+            "label": "C"
+          }
+        ]
+      },
+      {
+        "id": "motor-4",
+        "name": "Example Motor 2207",
+        "pads": [
+          {
+            "id": "a",
+            "label": "A"
+          },
+          {
+            "id": "b",
+            "label": "B"
+          },
+          {
+            "id": "c",
+            "label": "C"
+          }
+        ]
+      }
+    ],
+    "wires": [
+      {
+        "from": "fc.bat",
+        "to": "esc.bat",
+        "kind": "plus"
+      },
+      {
+        "from": "fc.gnd",
+        "to": "esc.gnd",
+        "kind": "ground"
+      },
+      {
+        "from": "fc.s1",
+        "to": "esc.s1",
+        "kind": "signal"
+      },
+      {
+        "from": "fc.t2",
+        "to": "receiver.rx",
+        "kind": "signal"
+      },
+      {
+        "from": "fc.r2",
+        "to": "receiver.tx",
+        "kind": "signal"
+      },
+      {
+        "from": "esc.m4a",
+        "to": "motor-1.a",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m4b",
+        "to": "motor-1.b",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m4c",
+        "to": "motor-1.c",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m2a",
+        "to": "motor-2.a",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m2b",
+        "to": "motor-2.b",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m2c",
+        "to": "motor-2.c",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m3a",
+        "to": "motor-3.a",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m3b",
+        "to": "motor-3.b",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m3c",
+        "to": "motor-3.c",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m1a",
+        "to": "motor-4.a",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m1b",
+        "to": "motor-4.b",
+        "kind": "motor"
+      },
+      {
+        "from": "esc.m1c",
+        "to": "motor-4.c",
+        "kind": "motor"
+      }
+    ]
+  },
+  "layout": {
+    "schema": 1,
+    "positions": [
+      {
+        "id": "m1",
+        "x": -80,
+        "y": 80
+      },
+      {
+        "id": "m2",
+        "x": 80,
+        "y": 80
+      },
+      {
+        "id": "m3",
+        "x": -80,
+        "y": -80
+      },
+      {
+        "id": "m4",
+        "x": 80,
+        "y": -80
+      }
+    ],
+    "stacks": [
+      {
+        "id": "main",
+        "parts": [
+          "esc",
+          "fc"
+        ]
+      }
+    ]
+  }
+}

@@ -21,6 +21,7 @@ import { createServer } from 'node:net';
 import { basename, dirname, isAbsolute, join, resolve, sep } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { APP_ID, APP_PORT } from './fpvbuddy-app-server.js';
+import { blueprintsCommand } from './fpvbuddy-drawing.js';
 
 export { APP_ID, APP_PORT };
 export const APP_LABEL = 'com.voidbrain.fpvbuddy';
@@ -40,6 +41,8 @@ export interface AppOptions {
   dataDir: string;
   label: string;
   port: number;
+  /** FPVBUDDY_BLUEPRINTS (fpvbuddy-drawing.ts); unset, an update keeps the one before, and an empty one takes it away. */
+  blueprints?: string;
   node: string;
   run: (command: string, args: string[], cwd?: string) => { status: number | null; stdout: string };
   /** How long launchd and the page may take to answer. */
@@ -61,6 +64,9 @@ const pathsOf = (home: string) => {
 
 const escapeXml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+const unescapeXml = (text: string) =>
+  text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 
 const labelOf = (label: string) => `<key>Label</key><string>${escapeXml(label)}</string>`;
 
@@ -173,6 +179,7 @@ function agentOf(options: AppOptions, version: string): string {
     FPVBUDDY_DATA_DIR: options.dataDir,
     FPVBUDDY_PAGE: join(version, 'page'),
     FPVBUDDY_PORT: String(options.port),
+    ...(options.blueprints ? { FPVBUDDY_BLUEPRINTS: options.blueprints } : {}),
   };
   const variables = Object.entries(env).map(([key, value]) => `<key>${key}</key>${text(value)}`);
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -187,6 +194,14 @@ function agentOf(options: AppOptions, version: string): string {
   <key>StandardErrorPath</key>${text(join(base, 'logs/app.log'))}
 </dict></plist>
 `;
+}
+
+// What the installed launchd file says about Blueprints.
+function blueprintsIn(home: string): string | undefined {
+  const { agent } = pathsOf(home);
+  if (!existsSync(agent)) return undefined;
+  const value = /<key>FPVBUDDY_BLUEPRINTS<\/key><string>(.*?)<\/string>/.exec(readFileSync(agent, 'utf8'))?.[1];
+  return value && unescapeXml(value);
 }
 
 type AppFile = { id: string; version: string; source: { commit: string } };
@@ -344,7 +359,10 @@ async function check(options: AppOptions): Promise<string> {
 const versionFolders = (versions: string) => namesIn(versions).map((name) => join(versions, name));
 
 /** Installs FPVBuddy, or updates it to this checkout. A version that does not answer is taken away again. */
-export async function install(options: AppOptions): Promise<{ version: string; running: boolean }> {
+export async function install(asked: AppOptions): Promise<{ version: string; running: boolean }> {
+  const options = { ...asked, blueprints: asked.blueprints ?? blueprintsIn(asked.home) };
+  // A wrong setting would end the installed program at its start.
+  blueprintsCommand(options.blueprints);
   const paths = pathsOf(options.home);
   const commit = await check(options);
   const installed = currentVersion(options.home);

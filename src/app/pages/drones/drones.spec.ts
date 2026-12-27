@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { FleetStore } from '../../../fpv-core/index';
 import { FleetService } from '../../services/fleet.service';
 import type { StoreStatus } from '../../services/store.service';
@@ -13,6 +14,7 @@ function render(
   TestBed.configureTestingModule({
     imports: [Drones],
     providers: [
+      provideRouter([]),
       {
         provide: FleetService,
         useValue: {

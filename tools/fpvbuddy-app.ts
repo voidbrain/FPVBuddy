@@ -24,6 +24,7 @@ const options: AppOptions = {
   dataDir,
   label: APP_LABEL,
   port: APP_PORT,
+  blueprints: process.env['FPVBUDDY_BLUEPRINTS'],
   node: process.execPath,
   run: (program, args, cwd) => {
     const { status, stdout } = spawnSync(program, args, { cwd, encoding: 'utf8' });

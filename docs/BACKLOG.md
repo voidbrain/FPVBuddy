@@ -166,9 +166,9 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-016-T01 — The browser tests leave no copy of Chrome, also when killed (Planned).
+💻 **→** Next: B-016-T01 — The browser tests leave no copy of Chrome, also when killed (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -180,8 +180,8 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — The browser tests leave no copy of Chrome, also when killed | — | 0 h | 0.5 h | Planned | maintenance | [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — The browser tests leave no copy of Chrome, also when killed | 0.5 h | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -190,7 +190,7 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-016-T01: [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded. — |
+| PR / evidence | Steps: B-016-T01: [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -207,9 +207,9 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-019-T01 — The store tests remove their temporary folders (Planned).
+💻 **→** Next: B-019-T01 — The store tests remove their temporary folders (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -221,8 +221,8 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — The store tests remove their temporary folders | — | 0 h | 0.25 h | Planned | maintenance | [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — The store tests remove their temporary folders | 0.25 h | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded |
+| 🟢 Small | **Total** | 0.25 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -231,7 +231,7 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-019-T01: [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded. — |
+| PR / evidence | Steps: B-019-T01: [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -653,6 +653,58 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 ---
 
+### <a id="f-027"></a>[✨ F-027](#top)
+
+**A drone points at its blueprint; its state is drawn on the blueprint's views**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | `bricks:F-043-T04` | — | 🤖 | — | — |
+
+💻 **→** Next: F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 in a 𖣂 NERV session ("Blueprints only supplies the drawing. approve"; "broken arm is a crash"): a drone's digital twin is its record here (parts, crashes, spares) plus the 🏗️ Blueprints design it is built from (coordinator docs/ideas/blueprints.md). Drones do not name their blueprint, and arms have no agreed names. |
+| **Reproduce** | `DroneRecord` has `frame` and `notes`, no blueprint reference; a crash marks a part at a `position`, with no rule for "left front arm" against "M4 arm". |
+| **Check** | A drone names its blueprint and version (Smoke and Supernova: AOS 5 v5.1); arm and motor positions follow Betaflight order (M1 rear right, M2 front right, M3 rear left, M4 front left) and both names resolve to one part; a drone's view loads its blueprint's drawing (wiring, top view, 3D) and draws its state on it: a part damaged by a crash in red, a replaced part marked. The blueprint stores no build state. Tests committed failing first. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 0 h | Implemented; verification pending | — | [F-027-T05](#f-027-t05) | fleet-and-mcp | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02; [PR #142](https://github.com/voidbrain/FPVBuddy/pull/142) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded |
+| 🟢 Small | <a id="f-027-t05"></a>F-027-T05 — Damaged and replaced parts in colour on the drone view's wiring | — | 0 h | 0.5 h | Planned | [F-027-T02](#f-027-t02), `bricks:F-043-T04` | — | fleet-and-mcp | [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded |
+| 🟢 Small | **Total** | 6 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 3 of 5 completed | | | | |
+
+<details><summary>Done steps (3)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-027-t01"></a>F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order | 1.5 h | 0 h | Completed | [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job |
+| — | <a id="f-027-t03"></a>F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file | 1 h | 0 h | Completed | [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward |
+| — | <a id="f-027-t04"></a>F-027-T04 — One form for blueprintPart: id and revision normalised like BlueprintRef | 0.5 h | 0 h | Completed | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-027.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02; [PR #142](https://github.com/voidbrain/FPVBuddy/pull/142) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward · F-027-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-027-T05: [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+
 ### <a id="f-011"></a>[✨ F-011](#top)
 
 **MCP tools for fleet, spares and crashes**
@@ -702,57 +754,6 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 | Opened | 2026-11-25 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-027"></a>[✨ F-027](#top)
-
-**A drone points at its blueprint; its state is drawn on the blueprint's views**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | `blueprints:F-005-T02` | — | ⏳ | — | — |
-
-💻 **→** Next: F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it (Planned).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-03 in a 𖣂 NERV session ("Blueprints only supplies the drawing. approve"; "broken arm is a crash"): a drone's digital twin is its record here (parts, crashes, spares) plus the 🏗️ Blueprints design it is built from (coordinator docs/ideas/blueprints.md). Drones do not name their blueprint, and arms have no agreed names. |
-| **Reproduce** | `DroneRecord` has `frame` and `notes`, no blueprint reference; a crash marks a part at a `position`, with no rule for "left front arm" against "M4 arm". |
-| **Check** | A drone names its blueprint and version (Smoke and Supernova: AOS 5 v5.1); arm and motor positions follow Betaflight order (M1 rear right, M2 front right, M3 rear left, M4 front left) and both names resolve to one part; a drone's view loads its blueprint's drawing (wiring, top view, 3D) and draws its state on it: a part damaged by a crash in red, a replaced part marked. The blueprint stores no build state. Tests committed failing first. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — A drone view: the blueprint's drawing with the drone's state drawn on it | 3 h | 0 h | 3 h | Planned | `blueprints:F-005-T02` | — | fleet-and-mcp | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02; [PR #142](https://github.com/voidbrain/FPVBuddy/pull/142) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21 |
-| 🟡 Medium | **Total** | 6 h | 0 h (0 of 4 steps recorded) | 3 h | 3 of 4 completed | | | | |
-
-<details><summary>Done steps (3)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-027-t01"></a>F-027-T01 — A drone names its blueprint; arms and motors named in Betaflight order | 1.5 h | 0 h | Completed | [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job |
-| — | <a id="f-027-t03"></a>F-027-T03 — Printed spares name the blueprint part, so a to-print item resolves to a file | 1 h | 0 h | Completed | [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward |
-| — | <a id="f-027-t04"></a>F-027-T04 — One form for blueprintPart: id and revision normalised like BlueprintRef | 0.5 h | 0 h | Completed | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-027.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02; [PR #142](https://github.com/voidbrain/FPVBuddy/pull/142) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21 · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward · F-027-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-03 |
-| Verification | Pending |
-| Reviewed | 2026-12-03 |
 
 </details>
 

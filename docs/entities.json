@@ -73,6 +73,16 @@
       "names": ["BatteryStorageAlert"]
     },
     {
+      "id": "blueprint-drawing",
+      "what": "A blueprint's wiring and top view as the drone view draws them, and the drone's damaged and replaced parts on them",
+      "truth": "The drawing: 🏗️ Blueprints (its blueprint_drawing tool); the state: derived from the fleet store",
+      "module": "src/fpv-core/drone-drawing.ts (parseBlueprintDrawing, dronePartStates)",
+      "repeats": [],
+      "proposal": "Keep: read only, nothing of the drawing is stored here.",
+      "file": "src/fpv-core/drone-drawing.ts",
+      "names": ["BlueprintDrawing", "DronePartState", "dronePartStates"]
+    },
+    {
       "id": "store-snapshot",
       "what": "Read-only JSON snapshot of batteries and fleet served to the app's pages",
       "truth": "Derived from the durable store on read",

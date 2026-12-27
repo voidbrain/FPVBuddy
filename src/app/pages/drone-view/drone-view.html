@@ -1,0 +1,131 @@
+<app-header></app-header>
+
+<main class="pt-20 pb-64 px-4 max-w-5xl mx-auto">
+  <a
+    routerLink="/drones"
+    class="inline-block py-3 font-body text-xs text-on-surface-variant underline"
+  >
+    {{ i18n.t('drone.back') }}
+  </a>
+
+  @if (status() === 'unreachable') {
+    <bx-empty-state
+      [title]="i18n.t('store.unreachable')"
+      [hint]="i18n.t('store.unreachableHint')"
+    />
+  } @else if (status() === 'loading') {
+    <bx-empty-state [title]="i18n.t('store.loading')" [hint]="i18n.t('store.loadingHint')" />
+  } @else if (drone(); as d) {
+    <h2 class="font-headline text-lg font-bold text-on-surface mt-4">
+      {{ d.frame ? d.name + ' · ' + d.frame : d.name }}
+    </h2>
+    @if (d.blueprint; as blueprint) {
+      <p class="font-body text-xs text-on-surface-variant">
+        {{ i18n.t('drone.blueprint', { id: blueprint.id, version: blueprint.version }) }}
+      </p>
+    }
+
+    <div class="mt-6 space-y-10">
+      @if (missing(); as why) {
+        <bx-empty-state [title]="i18n.t(why.title)" [hint]="why.hint" />
+      }
+      @if (boards(); as drawn) {
+        <div>
+          @if (drawn.top; as top) {
+            <bx-board-card [surface]="top" [labels]="topLabels()" />
+          } @else {
+            <p class="font-body text-sm text-on-surface-variant">{{ i18n.t('drawing.noTop') }}</p>
+          }
+        </div>
+        <div>
+          @if (drawn.wiring; as wiring) {
+            <bx-wiring-board [board]="wiring" [labels]="wiringLabels()" />
+            <p class="font-body text-xs text-on-surface-variant mt-3 px-2">
+              {{ i18n.t('drawing.onlyWired') }}
+            </p>
+          } @else {
+            <p class="font-body text-sm text-on-surface-variant">
+              {{ i18n.t('drawing.tooLarge') }}
+            </p>
+          }
+        </div>
+      }
+
+      <section>
+        <h3
+          class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
+        >
+          {{ i18n.t('drone.states') }}
+        </h3>
+        @if (rows().length === 0) {
+          <bx-empty-state
+            [title]="i18n.t('drone.noStates')"
+            [hint]="i18n.t('drone.noStatesHint')"
+          />
+        } @else {
+          <div class="space-y-4">
+            @for (row of rows(); track row.id) {
+              <div data-part-state>
+                <bx-status-row
+                  [label]="row.label"
+                  [status]="i18n.t(row.status)"
+                  [tone]="row.tone"
+                  [detail]="row.model"
+                />
+                <div class="flex flex-wrap gap-x-6 px-2 font-body text-xs text-on-surface-variant">
+                  @if (row.crash; as crash) {
+                    <a
+                      class="inline-block py-3 underline"
+                      [routerLink]="['/drones', d.id]"
+                      [fragment]="crash.fragment"
+                      >{{ crash.text }}</a
+                    >
+                  }
+                  @if (row.spare; as spare) {
+                    <a
+                      class="inline-block py-3 underline"
+                      routerLink="/warehouse"
+                      [fragment]="spare.fragment"
+                      >{{ spare.text }}</a
+                    >
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </section>
+
+      <section>
+        <h3
+          class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
+        >
+          {{ i18n.t('drone.crashes') }}
+        </h3>
+        @if (crashes().length === 0) {
+          <bx-empty-state
+            [title]="i18n.t('drones.noCrashes')"
+            [hint]="i18n.t('drones.noCrashesHint')"
+          />
+        } @else {
+          <div class="space-y-3">
+            @for (crash of crashes(); track crash.id) {
+              <bx-status-row
+                class="scroll-mt-24"
+                [id]="crash.id"
+                [label]="crash.label"
+                [status]="i18n.t('drones.crash')"
+                tone="warn"
+                [detail]="crash.detail"
+              />
+            }
+          </div>
+        }
+      </section>
+    </div>
+  } @else {
+    <p class="font-body text-sm text-on-surface-variant mt-4">{{ i18n.t('drone.notFound') }}</p>
+  }
+
+  <app-footer></app-footer>
+</main>
