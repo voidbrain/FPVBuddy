@@ -102,6 +102,7 @@ export {
   EXTENDED_SPARE_CATEGORIES,
   FleetStore,
   PART_CATEGORIES,
+  QUAD_POSITIONS,
   SPARE_CATEGORIES,
   buildRefillFromStockList,
   buildShoppingList,
@@ -242,3 +243,13 @@ export {
   parseStoreSnapshot,
   type FpvBuddyStoreSnapshot,
 } from './store-snapshot.js';
+
+export {
+  dronePartStates,
+  drawnPartSlots,
+  drawnPartState,
+  parseBlueprintDrawing,
+  type BlueprintDrawing,
+  type DrawnPart,
+  type DronePartState,
+} from './drone-drawing.js';

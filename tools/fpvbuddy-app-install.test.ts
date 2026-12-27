@@ -272,6 +272,21 @@ test('a start with the port taken says so and loads nothing', async (t) => {
   assert.equal(other.listening, true);
 });
 
+test('an install remembers where Blueprints is, also in an update that does not say it (F-027-T02)', async (t) => {
+  const { mac, options, plist } = await scratch(t);
+  const blueprints = '["/invented & co/src/mcp.ts","/data","/files"]';
+  await install({ ...options, blueprints });
+  const written = '<string>["/invented &amp; co/src/mcp.ts","/data","/files"]</string>';
+  assert.ok(plist().includes(`<key>FPVBUDDY_BLUEPRINTS</key>${written}`));
+  mac.commit = SECOND;
+  await install(options);
+  assert.ok(plist().includes(`<key>FPVBUDDY_BLUEPRINTS</key>${written}`));
+  mac.commit = THIRD;
+  await install({ ...options, blueprints: '' });
+  assert.doesNotMatch(plist(), /FPVBUDDY_BLUEPRINTS/);
+  await assert.rejects(install({ ...options, blueprints: 'somewhere' }), /FPVBUDDY_BLUEPRINTS/);
+});
+
 test('an update adds a version beside the old one; the one before stays, older ones go', async (t) => {
   const { mac, options, get, base, plist } = await scratch(t);
   await install(options);

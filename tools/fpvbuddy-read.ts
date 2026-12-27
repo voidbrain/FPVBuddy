@@ -6,13 +6,17 @@ import { openFpvBuddyStoreReadOnly, resolveDataDir } from './fpvbuddy-store.js';
 export const READ_STORE_PATH = '/api/store';
 export const DEFAULT_READ_PORT = 8788;
 
-export interface FpvBuddyReadOptions {
-  dataDir: string;
+/** Where a read route answers: a loopback host, and the port once it is known. */
+export interface LoopbackAddress {
   allowedHost?: string;
   allowedPort?: number | (() => number | undefined);
 }
 
-function sendJson(
+export interface FpvBuddyReadOptions extends LoopbackAddress {
+  dataDir: string;
+}
+
+export function sendJson(
   response: ServerResponse,
   status: number,
   body: unknown,
@@ -60,6 +64,30 @@ export function isAllowedLoopbackRequest(
   }
 }
 
+/** Answers and returns true unless the request is a GET from this address's own page. */
+export function refuseUnlessOwnRead(
+  request: IncomingMessage,
+  response: ServerResponse,
+  address: LoopbackAddress,
+): boolean {
+  const allowedPort =
+    typeof address.allowedPort === 'function' ? address.allowedPort() : address.allowedPort;
+  if (!isAllowedLoopbackRequest(request.headers.host, request.headers.origin, address.allowedHost, allowedPort)) {
+    sendJson(response, 403, { error: 'Host or Origin is not allowed' });
+    return true;
+  }
+  const site = request.headers['sec-fetch-site'];
+  if (site !== undefined && site !== 'same-origin' && site !== 'none') {
+    sendJson(response, 403, { error: 'Host or Origin is not allowed' });
+    return true;
+  }
+  if (request.method !== 'GET') {
+    sendJson(response, 405, { error: 'Method not allowed' }, { allow: 'GET' });
+    return true;
+  }
+  return false;
+}
+
 export function createFpvBuddyReadHandler(options: FpvBuddyReadOptions) {
   const allowedHost = (options.allowedHost ?? '127.0.0.1').trim().toLowerCase();
   if (allowedHost !== '127.0.0.1' && allowedHost !== 'localhost') {
@@ -71,21 +99,7 @@ export function createFpvBuddyReadHandler(options: FpvBuddyReadOptions) {
       sendJson(response, 404, { error: 'Not found' });
       return;
     }
-    const allowedPort =
-      typeof options.allowedPort === 'function' ? options.allowedPort() : options.allowedPort;
-    if (!isAllowedLoopbackRequest(request.headers.host, request.headers.origin, allowedHost, allowedPort)) {
-      sendJson(response, 403, { error: 'Host or Origin is not allowed' });
-      return;
-    }
-    const site = request.headers['sec-fetch-site'];
-    if (site !== undefined && site !== 'same-origin' && site !== 'none') {
-      sendJson(response, 403, { error: 'Host or Origin is not allowed' });
-      return;
-    }
-    if (request.method !== 'GET') {
-      sendJson(response, 405, { error: 'Method not allowed' }, { allow: 'GET' });
-      return;
-    }
+    if (refuseUnlessOwnRead(request, response, { ...options, allowedHost })) return;
     try {
       const store = openFpvBuddyStoreReadOnly(options.dataDir);
       sendJson(response, 200, buildStoreSnapshot(store.registry, store.fleet));

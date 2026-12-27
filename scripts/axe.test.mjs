@@ -137,3 +137,26 @@ test('unreachable and empty store states are axe-clean in English and Italian wi
     empty.server.close();
   }
 });
+
+test("a drone on its blueprint's drawing is axe-clean, light and dark, in English and Italian (F-027-T02)", async () => {
+  const fixture = (name) => new URL(`./fixtures/${name}`, import.meta.url).pathname;
+  const drone = await serveDist({
+    '/api/store': fixture('store-drone.json'),
+    '/api/drawing': fixture('drawing-sample.json'),
+  });
+  try {
+    for (const [locale, scheme, expected] of [
+      ['en', 'light', ['Top view', 'Wiring', 'Motor M4']],
+      ['it', 'dark', ['Vista dall’alto', 'Cablaggio', 'Motore M4']],
+    ]) {
+      const { blocking, bodyText } = await scan('/drones/drone-7', scheme, '/drones/drone-7', {
+        origin: drone.origin,
+        locale,
+      });
+      assert.deepEqual(list(blocking), []);
+      for (const words of expected) assert.ok(bodyText.includes(words), `${locale}: "${words}"`);
+    }
+  } finally {
+    drone.server.close();
+  }
+});
