@@ -10,7 +10,10 @@
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "scripts/launch-chrome.mjs",
+    "scripts/launch-chrome.test.mjs",
+    "scripts/browser-choice.test.mjs",
+    "package.json"
   ],
   "capabilities": [
     "bounded-edit"
