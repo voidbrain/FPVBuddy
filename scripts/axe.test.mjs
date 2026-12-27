@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { URL } from 'node:url';
 import { AxeBuilder } from '@axe-core/playwright';
-import { chromium } from 'playwright-core';
+import { launchChrome } from './launch-chrome.mjs';
 import { serveDist } from './serve-dist.mjs';
 
 // Each main route and the page it lands on, so a changed redirect fails instead of scanning the wrong page.
@@ -26,7 +26,7 @@ before(async () => {
   ({ server, origin } = await serveDist({
     [FIXTURE]: new URL('./fixtures/axe-seeded.html', import.meta.url).pathname,
   }));
-  browser = await chromium.launch({ channel: 'chrome' });
+  browser = await launchChrome();
 });
 
 after(async () => {

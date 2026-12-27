@@ -2,7 +2,7 @@ import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFil
 import { createServer, request as httpRequest, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, it } from 'node:test';
+import { after, afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { hydrateStoreSnapshot, parseStoreSnapshot } from '../src/fpv-core/index.js';
 import { openFpvBuddyStore, openFpvBuddyStoreReadOnly, resolveDataDir } from './fpvbuddy-store.js';
@@ -20,9 +20,18 @@ const battery = {
   recordedAt: '2026-02-01T00:00:00.000Z',
 };
 
+const tempDirs: string[] = [];
+
 function tempDir(): string {
-  return mkdtempSync(join(tmpdir(), 'fpvbuddy-store-'));
+  const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-store-'));
+  tempDirs.push(dir);
+  return dir;
 }
+
+// Also after a failed test (B-019).
+after(() => {
+  for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true });
+});
 
 describe('FPVBuddy durable store (F-026)', () => {
   it('reloads batteries, drones, spares, crashes and applied request ids after a restart', () => {

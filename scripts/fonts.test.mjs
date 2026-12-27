@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { URL } from 'node:url';
-import { chromium } from 'playwright-core';
+import { launchChrome } from './launch-chrome.mjs';
 import { serveDist } from './serve-dist.mjs';
 
 const external = [];
@@ -17,7 +17,7 @@ before(async () => {
   ({ server, origin } = await serveDist({
     '/api/store': new URL('./fixtures/store-sample.json', import.meta.url).pathname,
   }));
-  browser = await chromium.launch({ channel: 'chrome' });
+  browser = await launchChrome();
   page = await browser.newPage();
   page.on('request', (r) => {
     if (!r.url().startsWith('http://127.0.0.1')) external.push(r.url());
