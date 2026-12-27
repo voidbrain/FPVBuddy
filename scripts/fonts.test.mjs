@@ -1,6 +1,6 @@
 // The app's fonts apply in a real browser (B-009): body text is Inter, headings are Space Grotesk, both from local files.
 /* global document, getComputedStyle -- page.evaluate callbacks run in the browser */
-// Runs on the production build (`npm run build` first): node --test scripts/fonts.test.mjs. Uses the system Chrome.
+// Runs on the production build (`npm run build` first): node --test scripts/fonts.test.mjs. Browser: launch-chrome.mjs.
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { URL } from 'node:url';

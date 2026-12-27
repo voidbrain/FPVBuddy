@@ -181,7 +181,8 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — The browser tests leave no copy of Chrome, also when killed | 0.5 h | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-016-t02"></a>B-016-T02 — The browser tests leave the owner's own Chrome free to open on a Mac | 0.5 h | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #187](https://github.com/voidbrain/FPVBuddy/pull/187) recorded |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 2 steps recorded) | 0 h | 0 of 2 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -190,7 +191,7 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-016-T01: [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded. — |
+| PR / evidence | Steps: B-016-T01: [PR #168](https://github.com/voidbrain/FPVBuddy/pull/168) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded · B-016-T02: [PR #187](https://github.com/voidbrain/FPVBuddy/pull/187) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
