@@ -15,7 +15,8 @@
     "2026-12-21, kept implemented (closing sweep): docs/ui-baseline.json is still not on main; it waits on F-105-T02 (Bricks ui-roles.json, not shipped in @voidbrain/bricks 0.34.1)",
     "2026-12-22, kept implemented (#156): still no docs/ui-baseline.json; bricks:F-062-T01 is planned and @voidbrain/bricks 0.40.0, the latest on npm, ships no ui-roles.json",
     "2026-12-23, kept implemented: docs/ui-baseline.json exists now (F-105-T02), total 0. It counts the parts in Bricks' role map and tokens set outside the theme, not the plain buttons and inputs of the 2026-12-10 count",
-    "2026-12-26, read on main: the step stays open. Left: A hand-built button is left in src/app/shared/UI/header/header.html:17 (empty, no action), and no check keeps plain button counts from rising."
+    "2026-12-26, read on main: the step stays open. Left: A hand-built button is left in src/app/shared/UI/header/header.html:17 (empty, no action), and no check keeps plain button counts from rising.",
+    "2026-12-28: the empty button in the header is gone, and tools/plain-controls.test.mjs (in app:test, so in CI) fails when a plain button, input, select, textarea or table comes into a template under src/app; none is left today. Nothing is left to build; a reader who did not build it closes the step."
   ],
   "dependsOn": [
     "F-030-T01",
@@ -72,6 +73,10 @@
     {
       "pr": 156,
       "note": "backlog refresh 2026-12-22"
+    },
+    {
+      "pr": 188,
+      "note": "built"
     }
   ]
 }

@@ -12,7 +12,6 @@ export const LOCALE_STORAGE_KEY = 'fpvbuddy.locale';
 
 const en = {
   'header.title': 'Telemetry',
-  'header.menu': 'Menu',
   'header.language': 'Language',
   'nav.label': 'Main',
   'nav.batteries': 'Batteries',
@@ -164,7 +163,6 @@ export type MessageKey = keyof typeof en;
 
 const it: Record<MessageKey, string> = {
   'header.title': 'Telemetria',
-  'header.menu': 'Menu',
   'header.language': 'Lingua',
   'nav.label': 'Principale',
   'nav.batteries': 'Batterie',
