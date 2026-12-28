@@ -149,9 +149,9 @@
     },
     {
       "kind": "none",
-      "disposition": "backlog",
-      "target": "F-105",
-      "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-105-T02 holds the step."
+      "disposition": "implemented",
+      "target": "docs/archive/backlog-2026.md",
+      "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-105-T02 holds the step. F-105 closed 2026-12-28: both steps closed: #87, #175."
     },
     {
       "kind": "none",

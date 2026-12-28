@@ -158,3 +158,9 @@ Closing sweep #173, records only: B-015-T01, B-017-T01, F-008-T09 and F-115-T03 
 ## 2026-12-28 — main `f8201e5`
 
 Merged since the last entry: #174, #175, #177 and #179 to #189, with main's CI green on f8201e5. #190, records only, closed F-030-T02 and F-030 on #188, replayed on main by a reader who built none of it. The other implemented steps were not looked at here.
+
+## 2026-12-28 — main `a68b44e`
+
+#191 closed F-116-T01 and archived F-116, B-013, B-018, F-105 and F-114, whose steps were all closed; each check was read again on main by a reader who built none of it.
+
+Left: docs/agents/areas.md, Services, still says that the app shows invented data until it reads the store, which it does since F-114; the next maintenance review corrects it.

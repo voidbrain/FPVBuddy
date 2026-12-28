@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 28 December 2026 against main `f8201e5`. Merged since the last entry: #174, #175, #177 and #179 to #189, with main's CI green on f8201e5. #190, records only, closed F-030-T02 and F-030 on #188, replayed on main by a reader who built none of it. The other implemented steps were not looked at here.
+Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 closed F-116-T01 and archived F-116, B-013, B-018, F-105 and F-114, whose steps were all closed; each check was read again on main by a reader who built none of it.
 
 ## Lifecycle
 
@@ -59,102 +59,6 @@ Current work ledger, reviewed 28 December 2026 against main `f8201e5`. Merged si
 | Opened | 2026-12-17 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-018"></a>[🐞 B-018](#top)
-
-**Agent rules describe the project as it is on main**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | AGENTS.md does not say that the live MCP service runs from the primary checkout's dist/, so an agent could break it; the area table misses the core and the MCP service, and the service guide names a checkout folder that no longer exists. |
-| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
-| **Check** | AGENTS.md names the service and what must not change in the primary checkout; both areas have a row and a section; the guide's path exists. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-018-t01"></a>B-018-T01 — Agent rules describe the project as it is on main | — | 0 h | Completed | [PR #174](https://github.com/voidbrain/FPVBuddy/pull/174) recorded; [PR #183](https://github.com/voidbrain/FPVBuddy/pull/183) recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-018.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-018-T01: [PR #174](https://github.com/voidbrain/FPVBuddy/pull/174) recorded; [PR #183](https://github.com/voidbrain/FPVBuddy/pull/183) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="b-013"></a>[🐞 B-013](#top)
-
-**docs/STYLE-GUIDE.md names Bricks 0.33.0 but package.json pins 0.34.1**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | docs/STYLE-GUIDE.md line 3 states the pinned Bricks version is `0.33.0`, and line 52 says "Missing in Bricks 0.33.0", but package.json pins @voidbrain/bricks 0.34.1 (bumped in d0f68f8 to fix an axe Label-in-Name failure on the cycles bar chart). A reader following the style guide cites the wrong version. |
-| **Reproduce** | grep for 0.33.0 in docs/STYLE-GUIDE.md and compare with the @voidbrain/bricks pin in package.json: 0.33.0 versus 0.34.1. |
-| **Check** | docs/STYLE-GUIDE.md names the same Bricks version package.json pins; a failing check or test guards the drift if feasible, else the correction is verified by reading both after the fix. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-013-t01"></a>B-013-T01 — Update the style guide's Bricks version references to match the package.json pin | — | 0 h | Completed | [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit); [PR #154](https://github.com/voidbrain/FPVBuddy/pull/154) opened by NERV; [PR #164](https://github.com/voidbrain/FPVBuddy/pull/164) derived closing 2026-12-22 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-013.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-013-T01: [PR #153](https://github.com/voidbrain/FPVBuddy/pull/153) record (opened by the 2026-12-21 audit); [PR #154](https://github.com/voidbrain/FPVBuddy/pull/154) opened by NERV; [PR #164](https://github.com/voidbrain/FPVBuddy/pull/164) derived closing 2026-12-22. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-21 |
-| Verification | Pending |
-| Reviewed | 2026-12-21 |
 
 </details>
 
@@ -288,104 +192,6 @@ Current work ledger, reviewed 28 December 2026 against main `f8201e5`. Merged si
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-105"></a>[✨ F-105](#top)
-
-**Reconcile Harness v14.1.0 (hand-built UI baseline)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
-| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-105-t01"></a>F-105-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | Completed | [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile |
-| — | <a id="f-105-t02"></a>F-105-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | Completed | [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #145](https://github.com/voidbrain/FPVBuddy/pull/145); [PR #149](https://github.com/voidbrain/FPVBuddy/pull/149) opened by NERV; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) checked; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable; [PR #175](https://github.com/voidbrain/FPVBuddy/pull/175) recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-105.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-105-T01: [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile · F-105-T02: [PR #87](https://github.com/voidbrain/FPVBuddy/pull/87) Harness v14.1.0 reconcile; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #145](https://github.com/voidbrain/FPVBuddy/pull/145); [PR #149](https://github.com/voidbrain/FPVBuddy/pull/149) opened by NERV; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) checked; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable; [PR #175](https://github.com/voidbrain/FPVBuddy/pull/175) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="f-114"></a>[✨ F-114](#top)
-
-**FPVBuddy's app runs installed on the Mac and shows the owner's own data**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-22 in chat: "on nerv or standalone a dashboard to open apps? even run if npm not running?", then "launcher ok". NERV plans one Apps page (nerv:F-265) that starts, stops and opens each app without a terminal. Today the app runs only with `ng serve` and shows invented batteries and drones; the MCP service keeps the real store and runs without the page. |
-| **Reproduce** | Without a terminal, no page answers; with ng serve, the batteries page shows the invented packs, not the store's. |
-| **Check** | One command installs a built copy of the app outside the checkout; it starts and stops without npm, answers with its name, version and last use, and its batteries, drones and warehouse pages show the same data as the MCP tools. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 3.75 h | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-114-t01"></a>F-114-T01 — The pages read the service's store instead of the invented data | 2.5 h | 0 h | Completed | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented |
-| — | <a id="f-114-t02"></a>F-114-T02 — Install, start and stop the app without ng serve | 1.25 h | 0 h | Completed | [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #181](https://github.com/voidbrain/FPVBuddy/pull/181) ready to build; [PR #182](https://github.com/voidbrain/FPVBuddy/pull/182) implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-114.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-114-T01: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #179](https://github.com/voidbrain/FPVBuddy/pull/179) made ready; [PR #180](https://github.com/voidbrain/FPVBuddy/pull/180) implemented · F-114-T02: [PR #163](https://github.com/voidbrain/FPVBuddy/pull/163) recorded; [PR #181](https://github.com/voidbrain/FPVBuddy/pull/181) ready to build; [PR #182](https://github.com/voidbrain/FPVBuddy/pull/182) implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
 
@@ -652,47 +458,6 @@ Current work ledger, reviewed 28 December 2026 against main `f8201e5`. Merged si
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
-
-</details>
-
----
-
-### <a id="f-116"></a>[✨ F-116](#top)
-
-**Reconcile Harness 14.16.0 from 14.14.0 and move the stamp**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-116-T01 — Reconcile Harness 14.16.0 from 14.14.0 and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The stamp is 14.14.0 and the template is at 14.16.0 (released 2026-12-27). This copy of the nightly worktree sweep stops for the whole repository when a worktree goes away during its scan; 14.16.0 goes on. |
-| **Reproduce** | npm run check:freshness |
-| **Check** | check-harness --strict matches v14.16.0; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-116-t01"></a>F-116-T01 — Reconcile Harness 14.16.0 from 14.14.0 and move the stamp | — | 0 h | 1 h | Implemented; verification pending | maintenance | [PR #189](https://github.com/voidbrain/FPVBuddy/pull/189) implemented |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-116.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-116-T01: [PR #189](https://github.com/voidbrain/FPVBuddy/pull/189) implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
 
 </details>
 
