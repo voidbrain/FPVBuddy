@@ -19,4 +19,14 @@ describe('Header (F-008-T04)', () => {
     const html = (fixture.nativeElement as HTMLElement).innerHTML;
     expect(html).not.toMatch(/#[0-9a-f]{6}/i);
   });
+
+  it('has the language switch and no stray button outside it (F-030-T02)', async () => {
+    const fixture = TestBed.createComponent(Header);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('bx-language-switch')).toBeTruthy();
+    const buttons = Array.from(el.querySelectorAll('button'));
+    const stray = buttons.filter((button) => !button.closest('bx-language-switch'));
+    expect(stray).toHaveLength(0);
+  });
 });
