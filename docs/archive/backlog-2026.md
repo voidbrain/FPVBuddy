@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 1 | 0 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 2 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 3 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1619,6 +1619,186 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-10 |
 | Verification | 2026-12-28, on main f8201e50e: the views are built and published, both UI checks run in CI and are red when a plain control comes back |
 | Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### B-013
+
+**docs/STYLE-GUIDE.md names Bricks 0.33.0 but package.json pins 0.34.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: B-013-T01 closed: #153, #154.
+
+| | |
+|---|---|
+| **Issue** | docs/STYLE-GUIDE.md line 3 states the pinned Bricks version is `0.33.0`, and line 52 says "Missing in Bricks 0.33.0", but package.json pins @voidbrain/bricks 0.34.1 (bumped in d0f68f8 to fix an axe Label-in-Name failure on the cycles bar chart). A reader following the style guide cites the wrong version. |
+| **Reproduce** | grep for 0.33.0 in docs/STYLE-GUIDE.md and compare with the @voidbrain/bricks pin in package.json: 0.33.0 versus 0.34.1. |
+| **Check** | docs/STYLE-GUIDE.md names the same Bricks version package.json pins; a failing check or test guards the drift if feasible, else the correction is verified by reading both after the fix. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: B-013-T01 closed: #153, #154. 2026-12-21: opened; first step B-013-T01. 2026-12-21: B-013-T01 implemented on branch queue/q1-b224 (batch 224; PR number is named by NERV when it opens it, not yet pushed): docs/STYLE-GUIDE.md lines 3 and 52 now say 0.34.1, read against package.json's pin. No drift guard added. The "Missing in Bricks" finding on line 52 was last checked at 0.33.0 (F-008-T04); it was not re-checked against 0.34.1.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | 2026-12-28, by a reader who did not build it, on main a68b44e: the style guide names no pinned version any more, only the release each part came with, so it cannot drift; the pin is 0.41.0. |
+| Reviewed | 2026-12-21 |
+
+</details>
+
+---
+
+### B-018
+
+**Agent rules describe the project as it is on main**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: B-018-T01 closed: #174.
+
+| | |
+|---|---|
+| **Issue** | AGENTS.md does not say that the live MCP service runs from the primary checkout's dist/, so an agent could break it; the area table misses the core and the MCP service, and the service guide names a checkout folder that no longer exists. |
+| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
+| **Check** | AGENTS.md names the service and what must not change in the primary checkout; both areas have a row and a section; the guide's path exists. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: B-018-T01 closed: #174. 2026-12-23: opened; first step B-018-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | 2026-12-28, by a reader who did not build it, on main a68b44e: AGENTS.md names the service and the two folders not to touch; the core and the MCP service each have a row and a section; the guide's path exists. |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### F-105
+
+**Reconcile Harness v14.1.0 (hand-built UI baseline)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: both steps closed: #87, #175.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: both steps closed: #87, #175. 2026-12-22 ([#165](https://github.com/voidbrain/FPVBuddy/pull/165)): F-105 is on hold, so no queue takes F-105-T02 before a published Bricks has `ui-roles.json`; its dependsOn was empty. How to check: `npm view @voidbrain/bricks version`, then `ui-roles.json` in that version's package. Bricks has no step for that release yet. 2026-12-21: F-105-T02 checked in queue Q-02 batch 154, not started: main still pins `@voidbrain/bricks` 0.34.1 and `docs/ui-baseline.json` does not exist; the step waits on 🧱 Bricks:F-062-T01 (a Bricks release shipping `ui-roles.json`, then a version bump). Bricks need recorded; no local workaround. PR #123 does not close it. 2026-12-20: F-105-T02 checked in queue Q-05 batch 1, not started: main pins `@voidbrain/bricks` 0.34.1, and that installed package still ships no `ui-roles.json` (no `./ui-roles.json` export, no file). Still waiting on 🧱 Bricks:F-062-T01. None of the acceptance is on main. No local workaround. 2026-12-15: F-105-T02 checked in queue FP (branch `queue/fp-1215` ([#127](https://github.com/voidbrain/FPVBuddy/pull/127))), not started: the installed `@voidbrain/bricks` 0.33.0, also the latest on npm, ships no `ui-roles.json`; still waits on 🧱 Bricks:F-062-T01 (planned on Bricks' main). 2026-12-14: opened; first step F-105-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | 2026-12-28, by a reader who did not build it, on main a68b44e: the stamp has since moved to 14.16.0; check-harness --strict matches it; check:conventions passes with Bricks' role map and a baseline of 0. |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### F-114
+
+**FPVBuddy's app runs installed on the Mac and shows the owner's own data**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: both steps closed: #179, #180, #181, #182.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-22 in chat: "on nerv or standalone a dashboard to open apps? even run if npm not running?", then "launcher ok". NERV plans one Apps page (nerv:F-265) that starts, stops and opens each app without a terminal. Today the app runs only with `ng serve` and shows invented batteries and drones; the MCP service keeps the real store and runs without the page. |
+| **Reproduce** | Without a terminal, no page answers; with ng serve, the batteries page shows the invented packs, not the store's. |
+| **Check** | One command installs a built copy of the app outside the checkout; it starts and stops without npm, answers with its name, version and last use, and its batteries, drones and warehouse pages show the same data as the MCP tools. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: both steps closed: #179, #180, #181, #182. 2026-12-22: opened; first step F-114-T01. Order: after the River and the printer work (owner session, 2026-12-22).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | 2026-12-28, by a reader who did not build it, on main a68b44e: npm run app:test passes (installer, server, the read answer); the fleet and battery pages read the store service, and the invented data is only in the tests' folder. The run with the real launchd is in #182. |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-116
+
+**Reconcile Harness 14.16.0 from 14.14.0 and move the stamp**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: F-116-T01 closed: #189, check and CodeQL green on its head 6460faa and on main.
+
+| | |
+|---|---|
+| **Issue** | The stamp is 14.14.0 and the template is at 14.16.0 (released 2026-12-27). This copy of the nightly worktree sweep stops for the whole repository when a worktree goes away during its scan; 14.16.0 goes on. |
+| **Reproduce** | npm run check:freshness |
+| **Check** | check-harness --strict matches v14.16.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: F-116-T01 closed: #189, check and CodeQL green on its head 6460faa and on main. 2026-12-28: opened; first step F-116-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | 2026-12-28, by a reader who did not build it, on main a68b44e: check-harness --strict says template v14.16.0, copied files match; the two changed lines of the safety block and the sweep setting left off read in the diff. |
+| Reviewed | 2026-12-28 |
 
 </details>
 

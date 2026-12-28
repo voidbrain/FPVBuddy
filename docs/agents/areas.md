@@ -7,7 +7,7 @@
 
 ## Services (`src/app/services/`)
 
-- `BatteryRegistryService` and `FleetService` hold the app's one battery registry and fleet store, seeded with invented demo data until the app reads the MCP service's store.
+- `BatteryRegistryService` and `FleetService` hold the app's one battery registry and fleet store, read from the MCP service's store through `StoreService` (F-114); the invented data in `src/app/testing/` is for tests only.
 
 ## Core (`src/fpv-core/`)
 
