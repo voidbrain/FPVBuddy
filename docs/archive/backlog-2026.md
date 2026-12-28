@@ -11,6 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 1 | 0 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 3 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1579,6 +1580,45 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-28"></a>
+## Closed 2026-12-28
+
+### F-030
+
+**Reconcile to the current 🦺 Harness release, with built backlog views**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: [#188](https://github.com/voidbrain/FPVBuddy/pull/188) merged as d686caf; CI run 52216177751 green on the tree of main f8201e50e (#189).
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness F-140 (NERV owner 2026-12-10, "yes"): every project stops committing docs/BACKLOG.md and builds it on the backlog-views branch, so parallel PRs no longer conflict on it. This project was on Harness 10.27.0. The reconcile to the published 12.7.0 comes first (F-030-T01), so the weekly maintenance review and CI pass again; built views and the UI baseline follow once the Harness ships them (F-030-T02). |
+| **Reproduce** | `npm run check:freshness` reports the harness release behind; `node tools/maintenance.mjs check` reports the weekly review stale. |
+| **Check** | `F-030-T01`: reconciled to v12.7.0 (APPLY.md, Reconciling), timed with tools/friction.mjs, maintenance review recorded; check:fast and the tests pass. `F-030-T02`: reconciled to the release that ships project-harness:F-140-T01 and F-139-T04; docs/BACKLOG.md no longer tracked, ignored and published on backlog-views; docs/ui-baseline.json checked in CI. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: [#188](https://github.com/voidbrain/FPVBuddy/pull/188) merged as d686caf; CI run 52216177751 green on the tree of main f8201e50e (#189). 2026-12-15: F-030-T02 implemented on branch `queue/fpv-2026-12-15` ([#123](https://github.com/voidbrain/FPVBuddy/pull/123)) (records only, no code): checked on this branch: `docs/BACKLOG.md` is untracked and listed in `.gitignore` (line 70; untracked since e5d5f9a), `workItems.views` is unset so it defaults to built (project-harness:F-140-T01), `.github/workflows/backlog-views.yml` publishes the views and CI attaches them; `.harness.json` is at 14.2.2 (project-harness:F-139-T04 and F-140-T01 closed). The UI-baseline half is F-105-T02 (audit 2026-12-14, finding 3: duplicate work), which waits on 🧱 Bricks shipping `ui-roles.json` (not in `@voidbrain/bricks` 0.33.0, the latest on npm on 2026-12-15); Bricks adoption as screens are touched goes on (F-008-T05 in this queue). Harness 14.3.0 is out; its reconcile waits on the template backlog (check:freshness). 2026-12-14, periodic audit ([report](../audits/2026-12-14-periodic-audit.md), finding 3): the built views half of F-030-T02 is done (docs/BACKLOG.md is no longer tracked; Harness 14.2.0; project-harness:F-139-T04 and F-140-T01 closed). Its UI-baseline half is the same work as F-105-T02, which waits on 🧱 Bricks shipping ui-roles.json. Next sweep: close F-030-T02 with the views evidence and leave the baseline to F-105-T02. 2026-12-10: recorded from the NERV owner's chat. 2026-12-10 (NERV Queue B batch 3): split in two; T01 reconciles to v12.7.0 now, T02 keeps built views and the UI baseline, which wait for the Harness. PR / evidence: #75
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | 2026-12-28, on main f8201e50e: the views are built and published, both UI checks run in CI and are red when a plain control comes back |
+| Reviewed | 2026-12-10 |
 
 </details>
 
