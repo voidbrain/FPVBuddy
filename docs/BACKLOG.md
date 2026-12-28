@@ -1,6 +1,6 @@
 # FPVBuddy Backlog
 
-Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing sweep #173, records only: B-015-T01, B-017-T01, F-008-T09 and F-115-T03 closed. Left implemented: owner looks and decisions (F-013-T05, F-025-T04, F-108-T03), F-030-T02 (UI baseline). F-113-T01 closed on the CI runs of #173 and #171.
+Current work ledger, reviewed 28 December 2026 against main `f8201e5`. Merged since the last entry: #174, #175, #177 and #179 to #189, with main's CI green on f8201e5. #190, records only, closed F-030-T02 and F-030 on #188, replayed on main by a reader who built none of it. The other implemented steps were not looked at here.
 
 ## Lifecycle
 
@@ -388,55 +388,6 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-030"></a>[✨ F-030](#top)
-
-**Reconcile to the current 🦺 Harness release, with built backlog views**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | 🤖 | — | — |
-
-💻 **→** Next: F-030-T02 — Built backlog views and the UI baseline (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness F-140 (NERV owner 2026-12-10, "yes"): every project stops committing docs/BACKLOG.md and builds it on the backlog-views branch, so parallel PRs no longer conflict on it. This project was on Harness 10.27.0. The reconcile to the published 12.7.0 comes first (F-030-T01), so the weekly maintenance review and CI pass again; built views and the UI baseline follow once the Harness ships them (F-030-T02). |
-| **Reproduce** | `npm run check:freshness` reports the harness release behind; `node tools/maintenance.mjs check` reports the weekly review stale. |
-| **Check** | `F-030-T01`: reconciled to v12.7.0 (APPLY.md, Reconciling), timed with tools/friction.mjs, maintenance review recorded; check:fast and the tests pass. `F-030-T02`: reconciled to the release that ships project-harness:F-140-T01 and F-139-T04; docs/BACKLOG.md no longer tracked, ignored and published on backlog-views; docs/ui-baseline.json checked in CI. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | [PR #80](https://github.com/voidbrain/FPVBuddy/pull/80) reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV (records only); [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #188](https://github.com/voidbrain/FPVBuddy/pull/188) built |
-| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 1.5 h | 1 of 2 completed | | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-030-t01"></a>F-030-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | Completed | [PR #75](https://github.com/voidbrain/FPVBuddy/pull/75) recorded; batch 3 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-030.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-030-T01: [PR #75](https://github.com/voidbrain/FPVBuddy/pull/75) recorded; batch 3 · F-030-T02: [PR #80](https://github.com/voidbrain/FPVBuddy/pull/80) reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV (records only); [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #188](https://github.com/voidbrain/FPVBuddy/pull/188) built. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-10 |
-| Verification | Pending |
-| Reviewed | 2026-12-10 |
 
 </details>
 

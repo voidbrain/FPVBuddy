@@ -143,9 +143,9 @@
     },
     {
       "kind": "none",
-      "disposition": "backlog",
-      "target": "F-030",
-      "evidence": "The UI baseline waits on project-harness:F-139-T04 (planned, not in 13.1.1); the step stays open for it."
+      "disposition": "implemented",
+      "target": "docs/archive/backlog-2026.md",
+      "evidence": "The UI baseline waits on project-harness:F-139-T04 (planned, not in 13.1.1); the step stays open for it. F-030 closed 2026-12-28: [#188](https://github.com/voidbrain/FPVBuddy/pull/188) merged as d686caf; CI run 52216177751 green on the tree of main f8201e50e (#189)."
     },
     {
       "kind": "none",
