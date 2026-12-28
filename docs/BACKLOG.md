@@ -706,6 +706,47 @@ Current work ledger, reviewed 23 December 2026 against main `1ebca11`. Closing s
 
 ---
 
+### <a id="f-116"></a>[✨ F-116](#top)
+
+**Reconcile Harness 14.16.0 from 14.14.0 and move the stamp**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-116-T01 — Reconcile Harness 14.16.0 from 14.14.0 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | The stamp is 14.14.0 and the template is at 14.16.0 (released 2026-12-27). This copy of the nightly worktree sweep stops for the whole repository when a worktree goes away during its scan; 14.16.0 goes on. |
+| **Reproduce** | npm run check:freshness |
+| **Check** | check-harness --strict matches v14.16.0; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-116-t01"></a>F-116-T01 — Reconcile Harness 14.16.0 from 14.14.0 and move the stamp | — | 0 h | 1 h | Implemented; verification pending | maintenance | [PR #189](https://github.com/voidbrain/FPVBuddy/pull/189) implemented |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-116.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-116-T01: [PR #189](https://github.com/voidbrain/FPVBuddy/pull/189) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
 ### <a id="f-011"></a>[✨ F-011](#top)
 
 **MCP tools for fleet, spares and crashes**
