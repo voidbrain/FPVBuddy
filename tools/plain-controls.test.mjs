@@ -11,7 +11,8 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const APP_DIR = join(REPO_ROOT, 'src', 'app');
 const ts = createRequire(join(REPO_ROOT, 'package.json'))('typescript');
 
-const PLAIN_CONTROL_TAG = /<(button|input|select|textarea|table)(?=[\s>/])/gi;
+// A comment is matched as a whole, so that a tag inside it is never seen.
+const COMMENT_OR_CONTROL = /<!--[\s\S]*?(?:-->|$)|<(button|input|select|textarea|table)(?=[\s>/])/gi;
 const BRICKS_PART = {
   button: 'bx-button',
   input: 'bx-input',
@@ -66,10 +67,10 @@ function inlineTemplates(file, text) {
 }
 
 function countControls(markup) {
-  const withoutComments = markup.replace(/<!--[\s\S]*?-->/g, '');
   const counts = {};
-  for (const match of withoutComments.matchAll(PLAIN_CONTROL_TAG)) {
-    const element = match[1].toLowerCase();
+  for (const match of markup.matchAll(COMMENT_OR_CONTROL)) {
+    const element = match[1]?.toLowerCase();
+    if (!element) continue;
     counts[element] = (counts[element] ?? 0) + 1;
   }
   return counts;
