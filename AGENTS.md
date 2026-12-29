@@ -2,12 +2,11 @@
 
 ## Project conventions (FPVBuddy)
 
-The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`. Angular project: `FPVBuddy` (Angular v22 with Tailwind CSS v4 and Vitest unit tests).
+The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`.
 
 ### Architecture
 
-- `src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusable presentation components; `src/app/services/` holds singleton Angular services (`BatteryRegistryService`, `FleetService`, `StoreService`, `LocaleService`).
-- `eslint.config.mjs` and `npm run check:conventions` enforce TypeScript, Angular, and accessibility lint rules.
+Before changing code, read [architecture](docs/agents/areas/architecture.md) (binding).
 
 ### Style guide
 
@@ -16,9 +15,7 @@ The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPV
 
 ### Adding things
 
-- **Page or UI component**: add under `src/app/pages/` or `src/app/shared/UI/` following [Angular rules](docs/agents/angular.md), register routes in `src/app/app.routes.ts` with lazy loading, and add Vitest tests (`*.spec.ts`).
-- **An MCP tool**: four places change together: the tool in `tools/fpvbuddy-mcp.ts`, its entry in `docs/mcp-tools.md`, its test in `tools/fpvbuddy-mcp.test.ts`, and a case in the evaluation pack `evals/gauntlet/fpvbuddy-v1.json` (or its reason in `evals/gauntlet/tools-without-case.json`; a test fails without one). <!-- project -->
-- **A UI component or view**: first search the solution's shared UI library, 🧱 Bricks, and this project's own parts (the style guide's Components and UI families). Reuse or extend what exists, in the library first; a project-local copy needs its reason recorded: in the work's record, and in the UI families table.
+First read [adding things](docs/agents/areas/adding-things.md).
 
 ### Checks before you finish
 
@@ -37,16 +34,10 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 
 ```bash
 npm run check:freshness   # first, at session start: backlog behind main, merged branches, audit age
-npm run check:fast        # single pre-push bundle: format, lint, typecheck, backlog, work, rules, rule-load, tooling, maintenance <!-- project -->
-npm run lint              # ESLint + angular-eslint + template accessibility <!-- project -->
-npm test -- --watch=false # Vitest unit tests <!-- project -->
-npm run build             # Angular production build (dist/FPVBuddy) <!-- project -->
-npm run typecheck         # strict tsc check with noUnusedLocals / noUnusedParameters <!-- project -->
 npm run check:backlog     # active record layout and lifecycle cues
-npm run check:conventions # stack conventions (docs/agents/angular.md) and unused exports <!-- project -->
-npm run format:check      # Prettier check on src/**/*.{ts,css,html}; `npm run format` fixes it <!-- project -->
 npm run check:tooling     # a formatter check and a linter exist and run in CI (required for every stack)
 npm run code:map -- <path> # exports with line ranges: read those lines, not the whole file
+# the other commands: docs/agents/areas/architecture.md, "Commands"
 ```
 
 - Format and lint in CI too (`check:tooling`; a project with no source code records `tooling.exempt` with its reason).
@@ -70,9 +61,11 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 
 | Before you | Read |
 |---|---|
+| change code or add a page, a component, an MCP tool or a view | [architecture](docs/agents/areas/architecture.md), [adding things](docs/agents/areas/adding-things.md) |
 | start a session | [session start](docs/agents/session-start.md) |
 | open, update or merge a PR | [pull requests](docs/agents/pull-requests.md) |
 | change Angular code (`src/app/`) | [Angular rules](docs/agents/angular.md) <!-- project --> |
+| share code between pages, or fix a `check:conventions` finding | [convention checks](docs/agents/angular-checks.md) |
 | update or close a backlog record | [backlog rules](docs/BACKLOG-RULES.md) (it names the one file a change needs) |
 | write or change documentation | [documentation](docs/backlog/documentation.md) |
 | change something an output is derived from (`docs/work/**` for `docs/BACKLOG.md`) | [change impact](docs/agents/change-impact.md); do each row `check:freshness` lists, or record why not <!-- project --> |
