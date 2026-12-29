@@ -1321,6 +1321,34 @@ describe('FPVBuddy MCP HTTP server', () => {
     }
   });
 
+  it('gives every registered tool a gauntlet case, or its reason in evals/gauntlet/tools-without-case.json (F-117-T04)', async () => {
+    const handler = createFpvBuddyMcpHandler({ registry: new BatteryRegistry(), allowedHost: '127.0.0.1' });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-gauntlet-coverage-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const registered = (await client.listTools()).tools.map((t) => t.name);
+      const pack = readFileSync(new URL('../../../evals/gauntlet/fpvbuddy-v1.json', import.meta.url), 'utf8');
+      const reasons = JSON.parse(readFileSync(new URL('../../../evals/gauntlet/tools-without-case.json', import.meta.url), 'utf8')) as Record<string, string>;
+      // A case names its tool as the expected "tool" value; the tool list in a prompt does not count.
+      const named = new Set([...pack.matchAll(/"tool": "([a-z_]+)"/g)].map((m) => m[1]));
+      for (const tool of registered) {
+        if (named.has(tool)) {
+          assert.equal(reasons[tool], undefined, `${tool} has a case: remove its reason`);
+        } else {
+          assert.ok(reasons[tool]?.trim(), `${tool} has no gauntlet case and no reason in tools-without-case.json`);
+        }
+      }
+      for (const tool of Object.keys(reasons)) assert.ok(registered.includes(tool), `${tool} has a reason but is not registered`);
+    } finally {
+      await client.close();
+    }
+  });
+
   it('uses only invented drone names in the gauntlet pack (B-015)', () => {
     const invented = ['Pixel', 'Comet', 'Mango'];
     const pack = readFileSync(new URL('../../../evals/gauntlet/fpvbuddy-v1.json', import.meta.url), 'utf8');
