@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "parent": "F-117",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "A finding of the private scan that is real is told to the owner, not described in Git"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-117-T18",
+  "title": "Tidy two steps",
+  "goal": "B-012-T03 is ready; the goal of F-008-T08 says what is true now",
+  "status": "planned",
+  "acceptance": [
+    "B-012-T03 is ready; the goal of F-008-T08 says what is true now.",
+    "Finding audit-2026-12-29-14 of docs/audits/2026-12-29-periodic-audit.md."
+  ],
+  "resources": [
+    ".harness.json",
+    "package.json",
+    "docs/rules-enforced.json",
+    "tools/check-unused.mjs",
+    "tools/check-private.mjs"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-29. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 0.25
+  }
+}
