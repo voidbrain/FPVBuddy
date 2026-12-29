@@ -5,6 +5,7 @@ import type { DroneLogKind, MessageKey, PartStatus } from '../../../fpv-core/ind
 import { FleetService } from '../../services/fleet.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
+import { StoreState } from '../../shared/UI/store-state/store-state';
 import { Footer } from '../../shared/UI/footer/footer';
 
 interface PartRow {
@@ -35,7 +36,7 @@ const RECENT_CRASHES = 5;
 /** Drones with their part slots and status and their log (F-029-T03), and the recent crashes (F-011-T04). */
 @Component({
   selector: 'app-drones',
-  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState],
+  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState, StoreState],
   templateUrl: './drones.html',
 })
 export class Drones {

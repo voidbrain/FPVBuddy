@@ -10,22 +10,16 @@
     "tablist",
     "toolbar"
   ],
-  "total": 16,
+  "total": 11,
   "files": {
     "src/app/pages/batteries/batteries.html": {
-      "copy": 2
-    },
-    "src/app/pages/battery-detail/battery-detail.html": {
-      "copy": 1
-    },
-    "src/app/pages/drone-view/drone-view.html": {
       "copy": 1
     },
     "src/app/pages/drones/drones.html": {
-      "copy": 4
+      "copy": 3
     },
     "src/app/pages/warehouse/warehouse.html": {
-      "copy": 4
+      "copy": 3
     },
     "src/app/shared/UI/header/header.html": {
       "header": 1
