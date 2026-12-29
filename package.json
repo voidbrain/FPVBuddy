@@ -68,8 +68,8 @@
     "check:overlap": "node tools/overlap.mjs",
     "new": "node tools/new.mjs",
     "test:sw": "node --test scripts/sw.test.mjs",
-    "test:fonts":"node --test scripts/fonts.test.mjs",
-    "test:axe": "node --test scripts/browser-choice.test.mjs scripts/launch-chrome.test.mjs scripts/axe.test.mjs"
+    "test:fonts": "node --test scripts/fonts.test.mjs",
+    "test:axe": "node --test scripts/browser-choice.test.mjs scripts/launch-chrome.test.mjs scripts/serve-dist.test.mjs scripts/axe.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.6.4",

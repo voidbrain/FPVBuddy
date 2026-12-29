@@ -19,7 +19,7 @@
   "id": "F-117-T10",
   "title": "The documents say what the app does today",
   "goal": "The documents say what the app does today",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Why: findings 7, 9, 10.",
     "Acceptance: each sentence named there is corrected against the code; the phone page's commands show sample data on a phone, tried once; the README names `read:store` and the missing features.",
@@ -37,5 +37,10 @@
     "reviewed": "2026-12-29",
     "agentHours": 2
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 198,
+      "note": "opened by NERV from coding/f-117-t10-c54ab7a3"
+    }
+  ]
 }
