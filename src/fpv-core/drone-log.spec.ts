@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { DRONE_LOG_KINDS, FleetStore } from './index.js';
 
+describe('log date check (finding 6)', () => {
+  it('refuses a date that is not a date and changes nothing', () => {
+    const fleet = new FleetStore(undefined, { now: () => '2026-06-10T09:00:00.000Z' });
+    fleet.addDrone({ name: 'Comet 5' });
+    for (const date of ['yesterday', '2026-13-45', '2026-02-30']) {
+      expect(() => fleet.addDroneLog({ drone: 'Comet 5', text: 'Note', date })).toThrow(/date/i);
+    }
+    expect(fleet.listDroneLog()).toEqual([]);
+    expect(fleet.addDroneLog({ drone: 'Comet 5', text: 'Note', date: '2026-06-08' }).date).toBe(
+      '2026-06-08',
+    );
+  });
+});
+
 describe('per-drone log (F-029-T01)', () => {
   it('records check, repair and note entries per drone and lists newest first with filters', () => {
     expect(DRONE_LOG_KINDS).toEqual(['check', 'repair', 'note']);
