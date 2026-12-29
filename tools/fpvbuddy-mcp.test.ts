@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { validateSurfaceResult } from '@voidbrain/bricks/contract';
-import { BatteryRegistry, BuildStore, FleetStore, ManufacturerDocStore } from '../src/fpv-core/index.js';
+import { BatteryRegistry, BuildStore, dronePartStates, FleetStore, ManufacturerDocStore } from '../src/fpv-core/index.js';
 import { BLACKBOX_REPORT_MAX_BYTES, createFpvBuddyMcpHandler, isAllowedMcpRequest, tickStorageReminderFallback, type FpvBuddyMcpOptions } from './fpvbuddy-mcp.js';
 import { openFpvBuddyStore } from './fpvbuddy-store.js';
 
@@ -76,6 +76,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'log_crash',
         'record_battery_cycle',
         'record_battery_resistance',
+        'record_part_repair',
         'set_battery_charge_state',
         'set_drone_blueprint',
         'set_drone_colour',
@@ -94,6 +95,7 @@ describe('FPVBuddy MCP HTTP server', () => {
         'set_drone_blueprint',
         'add_drone_log',
         'log_crash',
+        'record_part_repair',
         'import_build',
         'add_doc',
       ];
@@ -1274,6 +1276,64 @@ describe('FPVBuddy MCP HTTP server', () => {
       const retried = await client.callTool({ name: 'record_battery_cycle', arguments: { batteryId: 'battery-3', requestId: 'req-legacy-1' } });
       assert.deepEqual(retried.content, applied.content);
       assert.equal(store.registry.get('battery-3')?.cycles, 1);
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('records a repair once per requestId: the pre-flight no longer blocks and the part reads replaced, also after a restart (F-117-T06)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-repair-'));
+    const store = openFpvBuddyStore(dir);
+    const drone = store.fleet.addDrone({ name: 'Plover' });
+    store.fleet.setPart({ droneIdOrName: 'Plover', category: 'motor', position: 'M3', componentModel: 'Example Motor 2207', installedAt: '2026-02-01T08:00:00.000Z' });
+    const handler = createFpvBuddyMcpHandler({
+      registry: store.registry,
+      fleet: store.fleet,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-repair-test', version: '1.0.0' });
+    const call = (name: string, args: Record<string, unknown>) => client.callTool({ name, arguments: args });
+    const verdict = async () => {
+      const { structuredContent } = await call('fpv_preflight', {});
+      return (structuredContent as { drones: { verdict: string }[] }).drones[0]?.verdict;
+    };
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      const slot = { drone: 'Plover', category: 'motor', position: 'rear left' };
+      const crashed = await call('log_crash', { ...slot, damage: 'Bent shaft', crashedAt: '2026-05-03T16:20:00.000Z', requestId: 'r1' });
+      assert.equal(crashed.isError, undefined);
+      assert.equal(await verdict(), 'bloccante');
+
+      const early = await call('record_part_repair', { ...slot, repairedAt: '2026-05-01T09:00:00.000Z', requestId: 'r1' });
+      assert.equal(early.isError, true);
+      assert.equal(await verdict(), 'bloccante');
+
+      // The refused call left its requestId free.
+      const repair = { ...slot, model: 'Other Motor 2306', repairedAt: '2026-05-04T09:00:00.000Z', requestId: 'r1' };
+      const repaired = await call('record_part_repair', repair);
+      assert.equal(repaired.isError, undefined, JSON.stringify(repaired.content));
+      const { part } = repaired.structuredContent as { part: Record<string, unknown> };
+      assert.equal(part['droneName'], 'Plover');
+      assert.equal(part['componentModel'], 'Other Motor 2306');
+      assert.equal(part['status'], 'installed');
+      assert.equal(await verdict(), 'ok');
+
+      const retried = await call('record_part_repair', { ...repair, model: 'Third Motor' });
+      assert.deepEqual(retried.structuredContent, repaired.structuredContent);
+
+      const { fleet } = openFpvBuddyStore(dir);
+      assert.equal(fleet.listParts('Plover').length, 2);
+      assert.deepEqual(
+        dronePartStates(fleet, drone.id).map(({ state, model }) => ({ state, model })),
+        [{ state: 'replaced', model: 'Other Motor 2306' }],
+      );
     } finally {
       await client.close();
       rmSync(dir, { recursive: true, force: true });
