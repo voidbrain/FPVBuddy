@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, writeSync } from 'node:fs';
 import { createServer, request as httpRequest, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -59,6 +59,27 @@ describe('FPVBuddy durable store (F-026)', () => {
     assert.equal(second.fleet.listCrashes().length, 1);
     assert.deepEqual(second.requests.get('req-1'), { content: [{ type: 'text', text: 'done' }] });
     assert.equal(second.requests.get('req-2'), undefined);
+  });
+
+  it('a write cut halfway leaves a journal the next start opens, and the failed store takes no further change (F-117-T07)', () => {
+    const dir = tempDir();
+    const full = (text: string) => text.includes('Full disk');
+    const first = openFpvBuddyStore(dir, {
+      writeSync: (fd, text) => {
+        if (!full(text)) return writeSync(fd, text);
+        writeSync(fd, text.slice(0, 12));
+        throw new Error('ENOSPC: no space left on device');
+      },
+    });
+    first.fleet.addDrone({ name: 'Kite', frame: 'Five-inch' });
+    assert.throws(() => first.fleet.addDrone({ name: 'Full disk', frame: 'Five-inch' }), /ENOSPC/);
+    // Memory must not run ahead of the journal: the store refuses what it could not keep.
+    assert.throws(() => first.fleet.addDrone({ name: 'Next', frame: 'Five-inch' }));
+
+    const second = openFpvBuddyStore(dir);
+    assert.deepEqual(second.fleet.listDrones().map((drone) => drone.name), ['Kite']);
+    second.fleet.addDrone({ name: 'After', frame: 'Five-inch' });
+    assert.deepEqual(openFpvBuddyStore(dir).fleet.listDrones().map((drone) => drone.name), ['Kite', 'After']);
   });
 
   it('keeps nothing from a fleet transaction that failed', () => {

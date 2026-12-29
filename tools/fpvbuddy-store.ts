@@ -177,7 +177,12 @@ export function openFpvBuddyStoreReadOnly(dataDir: string): FpvBuddyReadOnlyStor
   };
 }
 
-export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T> {
+/** `writeSync` is a seam for tests: a disk that fills up halfway through a line. */
+export interface OpenStoreOptions {
+  writeSync?: (fd: number, text: string) => unknown;
+}
+
+export function openFpvBuddyStore<T = unknown>(dataDir: string, options: OpenStoreOptions = {}): FpvBuddyStore<T> {
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const path = join(dataDir, JOURNAL_FILE);
   const { raw, allowed } = createRawStorages();
@@ -189,7 +194,7 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
   let pending: Entry[] | undefined;
   const write = (entries: Entry[]) => {
     if (entries.length === 0) return;
-    writeSync(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+    (options.writeSync ?? writeSync)(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
     fsyncSync(fd);
   };
   const record = (entry: Entry) => (pending ? pending.push(entry) : write([entry]));
