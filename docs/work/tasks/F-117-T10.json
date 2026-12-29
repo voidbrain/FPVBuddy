@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "parent": "F-117",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "docs",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-117-T10",
+  "title": "The documents say what the app does today",
+  "goal": "The documents say what the app does today",
+  "status": "planned",
+  "acceptance": [
+    "Why: findings 7, 9, 10.",
+    "Acceptance: each sentence named there is corrected against the code; the phone page's commands show sample data on a phone, tried once; the README names `read:store` and the missing features.",
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 2
+  },
+  "prs": []
+}

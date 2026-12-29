@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "parent": "F-117",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-117-T06",
+  "title": "Record a repair or a replaced part over MCP",
+  "goal": "Record a repair or a replaced part over MCP",
+  "status": "planned",
+  "acceptance": [
+    "Why: finding 2.",
+    "Acceptance: a write tool, applied once per `requestId`, sets a drone's part back to installed with an optional new model and date; afterwards the pre-flight check no longer blocks and the drone view says \"Replaced\"; tests across tool, store, pre-flight and view, failing first; tool page and grant line updated. Decide in the step whether a crash that names a spare already counts as replaced.",
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "4 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 4
+  },
+  "prs": []
+}

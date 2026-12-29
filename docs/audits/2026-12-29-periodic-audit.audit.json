@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-29T12:53:50.000Z",
+  "baseline": "3588e795f8a9c9a331bf11f0bbbc371990d367c5",
+  "report": "docs/audits/2026-12-29-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "check:conventions (46 files, no unused exports), check:conflict-markers (550 files), check:source-sizes pass; no TODO, FIXME or skipped test in src/, scripts/ or the FPVBuddy tools. New code read by risk. Findings 1, 6, 11, 12. Hand-built UI: Harness 15.0.0 counts 19 places where 14.16.0 counted 0 (finding 8).",
+      "limits": "Not read: the Blackbox, builds and export parts of the core (unchanged), and the bodies of most tests. No search for code copied from other repositories beyond the layout copy the style guide already names."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Traced: a crash from the MCP tool through the store, the pre-flight check and the drone view (finding 2); a write from the tool through the journal to a restart (findings 3, 4); an update of the installed app through the service worker (finding 1); the snapshot from store to page, with its ordering.",
+      "limits": "On invented data. No real Blueprints or NERV round trip, no phone, no real update of an installed copy."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "CI run 52216177751 on the pull request of f8201e5 ran everything: Angular 224 tests in 33 files, core 140 in 20, MCP 54, app 33, browser choice and axe 17, fonts 3, package 3; no failure, no skip. Main skipped the heavy steps because that tree had passed. Run here: plain-controls (3) and browser-choice (4), both pass. Findings 1 and 5 name missing tests.",
+      "limits": "Suites not re-run here. Later pull requests (#190, #191) changed records only."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "README compared sentence by sentence (below); docs/mcp-tools.md, docs/architecture/fpv-core.md (new parts), docs/STYLE-GUIDE.md, docs/agents/areas.md and the two phone pages compared with the code. Findings 7, 9, 10.",
+      "limits": "The archive, the older decision pages and the screenshots were not compared.",
+      "readme": "README compared sentence by sentence with the code, package.json and the records. Wrong: the app 'shows invented demo data' (it reads the real store since F-114-T01); npm start without npm run read:store. Out of date: test:axe needs Google Chrome. Partly wrong: areas.json with scope and acceptance. Missing: pre-flight check, Blackbox report, storage reminders, builds and wiring answers, imports, the drone page in the pages table. The rest is right. Tracked as finding 7."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "On 15.0.0: check:rules (31 rules: 7 checked, 10 for judgement, 14 open), check:tooling, check:maintenance, check:archive-recap, check:integrations pass; copied files match the template; the push guard is installed. Finding 8. check:rule-load warns on 7 routes.",
+      "limits": "The changed harness tools themselves were not reviewed: they belong to the template. Behaviour runner not invoked."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "Host, Origin and fetch-site checks, loopback binding, path handling, read-only opening of the store and argument checks of the drawing route read in code; workflow actions pinned to full commits, workflow permissions minimal; no open code-scanning alert; deps:audit: nothing high or critical in production. A pattern search for secrets found none. Finding 13.",
+      "limits": "Static reading only: no penetration test, no look at the live service, its network or its access rules. Details of finding 13 are kept out of this report."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "CI, CodeQL and Backlog views green on 3588e79; the last ten scheduled maintenance runs green but the newest, which failed only because this audit was due. Pull requests #61 and #143 are closed. Three are open: #172, #176, #178 (finding 13, 14). No pull request can turn green on the 15.0.0 branch until finding 8 is settled.",
+      "limits": "The installed app and the MCP service on the owner's Mac were not looked at, so their versions are unknown."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "All 14 active records and 156 steps read by status and dependencies, the 21 open ones in full; check:work, check:backlog, check:overlap, check:dependencies, check:queue pass. Finding 14.",
+      "limits": "Owner steps not re-checked with the owner. Closed steps were read only where a finding touched them."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-29-1",
+      "text": "Confirmed defect. The service worker answers / and /index.html from its first copy for ever: the cache name is fixed and nothing refreshes it. Production script names change with each build (outputHashing: all) and the installed app serves only the new version's files. Tried with the real sw.js in a small model: after an update / is the old page and its script answers 404. The scripts are never cached either, so the app does not open offline, which the style guide and F-007-T04 say it does. Impact: After an update that changes the page's files, the installed app opens empty at its own address. High; high confidence in the code, not tried in a browser. Stop answering pages from the copy, and let the new worker take over at once; test an update and an offline start. Owner: Proposed step 1.",
+      "evidence": "public/sw.js"
+    },
+    {
+      "id": "audit-2026-12-29-2",
+      "text": "Missing agreed behaviour. log_crash marks the part damaged, also when it names the spare used. setPart can undo that, but no tool or page calls it. Tried: crash with a spare, then a repair entry in the log: the part stays damaged, the pre-flight check stays bloccante. Impact: After its first logged crash a drone can never be ready to fly again, and the drone view's \"Replaced\" cannot be reached for it. High for F-024 and F-027; high confidence. A write tool that records a repair or a replacement. Owner: Proposed step 2.",
+      "evidence": "tools/fpvbuddy-mcp.ts"
+    },
+    {
+      "id": "audit-2026-12-29-3",
+      "text": "Confirmed defect. A journal write that fails halfway (a full disk) leaves half a line and the service goes on; the next change is glued to it. Tried with a simulated failure: memory holds a change the journal lacks, and the next start refuses the journal at that line. Impact: The service and the app cannot open the data until someone repairs the file by hand, and nightly snapshots stop. Serious but rare; high confidence. After a failed write, cut the journal back or end the process so the restart replays it. Owner: Proposed step 3.",
+      "evidence": "tools/fpvbuddy-store.ts"
+    },
+    {
+      "id": "audit-2026-12-29-4",
+      "text": "Confirmed defect. The change and its requestId are two separate journal writes. Tried: with the store reopened between them, the change is there and the request is unknown. Impact: A stop in that instant makes a retry apply twice, against \"applies once\". Low likelihood; high confidence. Write both in one journal write. Owner: Proposed step 3.",
+      "evidence": "tools/fpvbuddy-mcp.ts"
+    },
+    {
+      "id": "audit-2026-12-29-5",
+      "text": "Confirmed gap. Since F-114-T01 the main routes are scanned against a server with no store, so the scans of /, /batteries, /drones and /warehouse see \"Store unreachable\". Rows, charts and a battery's own page are not scanned; only one drone page is. Impact: The accessibility promise is unproven for the pages as used. Medium; high confidence. Scan the main routes and a battery page with the sample store. Owner: Proposed step 4.",
+      "evidence": "scripts/axe.test.mjs"
+    },
+    {
+      "id": "audit-2026-12-29-6",
+      "text": "Confirmed defect. add_drone_log takes any text as a date; other writes check theirs. Tried: an entry dated yesterday sorts above all others for good. Impact: A wrong date from an assistant stays on top of the log. Low; high confidence. Refuse a date that is not one. Owner: Proposed step 5.",
+      "evidence": "src/fpv-core/fleet.ts"
+    },
+    {
+      "id": "audit-2026-12-29-7",
+      "text": "Confirmed defect (docs). README: see above. The area notes still say the services hold invented demo data. The phone page promises sample data, but its command now shows \"Store unreachable\", so the owner cannot do steps 1 and 2. Impact: The owner's phone check fails as written; agents read a rule page that is wrong. Medium; high confidence. Correct the four pages. Owner: Proposed step 6.",
+      "evidence": "README.md"
+    },
+    {
+      "id": "audit-2026-12-29-8",
+      "text": "Clue (harness). Besides this audit three reviews are over 30 days old (token, architecture, skills), and the hand-built UI count is 19 after 0 with no accepted reason. In 15.0.0 each fails the check. Impact: The 15.0.0 pull request stays red after this audit lands. High confidence. Write the three reviews; lower the 19 or record the owner's reason (the rise comes from new kinds counted, not new UI). Owner: F-116-T02.",
+      "evidence": ".harness.json"
+    },
+    {
+      "id": "audit-2026-12-29-9",
+      "text": "Confirmed defect (docs). Expects \"no write tools\" after granting them and \"an empty battery list until\" durable storage; \"(per service run)\"; list_drones omits blueprint; the core page says builds are only in memory. All ended with F-026, F-027-T01 and F-015-T07. Impact: A reader checks against the wrong result. Low; high confidence. Correct with finding 7. Owner: Proposed step 6.",
+      "evidence": "docs/mcp-tools.md"
+    },
+    {
+      "id": "audit-2026-12-29-10",
+      "text": "Confirmed defect (docs). Says part names still read in English (F-108-T05 is closed) and that component entries live in docs/style-guide/entries/, which does not exist; keeps rows for the removed vision and LLM panels. Impact: Low; high confidence. Correct with finding 7. Owner: Proposed step 6.",
+      "evidence": "docs/STYLE-GUIDE.md"
+    },
+    {
+      "id": "audit-2026-12-29-11",
+      "text": "Confirmed defect. [title] and subtitle are set on app-header, which has no such inputs: the page's own title is only a tooltip, and the heading says \"Telemetry\" on every page. Impact: Low; high confidence by reading. Give the header a title or remove the two bindings. Owner: Proposed step 5.",
+      "evidence": "src/app/pages/battery-detail/battery-detail.html"
+    },
+    {
+      "id": "audit-2026-12-29-12",
+      "text": "Confirmed defect. Each snapshot check opens the copy for writing and never closes it. Tried: ten snapshots, ten more open files. While a backup folder is missing it repeats hourly. Impact: Slow leak of open files and disk in a service that runs for months. Low; high confidence. Check with the read-only opening, which keeps nothing open. Owner: Proposed step 5.",
+      "evidence": "tools/fpvbuddy-backup.ts"
+    },
+    {
+      "id": "audit-2026-12-29-13",
+      "text": "Clue (security, privacy). Dependency updates #172 and #176 are green and wait since 2026-12-23; they settle all open dependency notices, none of them high in production. Some tracked documents still hold names that B-015 took out of the test data. The new private-data check of 15.0.0 stops on one example address in a document, and CI does not run that check yet. Impact: Low; high confidence. Merge the two updates; clean the documents; run the check in CI. Owner: Proposed step 7.",
+      "evidence": null
+    },
+    {
+      "id": "audit-2026-12-29-14",
+      "text": "Annotation (backlog). #178 conflicts and its three steps are closed already. The three B steps are built and green on main. B-012-T03 is planned although set ready on 2026-12-22 with both dependencies closed. F-008-T08's goal still names the vision and LLM panels. F-116-T02 and T03 are open under a record that is archived. Impact: Small disorder; open work under an archived record is easily missed. High confidence. Close #178 and the three steps at the next sweep; set B-012-T03 ready; bring F-116 back while its steps are open. Owner: those steps.",
+      "evidence": "https://github.com/voidbrain/FPVBuddy/pull/178"
+    }
+  ]
+}
