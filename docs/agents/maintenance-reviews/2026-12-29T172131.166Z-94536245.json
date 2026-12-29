@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T17:21:31.166Z",
+  "inputs": {
+    "AGENTS.md": "37ec31265452c1c8c19aa0aca13bc4539b785243b94b411550cd96dde6e89fab"
+  },
+  "measurements": {
+    "samples": 5,
+    "latestAt": "2026-12-29T13:09:06.860Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 5,
+        "durationMs": {
+          "observed": 5,
+          "missing": 0,
+          "median": 191653
+        },
+        "conflicts": {
+          "observed": 3,
+          "missing": 2,
+          "median": 1
+        },
+        "unnecessaryPrompts": {
+          "observed": 2,
+          "missing": 3,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 1,
+          "missing": 4,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "F-173-T20: project recipes and detail moved word for word from AGENTS.md to pages it links, so a session reads less; a script found every old line still there; check:rules and check:rule-load run"
+    }
+  ]
+}
