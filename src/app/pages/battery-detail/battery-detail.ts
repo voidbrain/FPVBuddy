@@ -5,17 +5,17 @@ import {
   type LineChartBand,
   type LineChartSeries,
 } from '@voidbrain/bricks/components';
-import { BxEmptyState } from '@voidbrain/bricks/patterns';
 import { buildCellResistanceSeries } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
+import { StoreState } from '../../shared/UI/store-state/store-state';
 import { Footer } from '../../shared/UI/footer/footer';
 
 /** One battery and its per-cell resistance against cycle count, with the retirement band (F-025-T04). */
 @Component({
   selector: 'app-battery-detail',
-  imports: [Header, Footer, RouterLink, BxLineChart, BxEmptyState],
+  imports: [Header, Footer, RouterLink, BxLineChart, StoreState],
   templateUrl: './battery-detail.html',
 })
 export class BatteryDetail {

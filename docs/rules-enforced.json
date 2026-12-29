@@ -55,6 +55,47 @@
       "by": "check",
       "check": "mcp:test",
       "proof": "tools/fpvbuddy-mcp-writes.test.ts"
+    },
+    "30d0fe12": {
+      "rule": "Follow [Angular rules](angular.md) (`OnPush`, standalone defaults, `inject()`, s",
+      "by": "text",
+      "why": "It points to the Angular page, whose rules have their own answers"
+    },
+    "4d4f85df": {
+      "rule": "Run `npm run lint` and `npm test -- --watch=false` before pushing UI changes.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
+    },
+    "8e32fe51": {
+      "rule": "`StoreService` loads the read-only store snapshot once from `/api/store` (F-114-",
+      "by": "check",
+      "check": "src/app/pages/warehouse/warehouse.spec.ts",
+      "proof": "src/app/pages/warehouse/warehouse.spec.ts"
+    },
+    "bbe315d1": {
+      "rule": "Plain TypeScript with no Angular import: the app and the MCP service both use it",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "9c064c07": {
+      "rule": "Verify: `npm run core:build && npm run core:test`.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
+    },
+    "d3d5f0f2": {
+      "rule": "Tools, data, backups, install and update: [the service guide](../mcp-tools.md). ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "ff3042ba": {
+      "rule": "Work and test in a worktree, which builds its own `dist/`: the primary checkout'",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "5c1dd339": {
+      "rule": "Verify: `npm run mcp:test`.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
     }
   },
   "without": {

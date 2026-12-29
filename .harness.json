@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "16.0.1",
+  "version": "17.0.0",
   "stacks": [
     "core",
     "angular"
@@ -96,7 +96,10 @@
     "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs",
     "tools/check-unused.mjs": "core/tools/check-unused.mjs",
     "tools/left-processes.mjs": "core/tools/left-processes.mjs",
-    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs"
+    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs",
+    "tools/tighter.mjs": "core/tools/tighter.mjs",
+    "tools/check-switches.mjs": "core/tools/check-switches.mjs",
+    "tools/shell-words.mjs": "core/tools/shell-words.mjs"
   },
   "forked": {},
   "freshness": {
@@ -167,7 +170,8 @@
     "eslint.config.mjs": "angular/eslint.config.mjs",
     ".github/workflows/ci.yml": "angular/.github/workflows/ci.yml",
     "package.json": "angular/package-scripts.json",
-    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md"
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md",
+    "docs/agents/angular-checks.md": "angular/docs/agents/angular-checks.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -273,7 +277,8 @@
     "estimation": {
       "since": "2026-12-10"
     },
-    "categoryRequired": true
+    "categoryRequired": true,
+    "derivedRepositories": []
   },
   "workUsage": {
     "enabled": true,
@@ -289,9 +294,9 @@
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
     "uiTokenMap": "src/fpvbuddy-theme.css",
     "uiReconciled": {
-      "version": "16.0.1",
-      "total": 16,
-      "previous": 19
+      "version": "17.0.0",
+      "total": 11,
+      "previous": 16
     },
     "tokenFiles": [
       "src/fpvbuddy-theme.css"

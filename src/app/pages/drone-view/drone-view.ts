@@ -13,6 +13,7 @@ import { LocaleService } from '../../services/locale.service';
 import { STORE_FETCHER } from '../../services/store.service';
 import { Footer } from '../../shared/UI/footer/footer';
 import { Header } from '../../shared/UI/header/header';
+import { StoreState } from '../../shared/UI/store-state/store-state';
 import { cornerOf, topView, wiringBoard } from './drone-boards';
 
 /** The drawing, or why there is none; `detail` is Blueprints' own sentence. */
@@ -22,7 +23,16 @@ type Problem = 'notConnected' | 'refused' | 'unavailable';
 /** A drone on its blueprint's drawing (F-027-T02): the wiring and the top view with its damaged and replaced parts. */
 @Component({
   selector: 'app-drone-view',
-  imports: [Header, Footer, RouterLink, BxEmptyState, BxStatusRow, BxBoardCard, BxWiringBoard],
+  imports: [
+    Header,
+    Footer,
+    RouterLink,
+    BxEmptyState,
+    BxStatusRow,
+    BxBoardCard,
+    BxWiringBoard,
+    StoreState,
+  ],
   templateUrl: './drone-view.html',
 })
 export class DroneView {

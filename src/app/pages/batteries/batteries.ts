@@ -11,6 +11,7 @@ import {
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
+import { StoreState } from '../../shared/UI/store-state/store-state';
 import { Footer } from '../../shared/UI/footer/footer';
 
 interface BatteryGroup {
@@ -49,7 +50,7 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
 
 @Component({
   selector: 'app-batteries',
-  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState, BxBarChart],
+  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState, BxBarChart, StoreState],
   templateUrl: './batteries.html',
   styleUrl: './batteries.css',
 })
