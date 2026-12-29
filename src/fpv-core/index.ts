@@ -151,6 +151,9 @@ export {
 
 export {
   assessPreflight,
+  preflightAnswer,
+  type PreflightAnswer,
+  type PreflightAnswerItem,
   type PreflightAssessment,
   type PreflightBatteryFlag,
   type PreflightBatteryItem,

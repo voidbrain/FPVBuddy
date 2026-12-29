@@ -66,12 +66,6 @@
       "by": "text",
       "why": "It names the commands; CI runs them"
     },
-    "8e32fe51": {
-      "rule": "`StoreService` loads the read-only store snapshot once from `/api/store` (F-114-",
-      "by": "check",
-      "check": "src/app/pages/warehouse/warehouse.spec.ts",
-      "proof": "src/app/pages/warehouse/warehouse.spec.ts"
-    },
     "bbe315d1": {
       "rule": "Plain TypeScript with no Angular import: the app and the MCP service both use it",
       "by": "judgement",
@@ -96,6 +90,12 @@
       "rule": "Verify: `npm run mcp:test`.",
       "by": "text",
       "why": "It names the commands; CI runs them"
+    },
+    "4fc78f06": {
+      "rule": "`StoreService` loads the read-only store snapshot from `/api/store` (F-114-T01);",
+      "by": "check",
+      "check": "src/app/last-read.spec.ts",
+      "proof": "src/app/last-read.spec.ts"
     }
   },
   "without": {

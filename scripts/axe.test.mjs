@@ -34,6 +34,11 @@ const ROUTES = {
     en: ['Motor: 2 new, 1 used', 'Nova 2207'],
     it: ['Motore: 2 nuovi, 1 usati', 'Nova 2207'],
   },
+  '/preflight': {
+    landing: '/preflight',
+    en: ['Ready to fly', 'Storage reminder open'],
+    it: ['Pronto al volo', 'Promemoria storage aperto'],
+  },
 };
 const UNREACHABLE = ['Store unreachable', 'Archivio non raggiungibile'];
 const SCHEMES = ['light', 'dark'];
@@ -194,5 +199,33 @@ test("a drone on its blueprint's drawing is axe-clean, light and dark, in Englis
     }
   } finally {
     drone.server.close();
+  }
+});
+
+test('the last read without a connection, and the question before its copy goes, are axe-clean (F-117-T12)', async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${sample.origin}/batteries`);
+    await page.getByText('Battery #1').waitFor();
+    await context.route('**/api/store', (route) => route.abort());
+    for (const [locale, words] of [
+      ['en', 'Not connected.'],
+      ['it', 'Non connesso.'],
+    ]) {
+      await page.evaluate((loc) => localStorage.setItem('fpvbuddy.locale', loc), locale);
+      for (const route of Object.keys(ROUTES)) {
+        await page.goto(`${sample.origin}${route}`);
+        await page.getByRole('alert').getByText(words).waitFor();
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        assert.deepEqual(list(violations), [], `${route} (${locale})`);
+      }
+    }
+    await page.getByRole('button', { name: 'Elimina la copia' }).click();
+    await page.getByRole('dialog').waitFor();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    assert.deepEqual(list(violations), []);
+  } finally {
+    await context.close();
   }
 });
