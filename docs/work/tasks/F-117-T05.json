@@ -17,13 +17,14 @@
     "maintenance"
   ],
   "id": "F-117-T05",
-  "title": "An updated app opens, and opens offline or says it cannot",
-  "goal": "An updated app opens, and opens offline or says it cannot",
+  "title": "The app opens in the field without a connection, also after an update",
+  "goal": "The app opens in the field without a connection, also after an update",
   "status": "planned",
   "acceptance": [
     "Why: finding 1.",
-    "Acceptance: a test, failing first, installs the service worker, changes the build and opens `/`: the new page and its scripts load. A copy that already holds the old worker recovers by itself at the next opening. `/api/` and `/app/` are never answered from a copy. The offline start works or the documents stop promising it (see the proposal below).",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+    "Acceptance: a test, failing first, installs the service worker, changes the build and opens `/`: the new page and its scripts load. A copy that already holds the old worker recovers by itself at the next opening. `/api/` and `/app/` are never answered from a copy. With no connection the installed app opens with its page, scripts and fonts.",
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md",
+    "Owner 2026-12-29: \"maybe FPVBuddy's promised offline was for pwa when in bando with no connection?\" The offline start stays; the audit had asked whether it may go"
   ],
   "resources": [
     "src/**",

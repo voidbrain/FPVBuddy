@@ -83,6 +83,8 @@ Not created here: the coordinating session places them.
 6. **The documents say what the app does today.** Why: findings 7, 9, 10. Acceptance: each sentence named there is corrected against the code; the phone page's commands show sample data on a phone, tried once; the README names `read:store` and the missing features.
 7. **Dependencies and documents tidy.** Why: finding 13. Acceptance: #172 and #176 merged, no open notice; the documents use invented names; the private-data check passes and runs in CI.
 
+Answered by the owner on 2026-12-29: the offline start stays, and what is noted in the field is sent later (F-117-T05, T12, T13).
+
 ```proposals
 [
   {
