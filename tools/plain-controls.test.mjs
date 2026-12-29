@@ -79,7 +79,7 @@ function countControls(markup) {
 function countPlainControls(appDir, rootDir) {
   const found = {};
   for (const full of walk(appDir)) {
-    let templates = [];
+    let templates;
     if (full.endsWith('.html')) {
       templates = [readFileSync(full, 'utf8')];
     } else if (full.endsWith('.ts') && !full.endsWith('.spec.ts')) {

@@ -103,6 +103,19 @@ describe("a drone on its blueprint's drawing (F-027-T02)", () => {
     expect(rows[2].querySelector('a')!.textContent).toContain('Bell cracked');
   });
 
+  it('shows a damaged part as replaced once its repair is recorded (F-117-T06)', async () => {
+    const fleet = createDamagedFleet();
+    fleet.repairPart({
+      drone: 'Plover',
+      category: 'motor',
+      position: 'M4',
+      repairedAt: '2026-05-04T09:00:00.000Z',
+    });
+    const { el } = await open({ fleet });
+    expect(cardText(el.querySelector('[data-board-id="motor-m4"]'))).toBe('Motor M4 Replaced');
+    expect(cardText(el.querySelector('[data-board-id="arm-m4"]'))).toBe('Arm M4 Damaged');
+  });
+
   it('reads in Italian, the boards included', async () => {
     const { el } = await open({ locale: 'it' });
     expect(cardText(el.querySelector('[data-board-id="motor-m4"]'))).toBe('Motore M4 Danneggiato');

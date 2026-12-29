@@ -6,7 +6,7 @@ The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPV
 
 ### Architecture
 
-- `src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusable presentation components; `src/app/services/` holds singleton Angular services (`BatteryRegistryService`, `FleetService`).
+- `src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusable presentation components; `src/app/services/` holds singleton Angular services (`BatteryRegistryService`, `FleetService`, `StoreService`, `LocaleService`).
 - `eslint.config.mjs` and `npm run check:conventions` enforce TypeScript, Angular, and accessibility lint rules.
 
 ### Style guide
@@ -17,6 +17,7 @@ The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPV
 ### Adding things
 
 - **Page or UI component**: add under `src/app/pages/` or `src/app/shared/UI/` following [Angular rules](docs/agents/angular.md), register routes in `src/app/app.routes.ts` with lazy loading, and add Vitest tests (`*.spec.ts`).
+- **An MCP tool**: four places change together: the tool in `tools/fpvbuddy-mcp.ts`, its entry in `docs/mcp-tools.md`, its test in `tools/fpvbuddy-mcp.test.ts`, and a case in the evaluation pack `evals/gauntlet/fpvbuddy-v1.json` (or its reason in `evals/gauntlet/tools-without-case.json`; a test fails without one). <!-- project -->
 - **A UI component or view**: first search the solution's shared UI library, 🧱 Bricks, and this project's own parts (the style guide's Components and UI families). Reuse or extend what exists, in the library first; a project-local copy needs its reason recorded: in the work's record, and in the UI families table.
 
 ### Checks before you finish
@@ -99,7 +100,7 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 | Area | Covers |
 |---|---|
 | Pages & UI | `src/app/pages/`, `src/app/shared/UI/` |
-| Services | `src/app/services/` (`BatteryRegistryService`, `FleetService`) |
+| Services | `src/app/services/` (`BatteryRegistryService`, `FleetService`, `StoreService`, `LocaleService`) |
 | Core | `src/fpv-core/`: the rules for batteries, drones, parts, spares, crashes and builds |
 | MCP service | `tools/fpvbuddy-*.ts`, `tools/install-mcp-service.mjs`: the tools, the store, backups and the LaunchAgent |
 

@@ -9,10 +9,12 @@ Angular, in English and Italian, with shared parts from [Bricks](https://github.
 | Page | Shows |
 |---|---|
 | `/batteries` (the start page) | Every pack grouped by charge state, retired packs, and cycles per week; a pack opens its own page with cell resistance over its cycles |
-| `/drones` | Each drone's parts and their state, its log of checks and repairs, and the crashes |
+| `/drones` | Each drone's parts and their state, its log of checks and repairs, and the crashes; a drone opens its own page on its blueprint |
 | `/warehouse` | Spare parts by category, with how many are new and used |
 
-The app shows invented demo data: it does not read the MCP service's data yet, and nothing you see is saved.
+The pages read the MCP service's store, read-only, from `/api/store` on the same machine; nothing you see is saved by the app. With no store answering they say "Store unreachable".
+
+Also built, in the core and the MCP service rather than as pages: the pre-flight check (`fpv_preflight`), the Blackbox vibration report, battery storage reminders, saved builds with wiring answers, and the fleet-file and NERV imports.
 
 ## Run it
 
@@ -20,10 +22,11 @@ Node 24.
 
 ```bash
 npm ci
-npm start                        # http://localhost:4200
+npm start                        # http://localhost:4200, with no data until the line below runs too
+npm run read:store               # in a second terminal: serves the store read-only for the pages (it builds first)
 npm test -- --watch=false        # unit tests (Vitest)
 npm run build                    # production build in dist/
-npm run test:axe                 # accessibility check of the built pages (needs Google Chrome)
+npm run test:axe                 # accessibility check of the built pages (Chrome from CHROME_BIN, else a downloaded headless browser)
 npm run core:build && npm run core:test   # the core package, then the MCP service and app tests
 ```
 
@@ -54,7 +57,7 @@ Without it, or for a drone with no blueprint, the page says so and still lists t
 ## Working on it
 
 - Agent instructions and workflows: [AGENTS.md](AGENTS.md)
-- Areas, in order, with scope and acceptance: [docs/areas.json](docs/areas.json)
+- Areas, in order (the first has scope and acceptance): [docs/areas.json](docs/areas.json)
 - Backlog and open issues: [docs/BACKLOG.md](https://github.com/voidbrain/FPVBuddy/blob/backlog-views/docs/BACKLOG.md) (published view; `npm run work:build` writes it locally)
 - Visual tokens and typography: [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md)
 - Harness checks: `npm run check:freshness`, `npm run check:backlog`, `npm run check:tooling`

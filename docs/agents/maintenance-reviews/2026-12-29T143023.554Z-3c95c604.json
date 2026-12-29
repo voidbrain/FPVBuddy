@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T14:30:23.554Z",
+  "inputs": {
+    "AGENTS.md": "5659b2241771b4196b988f365f29d7c4a79a7525c7fcc12c64bdd230bc3cf17e",
+    "docs/agents/areas.md": "40a3cabbbc7602a5eedc5de70175823dde3198d3c4416d0163404615414b72a2"
+  },
+  "measurements": {
+    "samples": 5,
+    "latestAt": "2026-12-29T13:09:06.860Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 5,
+        "durationMs": {
+          "observed": 5,
+          "missing": 0,
+          "median": 191653
+        },
+        "conflicts": {
+          "observed": 3,
+          "missing": 2,
+          "median": 1
+        },
+        "unnecessaryPrompts": {
+          "observed": 2,
+          "missing": 3,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 1,
+          "missing": 4,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "F-117-T04: a new MCP tool names the four places that change together, and a test refuses one without an evaluation case or a reason; it caught record_part_repair on this branch. The folder map names all four services again"
+    },
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "tools/check-structure.mjs",
+      "evidence": "F-117-T02: the seven open project rules have an answer; npm run check:structure refuses a page without a spec, an eager route, a literal colour and a part or token the style guide does not name"
+    }
+  ]
+}

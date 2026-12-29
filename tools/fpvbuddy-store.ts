@@ -1,4 +1,4 @@
-import { existsSync, fsyncSync, mkdirSync, openSync, readFileSync, truncateSync, writeSync } from 'node:fs';
+import { existsSync, fstatSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, truncateSync, writeFileSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import {
@@ -21,6 +21,8 @@ import {
 // (and fsynced) to <dataDir>/fpvbuddy.jsonl; opening the store replays the journal into the core's
 // in-memory storages, so the service starts with the data it had.
 export const JOURNAL_FILE = 'fpvbuddy.jsonl';
+// F-117-T03: the storage reminder fallback's state, replaced whole at each read instead of journaled.
+const FALLBACK_FILE = 'fpvbuddy-fallback.json';
 
 // F-015-T07: builds (one `saveBuild` entry per import, so a re-import replaces it in one write) and manufacturer docs.
 type Kind = 'battery' | 'fleet' | 'build' | 'doc';
@@ -33,6 +35,8 @@ type Entry =
 export interface RequestLog<T> {
   get(id: string): T | undefined;
   set(id: string, result: T): void;
+  /** F-117-T07: what `fn` changes and the request it records reach the journal in one write. */
+  together?<R>(fn: () => R): R;
 }
 
 /** F-013-T05: the storage reminder fallback's state, kept across restarts. */
@@ -83,11 +87,8 @@ function parseEntry(line: string, allowed: Record<Kind, Set<string>>): Entry {
     return { t: 'import', key: entry['key'] };
   }
   if (entry['t'] === 'fallback') {
-    const state = entry['s'] as Record<string, unknown> | null;
-    if (typeof state !== 'object' || state === null || typeof state['lastReadAt'] !== 'number' || !Array.isArray(state['delivered']) || typeof state['active'] !== 'boolean') {
-      throw new Error('bad fallback entry');
-    }
-    return { t: 'fallback', s: entry['s'] as StorageReminderFallbackState };
+    if (!isFallbackState(entry['s'])) throw new Error('bad fallback entry');
+    return { t: 'fallback', s: entry['s'] };
   }
   const kind = entry['t'];
   if (typeof kind !== 'string' || !Object.hasOwn(allowed, kind)) throw new Error('unknown kind');
@@ -136,7 +137,9 @@ function replayJournal<T>(
       try {
         entry = parseEntry(line, allowed);
       } catch (error) {
-        throw new Error(`${JOURNAL_FILE} line ${index + 1} is not a valid change: ${(error as Error).message}`);
+        throw new Error(`${JOURNAL_FILE} line ${index + 1} is not a valid change: ${(error as Error).message}`, {
+          cause: error,
+        });
       }
       if (entry.t === 'request') requests.set(entry.id, entry.r as T);
       else if (entry.t === 'fallback') fallback = entry.s;
@@ -146,6 +149,22 @@ function replayJournal<T>(
   }
 
   return { requests, fallback, imported };
+}
+
+function isFallbackState(value: unknown): value is StorageReminderFallbackState {
+  if (typeof value !== 'object' || value === null) return false;
+  const state = value as Record<string, unknown>;
+  return typeof state['lastReadAt'] === 'number' && Array.isArray(state['delivered']) && typeof state['active'] === 'boolean';
+}
+
+/** Undefined for a missing or damaged file: a reminder's memory must never keep the service from starting. */
+function readFallbackFile(path: string): StorageReminderFallbackState | undefined {
+  try {
+    const state: unknown = JSON.parse(readFileSync(path, 'utf8'));
+    return isFallbackState(state) ? state : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** Opens the journal read-only without creating files, truncating torn lines, or allowing writes (F-114-T01). */
@@ -177,20 +196,42 @@ export function openFpvBuddyStoreReadOnly(dataDir: string): FpvBuddyReadOnlyStor
   };
 }
 
-export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T> {
+/** `writeSync` is a seam for tests: a disk that fills up halfway through a line. */
+export interface OpenStoreOptions {
+  writeSync?: (fd: number, text: string) => unknown;
+}
+
+export function openFpvBuddyStore<T = unknown>(dataDir: string, options: OpenStoreOptions = {}): FpvBuddyStore<T> {
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const path = join(dataDir, JOURNAL_FILE);
   const { raw, allowed } = createRawStorages();
   const replayed = replayJournal<T>(path, raw, allowed, true);
   const { requests, imported } = replayed;
-  let fallback = replayed.fallback;
+  // The own file wins; lines an older service journaled still count when it is missing.
+  const fallbackPath = join(dataDir, FALLBACK_FILE);
+  let fallback = readFallbackFile(fallbackPath) ?? replayed.fallback;
 
   const fd = openSync(path, 'a', 0o600);
   let pending: Entry[] | undefined;
+  // F-117-T07: after a write that failed, memory holds a change the journal lacks. The journal is cut back to its last
+  // whole line and the store takes no further change: the restart replays only what was kept.
+  let failure: Error | undefined;
   const write = (entries: Entry[]) => {
+    if (failure) throw new Error(`The journal could not be written (${failure.message}); restart the service.`);
     if (entries.length === 0) return;
-    writeSync(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
-    fsyncSync(fd);
+    const size = fstatSync(fd).size;
+    try {
+      (options.writeSync ?? writeSync)(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+      fsyncSync(fd);
+    } catch (error) {
+      failure = error as Error;
+      try {
+        truncateSync(path, size);
+      } catch {
+        // The next start drops a torn last line itself.
+      }
+      throw error;
+    }
   };
   const record = (entry: Entry) => (pending ? pending.push(entry) : write([entry]));
 
@@ -202,11 +243,15 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
         if (key === 'transaction') {
           return (fn: () => unknown) => {
             const outer = pending === undefined;
-            if (outer) pending = [];
+            const batch = (pending ??= []);
+            const start = batch.length;
             try {
               const result = (value as (fn: () => unknown) => unknown).call(target, fn);
-              if (outer) write(pending!);
+              if (outer) write(batch);
               return result;
+            } catch (error) {
+              batch.length = start; // memory was rolled back, so a request around this must not write it either
+              throw error;
             } finally {
               if (outer) pending = undefined;
             }
@@ -237,6 +282,17 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
       },
     },
     requests: {
+      together: <R>(fn: () => R): R => {
+        if (pending) return fn();
+        const batch = (pending = []) as Entry[];
+        try {
+          return fn();
+        } finally {
+          // Also after an error: what was changed outside a transaction stays in memory, so the journal needs it.
+          pending = undefined;
+          write(batch);
+        }
+      },
       get: (id) => requests.get(id),
       set: (id, result) => {
         record({ t: 'request', id, r: result });
@@ -245,8 +301,11 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
     },
     fallback: {
       get: () => fallback,
+      // F-117-T03: this changes at every read of the alerts, so it lives in a small file of its own, replaced whole.
       set: (state) => {
-        record({ t: 'fallback', s: state });
+        const temp = `${fallbackPath}.tmp`;
+        writeFileSync(temp, JSON.stringify(state), { mode: 0o600 });
+        renameSync(temp, fallbackPath);
         fallback = state;
       },
     },

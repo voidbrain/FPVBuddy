@@ -234,6 +234,9 @@
       "docs/backlog/*.md"
     ],
     "maxLines": 200,
+    "tests": {
+      "tools/": "core:test"
+    },
     "budgets": {
       "always": 3500,
       "procedure": 2000,

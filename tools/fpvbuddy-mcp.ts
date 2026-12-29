@@ -28,6 +28,7 @@ import {
   droneListSurface,
   spareListSurface,
 } from './fpvbuddy-surfaces.js';
+import { reject, validRequest } from './fpvbuddy-mcp-host.js';
 import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
 import { BUILD_STAMP, createBuildCheck, readBuildStamp } from './fpvbuddy-build-check.js';
 import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
@@ -83,46 +84,6 @@ export function tickStorageReminderFallback(options: FpvBuddyMcpOptions): void {
   lines.forEach(options.showLine);
 }
 
-function normalizedHost(value: string | string[] | undefined): string | undefined {
-  if (typeof value !== 'string') return undefined;
-  try {
-    const parsed = new URL(`http://${value}`);
-    if (parsed.username || parsed.password) return undefined;
-    return parsed.hostname.toLowerCase();
-  } catch {
-    return undefined;
-  }
-}
-
-function reject(response: ServerResponse, status: number, message: string): void {
-  response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
-  response.end(JSON.stringify({ error: message }));
-}
-
-export function isAllowedMcpRequest(hostHeader: string | string[] | undefined, origin: string | string[] | undefined, allowedHost: string): boolean {
-  const host = normalizedHost(hostHeader);
-  if (!host || host !== allowedHost.toLowerCase()) return false;
-
-  if (origin === undefined) return true;
-  if (typeof origin !== 'string') return false;
-  try {
-    const parsed = new URL(origin);
-    return (
-      !parsed.username &&
-      !parsed.password &&
-      parsed.protocol === 'https:' &&
-      parsed.hostname.toLowerCase() === allowedHost.toLowerCase() &&
-      parsed.port === ''
-    );
-  } catch {
-    return false;
-  }
-}
-
-function validRequest(request: IncomingMessage, allowedHost: string): boolean {
-  return isAllowedMcpRequest(request.headers.host, request.headers.origin, allowedHost);
-}
-
 export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   const allowedHost = options.allowedHost.trim().toLowerCase();
   if (!/^[a-z0-9.-]+$/.test(allowedHost) || allowedHost.startsWith('.') || allowedHost.endsWith('.')) {
@@ -134,15 +95,19 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   const docs = options.docs ?? new ManufacturerDocStore();
   // Results of applied writes by tool and requestId, shared by every request this handler serves (same lifetime as the registry).
   // B-011: keyed by tool too, so the same requestId on another write tool still applies.
-  const applied = options.requests ?? new Map<string, ToolResult>();
+  const applied: RequestLog<ToolResult> = options.requests ?? new Map<string, ToolResult>();
   const once = (tool: string, requestId: string, apply: () => ToolResult): ToolResult => {
     const key = `${tool}:${requestId}`;
     // A write journaled before B-011 kept the bare requestId: a retry of it after the update still applies once.
     const previous = applied.get(key) ?? applied.get(requestId);
     if (previous) return previous;
-    const outcome = apply();
-    if (!outcome.isError) applied.set(key, outcome);
-    return outcome;
+    // F-117-T07: the change and its request id are one journal write, so a stop never leaves one without the other.
+    const together = applied.together ? applied.together.bind(applied) : <R>(fn: () => R): R => fn();
+    return together(() => {
+      const outcome = apply();
+      if (!outcome.isError) applied.set(key, outcome);
+      return outcome;
+    });
   };
 
   const createServerInstance = () => {
@@ -491,7 +456,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       {
         title: 'Log a crash',
         description:
-          'Log a crash of a drone (by name): the part category, its position, the damage, and optionally the spare used (new or used) and when it happened. The part is marked damaged and a spare used is counted out of the spares. A write: retry with the same requestId and it applies once. Italiano: registra un crash di un drone (per nome): categoria e posizione del componente, danno ed eventualmente il ricambio usato (nuovo o usato) e quando è successo.',
+          'Log a crash of a drone (by name): the part category, its position, the damage, and optionally the spare used (new or used) and when it happened. The part is marked damaged, also when a spare is named, until record_part_repair; a spare used is counted out of the spares. A write: retry with the same requestId and it applies once. Italiano: registra un crash di un drone (per nome): categoria e posizione del componente, danno ed eventualmente il ricambio usato (nuovo o usato) e quando è successo.',
         inputSchema: {
           drone: z.string().min(1).max(100),
           category: z.string().min(1).max(50),
@@ -509,6 +474,32 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
             const crash = fleet.recordCrash({ droneName: drone, category, position, damage, spareUsed, crashedAt });
             const owner = fleet.getDrone(crash.droneId);
             return result({ crash: { ...crash, droneName: owner?.name ?? crash.droneId } });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'record_part_repair',
+      {
+        title: 'Record a repaired or replaced part',
+        description:
+          'Record that a drone\'s part (drone by id or name, part category, position) was repaired or replaced after a crash: it is installed again and no longer blocks the pre-flight check. Give model when a new part was fitted, also one of the same model; leave it out when the same part was repaired. repairedAt (default now) must be after the crash. No spare is counted: log_crash with spareUsed, or take_spare, already does. A crash that named a spare still needs this once the part is fitted. A write: retry with the same requestId and it applies once. Italiano: registra che un componente di un drone è stato riparato o sostituito dopo un crash: torna installato e non blocca più il controllo pre-volo. Indica il modello se è stato montato un pezzo nuovo; nessun ricambio viene scalato.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          category: z.string().min(1).max(50),
+          position: z.string().min(1).max(50),
+          model: z.string().min(1).max(200).optional(),
+          repairedAt: z.iso.datetime().optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ requestId, ...input }) =>
+        once('record_part_repair', requestId, () => {
+          try {
+            const part = fleet.repairPart(input);
+            return result({ part: { ...part, droneName: fleet.getDrone(part.droneId)?.name ?? part.droneId } });
           } catch (error) {
             return failure(error);
           }

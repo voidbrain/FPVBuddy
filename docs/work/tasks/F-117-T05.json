@@ -19,7 +19,7 @@
   "id": "F-117-T05",
   "title": "The app opens in the field without a connection, also after an update",
   "goal": "The app opens in the field without a connection, also after an update",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Why: finding 1.",
     "Acceptance: a test, failing first, installs the service worker, changes the build and opens `/`: the new page and its scripts load. A copy that already holds the old worker recovers by itself at the next opening. `/api/` and `/app/` are never answered from a copy. With no connection the installed app opens with its page, scripts and fonts.",
@@ -33,15 +33,23 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Built 2026-12-29 at agent speed on branch coding/f-117-t05-ec045dc3: network-first worker, precache of page, scripts, styles and fonts, old caches dropped; scripts/sw.test.mjs (npm run test:sw, in CI) failed first. Not looked at in a real browser or on a phone: a real update of an installed copy and a real offline start are still unchecked.",
     "reviewed": "2026-12-29",
-    "agentHours": 3
+    "agentHours": 0
   },
   "prs": [
     {
       "pr": 193,
       "note": "step planned"
+    },
+    {
+      "pr": 203,
+      "note": "opened by NERV from coding/f-117-t05-ec045dc3"
+    },
+    {
+      "pr": 205,
+      "note": "built"
     }
   ]
 }
