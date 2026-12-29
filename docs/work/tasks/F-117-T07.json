@@ -19,11 +19,12 @@
   "id": "F-117-T07",
   "title": "A failed or interrupted write never damages the journal or applies twice",
   "goal": "A failed or interrupted write never damages the journal or applies twice",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Why: findings 3 and 4.",
     "Acceptance: tests, failing first, for a write cut halfway (the next start opens, and memory never holds what the journal lacks) and for a stop between a change and its request (a retry applies once).",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md",
+    "2026-12-29, a journal write that fails is cut back to its last whole line and the store takes no further change until the service restarts, so the next start opens and memory never runs ahead of the journal (tools/fpvbuddy-store.ts); the change and its requestId are one journal write (`requests.together`, used by `once`), so a retry applies once. Tests committed first (tools/fpvbuddy-store.test.ts, tools/fpvbuddy-mcp.test.ts), seen failing, then passing; tried with a simulated full disk, not on the installed service. A failed write now makes the service refuse changes until it is restarted"
   ],
   "resources": [
     "src/**",
@@ -32,10 +33,17 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement. Implemented 2026-12-29.",
     "reviewed": "2026-12-29",
-    "agentHours": 3
+    "agentHours": 0,
+    "baselineAgentHours": 3,
+    "estimateAgentHours": 3
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 201,
+      "note": "opened by NERV from coding/f-117-t07-279ba147"
+    }
+  ]
 }

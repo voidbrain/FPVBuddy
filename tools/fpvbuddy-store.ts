@@ -1,4 +1,4 @@
-import { existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, truncateSync, writeFileSync, writeSync } from 'node:fs';
+import { existsSync, fstatSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, truncateSync, writeFileSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import {
@@ -35,6 +35,8 @@ type Entry =
 export interface RequestLog<T> {
   get(id: string): T | undefined;
   set(id: string, result: T): void;
+  /** F-117-T07: what `fn` changes and the request it records reach the journal in one write, or none of it does. */
+  together?<R>(fn: () => R): R;
 }
 
 /** F-013-T05: the storage reminder fallback's state, kept across restarts. */
@@ -190,7 +192,12 @@ export function openFpvBuddyStoreReadOnly(dataDir: string): FpvBuddyReadOnlyStor
   };
 }
 
-export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T> {
+/** `writeSync` is a seam for tests: a disk that fills up halfway through a line. */
+export interface OpenStoreOptions {
+  writeSync?: (fd: number, text: string) => unknown;
+}
+
+export function openFpvBuddyStore<T = unknown>(dataDir: string, options: OpenStoreOptions = {}): FpvBuddyStore<T> {
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const path = join(dataDir, JOURNAL_FILE);
   const { raw, allowed } = createRawStorages();
@@ -202,10 +209,25 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
 
   const fd = openSync(path, 'a', 0o600);
   let pending: Entry[] | undefined;
+  // F-117-T07: after a write that failed, memory holds a change the journal lacks. The journal is cut back to its last
+  // whole line and the store takes no further change: the restart replays only what was kept.
+  let failure: Error | undefined;
   const write = (entries: Entry[]) => {
+    if (failure) throw new Error(`The journal could not be written (${failure.message}); restart the service.`);
     if (entries.length === 0) return;
-    writeSync(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
-    fsyncSync(fd);
+    const size = fstatSync(fd).size;
+    try {
+      (options.writeSync ?? writeSync)(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+      fsyncSync(fd);
+    } catch (error) {
+      failure = error as Error;
+      try {
+        truncateSync(path, size);
+      } catch {
+        // The next start drops a torn last line itself.
+      }
+      throw error;
+    }
   };
   const record = (entry: Entry) => (pending ? pending.push(entry) : write([entry]));
 
@@ -252,6 +274,17 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
       },
     },
     requests: {
+      together: <R>(fn: () => R): R => {
+        const outer = pending === undefined;
+        if (outer) pending = [];
+        try {
+          const result = fn();
+          if (outer) write(pending!);
+          return result;
+        } finally {
+          if (outer) pending = undefined;
+        }
+      },
       get: (id) => requests.get(id),
       set: (id, result) => {
         record({ t: 'request', id, r: result });

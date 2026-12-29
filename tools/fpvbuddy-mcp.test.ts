@@ -1,5 +1,5 @@
 import { createServer, type Server } from 'node:http';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, it } from 'node:test';
@@ -636,6 +636,41 @@ describe('FPVBuddy MCP HTTP server', () => {
       assert.deepEqual((listed.structuredContent as { drones: { name: string; colour?: string }[] }).drones.map((d) => [d.name, d.colour]), [['Ember', 'orange'], ['Flint', undefined], ['Pebble', 'teal']]);
     } finally {
       await client.close();
+    }
+  });
+  it('a stop between a change and its request leaves both or neither, so a retry applies once (F-117-T07)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-mcp-f117-t07-'));
+    const store = openFpvBuddyStore(dir, {
+      writeSync: (fd, text) => {
+        // The disk gives out when the request id is written, wherever it sits in the write.
+        if (text.includes('"t":"request"')) throw new Error('ENOSPC: no space left on device');
+        return writeSync(fd, text);
+      },
+    });
+    store.fleet.addDrone({ name: 'Ember', frame: 'Example 5in' });
+    const handler = createFpvBuddyMcpHandler({
+      registry: store.registry,
+      fleet: store.fleet,
+      requests: store.requests as Parameters<typeof createFpvBuddyMcpHandler>[0]['requests'],
+      allowedHost: '127.0.0.1',
+    });
+    server = createServer((request, response) => void handler(request, response));
+    await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Test server did not bind a TCP port.');
+    const client = new Client({ name: 'fpvbuddy-atomic-write-test', version: '1.0.0' });
+
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${address.port}/fpvbuddy/mcp`)));
+      await client.callTool({ name: 'set_drone_blueprint', arguments: { requestId: 'req-atomic-1', drone: 'Ember', blueprint: 'example-frame', version: '5.1' } });
+
+      const reopened = openFpvBuddyStore(dir);
+      const changed = reopened.fleet.listDrones().find((d) => d.name === 'Ember')?.blueprint !== undefined;
+      const remembered = reopened.requests.get('set_drone_blueprint:req-atomic-1') !== undefined;
+      assert.equal(changed, remembered, 'the change and its request id are in the journal together or not at all');
+    } finally {
+      await client.close();
+      rmSync(dir, { recursive: true, force: true });
     }
   });
   it('links a drone to its blueprint as a durable write applied once, and refuses an unknown drone or a bad version (B-012-T02)', async () => {
