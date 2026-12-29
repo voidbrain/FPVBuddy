@@ -19,12 +19,12 @@ interface BatteryGroup {
   title: MessageKey;
   /** The badge text: the state in words, never carried by the tone alone. */
   status: MessageKey;
-  tone: 'ok' | 'info' | 'warn';
+  tone: 'ok' | 'info' | 'warn' | 'neutral';
   titleClass: string;
   batteries: BatteryRecord[];
 }
 
-const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
+const GROUPS = [
   {
     state: 'charged',
     title: 'batteries.charged',
@@ -46,7 +46,18 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
     tone: 'warn',
     titleClass: 'text-tertiary',
   },
-];
+] as const satisfies Omit<BatteryGroup, 'batteries'>[];
+
+/** A pack drains and is flown: of a last read its state is told in the past, in no colour (F-117-T12). */
+function then(group: (typeof GROUPS)[number]): Omit<BatteryGroup, 'batteries'> {
+  return {
+    state: group.state,
+    title: `${group.title}Then`,
+    status: `${group.status}Then`,
+    tone: 'neutral',
+    titleClass: 'text-on-surface-variant',
+  };
+}
 
 @Component({
   selector: 'app-batteries',
@@ -71,7 +82,7 @@ export class Batteries {
 
   protected readonly groups = computed<BatteryGroup[]>(() =>
     GROUPS.map((g) => ({
-      ...g,
+      ...(this.status() === 'last-read' ? then(g) : g),
       batteries: this.all().filter((b) => !b.retiredAt && b.currentState === g.state),
     })).filter((g) => g.batteries.length > 0),
   );

@@ -71,6 +71,7 @@ test('with the server gone each page shows the last read as such, and the copy c
       const wide = await offline.evaluate(() => document.documentElement.scrollWidth);
       assert.ok(wide <= 390, `${route} is ${wide} px wide`);
       assert.equal(await offline.getByText('Ready to fly').count(), 0);
+      assert.equal(await offline.locator('bx-badge[data-tone=ok]').count(), 0, `${route}: a green badge`);
       await offline.close();
     }
 
