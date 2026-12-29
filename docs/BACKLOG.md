@@ -153,7 +153,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟣 Very large | 26.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟣 Very large | 37.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-117-T01 — Harness 14.16.0 to 15.0.0: every rule has something behind it, and every check is on (Implemented; verification pending).
 
@@ -165,20 +165,22 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-117-t01"></a>F-117-T01 — Harness 14.16.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built |
-| 🟡 Medium | <a id="f-117-t02"></a>F-117-T02 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | 3 h | Ready | maintenance | [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned |
-| 🟡 Medium | <a id="f-117-t03"></a>F-117-T03 — Reading the storage alerts does not make the store grow without limit | — | 0 h | 3 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t04"></a>F-117-T04 — Every MCP tool has an evaluation case, or a reason why not | — | 0 h | 3 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t05"></a>F-117-T05 — An updated app opens, and opens offline or says it cannot | — | 0 h | 3 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t06"></a>F-117-T06 — Record a repair or a replaced part over MCP | — | 0 h | 4 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t07"></a>F-117-T07 — A failed or interrupted write never damages the journal or applies twice | — | 0 h | 3 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t08"></a>F-117-T08 — The accessibility pass sees the pages with data | — | 0 h | 2 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t09"></a>F-117-T09 — Three small repairs | — | 0 h | 2 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t10"></a>F-117-T10 — The documents say what the app does today | — | 0 h | 2 h | Planned | maintenance | — |
-| 🟡 Medium | <a id="f-117-t11"></a>F-117-T11 — Dependencies and documents tidy | — | 0 h | 1.5 h | Planned | maintenance | — |
-| 🟣 Very large | **Total** | — | 0 h (0 of 11 steps recorded) | 26.5 h | 0 of 11 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-117-t01"></a>F-117-T01 — Harness 14.16.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | 0 h | Implemented; verification pending | — | — | maintenance | [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built |
+| 🟡 Medium | <a id="f-117-t02"></a>F-117-T02 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | 3 h | Ready | — | — | maintenance | [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned |
+| 🟡 Medium | <a id="f-117-t03"></a>F-117-T03 — Reading the storage alerts does not make the store grow without limit | — | 0 h | 3 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-117-t04"></a>F-117-T04 — Every MCP tool has an evaluation case, or a reason why not | — | 0 h | 3 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-117-t05"></a>F-117-T05 — The app opens in the field without a connection, also after an update | — | 0 h | 3 h | Planned | — | [F-117-T12](#f-117-t12) | maintenance | [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned |
+| 🟡 Medium | <a id="f-117-t06"></a>F-117-T06 — Record a repair or a replaced part over MCP | — | 0 h | 4 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-117-t07"></a>F-117-T07 — A failed or interrupted write never damages the journal or applies twice | — | 0 h | 3 h | Planned | — | [F-117-T13](#f-117-t13) | maintenance | — |
+| 🟡 Medium | <a id="f-117-t08"></a>F-117-T08 — The accessibility pass sees the pages with data | — | 0 h | 2 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-117-t09"></a>F-117-T09 — Three small repairs | — | 0 h | 2 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-117-t10"></a>F-117-T10 — The documents say what the app does today | — | 0 h | 2 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-117-t11"></a>F-117-T11 — Dependencies and documents tidy | — | 0 h | 1.5 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-117-t12"></a>F-117-T12 — Without a connection the app shows the last data it read, with its date | — | 0 h | 4 h | Planned | [F-117-T05](#f-117-t05) | [F-117-T13](#f-117-t13) | maintenance | [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned |
+| 🔴 Large | <a id="f-117-t13"></a>F-117-T13 — What is noted in the field is kept on the phone and sent later | — | 0 h | 7 h | Planned | [F-117-T12](#f-117-t12), [F-117-T07](#f-117-t07) | — | maintenance | [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned |
+| 🟣 Very large | **Total** | — | 0 h (0 of 13 steps recorded) | 37.5 h | 0 of 13 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -187,7 +189,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-117-T01: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built · F-117-T02: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned. — |
+| PR / evidence | Steps: F-117-T01: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built · F-117-T02: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned · F-117-T05: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned · F-117-T12: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned · F-117-T13: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-29 |

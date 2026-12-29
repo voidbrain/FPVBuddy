@@ -83,13 +83,17 @@ Not created here: the coordinating session places them.
 6. **The documents say what the app does today.** Why: findings 7, 9, 10. Acceptance: each sentence named there is corrected against the code; the phone page's commands show sample data on a phone, tried once; the README names `read:store` and the missing features.
 7. **Dependencies and documents tidy.** Why: finding 13. Acceptance: #172 and #176 merged, no open notice; the documents use invented names; the private-data check passes and runs in CI.
 
+Answered by the owner on 2026-12-29: the offline start stays, and what is noted in the field is sent later (F-117-T05, T12, T13).
+
 ```proposals
 [
   {
     "id": "audit-2026-12-29-offline",
     "title": "Does the app still have to open without a connection?",
     "detail": "Value: the page opens on a phone in the field. Cost: every build file must be cached and renewed, and it would show no data, because the data comes from the Mac. Without it the service worker can go, which is the smaller and safer repair of finding 1. Success: the app opens after every update; offline it opens or the documents no longer promise it.",
-    "status": "open"
+    "status": "accepted",
+    "decided": "2026-12-29",
+    "evidence": "The offline start stays; notes in the field are sent later: F-117-T05, T12, T13"
   }
 ]
 ```
