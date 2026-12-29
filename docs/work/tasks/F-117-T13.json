@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "parent": "F-117",
+  "dependsOn": [
+    "F-117-T12",
+    "F-117-T07"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-117-T13",
+  "title": "What is noted in the field is kept on the phone and sent later",
+  "goal": "The owner notes a battery's state, a flight or a crash in the field; it reaches the store when the phone reaches the Mac again",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-29: \"so it can store and lately sync batteries statues and logs\"",
+    "Tests, failing first: a battery state, a flight and a crash noted without a connection survive closing the app and are sent at the next connection, each once also after a lost answer or a restart, with the time they were written and not the time they were sent",
+    "Until it is sent an entry is marked as waiting, and can be changed or deleted on the phone",
+    "An entry the store refuses, or one about something changed meanwhile, is never lost or silently applied: it stays with the reason and the owner decides",
+    "The app only reads today: the write route is new, takes only these three kinds, needs the owner's sign-in or paired phone, checks every field as the MCP tools do, and gets a security review before it merges",
+    "Italian and English; tried once by the owner on the phone with the connection off"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "7 h agent",
+    "basis": "Estimated 2026-12-29. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 7
+  },
+  "prs": [
+    {
+      "pr": 193,
+      "note": "step planned"
+    }
+  ]
+}

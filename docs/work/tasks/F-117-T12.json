@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "parent": "F-117",
+  "dependsOn": [
+    "F-117-T05"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-117-T12",
+  "title": "Without a connection the app shows the last data it read, with its date",
+  "goal": "In the field the owner sees drones, batteries and the pre-flight list as last read, never as if they were current",
+  "status": "planned",
+  "acceptance": [
+    "A test, failing first: after one good read the app opens without a connection and shows drones, batteries, the warehouse and the pre-flight answer as last read",
+    "Every such page says that it is not connected and the day and time of the reading; nothing that depends on now (a storage reminder, \"ready to fly\") is shown as current",
+    "The copy stays on the phone only, is replaced by the next good read, and the owner can delete it"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "4 h agent",
+    "basis": "Estimated 2026-12-29. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 4
+  },
+  "prs": [
+    {
+      "pr": 193,
+      "note": "step planned"
+    }
+  ]
+}
