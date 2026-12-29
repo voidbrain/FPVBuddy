@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "open": 7,
+  "open": 0,
+  "note": "Survey of 2026-12-29 (F-117-T02): seven rules were open. Four got a check in tools/check-structure.mjs (npm run check:structure, tested by tools/check-structure.test.mjs): a spec beside each page and shared component, lazy routes, no literal colour outside src/fpvbuddy-theme.css, and each shared/UI folder and token named in the style guide. The eslint rule got a test of the config (the project's own tools are linted now). The source-owned backlog rule got a test of check:work. The outdated folder map is a map, not a rule; correcting its service list edits AGENTS.md, which needs a maintenance review a job cannot record (it reads the primary checkout). The primary-checkout rule is the owner's.",
   "rules": {
-    "14523978": {
+    "cbcf1d2a": {
       "rule": "**Page or UI component**: add under `src/app/pages/` or `src/app/shared/UI/` fol",
-      "by": "open",
-      "step": "F-117-T02",
-      "note": "the route test of hobo 4447b994"
+      "by": "check",
+      "check": "check:structure",
+      "proof": "tools/check-structure.test.mjs"
     },
-    "41941726": {
+    "312f76f2": {
       "rule": "`src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusab",
-      "by": "open",
-      "step": "F-117-T02",
-      "note": "outdated: the list is behind: src/app/services also has store.service.ts and locale.service.ts; it is a map more than a rule"
+      "by": "text",
+      "why": "A map of the source folders, not a rule"
     },
     "06beff96": {
       "rule": "`eslint.config.mjs` and `npm run check:conventions` enforce TypeScript, Angular,",
-      "by": "open",
-      "step": "F-117-T02",
-      "note": "eslint.config.mjs: ignore only the files of .harness.json copied, as NERV, Grover and bricks do"
+      "by": "check",
+      "check": "lint",
+      "proof": "tools/eslint-config.test.mjs"
     },
     "bbbb6d3b": {
       "rule": "Before any UI change (templates, styles, user-facing text) read the style guide ",
-      "by": "open",
-      "step": "F-117-T02",
-      "note": "a colour test: no hex or rgb outside src/fpvbuddy-theme.css; reading the guide stays unseen"
+      "by": "check",
+      "check": "check:structure",
+      "proof": "tools/check-structure.test.mjs"
     },
     "5887fcdc": {
       "rule": "A new token or shared component updates [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.m",
-      "by": "open",
-      "step": "F-117-T02",
-      "note": "docs-index test of bricks, shipped by the Harness: each selector of shared/UI and each @theme token stands in the guide"
+      "by": "check",
+      "check": "check:structure",
+      "proof": "tools/check-structure.test.mjs"
     },
     "667a1f1c": {
       "rule": "**A UI component or view**: first search the solution's shared UI library, 🧱 Br",
@@ -41,18 +41,86 @@
     },
     "ffb9839e": {
       "rule": "The primary checkout `~/Projects/NERV/FPVBuddy` runs the live MCP service: the L",
-      "by": "open",
-      "step": "F-117-T02",
-      "note": "the guard.mjs claude hook (primary-install) in .claude/settings.json, plus a permission block on git switch, edit and rm there"
+      "by": "judgement",
+      "who": "the owner, whose permission block keeps a job in its own worktree"
     },
     "8d3b8f9b": {
       "rule": "Backlog records are source-owned: edit `docs/work/records/<ID>.md` and the step ",
-      "by": "open",
-      "step": "F-117-T02",
-      "note": "checked by tools/work-items.mjs check, check-backlog.mjs (ci.yml check); its proof is not named"
+      "by": "check",
+      "check": "check:work",
+      "proof": "tools/work-source.test.mjs"
+    },
+    "07079d94": {
+      "rule": "**An MCP tool**: four places change together: the tool in `tools/fpvbuddy-mcp.ts",
+      "by": "check",
+      "check": "mcp:test",
+      "proof": "tools/fpvbuddy-mcp-writes.test.ts"
+    },
+    "30d0fe12": {
+      "rule": "Follow [Angular rules](angular.md) (`OnPush`, standalone defaults, `inject()`, s",
+      "by": "text",
+      "why": "It points to the Angular page, whose rules have their own answers"
+    },
+    "4d4f85df": {
+      "rule": "Run `npm run lint` and `npm test -- --watch=false` before pushing UI changes.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
+    },
+    "bbe315d1": {
+      "rule": "Plain TypeScript with no Angular import: the app and the MCP service both use it",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "9c064c07": {
+      "rule": "Verify: `npm run core:build && npm run core:test`.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
+    },
+    "d3d5f0f2": {
+      "rule": "Tools, data, backups, install and update: [the service guide](../mcp-tools.md). ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "ff3042ba": {
+      "rule": "Work and test in a worktree, which builds its own `dist/`: the primary checkout'",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "5c1dd339": {
+      "rule": "Verify: `npm run mcp:test`.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
+    },
+    "4fc78f06": {
+      "rule": "`StoreService` loads the read-only store snapshot from `/api/store` (F-114-T01);",
+      "by": "check",
+      "check": "src/app/last-read.spec.ts",
+      "proof": "src/app/last-read.spec.ts"
     }
   },
   "without": {
     "c63a033c": "Said here in this project's own words: rule bbbb6d3b, answered below"
+  },
+  "procedures": {
+    "107da846": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "ef3e715d": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "4dcc90e3": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "fef87844": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "98690ea5": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    }
   }
 }

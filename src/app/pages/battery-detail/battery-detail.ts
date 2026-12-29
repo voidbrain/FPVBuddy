@@ -5,22 +5,24 @@ import {
   type LineChartBand,
   type LineChartSeries,
 } from '@voidbrain/bricks/components';
-import { BxEmptyState } from '@voidbrain/bricks/patterns';
 import { buildCellResistanceSeries } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { LocaleService } from '../../services/locale.service';
+import { hasData } from '../../services/store.service';
 import { Header } from '../../shared/UI/header/header';
+import { StoreState } from '../../shared/UI/store-state/store-state';
 import { Footer } from '../../shared/UI/footer/footer';
 
 /** One battery and its per-cell resistance against cycle count, with the retirement band (F-025-T04). */
 @Component({
   selector: 'app-battery-detail',
-  imports: [Header, Footer, RouterLink, BxLineChart, BxEmptyState],
+  imports: [Header, Footer, RouterLink, BxLineChart, StoreState],
   templateUrl: './battery-detail.html',
 })
 export class BatteryDetail {
   private readonly service = inject(BatteryRegistryService);
   protected readonly status = this.service.status;
+  protected readonly hasData = hasData;
   protected readonly i18n = inject(LocaleService);
 
   /** The `:id` route parameter. */

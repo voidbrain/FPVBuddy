@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, writeSync } from 'node:fs';
 import { createServer, request as httpRequest, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -59,6 +59,90 @@ describe('FPVBuddy durable store (F-026)', () => {
     assert.equal(second.fleet.listCrashes().length, 1);
     assert.deepEqual(second.requests.get('req-1'), { content: [{ type: 'text', text: 'done' }] });
     assert.equal(second.requests.get('req-2'), undefined);
+  });
+
+  it('does not grow the journal when the storage alerts are read again and again (F-117-T03)', () => {
+    const dir = tempDir();
+    const store = openFpvBuddyStore(dir);
+    store.registry.register(battery);
+    const lines = () => readFileSync(join(dir, 'fpvbuddy.jsonl'), 'utf8').split('\n').length;
+    const before = lines();
+    for (let i = 0; i < 1000; i++) {
+      store.fallback.set({ lastReadAt: 1_000 + i, delivered: ['battery-3@x#0'], active: false });
+    }
+    assert.ok(lines() - before <= 3, 'the journal gained lines');
+    // A restart keeps the newest state, so the 30 minutes and the delivered reminders hold.
+    assert.deepEqual(openFpvBuddyStore(dir).fallback.get(), { lastReadAt: 1_999, delivered: ['battery-3@x#0'], active: false });
+  });
+
+  it('still opens a journal holding many old fallback lines, and the newest one counts', () => {
+    const dir = tempDir();
+    openFpvBuddyStore(dir).registry.register(battery);
+    for (let i = 0; i < 50; i++) {
+      appendFileSync(join(dir, 'fpvbuddy.jsonl'), JSON.stringify({ t: 'fallback', s: { lastReadAt: i, delivered: [], active: false } }) + '\n');
+    }
+    assert.equal(openFpvBuddyStore(dir).fallback.get()?.lastReadAt, 49);
+  });
+
+  it('starts with a damaged reminder file, and the next read writes a whole one (F-117-T03)', () => {
+    for (const damaged of ['', '{"lastReadAt":', 'null', '{"lastReadAt":"soon"}']) {
+      const dir = tempDir();
+      openFpvBuddyStore(dir).registry.register(battery);
+      writeFileSync(join(dir, 'fpvbuddy-fallback.json'), damaged);
+      const store = openFpvBuddyStore(dir);
+      assert.equal(store.registry.list().length, 1);
+      assert.equal(store.fallback.get(), undefined);
+      store.fallback.set({ lastReadAt: 7, delivered: [], active: false });
+      assert.equal(openFpvBuddyStore(dir).fallback.get()?.lastReadAt, 7);
+    }
+  });
+
+  it('keeps in the journal exactly what memory kept when a change inside a request fails (F-117-T07)', () => {
+    const dir = tempDir();
+    const { fleet, fleetStorage, requests } = openFpvBuddyStore(dir);
+    // As a tool call does: the failure becomes an answer, so the request itself ends without an error.
+    requests.together!(() => {
+      try {
+        fleetStorage.transaction(() => {
+          fleet.addDrone({ name: 'Rolled back' });
+          throw new Error('spare missing');
+        });
+      } catch {
+        return 'refused';
+      }
+      return 'done';
+    });
+    // A change made before the request broke off stays in memory, so the journal needs it too.
+    assert.throws(() =>
+      requests.together!(() => {
+        fleet.addDrone({ name: 'Kept' });
+        throw new Error('later step');
+      }),
+    );
+    const names = (store: { fleet: typeof fleet }) => store.fleet.listDrones().map((drone) => drone.name);
+    assert.deepEqual(names({ fleet }), ['Kept']);
+    assert.deepEqual(names(openFpvBuddyStore(dir)), ['Kept']);
+  });
+
+  it('a write cut halfway leaves a journal the next start opens, and the failed store takes no further change (F-117-T07)', () => {
+    const dir = tempDir();
+    const full = (text: string) => text.includes('Full disk');
+    const first = openFpvBuddyStore(dir, {
+      writeSync: (fd, text) => {
+        if (!full(text)) return writeSync(fd, text);
+        writeSync(fd, text.slice(0, 12));
+        throw new Error('ENOSPC: no space left on device');
+      },
+    });
+    first.fleet.addDrone({ name: 'Kite', frame: 'Five-inch' });
+    assert.throws(() => first.fleet.addDrone({ name: 'Full disk', frame: 'Five-inch' }), /ENOSPC/);
+    // Memory must not run ahead of the journal: the store refuses what it could not keep.
+    assert.throws(() => first.fleet.addDrone({ name: 'Next', frame: 'Five-inch' }));
+
+    const second = openFpvBuddyStore(dir);
+    assert.deepEqual(second.fleet.listDrones().map((drone) => drone.name), ['Kite']);
+    second.fleet.addDrone({ name: 'After', frame: 'Five-inch' });
+    assert.deepEqual(openFpvBuddyStore(dir).fleet.listDrones().map((drone) => drone.name).sort(), ['After', 'Kite']);
   });
 
   it('keeps nothing from a fleet transaction that failed', () => {
@@ -325,6 +409,14 @@ describe('FPVBuddy read-only store and loopback read route (F-114-T01)', () => {
     assert.deepEqual(hydrated.fleet.listSpares().map((s) => [s.componentModel, s.newCount, s.usedCount]), [['Nova 2207', 3, 1]]);
     assert.deepEqual(hydrated.fleet.listCrashes().map((c) => c.damage), ['Bent shaft']);
     assert.deepEqual(hydrated.fleet.listDroneLog({ drone: 'drone-1' }).map((e) => e.text), ['Checked bell']);
+
+    // The pre-flight answer is judged here, where the notes are, and says nothing of what they say (F-117-T12).
+    writer.registry.addNote('battery-3', 'Dented by the red gate', '2026-02-05T00:00:00.000Z');
+    const judged = await rawRequest({ port: boundPort, method: 'GET', path: READ_STORE_PATH, headers: { host: `127.0.0.1:${boundPort}` } });
+    assert.equal(judged.body.includes('red gate'), false);
+    const { preflight } = parseStoreSnapshot(JSON.parse(judged.body));
+    assert.equal(preflight?.verdict, 'bloccante');
+    assert.equal(preflight?.batteries.find(({ id }) => id === 'battery-3')?.flags.includes('damage_note'), true);
 
     // Sees a subsequent write from the durable store on the next GET without restart.
     writer.fleet.addDrone({ id: 'drone-2', name: 'Kite', frame: 'Three-inch', createdAt: '2026-02-05T00:00:00.000Z' });

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T21:58:11.117Z",
+  "inputs": {
+    "docs/agents/areas.md": "466b688ed2168746976c7199789c303700e7ad561d7c0433ef0550827f48a389"
+  },
+  "measurements": {
+    "samples": 5,
+    "latestAt": "2026-12-29T13:09:06.860Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 5,
+        "durationMs": {
+          "observed": 5,
+          "missing": 0,
+          "median": 191653
+        },
+        "conflicts": {
+          "observed": 3,
+          "missing": 2,
+          "median": 1
+        },
+        "unnecessaryPrompts": {
+          "observed": 2,
+          "missing": 3,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 1,
+          "missing": 4,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "src/app/last-read.spec.ts",
+      "evidence": "F-117-T12: the Services area note says what the device keeps and when a page shows the last read; the two tests of this file and src/app/services/last-read.spec.ts stand behind it"
+    }
+  ]
+}

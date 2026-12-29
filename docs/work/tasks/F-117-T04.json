@@ -19,7 +19,7 @@
   "id": "F-117-T04",
   "title": "Every MCP tool has an evaluation case, or a reason why not",
   "goal": "Every MCP tool has an evaluation case, or a reason why not",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: a test, failing first, compares the registered tools with those the pack names; a tool without a case needs its reason in one list; the 9 tools above get a case in Italian and English, or a reason; AGENTS.md, \"Adding things\", names the four places a new tool touches (tool, documentation, test, pack).",
     "Why: a missing case is silent today, so nobody knows whether a model picks these tools correctly. `wiring_answer` may only need its reason: the pack already has cases on wiring answers that do not name the tool.",
@@ -32,10 +32,19 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Built 2026-12-29 at agent speed.",
     "reviewed": "2026-12-29",
-    "agentHours": 3
+    "agentHours": 0
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 202,
+      "note": "opened by NERV from coding/f-117-t04-7c129eac"
+    },
+    {
+      "pr": 205,
+      "note": "built"
+    }
+  ]
 }

@@ -100,8 +100,19 @@ jobs:
       - name: Safety rules in AGENTS, procedures on demand
         run: npm run check:rules
 
+      - name: main and the published versions are protected
+        run: npm run check:switches
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: No export or file that nothing uses
+        run: npm run check:unused
+
       - name: Source sizes (a file over the budget only gets shorter)
         run: npm run check:source-sizes
+      - name: No private data in tracked files (F-117-T11)
+        run: node tools/check-private.mjs
+
       - name: Rule load budgets (warnings only)
         run: npm run check:rule-load
 
@@ -146,6 +157,9 @@ jobs:
       - name: AGENTS conventions and unused exports
         run: npm run check:conventions
 
+      - name: Structure (specs, lazy routes, no literal colour, style guide index)
+        run: npm run check:structure
+
       - name: Lint
         run: npm run lint
 
@@ -176,6 +190,11 @@ jobs:
       - name: Fonts apply in the browser
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm run test:fonts
+
+      # project: the service worker shows the new build after an update and opens offline (F-117-T05), the second in the runner's Chrome
+      - name: Service worker updates and opens offline
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
+        run: npm run test:sw
 
       # project: axe pass on every main route, light and dark (F-020); fails on serious or critical violations. The same
       # runner Chrome as the fonts test: no browser download, nothing to cache

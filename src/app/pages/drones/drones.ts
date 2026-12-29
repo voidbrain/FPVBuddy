@@ -5,7 +5,8 @@ import type { DroneLogKind, MessageKey, PartStatus } from '../../../fpv-core/ind
 import { FleetService } from '../../services/fleet.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
-import { Footer } from '../../shared/UI/footer/footer';
+import { PageFrame } from '../../shared/UI/page-frame/page-frame';
+import { SectionTitle } from '../../shared/UI/section-title/section-title';
 
 interface PartRow {
   id: string;
@@ -23,6 +24,9 @@ const PART_STATUS: Record<PartStatus, Pick<PartRow, 'status' | 'tone'>> = {
   removed: { status: 'part.removed', tone: 'neutral' },
 };
 
+/** Of a last read an installed part is told in the past, and not in green (F-117-T12). */
+const INSTALLED_THEN = { status: 'part.installedThen', tone: 'neutral' } as const;
+
 /** The log kind in words and its tone hint; the word carries the kind (F-029-T03). */
 const LOG_KIND: Record<DroneLogKind, { kind: MessageKey; tone: 'info' | 'accent' | 'neutral' }> = {
   check: { kind: 'log.check', tone: 'info' },
@@ -35,7 +39,7 @@ const RECENT_CRASHES = 5;
 /** Drones with their part slots and status and their log (F-029-T03), and the recent crashes (F-011-T04). */
 @Component({
   selector: 'app-drones',
-  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState],
+  imports: [Header, PageFrame, SectionTitle, RouterLink, BxStatusRow, BxEmptyState],
   templateUrl: './drones.html',
 })
 export class Drones {
@@ -46,6 +50,7 @@ export class Drones {
 
   protected readonly drones = computed(() => {
     const fleet = this.service.fleet();
+    const past = this.status() === 'last-read';
     return this.all().map((drone) => ({
       id: drone.id,
       name: drone.name,
@@ -56,7 +61,7 @@ export class Drones {
           category: part.category,
           position: part.position,
           model: part.componentModel,
-          ...PART_STATUS[part.status],
+          ...(past && part.status === 'installed' ? INSTALLED_THEN : PART_STATUS[part.status]),
         }),
       ),
       log: fleet.listDroneLog({ drone: drone.id }).map((entry) => ({

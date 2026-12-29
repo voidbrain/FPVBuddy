@@ -42,6 +42,14 @@ export class LocaleService {
     return fleetName(this.locale(), value) ?? fleetLabel(value);
   }
 
+  /** A moment in words, day and time, on this device's clock: "Tuesday 29 December 2026 at 14:05". */
+  moment(iso: string): string {
+    const language = this.locale() === 'it' ? 'it-IT' : 'en-GB';
+    return new Intl.DateTimeFormat(language, { dateStyle: 'full', timeStyle: 'short' }).format(
+      new Date(iso),
+    );
+  }
+
   t(key: MessageKey, params?: Record<string, string | number>): string {
     return translate(this.locale(), key, params);
   }

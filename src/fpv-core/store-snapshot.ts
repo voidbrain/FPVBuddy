@@ -8,6 +8,7 @@ import {
   type DroneRecord,
   type SpareRecord,
 } from './fleet-storage.js';
+import type { PreflightAnswer } from './preflight.js';
 import {
   createInMemoryBatteryStorage,
   type BatteryRecord,
@@ -26,6 +27,8 @@ export interface FpvBuddyStoreSnapshot {
   spares: Omit<SpareRecord, 'notes'>[];
   crashes: CrashRecord[];
   droneLog: DroneLogEntry[];
+  /** Judged by the service, which alone has the notes and the reminders; an older service gives none (F-117-T12). */
+  preflight?: PreflightAnswer;
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -72,6 +75,20 @@ export function buildStoreSnapshot(
   };
 }
 
+function isPreflightAnswer(value: unknown): value is PreflightAnswer {
+  return (
+    isPlainObject(value) &&
+    typeof value['verdict'] === 'string' &&
+    ['batteries', 'drones', 'spares'].every((group) => {
+      const items = value[group];
+      return (
+        Array.isArray(items) &&
+        items.every((item) => isPlainObject(item) && Array.isArray(item['flags']))
+      );
+    })
+  );
+}
+
 export function parseStoreSnapshot(raw: unknown): FpvBuddyStoreSnapshot {
   if (!isPlainObject(raw)) throw new Error('Store snapshot must be an object.');
   if (raw['version'] !== 1) throw new Error('Unsupported store snapshot version.');
@@ -83,7 +100,8 @@ export function parseStoreSnapshot(raw: unknown): FpvBuddyStoreSnapshot {
     !isArrayMap(raw['parts']) ||
     !Array.isArray(raw['spares']) ||
     !Array.isArray(raw['crashes']) ||
-    !Array.isArray(raw['droneLog'])
+    !Array.isArray(raw['droneLog']) ||
+    (raw['preflight'] !== undefined && !isPreflightAnswer(raw['preflight']))
   ) {
     throw new Error('Malformed store snapshot.');
   }

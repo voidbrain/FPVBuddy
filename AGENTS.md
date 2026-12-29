@@ -2,12 +2,11 @@
 
 ## Project conventions (FPVBuddy)
 
-The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`. Angular project: `FPVBuddy` (Angular v22 with Tailwind CSS v4 and Vitest unit tests).
+The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPVBuddy`; the default branch is `main`.
 
 ### Architecture
 
-- `src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusable presentation components; `src/app/services/` holds singleton Angular services (`BatteryRegistryService`, `FleetService`).
-- `eslint.config.mjs` and `npm run check:conventions` enforce TypeScript, Angular, and accessibility lint rules.
+Before changing code, read [architecture](docs/agents/areas/architecture.md) (binding).
 
 ### Style guide
 
@@ -16,8 +15,7 @@ The project is **FPVBuddy**. The repository is `https://github.com/voidbrain/FPV
 
 ### Adding things
 
-- **Page or UI component**: add under `src/app/pages/` or `src/app/shared/UI/` following [Angular rules](docs/agents/angular.md), register routes in `src/app/app.routes.ts` with lazy loading, and add Vitest tests (`*.spec.ts`).
-- **A UI component or view**: first search the solution's shared UI library, 🧱 Bricks, and this project's own parts (the style guide's Components and UI families). Reuse or extend what exists, in the library first; a project-local copy needs its reason recorded: in the work's record, and in the UI families table.
+First read [adding things](docs/agents/areas/adding-things.md).
 
 ### Checks before you finish
 
@@ -35,43 +33,39 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 <!-- safety:end -->
 
 ```bash
-npm run check:freshness   # first, at session start: backlog behind main, merged branches, audit age
-npm run check:fast        # single pre-push bundle: format, lint, typecheck, backlog, work, rules, rule-load, tooling, maintenance <!-- project -->
-npm run lint              # ESLint + angular-eslint + template accessibility <!-- project -->
-npm test -- --watch=false # Vitest unit tests <!-- project -->
-npm run build             # Angular production build (dist/FPVBuddy) <!-- project -->
-npm run typecheck         # strict tsc check with noUnusedLocals / noUnusedParameters <!-- project -->
-npm run check:backlog     # active record layout and lifecycle cues
-npm run check:conventions # stack conventions (docs/agents/angular.md) and unused exports <!-- project -->
-npm run format:check      # Prettier check on src/**/*.{ts,css,html}; `npm run format` fixes it <!-- project -->
-npm run check:tooling     # a formatter check and a linter exist and run in CI (required for every stack)
+npm run check:freshness
+npm run check:tooling     # a formatter check and a linter run in CI too
+npm run check:rule-load   # what every session reads stays small: a long recipe goes to docs/agents/adding-things.md, with a procedures row
 npm run code:map -- <path> # exports with line ranges: read those lines, not the whole file
+# the other commands: docs/agents/areas/architecture.md, "Commands"
 ```
 
-- Format and lint in CI too (`check:tooling`; a project with no source code records `tooling.exempt` with its reason).
 - A failing test is evidence until shown otherwise: change its expectation only when the requirement deliberately changed, and say which; otherwise fix the code.
 - A bug fix starts with a committed test that fails without the fix; the fix never edits that test to pass (BACKLOG-RULES, "A bug fix starts with a failing test").
 - Replacing a feature removes its state, helpers and tests too: no dead code.
 - Change what the task needs: no reformatting, refactoring or "improvements" of code the task does not touch; record an unrelated problem instead of fixing it.
+- Script first: what repeats and needs no judgement is a script or a check; a skill is for steps that need it, an agent only for judgement or work apart. Search the harness's and the project's scripts and skills before you write one.
 - Write the least code the agreed outcome needs: no unrequested features, options or configuration, no abstraction with one use, no handling for cases that cannot occur.
 - A refactor keeps behaviour: the same tests, unchanged, pass before and after. New input validation comes with tests for the invalid input.
 
 ### Changing a harness file
 
-Before editing a file listed in `.harness.json` (`copied`, `forked`, `adapted`, or `.harness.json` itself), decide: this project only, or every project. The edit is the trigger, whatever the request's words: an "allow X" that changes how work is done is a rule.
-- **This project only**: content or a setting stays here; a project line in a template section ends with `<!-- project -->`; a changed harness rule is an override (APPLY.md, "Project overrides").
+Before editing a file listed in `.harness.json`, or that file, decide: this project only, or every project. The edit is the trigger, whatever the request's words: an "allow X" that changes how work is done is a rule. (`check:freshness` lists the harness files a branch changes; `check:rules` refuses an edited copied tool.)
+- **This project only**: content or a setting; a project line in a template section ends with `<!-- project -->`; a changed harness rule is an override (APPLY.md, "Project overrides").
 - **Every project**: the template first, then reconcile the harness here (APPLY.md, "Changing the harness from a project").
-- **Unsure**: ask the user before editing. Never decide silently. (`check:freshness` lists the harness files a branch changes.)
+- **Unsure**: ask the user before editing. Never decide silently.
 
 ### Procedures: read before the task
 
-Each procedure is binding when its trigger applies: read it before the task; a short index never defers a requirement. A compacted or summarised context keeps this file but not the procedures: re-read a procedure before the next action it triggers. All of them: [procedure index](docs/agents/procedures.md). `npm run check:rules` fails when a never or ask-first rule lives only in a procedure.
+A procedure is binding when its trigger applies: read it before the task, and again before the next action it triggers once the context was compacted. All of them: [procedure index](docs/agents/procedures.md).
 
 | Before you | Read |
 |---|---|
+| change code or add a page, a component, an MCP tool or a view | [architecture](docs/agents/areas/architecture.md), [adding things](docs/agents/areas/adding-things.md) |
 | start a session | [session start](docs/agents/session-start.md) |
 | open, update or merge a PR | [pull requests](docs/agents/pull-requests.md) |
 | change Angular code (`src/app/`) | [Angular rules](docs/agents/angular.md) <!-- project --> |
+| share code between pages, or fix a `check:conventions` finding | [convention checks](docs/agents/angular-checks.md) |
 | update or close a backlog record | [backlog rules](docs/BACKLOG-RULES.md) (it names the one file a change needs) |
 | write or change documentation | [documentation](docs/backlog/documentation.md) |
 | change something an output is derived from (`docs/work/**` for `docs/BACKLOG.md`) | [change impact](docs/agents/change-impact.md); do each row `check:freshness` lists, or record why not <!-- project --> |
@@ -79,13 +73,12 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 | switch tasks or hand off context | [task context](docs/agents/task-context.md) |
 | work in parallel: claimed tasks, branches, model assignments | [parallel work](docs/agents/parallel-work.md) (claims inside) |
 | reassess architecture or decisions | [architecture review](docs/agents/architecture-review.md) |
-| set up the project or change its stack or workflow (capability assessment) | [MCP guidance](docs/agents/mcp.md), "In short" |
-| add, configure or rely on an MCP connection, or edit MCP selections | [MCP guidance](docs/agents/mcp.md) (commands inside) |
+| set up the project, change its stack or workflow, or add or rely on an MCP connection | [MCP guidance](docs/agents/mcp.md) |
 | work across repositories of a solution | [solution profile](docs/agents/solution-profile.md) (the refresh is the coordinator's: its `docs/SOLUTION.md`) |
-| add or use a shared skill | [skills](docs/agents/skills.md) |
+| write, add or use a script, a skill or an agent | [skills](docs/agents/skills.md) |
 | adopt or reconcile the harness, or review maintenance evidence | [maintenance](docs/agents/maintenance.md) |
-| change AGENTS.md, CLAUDE.md, BACKLOG-RULES or `docs/backlog/`; measure friction; consolidate rules | [rule review](docs/agents/rule-review.md) |
-| run the agent-behaviour checks or measure a rule change, when a runner is set | [behaviour checks](docs/agents/behaviour-checks.md) |
+| change a rule (this file, CLAUDE.md, the backlog rules, a procedure) or measure friction | [rule review](docs/agents/rule-review.md) |
+| run the agent-behaviour checks | [behaviour checks](docs/agents/behaviour-checks.md) |
 | run an audit, or record its findings or an improvement proposal | [audit](docs/agents/audit.md) ([findings](docs/agents/audit-findings.md)) |
 
 ### Testing the joins
@@ -99,7 +92,7 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 | Area | Covers |
 |---|---|
 | Pages & UI | `src/app/pages/`, `src/app/shared/UI/` |
-| Services | `src/app/services/` (`BatteryRegistryService`, `FleetService`) |
+| Services | `src/app/services/` (`BatteryRegistryService`, `FleetService`, `StoreService`, `LocaleService`) |
 | Core | `src/fpv-core/`: the rules for batteries, drones, parts, spares, crashes and builds |
 | MCP service | `tools/fpvbuddy-*.ts`, `tools/install-mcp-service.mjs`: the tools, the store, backups and the LaunchAgent |
 

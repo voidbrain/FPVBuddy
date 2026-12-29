@@ -19,11 +19,13 @@
   "id": "F-117-T06",
   "title": "Record a repair or a replaced part over MCP",
   "goal": "Record a repair or a replaced part over MCP",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Why: finding 2.",
     "Acceptance: a write tool, applied once per `requestId`, sets a drone's part back to installed with an optional new model and date; afterwards the pre-flight check no longer blocks and the drone view says \"Replaced\"; tests across tool, store, pre-flight and view, failing first; tool page and grant line updated. Decide in the step whether a crash that names a spare already counts as replaced.",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md",
+    "Decided in the step, 2026-12-29: a crash that names a spare does not count as replaced. It says which spare was taken, not that it is fitted, and the pre-flight check must not pass on a guess; the part stays damaged until record_part_repair",
+    "2026-12-29, branch coding/f-117-t06-c8deb960: the write tool record_part_repair and the core's repairPart. Their tests (tool, durable store after a restart, pre-flight, part states) failed first and pass; the drone view's test is written but did not run in the job (its sandbox stops ng test), so CI is its first run. Left: CI on the pull request, then the owner updates the live service and grants the tool in NERV (docs/mcp-tools.md)"
   ],
   "resources": [
     "src/**",
@@ -32,10 +34,21 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement. Implemented 2026-12-29.",
     "reviewed": "2026-12-29",
-    "agentHours": 4
+    "agentHours": 0,
+    "baselineAgentHours": 4,
+    "estimateAgentHours": 4
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 199,
+      "note": "opened by NERV from coding/f-117-t06-c8deb960"
+    },
+    {
+      "pr": 205,
+      "note": "built"
+    }
+  ]
 }

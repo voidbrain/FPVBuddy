@@ -1,5 +1,5 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { buildStoreSnapshot } from '../src/fpv-core/index.js';
+import { assessPreflight, buildStoreSnapshot, preflightAnswer } from '../src/fpv-core/index.js';
 import { openFpvBuddyStoreReadOnly, resolveDataDir } from './fpvbuddy-store.js';
 
 /** Read-only loopback route for FPVBuddy pages (F-114-T01); never writes to the store or sends CORS headers. */
@@ -102,7 +102,8 @@ export function createFpvBuddyReadHandler(options: FpvBuddyReadOptions) {
     if (refuseUnlessOwnRead(request, response, { ...options, allowedHost })) return;
     try {
       const store = openFpvBuddyStoreReadOnly(options.dataDir);
-      sendJson(response, 200, buildStoreSnapshot(store.registry, store.fleet));
+      const preflight = preflightAnswer(assessPreflight({ batteries: store.registry, fleet: store.fleet }));
+      sendJson(response, 200, { ...buildStoreSnapshot(store.registry, store.fleet), preflight });
     } catch (error) {
       // The reason can name a folder: it goes to the terminal, not to the page.
       process.stderr.write(`${error instanceof Error ? error.message : String(error)}

@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "15.0.0",
+  "version": "18.0.1",
   "stacks": [
     "core",
     "angular"
@@ -93,7 +93,15 @@
     "tools/check-private.mjs": "core/tools/check-private.mjs",
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
     "tools/harness-files.json": "core/tools/harness-files.json",
-    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs"
+    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs",
+    "tools/check-unused.mjs": "core/tools/check-unused.mjs",
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs",
+    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs",
+    "tools/tighter.mjs": "core/tools/tighter.mjs",
+    "tools/check-switches.mjs": "core/tools/check-switches.mjs",
+    "tools/shell-words.mjs": "core/tools/shell-words.mjs",
+    "tools/procedures.mjs": "core/tools/procedures.mjs",
+    "tools/heavy.mjs": "core/tools/heavy.mjs"
   },
   "forked": {},
   "freshness": {
@@ -164,7 +172,8 @@
     "eslint.config.mjs": "angular/eslint.config.mjs",
     ".github/workflows/ci.yml": "angular/.github/workflows/ci.yml",
     "package.json": "angular/package-scripts.json",
-    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md"
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md",
+    "docs/agents/angular-checks.md": "angular/docs/agents/angular-checks.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -234,6 +243,9 @@
       "docs/backlog/*.md"
     ],
     "maxLines": 200,
+    "tests": {
+      "tools/": "core:test"
+    },
     "budgets": {
       "always": 3500,
       "procedure": 2000,
@@ -267,7 +279,8 @@
     "estimation": {
       "since": "2026-12-10"
     },
-    "categoryRequired": true
+    "categoryRequired": true,
+    "derivedRepositories": []
   },
   "workUsage": {
     "enabled": true,
@@ -283,11 +296,16 @@
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
     "uiTokenMap": "src/fpvbuddy-theme.css",
     "uiReconciled": {
-      "version": "15.0.0",
-      "total": 19,
-      "previous": 0,
-      "reason": "The check of 15.0.0 counts texts and looks that the one before did not count; nothing was built by hand since. The 19 are listed in docs/ui-baseline.json and can only become fewer"
-    }
+      "version": "18.0.1",
+      "total": 4,
+      "previous": 11
+    },
+    "tokenFiles": [
+      "src/fpvbuddy-theme.css"
+    ],
+    "literalColours": [
+      "src/index.html"
+    ]
   },
   "coverage": {
     "summary": "coverage/FPVBuddy/coverage-summary.json",
@@ -316,5 +334,8 @@
   "sourceSize": {
     "maxLines": 600,
     "exclude": []
+  },
+  "overlap": {
+    "index": "~/.coordinator-index/index.sqlite"
   }
 }

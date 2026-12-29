@@ -1,0 +1,29 @@
+<app-header></app-header>
+
+<app-page-frame
+  [status]="status()"
+  [empty]="empty()"
+  [emptyTitle]="i18n.t(answer() ? 'preflight.empty' : 'preflight.none')"
+  [emptyHint]="i18n.t(answer() ? 'preflight.emptyHint' : 'preflight.noneHint')"
+>
+  @if (overall(); as all) {
+    <bx-status-row
+      [label]="i18n.t('preflight.overall')"
+      [status]="i18n.t(all.status)"
+      [tone]="all.tone"
+      [detail]="all.checked"
+    />
+  }
+  @for (group of groups(); track group.title) {
+    <app-row-section [heading]="i18n.t(group.title)">
+      @for (row of group.rows; track row.id) {
+        <bx-status-row
+          [label]="row.label"
+          [status]="i18n.t(row.status)"
+          [tone]="row.tone"
+          [detail]="row.detail"
+        />
+      }
+    </app-row-section>
+  }
+</app-page-frame>

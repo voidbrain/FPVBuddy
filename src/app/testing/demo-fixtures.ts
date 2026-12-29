@@ -1,7 +1,9 @@
 import {
   BatteryRegistry,
   FleetStore,
+  assessPreflight,
   buildStoreSnapshot,
+  preflightAnswer,
   type FpvBuddyStoreSnapshot,
 } from '../../fpv-core/index';
 
@@ -157,5 +159,9 @@ export function createJsonResponse(
 }
 
 export function createDemoStoreSnapshot(): FpvBuddyStoreSnapshot {
-  return buildStoreSnapshot(createDemoBatteryRegistry(), createDemoFleetStore());
+  const batteries = createDemoBatteryRegistry();
+  const fleet = createDemoFleetStore();
+  const now = new Date('2026-06-02T10:00:00.000Z');
+  const preflight = preflightAnswer(assessPreflight({ batteries, fleet }, { now }));
+  return { ...buildStoreSnapshot(batteries, fleet), preflight };
 }
