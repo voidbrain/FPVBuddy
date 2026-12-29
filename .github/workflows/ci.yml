@@ -100,6 +100,9 @@ jobs:
       - name: Safety rules in AGENTS, procedures on demand
         run: npm run check:rules
 
+      - name: No export or file that nothing uses
+        run: npm run check:unused
+
       - name: Source sizes (a file over the budget only gets shorter)
         run: npm run check:source-sizes
       - name: No private data in tracked files (F-117-T11)

@@ -67,11 +67,6 @@ body[data-bx-theme] {
 .nav-symbols {
   font-family: var(--bx-font), 'Material Symbols Outlined';
 }
-.glass-panel {
-  background: color-mix(in srgb, var(--fb-surface-container-highest) 60%, transparent);
-  backdrop-filter: blur(20px);
-  border: 1px solid color-mix(in srgb, var(--fb-outline) 15%, transparent);
-}
 
 @keyframes spin {
   from {
