@@ -11,10 +11,11 @@ Angular, in English and Italian, with shared parts from [Bricks](https://github.
 | `/batteries` (the start page) | Every pack grouped by charge state, retired packs, and cycles per week; a pack opens its own page with cell resistance over its cycles |
 | `/drones` | Each drone's parts and their state, its log of checks and repairs, and the crashes; a drone opens its own page on its blueprint |
 | `/warehouse` | Spare parts by category, with how many are new and used |
+| `/preflight` | The service's pre-flight answer: which packs and drones are ready, need attention or must not fly, and the spares that need something |
 
-The pages read the MCP service's store, read-only, from `/api/store` on the same machine; nothing you see is saved by the app. With no store answering they say "Store unreachable".
+The pages read the MCP service's store, read-only, from `/api/store` on the same machine; and write nothing back. The browser keeps a copy of the last good read (only the fields the pages show, no notes or keys). When the store does not answer, each page shows that copy and says "Not connected" with the day and time of the reading; without a copy it says "Store unreachable". **Delete the copy**, at the foot of the list pages, removes it; the next good read keeps a new one.
 
-Also built, in the core and the MCP service rather than as pages: the pre-flight check (`fpv_preflight`), the Blackbox vibration report, battery storage reminders, saved builds with wiring answers, and the fleet-file and NERV imports.
+Also built, in the core and the MCP service rather than as pages: the Blackbox vibration report, battery storage reminders, saved builds with wiring answers, and the fleet-file and NERV imports.
 
 ## Run it
 

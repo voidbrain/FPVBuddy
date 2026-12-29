@@ -143,6 +143,8 @@ describe('store snapshot round-trip and validation (F-114-T01)', () => {
       { ...valid, spares: null },
       { ...valid, crashes: null },
       { ...valid, droneLog: null },
+      { ...valid, preflight: 'ok' },
+      { ...valid, preflight: { verdict: 'ok', batteries: [{}], drones: [], spares: [] } },
     ]) {
       expect(() => parseStoreSnapshot(bad)).toThrow();
     }

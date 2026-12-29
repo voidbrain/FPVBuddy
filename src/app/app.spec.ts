@@ -2,6 +2,8 @@ import { DOCUMENT, VERSION } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { APP_PING_INTERVAL_MS, APP_PINGER, App } from './app';
+import { STORE_FETCHER, StoreService } from './services/store.service';
+import { createDemoStoreSnapshot, createJsonResponse } from './testing/demo-fixtures';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -139,5 +141,67 @@ describe('App visible-page ping (F-114-T02)', () => {
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+});
+
+describe('App reads the store again (F-117-T12)', () => {
+  const settle = () => new Promise((done) => setTimeout(done));
+
+  afterEach(() => localStorage.clear());
+
+  it('when the phone shows it again, the connection changes, or a ping says it was lost or is back', async () => {
+    let connected = true;
+    const answer = async (): Promise<Response> => {
+      if (!connected) throw new TypeError('Failed to fetch');
+      return createJsonResponse(createDemoStoreSnapshot());
+    };
+    let visibility: DocumentVisibilityState = 'visible';
+    TestBed.configureTestingModule({
+      imports: [App],
+      providers: [
+        { provide: APP_PINGER, useValue: answer },
+        { provide: STORE_FETCHER, useValue: answer },
+      ],
+    });
+    const doc = TestBed.inject(DOCUMENT);
+    Object.defineProperty(doc, 'visibilityState', { configurable: true, get: () => visibility });
+    const show = async (state: DocumentVisibilityState) => {
+      visibility = state;
+      doc.dispatchEvent(new Event('visibilitychange'));
+      await settle();
+    };
+    const store = TestBed.inject(StoreService);
+    const fixture = TestBed.createComponent(App);
+    await settle();
+    expect(store.status()).toBe('ready');
+
+    // Left in the pocket at home, opened again in the field: no longer current.
+    await show('hidden');
+    connected = false;
+    expect(store.status()).toBe('ready');
+    await show('visible');
+    expect(store.status()).toBe('last-read');
+
+    connected = true;
+    window.dispatchEvent(new Event('online'));
+    await settle();
+    expect(store.status()).toBe('ready');
+    connected = false;
+    window.dispatchEvent(new Event('offline'));
+    await settle();
+    expect(store.status()).toBe('last-read');
+    fixture.destroy();
+
+    // Only the ping tells: the service stopped, or answers again.
+    vi.useFakeTimers();
+    connected = true;
+    const pinging = TestBed.createComponent(App);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(store.status()).toBe('ready');
+    connected = false;
+    await vi.advanceTimersByTimeAsync(APP_PING_INTERVAL_MS);
+    expect(store.status()).toBe('last-read');
+    pinging.destroy();
+    vi.useRealTimers();
   });
 });

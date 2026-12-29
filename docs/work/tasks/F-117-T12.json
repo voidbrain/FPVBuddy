@@ -21,7 +21,7 @@
   "id": "F-117-T12",
   "title": "Without a connection the app shows the last data it read, with its date",
   "goal": "In the field the owner sees drones, batteries and the pre-flight list as last read, never as if they were current",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A test, failing first: after one good read the app opens without a connection and shows drones, batteries, the warehouse and the pre-flight answer as last read",
     "Every such page says that it is not connected and the day and time of the reading; nothing that depends on now (a storage reminder, \"ready to fly\") is shown as current",
@@ -30,14 +30,16 @@
   "resources": [
     "src/**",
     "docs/**",
-    "test/**"
+    "test/**",
+    "scripts/**",
+    "tools/fpvbuddy-read.ts"
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-29. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Built 2026-12-29 on branch feat/last-read. src/app/last-read.spec.ts failed first in its own commit; src/app/services/last-read.spec.ts covers a full, blocked, damaged and older copy; scripts/offline.test.mjs opens every page at 390 px in a real browser with the server gone and deletes the copy by keyboard; scripts/axe.test.mjs finds nothing on the last-read pages in English and Italian. Not tried on the owner's phone in the field.",
     "reviewed": "2026-12-29",
-    "agentHours": 4
+    "agentHours": 0
   },
   "prs": [
     {

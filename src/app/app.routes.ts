@@ -27,4 +27,8 @@ export const routes: Routes = [
     path: 'warehouse',
     loadComponent: () => import('./pages/warehouse/warehouse').then((m) => m.Warehouse),
   },
+  {
+    path: 'preflight',
+    loadComponent: () => import('./pages/preflight/preflight').then((m) => m.Preflight),
+  },
 ];

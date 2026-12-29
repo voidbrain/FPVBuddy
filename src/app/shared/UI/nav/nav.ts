@@ -18,6 +18,7 @@ export class Nav {
     { href: '/batteries', icon: '\ue1a4', label: this.i18n.t('nav.batteries') },
     { href: '/drones', icon: '\uf25a', label: this.i18n.t('nav.drones') },
     { href: '/warehouse', icon: '\ue1a1', label: this.i18n.t('nav.warehouse') },
+    { href: '/preflight', icon: '\ue6b1', label: this.i18n.t('nav.preflight') },
   ]);
   /** Each page draws its own bar, so the route it opened on is the current one; a battery's detail is in Batteries. */
   protected readonly current = this.router.url.match(/^\/[^/?#]*/)?.[0] ?? null;

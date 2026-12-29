@@ -410,6 +410,14 @@ describe('FPVBuddy read-only store and loopback read route (F-114-T01)', () => {
     assert.deepEqual(hydrated.fleet.listCrashes().map((c) => c.damage), ['Bent shaft']);
     assert.deepEqual(hydrated.fleet.listDroneLog({ drone: 'drone-1' }).map((e) => e.text), ['Checked bell']);
 
+    // The pre-flight answer is judged here, where the notes are, and says nothing of what they say (F-117-T12).
+    writer.registry.addNote('battery-3', 'Dented by the red gate', '2026-02-05T00:00:00.000Z');
+    const judged = await rawRequest({ port: boundPort, method: 'GET', path: READ_STORE_PATH, headers: { host: `127.0.0.1:${boundPort}` } });
+    assert.equal(judged.body.includes('red gate'), false);
+    const { preflight } = parseStoreSnapshot(JSON.parse(judged.body));
+    assert.equal(preflight?.verdict, 'bloccante');
+    assert.equal(preflight?.batteries.find(({ id }) => id === 'battery-3')?.flags.includes('damage_note'), true);
+
     // Sees a subsequent write from the durable store on the next GET without restart.
     writer.fleet.addDrone({ id: 'drone-2', name: 'Kite', frame: 'Three-inch', createdAt: '2026-02-05T00:00:00.000Z' });
     const fresh = await rawRequest({ port: boundPort, method: 'GET', path: READ_STORE_PATH, headers: { host: `127.0.0.1:${boundPort}` } });

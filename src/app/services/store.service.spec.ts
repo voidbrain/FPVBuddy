@@ -6,6 +6,9 @@ import { FleetService } from './fleet.service';
 import { STORE_ENDPOINT, STORE_FETCHER, StoreService } from './store.service';
 
 describe('StoreService (F-114-T01)', () => {
+  // A good read leaves its copy (F-117-T12): each test is a new device.
+  afterEach(() => localStorage.clear());
+
   it('reads GET /api/store and hydrates both battery and fleet services', async () => {
     const snapshot = createDemoStoreSnapshot();
     const calls: string[] = [];

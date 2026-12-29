@@ -21,6 +21,7 @@ const PAGES = [
   '/drones/drone-1',
   '/drones/nope',
   '/warehouse',
+  '/preflight',
 ];
 const OTHER: Record<Locale, Locale> = { en: 'it', it: 'en' };
 
@@ -70,7 +71,7 @@ describe('main pages in English and Italian (F-108-T04)', () => {
         const found = nodes(el);
         expect(page.length).toBeGreaterThan(0);
         expect(page).not.toMatch(
-          /\b(header|nav|batteries|battery|detail|drones?|warehouse|category|position)\.[A-Za-z]+\b/,
+          /\b(header|nav|batteries|battery|detail|drones?|warehouse|category|position|preflight|flag|lastRead)\.[A-Za-z]+\b/,
         );
         expect(page).not.toMatch(/\{\w+\}/);
         for (const foreign of leaks(OTHER[locale])) {

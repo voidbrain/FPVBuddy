@@ -42,7 +42,10 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 |---|---|---|---|
 | Panel (header) | 🧱 Bricks `BxCard` in `shared/UI/header` (F-008-T04) | — | The fixed top position and the Material Symbols icon stay local |
 | Language switch | 🧱 Bricks `BxLanguageSwitch` in `shared/UI/header` (F-108-T03) | `DEFAULT_LANGUAGE_OPTIONS` (EN, IT); the group label comes from the catalogue (Language, Lingua) | — |
-| Loading and unreachable | 🧱 Bricks `BxEmptyState` in `shared/UI/store-state` | `status` of the store; shows nothing once it is `ready` | — |
+| Loading, unreachable and last read | 🧱 Bricks `BxEmptyState` and `BxAlert` in `shared/UI/store-state` | `status` of the store; shows nothing once it is `ready`. `last-read`: a `warn` alert, "Not connected" with the day and time of the reading, that stays under the header while the page scrolls (F-117-T12) | — |
+| Copy on this device | 🧱 Bricks `BxButton` and `BxDialog` in `shared/UI/device-copy`, at the foot of `page-frame` (F-117-T12) | Shown while there is a copy; asks before it deletes, then says so where the focus goes on | `[&>dialog]:m-auto` on the dialog: Tailwind's reset takes away the browser's margin that centres it |
+| Section of rows | `shared/UI/row-section` | `heading`, `tone`; the rows go inside | — |
+| Item row (pre-flight) | 🧱 Bricks `BxStatusRow` in `pages/preflight` (F-117-T12) | `ok` (Ready to fly), `warn` (Needs attention), `danger` (Do not fly); of a last read the words are in the past and ready is `neutral`, never green | — |
 | Frame of a list page | `shared/UI/page-frame` | `status` of the store, `empty` with its title and hint; the page's sections go inside | — |
 | Section title | `shared/UI/section-title` | The text inside; `level` 2 or 3, `tone` a text colour class, `id` | — |
 | Item row (battery) | 🧱 Bricks `BxStatusRow` in `pages/batteries` (F-008-T05) | Tones `ok` (charged), `info` (stored), `warn` (discharged), `neutral` (retired) | The row link (`<a>` around the row) and the section headings stay local |
@@ -53,7 +56,7 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Drawing (drone view) | 🧱 Bricks `BxBoardCard` (top view) and `BxWiringBoard` (wiring) in `pages/drone-view` (F-027-T02) | Read-only. Top view: a card per motor, arm and stack part; `red` (the danger token) with the word Damaged, `blue` with the word Replaced. Wiring: the word beside the part's name | The wiring board has no tone for a part until 🧱 Bricks:F-043-T04, so there only words say the state. The places of the wiring's parts (`place` in `drone-boards.ts`) repeat 🏗️ Blueprints' `web/src/app/drawing-boards.ts`, because the drawing's data has no places and Blueprints publishes no package |
 | Empty list | 🧱 Bricks `BxEmptyState` (F-008-T05) | Title and hint | — |
 | Controls (buttons, text inputs) | 🧱 Bricks `BxButton`, `BxInput` (`@voidbrain/bricks/components`, F-008-T03) | No page has a button or an input today; the panels that had them left with F-023-T02. A full-width action takes `block` (since `0.41.0`, 🧱 Bricks:F-009-T03) | Icons inside buttons would stay the local Material Symbols font (`aria-hidden`; the button carries the name) |
-| Bottom navigation | 🧱 Bricks `BxNavBar` in `shared/UI/nav` (F-008-T09), placed by `shared/UI/footer` | Batteries, Drones, Warehouse; the page you are on is marked, a battery's detail counts as Batteries | The fixed bottom position stays local. Bricks has no battery, drone or stock icon, so the icons are Material Symbols code points passed as text symbols (`.nav-symbols` adds the icon font after Inter) |
+| Bottom navigation | 🧱 Bricks `BxNavBar` in `shared/UI/nav` (F-008-T09), placed by `shared/UI/footer` | Batteries, Drones, Warehouse, Pre-flight; the page you are on is marked, a battery's detail counts as Batteries | The fixed bottom position stays local. Bricks has no battery, drone, stock or checklist icon, so the icons are Material Symbols code points passed as text symbols (`.nav-symbols` adds the icon font after Inter) |
 
 ## Accessibility
 

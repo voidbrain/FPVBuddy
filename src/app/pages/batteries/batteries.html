@@ -20,35 +20,29 @@
     [bars]="cyclesPerWeek()"
   />
   @for (group of groups(); track group.state) {
-    <section>
-      <app-section-title [tone]="group.titleClass">{{ i18n.t(group.title) }}</app-section-title>
-      <div class="space-y-3">
-        @for (battery of group.batteries; track battery.id) {
-          <a [routerLink]="['/batteries', battery.id]" class="block">
-            <bx-status-row
-              [label]="i18n.t('battery.title', { number: battery.packNumber })"
-              [status]="i18n.t(group.status)"
-              [tone]="group.tone"
-              [detail]="description(battery)"
-            />
-          </a>
-        }
-      </div>
-    </section>
-  }
-  @if (retired().length > 0) {
-    <section>
-      <app-section-title>{{ i18n.t('batteries.retired') }}</app-section-title>
-      <div class="space-y-3">
-        @for (battery of retired(); track battery.id) {
+    <app-row-section [heading]="i18n.t(group.title)" [tone]="group.titleClass">
+      @for (battery of group.batteries; track battery.id) {
+        <a [routerLink]="['/batteries', battery.id]" class="block">
           <bx-status-row
             [label]="i18n.t('battery.title', { number: battery.packNumber })"
-            [status]="i18n.t('state.retired')"
-            tone="neutral"
-            [detail]="battery.brand + ' ' + battery.batteryType"
+            [status]="i18n.t(group.status)"
+            [tone]="group.tone"
+            [detail]="description(battery)"
           />
-        }
-      </div>
-    </section>
+        </a>
+      }
+    </app-row-section>
+  }
+  @if (retired().length > 0) {
+    <app-row-section [heading]="i18n.t('batteries.retired')">
+      @for (battery of retired(); track battery.id) {
+        <bx-status-row
+          [label]="i18n.t('battery.title', { number: battery.packNumber })"
+          [status]="i18n.t('state.retired')"
+          tone="neutral"
+          [detail]="battery.brand + ' ' + battery.batteryType"
+        />
+      }
+    </app-row-section>
   }
 </app-page-frame>

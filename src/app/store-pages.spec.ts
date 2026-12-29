@@ -92,7 +92,8 @@ const cleanText = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' 
 
 describe('store read answer to pages join (F-114-T01)', () => {
   afterEach(() => {
-    localStorage.removeItem('fpvbuddy.locale');
+    // The language, and the copy of a good read (F-117-T12): each test opens the app on a new device.
+    localStorage.clear();
   });
 
   it('renders an invented fleet from the read answer across all pages', async () => {

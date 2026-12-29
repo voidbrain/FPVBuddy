@@ -363,3 +363,33 @@ export function assessPreflight(
     spares: spareItems,
   };
 }
+
+/** One battery, drone or spare in the short answer: what is wrong with it as flags, never as text. */
+export interface PreflightAnswerItem<Flag extends string> {
+  id: string;
+  verdict: PreflightVerdict;
+  flags: Flag[];
+}
+
+/** The pre-flight answer for the pages (F-117-T12): no name, reason or note, only ids and flags. */
+export interface PreflightAnswer {
+  verdict: PreflightVerdict;
+  batteries: PreflightAnswerItem<PreflightBatteryFlag>[];
+  drones: PreflightAnswerItem<PreflightDroneFlag>[];
+  /** Only the spares that need something. */
+  spares: PreflightAnswerItem<PreflightSpareFlag>[];
+}
+
+function short<Flag extends string>(item: PreflightAnswerItem<Flag>): PreflightAnswerItem<Flag> {
+  return { id: item.id, verdict: item.verdict, flags: item.flags };
+}
+
+/** An assessment as the short answer. */
+export function preflightAnswer(assessment: PreflightAssessment): PreflightAnswer {
+  return {
+    verdict: assessment.overallVerdict,
+    batteries: assessment.batteries.map(short),
+    drones: assessment.drones.map(short),
+    spares: assessment.spares.filter((spare) => spare.verdict !== 'ok').map(short),
+  };
+}
