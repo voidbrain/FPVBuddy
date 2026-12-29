@@ -13,6 +13,7 @@ import { LocaleService } from '../../services/locale.service';
 import { STORE_FETCHER } from '../../services/store.service';
 import { Footer } from '../../shared/UI/footer/footer';
 import { Header } from '../../shared/UI/header/header';
+import { SectionTitle } from '../../shared/UI/section-title/section-title';
 import { StoreState } from '../../shared/UI/store-state/store-state';
 import { cornerOf, topView, wiringBoard } from './drone-boards';
 
@@ -31,6 +32,7 @@ type Problem = 'notConnected' | 'refused' | 'unavailable';
     BxStatusRow,
     BxBoardCard,
     BxWiringBoard,
+    SectionTitle,
     StoreState,
   ],
   templateUrl: './drone-view.html',
