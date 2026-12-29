@@ -114,7 +114,9 @@
       "what": "Read-only JSON snapshot of batteries and fleet served to the app's pages",
       "truth": "Derived from the durable store on read",
       "module": "src/fpv-core/store-snapshot.ts (FpvBuddyStoreSnapshot)",
-      "repeats": [],
+      "repeats": [
+        "src/app/services/last-read.ts keeps the fields the pages show on the device, for when there is no connection (F-117-T12)"
+      ],
       "proposal": "Keep: the one read-only snapshot contract shared by the loopback read route and the app.",
       "file": "src/fpv-core/store-snapshot.ts",
       "names": [
@@ -177,6 +179,11 @@
       "name": "SectionTitle",
       "file": "src/app/shared/UI/section-title/section-title.ts",
       "reason": "A shared screen part, not a data concept: the heading of a page's section"
+    },
+    {
+      "name": "RowSection",
+      "file": "src/app/shared/UI/row-section/row-section.ts",
+      "reason": "A shared screen part, not a data concept: a titled section of rows"
     }
   ]
 }

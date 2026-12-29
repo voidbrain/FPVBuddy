@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { BatteryRegistry, FleetStore, assessPreflight, recordBatteryDamageNote } from './index.js';
+import {
+  BatteryRegistry,
+  FleetStore,
+  assessPreflight,
+  preflightAnswer,
+  recordBatteryDamageNote,
+} from './index.js';
 
 describe('assessPreflight (F-024-T01 / F-024-T02)', () => {
   it('returns empty sections and overall verdict ok for an empty fleet', () => {
@@ -241,5 +247,37 @@ describe('assessPreflight (F-024-T01 / F-024-T02)', () => {
     expect(bySpare.get('Nimbus 5 feet (left, orange)')?.verdict).toBe('attenzione');
     expect(bySpare.get('Nimbus 5 feet (left, orange)')?.flags).toContain('to_print');
     expect(result.overallVerdict).toBe('attenzione');
+  });
+});
+
+describe('preflightAnswer (F-117-T12)', () => {
+  it('gives ids, verdicts and flags, no note or name, and only the spares that need something', () => {
+    const batteries = new BatteryRegistry();
+    batteries.register({
+      id: 'pack-1',
+      packNumber: 1,
+      brand: 'VoltCraft',
+      batteryType: 'LiPo 6S',
+      cellCount: 1,
+      capacityMah: 1300,
+      purchaseDate: '2026-11-01',
+      initialResistanceMohm: [2.1],
+      initialState: 'charged',
+      recordedAt: '2026-12-01T08:00:00.000Z',
+    });
+    batteries.addNote('pack-1', 'Dented by the red gate', '2026-12-01T09:00:00.000Z');
+    const fleet = new FleetStore();
+    fleet.upsertSpare({ componentModel: 'Full', category: 'motor', newCount: 2, usedCount: 0 });
+    fleet.upsertSpare({ componentModel: 'Gone', category: 'motor', newCount: 0, usedCount: 0 });
+
+    const answer = preflightAnswer(
+      assessPreflight({ batteries, fleet }, { now: new Date('2026-12-01T10:00:00.000Z') }),
+    );
+    expect(answer).toEqual({
+      verdict: 'bloccante',
+      batteries: [{ id: 'pack-1', verdict: 'bloccante', flags: ['damage_note'] }],
+      drones: [],
+      spares: [{ id: fleet.getSpare('Gone')!.id, verdict: 'attenzione', flags: ['zero_stock'] }],
+    });
   });
 });

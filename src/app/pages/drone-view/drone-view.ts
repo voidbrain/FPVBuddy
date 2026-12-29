@@ -10,7 +10,7 @@ import {
 } from '../../../fpv-core/index';
 import { FleetService } from '../../services/fleet.service';
 import { LocaleService } from '../../services/locale.service';
-import { STORE_FETCHER } from '../../services/store.service';
+import { STORE_FETCHER, hasData } from '../../services/store.service';
 import { Footer } from '../../shared/UI/footer/footer';
 import { Header } from '../../shared/UI/header/header';
 import { SectionTitle } from '../../shared/UI/section-title/section-title';
@@ -41,6 +41,7 @@ export class DroneView {
   private readonly service = inject(FleetService);
   private readonly fetcher = inject(STORE_FETCHER);
   protected readonly status = this.service.status;
+  protected readonly hasData = hasData;
   protected readonly i18n = inject(LocaleService);
 
   /** The `:id` route parameter. */
@@ -107,8 +108,11 @@ export class DroneView {
     const t = (key: MessageKey) => this.i18n.t(key);
     if (!this.address()) return { title: 'drawing.none', hint: t('drawing.noneHint') };
     const answer = this.answer.value();
+    if (answer && 'drawing' in answer) return undefined;
+    if (this.status() === 'last-read') {
+      return { title: 'drawing.lastRead', hint: t('drawing.lastReadHint') };
+    }
     if (!answer) return { title: 'drawing.loading', hint: t('drawing.loadingHint') };
-    if ('drawing' in answer) return undefined;
     const { problem, detail = '' } = answer;
     return {
       title: `drawing.${problem}`,

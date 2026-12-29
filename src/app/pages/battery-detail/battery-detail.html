@@ -8,9 +8,8 @@
     {{ i18n.t('detail.back') }}
   </a>
 
-  @if (status() !== 'ready') {
-    <app-store-state [status]="status()" />
-  } @else if (battery(); as b) {
+  <app-store-state class="top-20" [status]="status()" />
+  @if (battery(); as b) {
     <h2 class="font-headline text-lg font-bold text-on-surface mt-4">
       {{ i18n.t('battery.title', { number: b.packNumber }) }}
     </h2>
@@ -38,7 +37,7 @@
         [bands]="chart().bands"
       />
     </div>
-  } @else {
+  } @else if (hasData(status())) {
     <p class="font-body text-sm text-on-surface-variant mt-4">{{ i18n.t('detail.notFound') }}</p>
   }
 

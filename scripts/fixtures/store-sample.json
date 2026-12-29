@@ -74,5 +74,23 @@
     }
   ],
   "crashes": [],
-  "droneLog": []
+  "droneLog": [],
+  "preflight": {
+    "verdict": "attenzione",
+    "batteries": [
+      {
+        "id": "fixture-pack-1",
+        "verdict": "attenzione",
+        "flags": ["storage_alert_open"]
+      }
+    ],
+    "drones": [
+      {
+        "id": "fixture-drone-1",
+        "verdict": "ok",
+        "flags": []
+      }
+    ],
+    "spares": []
+  }
 }

@@ -8,6 +8,7 @@ import {
 import { buildCellResistanceSeries } from '../../../fpv-core/index';
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { LocaleService } from '../../services/locale.service';
+import { hasData } from '../../services/store.service';
 import { Header } from '../../shared/UI/header/header';
 import { StoreState } from '../../shared/UI/store-state/store-state';
 import { Footer } from '../../shared/UI/footer/footer';
@@ -21,6 +22,7 @@ import { Footer } from '../../shared/UI/footer/footer';
 export class BatteryDetail {
   private readonly service = inject(BatteryRegistryService);
   protected readonly status = this.service.status;
+  protected readonly hasData = hasData;
   protected readonly i18n = inject(LocaleService);
 
   /** The `:id` route parameter. */

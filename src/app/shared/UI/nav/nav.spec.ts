@@ -18,12 +18,13 @@ const current = (harness: RouterTestingHarness) =>
     .map((a) => a.getAttribute('href'));
 
 describe('bottom navigation on the Bricks route bar (F-008-T09)', () => {
-  it('links the three pages and names itself', async () => {
+  it('links the four pages and names itself', async () => {
     const harness = await open('/drones');
     expect(links(harness).map((a) => a.getAttribute('href'))).toEqual([
       '/batteries',
       '/drones',
       '/warehouse',
+      '/preflight',
     ]);
     const nav = harness.routeNativeElement!.querySelector('bx-nav-bar nav');
     expect(nav?.getAttribute('aria-label')).toBe('Main');
@@ -34,6 +35,7 @@ describe('bottom navigation on the Bricks route bar (F-008-T09)', () => {
     ['/batteries/bat-1', '/batteries'],
     ['/drones', '/drones'],
     ['/warehouse', '/warehouse'],
+    ['/preflight', '/preflight'],
   ])('on %s marks %s as the current page', async (url, href) => {
     expect(current(await open(url))).toEqual([href]);
   });

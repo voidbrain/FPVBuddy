@@ -191,7 +191,8 @@ Both stores keep their data in memory behind their storage adapters; the MCP ser
 
 `src/fpv-core/store-snapshot.ts` defines the read-only JSON snapshot shared by the loopback read route (`tools/fpvbuddy-read.ts`) and the Angular pages:
 
-- `FpvBuddyStoreSnapshot`: `{ version: 1, batteries, usageHistory, resistanceHistory, drones, parts, spares, crashes, droneLog }` (with private `notes` omitted from drones and spares).
+- `FpvBuddyStoreSnapshot`: `{ version: 1, batteries, usageHistory, resistanceHistory, drones, parts, spares, crashes, droneLog, preflight? }` (with private `notes` omitted from drones and spares).
+- `preflight` is the short pre-flight answer, `preflightAnswer(assessPreflight(…))`: `{ verdict, batteries, drones, spares }`, each item `{ id, verdict, flags }`, with only the spares that need something. The read route adds it, because the notes and reminders it is judged on stay with the service (F-117-T12).
 - `buildStoreSnapshot(registry, fleet)`: builds a `FpvBuddyStoreSnapshot` from a `BatteryRegistry` and `FleetStore`.
 - `parseStoreSnapshot(raw)`: validates an untrusted JSON payload as `FpvBuddyStoreSnapshot`, throwing on wrong version or shape.
 - `hydrateStoreSnapshot(snapshot)`: populates fresh in-memory `BatteryRegistry` and `FleetStore` instances from a validated snapshot, preserving history and newest-first ordering.
