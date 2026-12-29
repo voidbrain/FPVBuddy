@@ -151,6 +151,7 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
 | `markSpareOrdered` / `markSpareArrived` | Marks a spare ordered (`orderedAt`, optional positive integer `quantity` and `notes`) so it is left out of shopping lists; `markSpareArrived` adds arrived count (default `new` at `home`, or specified `place`/`condition`/`level`) and clears `ordered`. |
 | `setSparePlaces` / `setSpareMinimums` / `useSpareFromPlace` / `refillFieldBag` | Tracks `home` and `fieldBag` counts and minimums; throws if a decrement or refill would go below zero. |
 | `replacePart(input)` | Atomic transaction: marks the current live part `removed` (preserving history), installs the replacement, optionally spends a `'new'` or `'used'` spare, and creates a `0/0` spare for an unseen component model. Rolls back completely on error. |
+| `repairPart(input)` | Puts the part in `(drone, category, position)` back to `installed` after its crash: with a `model` through `replacePart`, without one in place. Counts no spare. Throws if the drone or part is unknown, a crashed slot has no recorded part and no `model` is given, or `repairedAt` is not a timestamp after the slot's last crash. |
 | `recordCrash(input)` / `getCrash` / `listCrashes` / `lastCrashForPart` | Atomic transaction: marks an installed part `damaged`, optionally spends a `'new'` or `'used'` spare (throwing if part or spare is missing or count would go below zero), and inserts a `CrashRecord` (damage 1–500 chars, valid timestamp). |
 | `refillFromStockList()` / `shoppingList()` / `toPrintList(importedPrintedParts?)` | Convenience wrappers over the pure list builders below. |
 | `importFleet(file, now?)` | Atomic idempotent import of models, drones, parts, and optional standalone `spares`; creates missing rows, keeps existing rows, links models (refusing silent relink), and ensures every drone part model has a `0/0` spare. |
@@ -184,7 +185,7 @@ console.log(health?.status, cards[0]?.cycles); // "healthy", 1
 - `registerManufacturerDoc({ model, title, sourceRef, pinouts }, now?)`: model, title and `sourceRef` are required; each pinout entry is `{ pad, signal, uart?, notes? }` with `signal` one of `tx`, `rx`, `power_5v`, `power_vbat`, `gnd`, `boot`, `sbus`, `video`, `other`. A doc is keyed by its normalized model: registering it again keeps its id and `created`. `getDoc(model)` reads one.
 - `answerWiring(builds, docs, { buildName?, fromModel, toModel })` returns `{ known, connections, citations, reason }`. A named build's wiring between the two models comes first, each connection citing its row; any unverified row makes the answer unknown. Otherwise two docs pair TX to RX, RX to TX, 5 V and ground. A missing doc or no matching pad gives `known: false`: it never guesses a pad.
 
-Both stores are in-memory only so far; durable storage needs a step of its own. MCP tools are F-015-T05.
+Both stores keep their data in memory behind their storage adapters; the MCP service saves them in its journal, so builds and docs survive a restart (`import_build`, `add_doc`, `wiring_answer`).
 
 ## Read-only store snapshot (`F-114-T01`)
 

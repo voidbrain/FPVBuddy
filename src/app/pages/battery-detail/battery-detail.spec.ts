@@ -70,6 +70,13 @@ describe('battery list and detail route (F-025-T03)', () => {
     expect(el.querySelectorAll('li:not(app-nav li)')).toHaveLength(0);
   });
 
+  it('sets nothing on the header that it has no input for (finding 11)', async () => {
+    const el = await open('/batteries/bat-1');
+    const header = el.querySelector('app-header')!;
+    expect(header.hasAttribute('title')).toBe(false);
+    expect(header.hasAttribute('subtitle')).toBe(false);
+  });
+
   it('says so for an unknown battery', async () => {
     const el = await open('/batteries/nope');
     expect(el.textContent).toContain('Battery not found');

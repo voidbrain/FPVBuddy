@@ -47,6 +47,14 @@ describe('nightly snapshot and off-host copy (F-016-T03)', () => {
     assert.equal(openFpvBuddyStore(restored).registry.get('battery-1')?.packNumber, 1);
   });
 
+  it('leaves no file open after ten snapshot checks (finding 12)', () => {
+    const dataDir = storeWithOneBattery();
+    const open = () => readdirSync('/dev/fd').length;
+    const before = open();
+    for (let i = 0; i < 10; i++) takeSnapshot(dataDir, [], '2026-12-15');
+    assert.equal(open(), before);
+  });
+
   it('leaves out a line torn by a write in progress', () => {
     const dataDir = storeWithOneBattery();
     appendFileSync(join(dataDir, 'fpvbuddy.jsonl'), '{"t":"battery","m":"insertUs');

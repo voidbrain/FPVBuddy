@@ -7,7 +7,7 @@
 
 ## Services (`src/app/services/`)
 
-- `BatteryRegistryService` and `FleetService` hold the app's one battery registry and fleet store, seeded with invented demo data until the app reads the MCP service's store.
+- `StoreService` loads the read-only store snapshot once from `/api/store` (F-114-T01); `BatteryRegistryService` and `FleetService` hand out the one battery registry and fleet store it fills. With no answer the pages say "Store unreachable" and show no data. Tests build their data in `src/app/testing/`.
 
 ## Core (`src/fpv-core/`)
 

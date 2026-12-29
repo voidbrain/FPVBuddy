@@ -21,6 +21,30 @@ import {
   type SparePlaces,
   type SpareRecord,
 } from './fleet-storage.js';
+import {
+  DEFAULT_PART_POSITION,
+  SPARE_CATEGORIES,
+  formatPrintedSpareKey,
+  isRealDate,
+  normalizePartCategory,
+  normalizePosition,
+  normalizeSpareCategory,
+  normalizeSparePlace,
+} from './fleet-words.js';
+
+export {
+  EXTENDED_SPARE_CATEGORIES,
+  PART_CATEGORIES,
+  QUAD_POSITIONS,
+  SPARE_CATEGORIES,
+  defaultPartPositions,
+  formatPrintedSpareKey,
+  normalizePartCategory,
+  normalizePosition,
+  normalizeSpareCategory,
+  normalizeSparePlace,
+  resolvePartName,
+} from './fleet-words.js';
 
 export interface AddDroneLogInput {
   drone: string;
@@ -30,222 +54,11 @@ export interface AddDroneLogInput {
   date?: string;
 }
 
-const DEFAULT_PART_POSITION = 'main';
-
-/** Part categories the fleet knows, after normalisation (Italian and English words map onto these). */
-export const PART_CATEGORIES: readonly string[] = [
-  'frame',
-  'motor',
-  'prop',
-  'arm',
-  'fc',
-  'esc',
-  'vtx',
-  'camera',
-  'rx',
-  'antenna',
-  'gps',
-];
-
-/** Additional spare categories beyond the 11 drone part categories (F-010-T06 / F-010-T08). */
-export const EXTENDED_SPARE_CATEGORIES: readonly string[] = [
-  'frame-plate',
-  'hardware',
-  'connector',
-  'consumable',
-  'accessory',
-  'printed',
-  'buzzer',
-];
-
-/** All known spare categories (the 11 drone part categories plus extended spare categories). */
-export const SPARE_CATEGORIES: readonly string[] = [
-  ...PART_CATEGORIES,
-  ...EXTENDED_SPARE_CATEGORIES,
-];
-
-/** Betaflight motor order: M1 rear right, M2 front right, M3 rear left, M4 front left (F-027-T01). */
-export const QUAD_POSITIONS: readonly string[] = [
-  'rear-right',
-  'front-right',
-  'rear-left',
-  'front-left',
-];
-
-const CATEGORY_WORDS: Readonly<Record<string, string>> = {
-  motore: 'motor',
-  motori: 'motor',
-  motors: 'motor',
-  braccio: 'arm',
-  bracci: 'arm',
-  arms: 'arm',
-  elica: 'prop',
-  eliche: 'prop',
-  props: 'prop',
-  propeller: 'prop',
-  propellers: 'prop',
-  telaio: 'frame',
-  telecamera: 'camera',
-  ricevitore: 'rx',
-  receiver: 'rx',
-};
-
-const SPARE_CATEGORY_WORDS: Readonly<Record<string, string>> = {
-  'frame-plate': 'frame-plate',
-  'frame plate': 'frame-plate',
-  'frame-plates': 'frame-plate',
-  'frame plates': 'frame-plate',
-  plate: 'frame-plate',
-  plates: 'frame-plate',
-  piastra: 'frame-plate',
-  piastre: 'frame-plate',
-  hardware: 'hardware',
-  screw: 'hardware',
-  screws: 'hardware',
-  vite: 'hardware',
-  viti: 'hardware',
-  standoff: 'hardware',
-  standoffs: 'hardware',
-  nut: 'hardware',
-  nuts: 'hardware',
-  bolt: 'hardware',
-  bolts: 'hardware',
-  connector: 'connector',
-  connectors: 'connector',
-  connettore: 'connector',
-  connettori: 'connector',
-  consumable: 'consumable',
-  consumables: 'consumable',
-  consumabile: 'consumable',
-  consumabili: 'consumable',
-  accessory: 'accessory',
-  accessories: 'accessory',
-  accessorio: 'accessory',
-  accessori: 'accessory',
-  printed: 'printed',
-  'printed-part': 'printed',
-  'printed part': 'printed',
-  'printed-parts': 'printed',
-  'printed parts': 'printed',
-  stampato: 'printed',
-  stampati: 'printed',
-  buzzer: 'buzzer',
-  buzzers: 'buzzer',
-  cicalino: 'buzzer',
-  cicalini: 'buzzer',
-};
-
-const PLACE_WORDS: Readonly<Record<string, SparePlace>> = {
-  home: 'home',
-  warehouse: 'home',
-  casa: 'home',
-  magazzino: 'home',
-  'field-bag': 'field-bag',
-  'field bag': 'field-bag',
-  bag: 'field-bag',
-  'the bag': 'field-bag',
-  borsa: 'field-bag',
-  zaino: 'field-bag',
-};
-
-/** Italian and English place words to a spare place: home (warehouse) or the field bag (F-012-T03). */
-export function normalizeSparePlace(raw: string): SparePlace {
-  const place = PLACE_WORDS[raw.trim().toLowerCase().replace(/\s+/g, ' ')];
-  if (!place) throw new Error(`Unknown place: ${raw}`);
-  return place;
-}
-
 const CONSUMABLE_LEVELS: ReadonlySet<string> = new Set<ConsumableLevel>([
   'plenty',
   'enough',
   'reorder',
 ]);
-
-/** Italian and English part words (singular or plural) to one category; shared by crashes, spares and import. */
-export function normalizePartCategory(raw: string): string {
-  const token = raw.trim().toLowerCase();
-  return CATEGORY_WORDS[token] ?? token;
-}
-
-/** Normalise any spare category, covering both the 11 drone part categories and extended spare categories. */
-export function normalizeSpareCategory(raw: string): string {
-  const token = raw.trim().toLowerCase().replace(/\s+/g, ' ');
-  return SPARE_CATEGORY_WORDS[token] ?? normalizePartCategory(token);
-}
-
-/** Deterministic unique key for a printed spare (`model part` plus optional `(side, colour)`). */
-export function formatPrintedSpareKey(details: PrintedSpareDetails): string {
-  const model = details.model.trim();
-  const part = details.part.trim();
-  if (!model || !part) throw new Error('Printed spare model and part are required.');
-  const extras = [details.side?.trim(), details.colour?.trim()].filter((v): v is string =>
-    Boolean(v),
-  );
-  return extras.length ? `${model} ${part} (${extras.join(', ')})` : `${model} ${part}`;
-}
-
-/**
- * Italian and English corner words, or a Betaflight motor number (M1 to M4), to front-left,
- * front-right, rear-left, rear-right.
- */
-export function normalizePosition(raw: string): string {
-  const value = raw.trim().toLowerCase().replace(/\s+/g, ' ');
-  const motor = /^m([1-4])$/.exec(value);
-  if (motor) return QUAD_POSITIONS[Number(motor[1]) - 1]!;
-  if (
-    /sinistr[oa]\s+(?:inferiore|posteriore)|posteriore\s+sinistr[oa]|rear[- ]?left|left[- ]?rear|bottom[- ]?left/.test(
-      value,
-    )
-  ) {
-    return 'rear-left';
-  }
-  if (
-    /destr[oa]\s+(?:inferiore|posteriore)|posteriore\s+destr[oa]|rear[- ]?right|right[- ]?rear|bottom[- ]?right/.test(
-      value,
-    )
-  ) {
-    return 'rear-right';
-  }
-  if (
-    /sinistr[oa]\s+(?:superiore|anteriore)|anteriore\s+sinistr[oa]|front[- ]?left|left[- ]?front|top[- ]?left/.test(
-      value,
-    )
-  ) {
-    return 'front-left';
-  }
-  if (
-    /destr[oa]\s+(?:superiore|anteriore)|anteriore\s+destr[oa]|front[- ]?right|right[- ]?front|top[- ]?right/.test(
-      value,
-    )
-  ) {
-    return 'front-right';
-  }
-  return value;
-}
-
-/**
- * One part from a spoken name such as "left front arm", "front-left arm", "M4 arm" or "braccio
- * anteriore sinistro": its category and corner. Undefined without an arm, motor or prop word, or
- * without a corner (F-027-T01).
- */
-export function resolvePartName(raw: string): { category: string; position: string } | undefined {
-  const words = raw.trim().toLowerCase().split(/\s+/);
-  const at = words.findIndex((word) =>
-    ['arm', 'motor', 'prop'].includes(normalizePartCategory(word)),
-  );
-  if (at < 0) return undefined;
-  const position = normalizePosition(words.filter((_, i) => i !== at).join(' '));
-  if (!QUAD_POSITIONS.includes(position)) return undefined;
-  return { category: normalizePartCategory(words[at]!), position };
-}
-
-/** The slots a category fills on a quad: motors, props and arms at the four corners, the rest once. */
-export function defaultPartPositions(category: string): readonly string[] {
-  const normalized = normalizePartCategory(category);
-  return normalized === 'motor' || normalized === 'prop' || normalized === 'arm'
-    ? QUAD_POSITIONS
-    : [DEFAULT_PART_POSITION];
-}
 
 export interface FleetImportPart {
   category: string;
@@ -1778,6 +1591,47 @@ export class FleetStore {
     });
   }
 
+  /**
+   * Put a part back to installed after its crash (F-117-T06): with a model, a new part takes the slot
+   * (`replacePart`); without, the same part was repaired. No spare is counted. The date must follow
+   * the slot's last crash, or the pre-flight check would still call that crash unresolved.
+   */
+  repairPart(input: {
+    drone: string;
+    category: string;
+    position: string;
+    model?: string;
+    repairedAt?: string;
+  }): DronePartRecord {
+    const drone = this.storage.getDroneByName(input.drone) ?? this.storage.getDrone(input.drone);
+    if (!drone) throw new Error(`Drone not found: ${input.drone}`);
+    const category = normalizePartCategory(input.category);
+    const position = normalizePosition(input.position);
+    const repairedAt = input.repairedAt ?? this.now();
+    if (!Number.isFinite(Date.parse(repairedAt)))
+      throw new Error('repairedAt must be a valid timestamp.');
+
+    const slot = `${drone.name}: ${category} (${position})`;
+    const current = this.storage.getCurrentPart(drone.id, category, position);
+    const [crash] = this.storage.listCrashes({ droneId: drone.id, category, position });
+    if (!current && !crash) throw new Error(`Part not found for ${slot}.`);
+    if (crash && Date.parse(repairedAt) <= Date.parse(crash.crashedAt)) {
+      throw new Error(`repairedAt must be after the crash of ${crash.crashedAt}.`);
+    }
+    if (input.model !== undefined) {
+      return this.replacePart({
+        droneName: drone.name,
+        category,
+        position,
+        componentModel: input.model,
+        replacedAt: repairedAt,
+      }).installed;
+    }
+    if (!current) throw new Error(`No part is recorded for ${slot}; name its model.`);
+    this.storage.updatePart({ ...current, status: 'installed', installedAt: repairedAt });
+    return this.storage.getPart(current.id)!;
+  }
+
   recordCrash(input: {
     droneName: string;
     category: string;
@@ -1879,6 +1733,7 @@ export class FleetStore {
     }
     const part = input.part?.trim() || undefined;
     const date = input.date?.trim() || this.now();
+    if (!isRealDate(date)) throw new Error(`Log date is not a date: ${date}`);
     const entry: DroneLogEntry = {
       id: this.createId('log'),
       droneId: drone.id,
