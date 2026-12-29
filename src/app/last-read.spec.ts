@@ -90,4 +90,48 @@ describe('without a connection, after one good read (F-117-T12)', () => {
     const italian = await open('/preflight', noConnection);
     for (const text of READY) expect(italian).not.toContain(text);
   });
+
+  it('no badge says in green, or as of now, what a day in the field may have changed', async () => {
+    const badges = (el: Element) =>
+      Array.from(el.querySelectorAll('bx-badge')).map((badge) => ({
+        text: badge.textContent?.trim() ?? '',
+        tone: badge.getAttribute('data-tone') ?? '',
+      }));
+    const PAST = {
+      en: { '/batteries': 'Was charged', '/drones': 'Was installed', '/warehouse': 'Was in stock' },
+      it: {
+        '/batteries': 'Era carica',
+        '/drones': 'Era installato',
+        '/warehouse': 'Era disponibile',
+      },
+    };
+    for (const locale of ['en', 'it'] as const) {
+      localStorage.setItem('fpvbuddy.locale', locale);
+      for (const [url, was] of Object.entries(PAST[locale])) {
+        await open(url, connected);
+        const online = badges(document.body.querySelector('main')!);
+        expect(
+          online.some(({ tone }) => tone === 'ok'),
+          url,
+        ).toBe(true);
+
+        const page = await open(url, noConnection);
+        const offline = badges(document.body.querySelector('main')!);
+        expect(offline, url).toContainEqual({ text: was, tone: 'neutral' });
+        expect(
+          offline.filter(({ tone }) => tone === 'ok'),
+          url,
+        ).toEqual([]);
+        const now = online.filter(({ tone }) => tone === 'ok').map(({ text }) => text);
+        for (const { text } of offline) expect(now, url).not.toContain(text);
+        if (url === '/batteries') {
+          expect(page).not.toMatch(/Status: Charged|Stato: cariche/);
+          expect(document.querySelector('main h2.text-secondary')).toBeNull();
+          const states = offline.filter(({ text }) => /^(Was|Era) /.test(text));
+          expect(states.length).toBe(4);
+          expect(new Set(states.map(({ tone }) => tone))).toEqual(new Set(['neutral']));
+        }
+      }
+    }
+  });
 });
