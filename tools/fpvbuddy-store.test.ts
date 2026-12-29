@@ -84,6 +84,46 @@ describe('FPVBuddy durable store (F-026)', () => {
     assert.equal(openFpvBuddyStore(dir).fallback.get()?.lastReadAt, 49);
   });
 
+  it('starts with a damaged reminder file, and the next read writes a whole one (F-117-T03)', () => {
+    for (const damaged of ['', '{"lastReadAt":', 'null', '{"lastReadAt":"soon"}']) {
+      const dir = tempDir();
+      openFpvBuddyStore(dir).registry.register(battery);
+      writeFileSync(join(dir, 'fpvbuddy-fallback.json'), damaged);
+      const store = openFpvBuddyStore(dir);
+      assert.equal(store.registry.list().length, 1);
+      assert.equal(store.fallback.get(), undefined);
+      store.fallback.set({ lastReadAt: 7, delivered: [], active: false });
+      assert.equal(openFpvBuddyStore(dir).fallback.get()?.lastReadAt, 7);
+    }
+  });
+
+  it('keeps in the journal exactly what memory kept when a change inside a request fails (F-117-T07)', () => {
+    const dir = tempDir();
+    const { fleet, fleetStorage, requests } = openFpvBuddyStore(dir);
+    // As a tool call does: the failure becomes an answer, so the request itself ends without an error.
+    requests.together!(() => {
+      try {
+        fleetStorage.transaction(() => {
+          fleet.addDrone({ name: 'Rolled back' });
+          throw new Error('spare missing');
+        });
+      } catch {
+        return 'refused';
+      }
+      return 'done';
+    });
+    // A change made before the request broke off stays in memory, so the journal needs it too.
+    assert.throws(() =>
+      requests.together!(() => {
+        fleet.addDrone({ name: 'Kept' });
+        throw new Error('later step');
+      }),
+    );
+    const names = (store: { fleet: typeof fleet }) => store.fleet.listDrones().map((drone) => drone.name);
+    assert.deepEqual(names({ fleet }), ['Kept']);
+    assert.deepEqual(names(openFpvBuddyStore(dir)), ['Kept']);
+  });
+
   it('a write cut halfway leaves a journal the next start opens, and the failed store takes no further change (F-117-T07)', () => {
     const dir = tempDir();
     const full = (text: string) => text.includes('Full disk');

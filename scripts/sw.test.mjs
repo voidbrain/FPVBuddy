@@ -4,137 +4,169 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { setTimeout as later } from 'node:timers/promises';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+const LIST = '/offline-files.json';
 
-/** A site: `files` maps a path to its body; `online` false makes every fetch fail. */
+/** A site: `files` maps a path to its body. `network`: 'up', 'down' (every fetch fails) or 'silent' (no answer ever). */
 function makeSite(files) {
-  return { files, online: true, fetched: [] };
+  const listed = Object.entries(files).filter(([path]) => !/^\/(api|app)\//.test(path));
+  // a body stands in for its own hash here
+  return { files: { ...files, [LIST]: JSON.stringify(Object.fromEntries(listed)) }, network: 'up' };
 }
 
 function makeCaches() {
   const stores = new Map();
   const key = (r) => new URL(typeof r === 'string' ? r : r.url, 'http://app.test').href;
-  const open = async (name) => {
-    if (!stores.has(name)) stores.set(name, new Map());
-    const store = stores.get(name);
-    return {
-      put: async (r, res) => void store.set(key(r), res),
-      add: async () => undefined,
-      addAll: async () => undefined,
-      match: async (r) => store.get(key(r))?.clone(),
-    };
-  };
-  return {
-    stores,
-    open,
+  const caches = {
+    full: false,
+    open: async (name) => {
+      if (!stores.has(name)) stores.set(name, new Map());
+      const store = stores.get(name);
+      return {
+        put: async (r, res) => {
+          if (caches.full) throw new Error('QuotaExceededError');
+          store.set(key(r), res);
+        },
+        match: async (r) => store.get(key(r))?.clone(),
+        keys: async () => [...store.keys()].map((url) => ({ url })),
+        delete: async (r) => store.delete(key(r)),
+      };
+    },
     keys: async () => [...stores.keys()],
     delete: async (name) => stores.delete(name),
-    match: async (r) => {
-      for (const store of stores.values()) {
-        const hit = store.get(key(r));
-        if (hit) return hit.clone();
-      }
-      return undefined;
-    },
+    paths: () => [...stores.values()].flatMap((store) => [...store.keys()].map((url) => new URL(url).pathname)).sort(),
   };
+  return caches;
 }
 
 /** Installs the worker over `caches` and returns what it answers for a request path. */
 async function startWorker(site, caches) {
   const handlers = {};
-  const scope = {
-    addEventListener: (type, fn) => (handlers[type] = fn),
-    skipWaiting: () => undefined,
-    clients: { claim: async () => undefined },
-    location: new URL('http://app.test/sw.js'),
-  };
   const context = vm.createContext({
-    self: scope,
+    self: {
+      addEventListener: (type, fn) => (handlers[type] = fn),
+      skipWaiting: () => undefined,
+      clients: { claim: async () => undefined },
+      location: new URL('http://app.test/sw.js'),
+    },
     caches,
     console: { log: () => undefined },
     URL,
     Response,
     Promise,
+    // the worker's seconds pass in milliseconds
+    setTimeout: (fn, ms) => setTimeout(fn, ms / 100),
+    clearTimeout,
     fetch: async (request) => {
       const path = new URL(typeof request === 'string' ? request : request.url, 'http://app.test').pathname;
-      site.fetched.push(path);
-      if (!site.online || !(path in site.files)) throw new TypeError('network down');
-      return new Response(site.files[path]);
+      if (site.network === 'silent') return new Promise(() => undefined);
+      if (site.network === 'down') throw new TypeError('network down');
+      return path in site.files ? new Response(site.files[path]) : new Response('', { status: 404 });
     },
   });
   vm.runInContext(source, context);
-  const wait = async (type) => {
+  for (const type of ['install', 'activate']) {
     let pending;
     handlers[type]({ waitUntil: (p) => (pending = p) });
     await pending;
-  };
-  await wait('install');
-  await wait('activate');
+  }
   return {
     async ask(path, init = {}) {
       let answer;
+      const after = [];
       const request = { url: `http://app.test${path}`, method: 'GET', mode: 'cors', ...init };
-      handlers.fetch({ request, respondWith: (p) => (answer = p) });
+      handlers.fetch({ request, respondWith: (p) => (answer = p), waitUntil: (p) => after.push(p) });
       if (!answer) return undefined; // the worker leaves the request to the browser
-      const res = await answer;
-      return res.text();
+      const res = await Promise.race([answer, later(1000).then(() => assert.fail(`${path} waits for ever`))]);
+      const text = await res.text();
+      if (site.network !== 'silent') await Promise.all(after);
+      return text;
+    },
+    open(path = '/') {
+      return this.ask(path, { mode: 'navigate' });
     },
   };
 }
 
 const build1 = {
-  '/': '<script src="main-AAA.js">',
-  '/index.html': '<script src="main-AAA.js">',
-  '/main-AAA.js': 'build 1',
-  '/inter.woff2': 'font',
+  '/': '<script src="main-AAAAAAAA.js">',
+  '/main-AAAAAAAA.js': 'build 1',
+  '/chunk-AAAAAAAA.js': 'drones page 1',
+  '/media/inter-AAAAAAAA.woff2': 'font',
+  '/manifest.json': '{}',
 };
-const build2 = { '/': '<script src="main-BBB.js">', '/index.html': '<script src="main-BBB.js">', '/main-BBB.js': 'build 2' };
+const build2 = {
+  '/': '<script src="main-BBBBBBBB.js">',
+  '/main-BBBBBBBB.js': 'build 2',
+  '/chunk-BBBBBBBB.js': 'drones page 2',
+  '/media/inter-AAAAAAAA.woff2': 'font',
+  '/manifest.json': '{}',
+};
 
-test('after an update, opening / loads the new page and its scripts', async () => {
+test('with no connection the installed app opens, with the pages nobody opened before', async () => {
+  const site = makeSite(build1);
+  const worker = await startWorker(site, makeCaches());
+  site.network = 'down';
+  assert.equal(await worker.open(), build1['/']);
+  assert.equal(await worker.open('/drones'), build1['/']);
+  for (const path of Object.keys(build1).slice(1)) assert.equal(await worker.ask(path), build1[path]);
+});
+
+test('with a signal too weak to answer, the copy opens after a short wait', async () => {
+  const site = makeSite(build1);
+  const worker = await startWorker(site, makeCaches());
+  site.network = 'silent';
+  assert.equal(await worker.open('/warehouse'), build1['/']);
+  assert.equal(await worker.ask('/main-AAAAAAAA.js'), 'build 1');
+  assert.equal(await worker.ask('/manifest.json'), '{}');
+});
+
+// An update of FPVBuddy leaves sw.js as it is, so the browser installs nothing again: the same worker goes on.
+test('after an update the running worker shows the new build and keeps the whole of it for the field', async () => {
+  const site = makeSite(build1);
   const caches = makeCaches();
-  const first = await startWorker(makeSite(build1), caches);
-  assert.equal(await first.ask('/', { mode: 'navigate' }), build1['/']);
-  const updated = await startWorker(makeSite(build2), caches);
-  assert.equal(await updated.ask('/', { mode: 'navigate' }), build2['/']);
-  assert.equal(await updated.ask('/main-BBB.js'), 'build 2');
+  const worker = await startWorker(site, caches);
+  site.files = makeSite(build2).files;
+  assert.equal(await worker.open(), build2['/']);
+  site.network = 'down';
+  assert.equal(await worker.open('/drones'), build2['/']);
+  assert.equal(await worker.ask('/chunk-BBBBBBBB.js'), 'drones page 2');
+  assert.deepEqual(caches.paths(), [...Object.keys(build2), LIST].sort(), 'the old build is gone');
+});
+
+test('an update cut off halfway leaves the old build whole', async () => {
+  const site = makeSite(build1);
+  const worker = await startWorker(site, makeCaches());
+  site.files = makeSite(build2).files;
+  delete site.files['/chunk-BBBBBBBB.js'];
+  assert.equal(await worker.open(), build2['/']);
+  site.network = 'down';
+  assert.equal(await worker.open(), build1['/']);
+  assert.equal(await worker.ask('/chunk-AAAAAAAA.js'), 'drones page 1');
+});
+
+test('a phone with no room left for the copy still shows what the network answers', async () => {
+  const caches = makeCaches();
+  caches.full = true;
+  const worker = await startWorker(makeSite(build1), caches);
+  assert.equal(await worker.open(), build1['/']);
+  assert.equal(await worker.ask('/main-AAAAAAAA.js'), 'build 1');
 });
 
 test('a copy holding the old worker recovers: stale cache entries are dropped at activation', async () => {
   const caches = makeCaches();
-  const old = await caches.open('fpvbuddy-v1');
-  await old.put('http://app.test/', new Response('<script src="main-OLD.js">'));
-  const site = makeSite(build2);
-  const worker = await startWorker(site, caches);
-  assert.equal(await worker.ask('/', { mode: 'navigate' }), build2['/']);
+  await (await caches.open('fpvbuddy-v1')).put('/', new Response('<script src="main-OLD.js">'));
+  const worker = await startWorker(makeSite(build2), caches);
+  assert.equal(await worker.open(), build2['/']);
   assert.ok(!(await caches.keys()).includes('fpvbuddy-v1'));
 });
 
-test('/api/ and /app/ are never answered from a copy', async () => {
+test('/api/ and /app/ are left to the browser and never stored', async () => {
   const caches = makeCaches();
-  const site = makeSite({ ...build1, '/api/store': 'live', '/app/x': 'live' });
-  const worker = await startWorker(site, caches);
-  await worker.ask('/api/store');
-  await worker.ask('/app/x');
-  site.online = false;
-  for (const path of ['/api/store', '/app/x']) {
-    const cached = await caches.match(`http://app.test${path}`);
-    assert.equal(cached, undefined, `${path} must not be stored`);
-    await assert.rejects(async () => {
-      const answer = await worker.ask(path);
-      if (answer === undefined) throw new Error('left to the browser');
-    });
-  }
-});
-
-test('with no connection the installed app opens with its page, scripts and fonts', async () => {
-  const caches = makeCaches();
-  const site = makeSite(build1);
-  const worker = await startWorker(site, caches);
-  for (const path of ['/', '/main-AAA.js', '/inter.woff2']) await worker.ask(path, path === '/' ? { mode: 'navigate' } : {});
-  site.online = false;
-  assert.equal(await worker.ask('/', { mode: 'navigate' }), build1['/']);
-  assert.equal(await worker.ask('/main-AAA.js'), 'build 1');
-  assert.equal(await worker.ask('/inter.woff2'), 'font');
+  const worker = await startWorker(makeSite({ ...build1, '/api/store': 'live', '/app/x': 'live' }), caches);
+  for (const path of ['/api/store', '/app/x']) assert.equal(await worker.ask(path), undefined);
+  assert.ok(!caches.paths().some((path) => /^\/(api|app)\//.test(path)));
 });
