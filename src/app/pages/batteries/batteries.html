@@ -3,69 +3,61 @@
   [attr.subtitle]="i18n.t('batteries.subtitle')"
 ></app-header>
 
-<main
-  class="pt-20 pb-64 px-4 max-w-2xl mx-auto overflow-y-auto"
-  style="max-height: calc(100vh - 60px)"
+<app-page-frame
+  [status]="status()"
+  [empty]="groups().length === 0 && retired().length === 0"
+  [emptyTitle]="i18n.t('batteries.empty')"
+  [emptyHint]="i18n.t('batteries.emptyHint')"
 >
-  @if (status() !== 'ready') {
-    <app-store-state [status]="status()" />
-  } @else if (groups().length === 0 && retired().length === 0) {
-    <bx-empty-state [title]="i18n.t('batteries.empty')" [hint]="i18n.t('batteries.emptyHint')" />
-  } @else {
-    <div class="space-y-10">
-      <bx-bar-chart
-        [label]="i18n.t('batteries.chart')"
-        [description]="i18n.t('batteries.chartDescription')"
-        orientation="vertical"
-        [categoryHeader]="i18n.t('batteries.chartWeek')"
-        [valueHeader]="i18n.t('batteries.chartCycles')"
-        [tableLabel]="i18n.t('batteries.chart')"
-        [emptyText]="i18n.t('batteries.chartEmpty')"
-        [bars]="cyclesPerWeek()"
-      />
-      @for (group of groups(); track group.state) {
-        <section>
-          <h2
-            class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2"
-            [class]="group.titleClass"
-          >
-            {{ i18n.t(group.title) }}
-          </h2>
-          <div class="space-y-3">
-            @for (battery of group.batteries; track battery.id) {
-              <a [routerLink]="['/batteries', battery.id]" class="block">
-                <bx-status-row
-                  [label]="i18n.t('battery.title', { number: battery.packNumber })"
-                  [status]="i18n.t(group.status)"
-                  [tone]="group.tone"
-                  [detail]="description(battery)"
-                />
-              </a>
-            }
-          </div>
-        </section>
-      }
-      @if (retired().length > 0) {
-        <section>
-          <h2
-            class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
-          >
-            {{ i18n.t('batteries.retired') }}
-          </h2>
-          <div class="space-y-3">
-            @for (battery of retired(); track battery.id) {
-              <bx-status-row
-                [label]="i18n.t('battery.title', { number: battery.packNumber })"
-                [status]="i18n.t('state.retired')"
-                tone="neutral"
-                [detail]="battery.brand + ' ' + battery.batteryType"
-              />
-            }
-          </div>
-        </section>
-      }
-    </div>
+  <bx-bar-chart
+    [label]="i18n.t('batteries.chart')"
+    [description]="i18n.t('batteries.chartDescription')"
+    orientation="vertical"
+    [categoryHeader]="i18n.t('batteries.chartWeek')"
+    [valueHeader]="i18n.t('batteries.chartCycles')"
+    [tableLabel]="i18n.t('batteries.chart')"
+    [emptyText]="i18n.t('batteries.chartEmpty')"
+    [bars]="cyclesPerWeek()"
+  />
+  @for (group of groups(); track group.state) {
+    <section>
+      <h2
+        class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2"
+        [class]="group.titleClass"
+      >
+        {{ i18n.t(group.title) }}
+      </h2>
+      <div class="space-y-3">
+        @for (battery of group.batteries; track battery.id) {
+          <a [routerLink]="['/batteries', battery.id]" class="block">
+            <bx-status-row
+              [label]="i18n.t('battery.title', { number: battery.packNumber })"
+              [status]="i18n.t(group.status)"
+              [tone]="group.tone"
+              [detail]="description(battery)"
+            />
+          </a>
+        }
+      </div>
+    </section>
   }
-
-  <app-footer></app-footer>
-</main>
+  @if (retired().length > 0) {
+    <section>
+      <h2
+        class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
+      >
+        {{ i18n.t('batteries.retired') }}
+      </h2>
+      <div class="space-y-3">
+        @for (battery of retired(); track battery.id) {
+          <bx-status-row
+            [label]="i18n.t('battery.title', { number: battery.packNumber })"
+            [status]="i18n.t('state.retired')"
+            tone="neutral"
+            [detail]="battery.brand + ' ' + battery.batteryType"
+          />
+        }
+      </div>
+    </section>
+  }
+</app-page-frame>

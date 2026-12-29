@@ -1,40 +1,30 @@
 <app-header></app-header>
 
-<main
-  class="pt-20 pb-64 px-4 max-w-2xl mx-auto overflow-y-auto"
-  style="max-height: calc(100vh - 60px)"
+<app-page-frame
+  [status]="status()"
+  [empty]="categories().length === 0"
+  [emptyTitle]="i18n.t('warehouse.empty')"
+  [emptyHint]="i18n.t('warehouse.emptyHint')"
 >
-  @if (status() !== 'ready') {
-    <app-store-state [status]="status()" />
-  } @else if (categories().length === 0) {
-    <bx-empty-state [title]="i18n.t('warehouse.empty')" [hint]="i18n.t('warehouse.emptyHint')" />
-  } @else {
-    <div class="space-y-10">
-      @for (group of categories(); track group.category) {
-        <section>
-          <h2
-            class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
-          >
-            {{
-              i18n.t('warehouse.total', { category: i18n.name(group.category), ...group.totals })
-            }}
-          </h2>
-          <div class="space-y-3">
-            @for (spare of group.spares; track spare.id) {
-              <bx-status-row
-                class="scroll-mt-24"
-                [id]="'spare-' + spare.id"
-                [label]="spare.model"
-                [status]="i18n.t(spare.status)"
-                [tone]="spare.tone"
-                [detail]="i18n.t('warehouse.counts', spare.counts)"
-              />
-            }
-          </div>
-        </section>
-      }
-    </div>
+  @for (group of categories(); track group.category) {
+    <section>
+      <h2
+        class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
+      >
+        {{ i18n.t('warehouse.total', { category: i18n.name(group.category), ...group.totals }) }}
+      </h2>
+      <div class="space-y-3">
+        @for (spare of group.spares; track spare.id) {
+          <bx-status-row
+            class="scroll-mt-24"
+            [id]="'spare-' + spare.id"
+            [label]="spare.model"
+            [status]="i18n.t(spare.status)"
+            [tone]="spare.tone"
+            [detail]="i18n.t('warehouse.counts', spare.counts)"
+          />
+        }
+      </div>
+    </section>
   }
-
-  <app-footer></app-footer>
-</main>
+</app-page-frame>

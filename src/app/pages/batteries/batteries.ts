@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BxBarChart, type BarChartDatum } from '@voidbrain/bricks/components';
-import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
+import { BxStatusRow } from '@voidbrain/bricks/patterns';
 import {
   countCyclesPerWeek,
   type BatteryChargeState,
@@ -11,8 +11,7 @@ import {
 import { BatteryRegistryService } from '../../services/battery-registry.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
-import { StoreState } from '../../shared/UI/store-state/store-state';
-import { Footer } from '../../shared/UI/footer/footer';
+import { PageFrame } from '../../shared/UI/page-frame/page-frame';
 
 interface BatteryGroup {
   state: BatteryChargeState;
@@ -50,7 +49,7 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
 
 @Component({
   selector: 'app-batteries',
-  imports: [Header, Footer, RouterLink, BxStatusRow, BxEmptyState, BxBarChart, StoreState],
+  imports: [Header, PageFrame, RouterLink, BxStatusRow, BxBarChart],
   templateUrl: './batteries.html',
   styleUrl: './batteries.css',
 })

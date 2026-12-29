@@ -1,11 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
-import { BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
+import { BxStatusRow } from '@voidbrain/bricks/patterns';
 import type { MessageKey, SpareRecord } from '../../../fpv-core/index';
 import { FleetService } from '../../services/fleet.service';
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
-import { StoreState } from '../../shared/UI/store-state/store-state';
-import { Footer } from '../../shared/UI/footer/footer';
+import { PageFrame } from '../../shared/UI/page-frame/page-frame';
 
 /** Stock in words and its tone; the words carry the state, never the tone alone. */
 function stock(spare: SpareRecord): { status: MessageKey; tone: 'ok' | 'warn' | 'danger' } {
@@ -17,7 +16,7 @@ function stock(spare: SpareRecord): { status: MessageKey; tone: 'ok' | 'warn' | 
 /** Spares by category with new and used counts (F-011-T04). */
 @Component({
   selector: 'app-warehouse',
-  imports: [Header, Footer, BxStatusRow, BxEmptyState, StoreState],
+  imports: [Header, PageFrame, BxStatusRow],
   templateUrl: './warehouse.html',
 })
 export class Warehouse {
