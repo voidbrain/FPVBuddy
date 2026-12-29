@@ -1,8 +1,8 @@
 {
   "src/fpv-core/batteries.ts": 858,
   "src/fpv-core/fleet-spares.spec.ts": 726,
-  "src/fpv-core/fleet.ts": 2023,
+  "src/fpv-core/fleet.ts": 1878,
   "tools/fpvbuddy-app-install.test.ts": 603,
-  "tools/fpvbuddy-mcp.test.ts": 1378,
-  "tools/fpvbuddy-mcp.ts": 769
+  "tools/fpvbuddy-mcp.test.ts": 1324,
+  "tools/fpvbuddy-mcp.ts": 760
 }

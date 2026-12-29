@@ -9,10 +9,10 @@
       "check": "check:structure",
       "proof": "tools/check-structure.test.mjs"
     },
-    "41941726": {
+    "312f76f2": {
       "rule": "`src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusab",
       "by": "text",
-      "why": "A map of the source folders, not a rule; its list of services is behind (StoreService, LocaleService), to correct with the next maintenance review of AGENTS.md"
+      "why": "A map of the source folders, not a rule"
     },
     "06beff96": {
       "rule": "`eslint.config.mjs` and `npm run check:conventions` enforce TypeScript, Angular,",
