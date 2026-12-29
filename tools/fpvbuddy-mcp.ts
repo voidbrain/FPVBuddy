@@ -495,7 +495,7 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
       {
         title: 'Log a crash',
         description:
-          'Log a crash of a drone (by name): the part category, its position, the damage, and optionally the spare used (new or used) and when it happened. The part is marked damaged and a spare used is counted out of the spares. A write: retry with the same requestId and it applies once. Italiano: registra un crash di un drone (per nome): categoria e posizione del componente, danno ed eventualmente il ricambio usato (nuovo o usato) e quando è successo.',
+          'Log a crash of a drone (by name): the part category, its position, the damage, and optionally the spare used (new or used) and when it happened. The part is marked damaged, also when a spare is named, until record_part_repair; a spare used is counted out of the spares. A write: retry with the same requestId and it applies once. Italiano: registra un crash di un drone (per nome): categoria e posizione del componente, danno ed eventualmente il ricambio usato (nuovo o usato) e quando è successo.',
         inputSchema: {
           drone: z.string().min(1).max(100),
           category: z.string().min(1).max(50),
@@ -513,6 +513,32 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
             const crash = fleet.recordCrash({ droneName: drone, category, position, damage, spareUsed, crashedAt });
             const owner = fleet.getDrone(crash.droneId);
             return result({ crash: { ...crash, droneName: owner?.name ?? crash.droneId } });
+          } catch (error) {
+            return failure(error);
+          }
+        }),
+    );
+    server.registerTool(
+      'record_part_repair',
+      {
+        title: 'Record a repaired or replaced part',
+        description:
+          'Record that a drone\'s part (drone by id or name, part category, position) was repaired or replaced after a crash: it is installed again and no longer blocks the pre-flight check. Give model when a new part was fitted, also one of the same model; leave it out when the same part was repaired. repairedAt (default now) must be after the crash. No spare is counted: log_crash with spareUsed, or take_spare, already does. A crash that named a spare still needs this once the part is fitted. A write: retry with the same requestId and it applies once. Italiano: registra che un componente di un drone è stato riparato o sostituito dopo un crash: torna installato e non blocca più il controllo pre-volo. Indica il modello se è stato montato un pezzo nuovo; nessun ricambio viene scalato.',
+        inputSchema: {
+          drone: z.string().min(1).max(100),
+          category: z.string().min(1).max(50),
+          position: z.string().min(1).max(50),
+          model: z.string().min(1).max(200).optional(),
+          repairedAt: z.iso.datetime().optional(),
+          requestId: z.string().min(1).max(200),
+        },
+        annotations: write,
+      },
+      async ({ requestId, ...input }) =>
+        once('record_part_repair', requestId, () => {
+          try {
+            const part = fleet.repairPart(input);
+            return result({ part: { ...part, droneName: fleet.getDrone(part.droneId)?.name ?? part.droneId } });
           } catch (error) {
             return failure(error);
           }

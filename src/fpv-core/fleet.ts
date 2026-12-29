@@ -1789,6 +1789,47 @@ export class FleetStore {
     });
   }
 
+  /**
+   * Put a part back to installed after its crash (F-117-T06): with a model, a new part takes the slot
+   * (`replacePart`); without, the same part was repaired. No spare is counted. The date must follow
+   * the slot's last crash, or the pre-flight check would still call that crash unresolved.
+   */
+  repairPart(input: {
+    drone: string;
+    category: string;
+    position: string;
+    model?: string;
+    repairedAt?: string;
+  }): DronePartRecord {
+    const drone = this.storage.getDroneByName(input.drone) ?? this.storage.getDrone(input.drone);
+    if (!drone) throw new Error(`Drone not found: ${input.drone}`);
+    const category = normalizePartCategory(input.category);
+    const position = normalizePosition(input.position);
+    const repairedAt = input.repairedAt ?? this.now();
+    if (!Number.isFinite(Date.parse(repairedAt)))
+      throw new Error('repairedAt must be a valid timestamp.');
+
+    const slot = `${drone.name}: ${category} (${position})`;
+    const current = this.storage.getCurrentPart(drone.id, category, position);
+    const [crash] = this.storage.listCrashes({ droneId: drone.id, category, position });
+    if (!current && !crash) throw new Error(`Part not found for ${slot}.`);
+    if (crash && Date.parse(repairedAt) <= Date.parse(crash.crashedAt)) {
+      throw new Error(`repairedAt must be after the crash of ${crash.crashedAt}.`);
+    }
+    if (input.model !== undefined) {
+      return this.replacePart({
+        droneName: drone.name,
+        category,
+        position,
+        componentModel: input.model,
+        replacedAt: repairedAt,
+      }).installed;
+    }
+    if (!current) throw new Error(`No part is recorded for ${slot}; name its model.`);
+    this.storage.updatePart({ ...current, status: 'installed', installedAt: repairedAt });
+    return this.storage.getPart(current.id)!;
+  }
+
   recordCrash(input: {
     droneName: string;
     category: string;
