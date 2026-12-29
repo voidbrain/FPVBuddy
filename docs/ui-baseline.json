@@ -10,17 +10,8 @@
     "tablist",
     "toolbar"
   ],
-  "total": 11,
+  "total": 4,
   "files": {
-    "src/app/pages/batteries/batteries.html": {
-      "copy": 1
-    },
-    "src/app/pages/drones/drones.html": {
-      "copy": 3
-    },
-    "src/app/pages/warehouse/warehouse.html": {
-      "copy": 3
-    },
     "src/app/shared/UI/header/header.html": {
       "header": 1
     },
