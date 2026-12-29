@@ -100,5 +100,27 @@
   },
   "without": {
     "c63a033c": "Said here in this project's own words: rule bbbb6d3b, answered below"
+  },
+  "procedures": {
+    "107da846": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "ef3e715d": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "4dcc90e3": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "fef87844": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "98690ea5": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    }
   }
 }
