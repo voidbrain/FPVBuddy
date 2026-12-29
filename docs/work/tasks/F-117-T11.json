@@ -19,7 +19,7 @@
   "id": "F-117-T11",
   "title": "Dependencies and documents tidy",
   "goal": "Dependencies and documents tidy",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Why: finding 13.",
     "Acceptance: #172 and #176 merged, no open notice; the documents use invented names; the private-data check passes and runs in CI.",
