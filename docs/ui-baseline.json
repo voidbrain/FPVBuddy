@@ -1,5 +1,37 @@
 {
-  "version": 1,
-  "total": 0,
-  "files": {}
+  "version": 2,
+  "kinds": [
+    "combobox",
+    "dialog",
+    "disclosure",
+    "listbox",
+    "menu",
+    "switch",
+    "tablist",
+    "toolbar"
+  ],
+  "total": 19,
+  "files": {
+    "src/app/pages/batteries/batteries.html": {
+      "copy": 2
+    },
+    "src/app/pages/battery-detail/battery-detail.html": {
+      "copy": 1
+    },
+    "src/app/pages/drone-view/drone-view.html": {
+      "copy": 1
+    },
+    "src/app/pages/drones/drones.html": {
+      "copy": 4
+    },
+    "src/app/pages/warehouse/warehouse.html": {
+      "copy": 4
+    },
+    "src/app/shared/UI/header/header.html": {
+      "header": 1
+    },
+    "src/styles.css": {
+      "look": 6
+    }
+  }
 }

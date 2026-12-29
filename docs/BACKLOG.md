@@ -147,6 +147,57 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
+### <a id="f-117"></a>[✨ F-117](#top)
+
+**Harness 15 and the audit of 29 December: rules answered, findings repaired**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟣 Very large | 26.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-117-T01 — Harness 14.16.0 to 15.0.0: every rule has something behind it, and every check is on (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness 15.0.0 asks for an answer behind each written rule and switches the dormant checks on (owner, 2026-12-29: "all harness rules, on all projects, all checks"). The audit and the three reviews that were late were done with it. The audit found two faults the owner would meet: an updated app can open empty, and a drone stays "damaged" after its first logged crash. |
+| **Reproduce** | [The audit of 2026-12-29](audits/2026-12-29-periodic-audit.md) says how each finding was seen. |
+| **Check** | `npm run check:rules` names no open rule; each finding of the audit has its test, seen failing first; CI is green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-117-t01"></a>F-117-T01 — Harness 14.16.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built |
+| 🟡 Medium | <a id="f-117-t02"></a>F-117-T02 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | 3 h | Ready | maintenance | [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned |
+| 🟡 Medium | <a id="f-117-t03"></a>F-117-T03 — Reading the storage alerts does not make the store grow without limit | — | 0 h | 3 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t04"></a>F-117-T04 — Every MCP tool has an evaluation case, or a reason why not | — | 0 h | 3 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t05"></a>F-117-T05 — An updated app opens, and opens offline or says it cannot | — | 0 h | 3 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t06"></a>F-117-T06 — Record a repair or a replaced part over MCP | — | 0 h | 4 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t07"></a>F-117-T07 — A failed or interrupted write never damages the journal or applies twice | — | 0 h | 3 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t08"></a>F-117-T08 — The accessibility pass sees the pages with data | — | 0 h | 2 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t09"></a>F-117-T09 — Three small repairs | — | 0 h | 2 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t10"></a>F-117-T10 — The documents say what the app does today | — | 0 h | 2 h | Planned | maintenance | — |
+| 🟡 Medium | <a id="f-117-t11"></a>F-117-T11 — Dependencies and documents tidy | — | 0 h | 1.5 h | Planned | maintenance | — |
+| 🟣 Very large | **Total** | — | 0 h (0 of 11 steps recorded) | 26.5 h | 0 of 11 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-117.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-117-T01: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built · F-117-T02: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-29 |
+| Verification | Pending |
+| Reviewed | 2026-12-29 |
+
+</details>
+
+---
+
 ### <a id="f-024"></a>[✨ F-024](#top)
 
 **fpv_preflight: a read-only pre-flight assessment over MCP**
