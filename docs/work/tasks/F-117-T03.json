@@ -19,7 +19,7 @@
   "id": "F-117-T03",
   "title": "Reading the storage alerts does not make the store grow without limit",
   "goal": "Reading the storage alerts does not make the store grow without limit",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: a test, failing first, reads the alerts 1,000 times with nothing changed and finds the store no more than a few lines longer; after a restart the 30-minute fallback still works and no reminder is lost or repeated; an existing file with many such lines still opens.",
     "Why: finding 1. Two ways: keep that state in a small file of its own, or rewrite the journal at start once its snapshot is checked.",
@@ -32,10 +32,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Built 2026-12-29 at agent speed.",
     "reviewed": "2026-12-29",
-    "agentHours": 3
+    "agentHours": 0
   },
   "prs": []
 }

@@ -1,4 +1,4 @@
-import { existsSync, fsyncSync, mkdirSync, openSync, readFileSync, truncateSync, writeSync } from 'node:fs';
+import { existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, truncateSync, writeFileSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import {
@@ -21,6 +21,8 @@ import {
 // (and fsynced) to <dataDir>/fpvbuddy.jsonl; opening the store replays the journal into the core's
 // in-memory storages, so the service starts with the data it had.
 export const JOURNAL_FILE = 'fpvbuddy.jsonl';
+// F-117-T03: the storage reminder fallback's state, replaced whole at each read instead of journaled.
+const FALLBACK_FILE = 'fpvbuddy-fallback.json';
 
 // F-015-T07: builds (one `saveBuild` entry per import, so a re-import replaces it in one write) and manufacturer docs.
 type Kind = 'battery' | 'fleet' | 'build' | 'doc';
@@ -148,6 +150,15 @@ function replayJournal<T>(
   return { requests, fallback, imported };
 }
 
+function readFallbackFile(path: string): StorageReminderFallbackState | undefined {
+  if (!existsSync(path)) return undefined;
+  const state = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown> | null;
+  if (typeof state !== 'object' || state === null || typeof state['lastReadAt'] !== 'number' || !Array.isArray(state['delivered']) || typeof state['active'] !== 'boolean') {
+    throw new Error(`${FALLBACK_FILE} is not a valid fallback state`);
+  }
+  return state as unknown as StorageReminderFallbackState;
+}
+
 /** Opens the journal read-only without creating files, truncating torn lines, or allowing writes (F-114-T01). */
 export function openFpvBuddyStoreReadOnly(dataDir: string): FpvBuddyReadOnlyStore {
   const path = join(dataDir, JOURNAL_FILE);
@@ -183,7 +194,9 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
   const { raw, allowed } = createRawStorages();
   const replayed = replayJournal<T>(path, raw, allowed, true);
   const { requests, imported } = replayed;
-  let fallback = replayed.fallback;
+  // The own file wins; lines an older service journaled still count when it is missing.
+  const fallbackPath = join(dataDir, FALLBACK_FILE);
+  let fallback = readFallbackFile(fallbackPath) ?? replayed.fallback;
 
   const fd = openSync(path, 'a', 0o600);
   let pending: Entry[] | undefined;
@@ -245,8 +258,11 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string): FpvBuddyStore<T
     },
     fallback: {
       get: () => fallback,
+      // F-117-T03: this changes at every read of the alerts, so it lives in a small file of its own, replaced whole.
       set: (state) => {
-        record({ t: 'fallback', s: state });
+        const temp = `${fallbackPath}.tmp`;
+        writeFileSync(temp, JSON.stringify(state), { mode: 0o600 });
+        renameSync(temp, fallbackPath);
         fallback = state;
       },
     },
