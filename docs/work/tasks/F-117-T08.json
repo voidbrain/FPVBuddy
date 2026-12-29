@@ -19,11 +19,12 @@
   "id": "F-117-T08",
   "title": "The accessibility pass sees the pages with data",
   "goal": "The accessibility pass sees the pages with data",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Why: finding 5.",
     "Acceptance: the four main routes and one battery page are scanned with the invented sample store, in both languages, and the test fails if the page shows \"Store unreachable\".",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md",
+    "2026-12-29, implemented on the job branch coding/f-117-t08-b23cc9ec: scripts/axe.test.mjs scans /, /batteries, /batteries/fixture-pack-1, /drones and /warehouse with scripts/fixtures/store-sample.json, light and dark, in English and Italian (20 scans). Each fails when the page shows \"Store unreachable\" (or its Italian words) or lacks the sample's own words. The scans without a store and with an empty one stay. Not run in the job: its sandbox starts no browser. Left: the first run of these scans, in the pull request's CI (Accessibility (axe) in the browser); a violation it finds on a page with data is repaired in this step."
   ],
   "resources": [
     "src/**",
@@ -31,11 +32,18 @@
     "test/**"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-29: 2 h for the step, 0.5 h left for the first CI run of the new scans. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 2
+    "agentHours": 0.5,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 200,
+      "note": "opened by NERV from coding/f-117-t08-b23cc9ec"
+    }
+  ]
 }
