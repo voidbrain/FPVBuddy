@@ -23,7 +23,7 @@ echo "On the phone open http://$(ipconfig getifaddr en0):4280"
 npx ng serve --host 0.0.0.0 --port 4280
 ```
 
-Expected: an address such as `http://192.168.1.20:4280`, then `Watch mode enabled`. If macOS asks whether node may accept incoming connections, allow it. If the address has no number, the Mac isn't on Wi-Fi.
+Expected: the Mac's address on the local network followed by `:4280`, then `Watch mode enabled`. If macOS asks whether node may accept incoming connections, allow it. If the address has no number, the Mac isn't on Wi-Fi.
 
 On the phone, on the same Wi-Fi, open that address in the browser:
 
