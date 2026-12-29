@@ -102,6 +102,9 @@ jobs:
 
       - name: Source sizes (a file over the budget only gets shorter)
         run: npm run check:source-sizes
+      - name: No private data in tracked files (F-117-T11)
+        run: node tools/check-private.mjs
+
       - name: Rule load budgets (warnings only)
         run: npm run check:rule-load
 
