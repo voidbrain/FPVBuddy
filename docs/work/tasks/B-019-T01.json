@@ -4,10 +4,11 @@
   "parent": "B-019",
   "title": "The store tests remove their temporary folders",
   "goal": "The store tests remove their temporary folders",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "After the test file has ended the temporary folder holds no new `fpvbuddy-store-*` folder, also when a test fails.",
-    "2026-12-27, tools/fpvbuddy-store.test.ts removes its folders when it ends. tools/fpvbuddy-store-temp.test.ts, failing first, runs it with an empty temporary folder, once passing and once with a comparison made to fail: 19 folders left when it passed before the change, none in both cases after. A run killed halfway still leaves its folders"
+    "2026-12-27, tools/fpvbuddy-store.test.ts removes its folders when it ends. tools/fpvbuddy-store-temp.test.ts, failing first, runs it with an empty temporary folder, once passing and once with a comparison made to fail: 19 folders left when it passed before the change, none in both cases after. A run killed halfway still leaves its folders",
+    "2026-12-29, closed (derived closing, F-034-T02): #177 merged 2026-12-23 and #184 merged 2026-12-27, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -53,6 +54,10 @@
     {
       "pr": 184,
       "note": "recorded"
+    },
+    {
+      "pr": 204,
+      "note": "derived closing 2026-12-29"
     }
   ],
   "areas": [
