@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "parent": "F-117",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "A finding of the private scan that is real is told to the owner, not described in Git"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-117-T16",
+  "title": "The list pages share one frame and one section title",
+  "goal": "No page repeats the frame or the heading of another",
+  "status": "implemented",
+  "acceptance": [
+    "Owner 2026-12-29: \"dont duplicate things, use bricks, dont repeat\"",
+    "Test: src/app/shared/UI/page-frame/page-frame.spec.ts and src/app/shared/UI/section-title/section-title.spec.ts; the look is unchanged",
+    "docs/ui-baseline.json counts 4 hand-built parts, 11 before; left: the header and three looks in src/styles.css"
+  ],
+  "resources": [
+    "src/app/**",
+    "docs/ui-baseline.json"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Built 2026-12-29.",
+    "reviewed": "2026-12-29",
+    "agentHours": 0
+  },
+  "prs": []
+}

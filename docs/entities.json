@@ -172,6 +172,11 @@
       "name": "StoreStatus",
       "file": "src/app/services/store.service.ts",
       "reason": "Whether the store has answered, which two shared screen parts show: app wiring, not a data concept"
+    },
+    {
+      "name": "SectionTitle",
+      "file": "src/app/shared/UI/section-title/section-title.ts",
+      "reason": "A shared screen part, not a data concept: the heading of a page's section"
     }
   ]
 }

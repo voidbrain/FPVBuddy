@@ -8,11 +8,9 @@
 >
   @for (group of categories(); track group.category) {
     <section>
-      <h2
-        class="font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-4 px-2 text-on-surface-variant"
-      >
+      <app-section-title>
         {{ i18n.t('warehouse.total', { category: i18n.name(group.category), ...group.totals }) }}
-      </h2>
+      </app-section-title>
       <div class="space-y-3">
         @for (spare of group.spares; track spare.id) {
           <bx-status-row

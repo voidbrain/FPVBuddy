@@ -12,6 +12,7 @@ import { BatteryRegistryService } from '../../services/battery-registry.service'
 import { LocaleService } from '../../services/locale.service';
 import { Header } from '../../shared/UI/header/header';
 import { PageFrame } from '../../shared/UI/page-frame/page-frame';
+import { SectionTitle } from '../../shared/UI/section-title/section-title';
 
 interface BatteryGroup {
   state: BatteryChargeState;
@@ -49,7 +50,7 @@ const GROUPS: Omit<BatteryGroup, 'batteries'>[] = [
 
 @Component({
   selector: 'app-batteries',
-  imports: [Header, PageFrame, RouterLink, BxStatusRow, BxBarChart],
+  imports: [Header, PageFrame, SectionTitle, RouterLink, BxStatusRow, BxBarChart],
   templateUrl: './batteries.html',
   styleUrl: './batteries.css',
 })
