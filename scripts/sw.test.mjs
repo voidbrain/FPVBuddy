@@ -1,3 +1,4 @@
+/* global URL, Response */
 // The service worker keeps the app opening in the field, also after an update (F-117-T05).
 // Runs the real public/sw.js in a fake worker scope: node --test scripts/sw.test.mjs
 import assert from 'node:assert/strict';

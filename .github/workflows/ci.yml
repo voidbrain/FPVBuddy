@@ -177,6 +177,11 @@ jobs:
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm run test:fonts
 
+      # project: the service worker shows the new build after an update and opens offline (F-117-T05); no browser needed
+      - name: Service worker updates and opens offline
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
+        run: npm run test:sw
+
       # project: axe pass on every main route, light and dark (F-020); fails on serious or critical violations. The same
       # runner Chrome as the fonts test: no browser download, nothing to cache
       - name: Accessibility (axe) in the browser
