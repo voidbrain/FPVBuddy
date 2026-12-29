@@ -3,7 +3,7 @@
   "open": 0,
   "note": "Survey of 2026-12-29 (F-117-T02): seven rules were open. Four got a check in tools/check-structure.mjs (npm run check:structure, tested by tools/check-structure.test.mjs): a spec beside each page and shared component, lazy routes, no literal colour outside src/fpvbuddy-theme.css, and each shared/UI folder and token named in the style guide. The eslint rule got a test of the config (the project's own tools are linted now). The source-owned backlog rule got a test of check:work. The outdated folder map is a map, not a rule; correcting its service list edits AGENTS.md, which needs a maintenance review a job cannot record (it reads the primary checkout). The primary-checkout rule is the owner's.",
   "rules": {
-    "14523978": {
+    "cbcf1d2a": {
       "rule": "**Page or UI component**: add under `src/app/pages/` or `src/app/shared/UI/` fol",
       "by": "check",
       "check": "check:structure",
