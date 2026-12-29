@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "parent": "F-117",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-117-T05",
+  "title": "An updated app opens, and opens offline or says it cannot",
+  "goal": "An updated app opens, and opens offline or says it cannot",
+  "status": "planned",
+  "acceptance": [
+    "Why: finding 1.",
+    "Acceptance: a test, failing first, installs the service worker, changes the build and opens `/`: the new page and its scripts load. A copy that already holds the old worker recovers by itself at the next opening. `/api/` and `/app/` are never answered from a copy. The offline start works or the documents stop promising it (see the proposal below).",
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 3
+  },
+  "prs": []
+}

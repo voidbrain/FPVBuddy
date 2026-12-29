@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.16.0",
+  "version": "15.0.0",
   "stacks": [
     "core",
     "angular"
@@ -88,7 +88,12 @@
     "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
     "docs/agents/parallel-work-tasks.md": "core/docs/agents/parallel-work-tasks.md",
     "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
-    "tools/worktree-sweep.mjs": "core/tools/worktree-sweep.mjs"
+    "tools/worktree-sweep.mjs": "core/tools/worktree-sweep.mjs",
+    "tools/ci-commands.mjs": "core/tools/ci-commands.mjs",
+    "tools/check-private.mjs": "core/tools/check-private.mjs",
+    "tools/rules-enforced.json": "core/tools/rules-enforced.json",
+    "tools/harness-files.json": "core/tools/harness-files.json",
+    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs"
   },
   "forked": {},
   "freshness": {
@@ -218,7 +223,8 @@
   },
   "audit": {
     "days": 7,
-    "enforce": true
+    "enforce": true,
+    "dependencies": "enforce"
   },
   "rules": {
     "agents": "AGENTS.md",
@@ -241,7 +247,12 @@
   "verification": {
     "enabled": true,
     "level": "records",
-    "records": ["docs/work/**", "docs/archive/**", "docs/audits/**", "docs/BACKLOG.md"],
+    "records": [
+      "docs/work/**",
+      "docs/archive/**",
+      "docs/audits/**",
+      "docs/BACKLOG.md"
+    ],
     "notRecords": []
   },
   "workItems": {
@@ -272,9 +283,10 @@
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
     "uiTokenMap": "src/fpvbuddy-theme.css",
     "uiReconciled": {
-      "version": "14.16.0",
-      "total": 0,
-      "previous": 0
+      "version": "15.0.0",
+      "total": 19,
+      "previous": 0,
+      "reason": "The check of 15.0.0 counts texts and looks that the one before did not count; nothing was built by hand since. The 19 are listed in docs/ui-baseline.json and can only become fewer"
     }
   },
   "coverage": {
@@ -295,5 +307,14 @@
     "skills": {
       "days": 30
     }
+  },
+  "mainWorkflows": [
+    "backlog-views.yml",
+    "ci.yml",
+    "maintenance.yml"
+  ],
+  "sourceSize": {
+    "maxLines": 600,
+    "exclude": []
   }
 }

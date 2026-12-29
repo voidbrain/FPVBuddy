@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "open": 7,
+  "rules": {
+    "14523978": {
+      "rule": "**Page or UI component**: add under `src/app/pages/` or `src/app/shared/UI/` fol",
+      "by": "open",
+      "step": "F-117-T02",
+      "note": "the route test of hobo 4447b994"
+    },
+    "41941726": {
+      "rule": "`src/app/pages/` holds routed page components; `src/app/shared/UI/` holds reusab",
+      "by": "open",
+      "step": "F-117-T02",
+      "note": "outdated: the list is behind: src/app/services also has store.service.ts and locale.service.ts; it is a map more than a rule"
+    },
+    "06beff96": {
+      "rule": "`eslint.config.mjs` and `npm run check:conventions` enforce TypeScript, Angular,",
+      "by": "open",
+      "step": "F-117-T02",
+      "note": "eslint.config.mjs: ignore only the files of .harness.json copied, as NERV, Grover and bricks do"
+    },
+    "bbbb6d3b": {
+      "rule": "Before any UI change (templates, styles, user-facing text) read the style guide ",
+      "by": "open",
+      "step": "F-117-T02",
+      "note": "a colour test: no hex or rgb outside src/fpvbuddy-theme.css; reading the guide stays unseen"
+    },
+    "5887fcdc": {
+      "rule": "A new token or shared component updates [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.m",
+      "by": "open",
+      "step": "F-117-T02",
+      "note": "docs-index test of bricks, shipped by the Harness: each selector of shared/UI and each @theme token stands in the guide"
+    },
+    "667a1f1c": {
+      "rule": "**A UI component or view**: first search the solution's shared UI library, 🧱 Br",
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "harness",
+      "like": "31e3ebe1"
+    },
+    "ffb9839e": {
+      "rule": "The primary checkout `~/Projects/NERV/FPVBuddy` runs the live MCP service: the L",
+      "by": "open",
+      "step": "F-117-T02",
+      "note": "the guard.mjs claude hook (primary-install) in .claude/settings.json, plus a permission block on git switch, edit and rm there"
+    },
+    "8d3b8f9b": {
+      "rule": "Backlog records are source-owned: edit `docs/work/records/<ID>.md` and the step ",
+      "by": "open",
+      "step": "F-117-T02",
+      "note": "checked by tools/work-items.mjs check, check-backlog.mjs (ci.yml check); its proof is not named"
+    }
+  },
+  "without": {
+    "c63a033c": "Said here in this project's own words: rule bbbb6d3b, answered below"
+  }
+}
