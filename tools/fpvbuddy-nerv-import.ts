@@ -35,7 +35,7 @@ export function importNervExport(dataDir: string, file: string, options: NervImp
   try {
     raw = JSON.parse(readFileSync(file, 'utf8'));
   } catch (error) {
-    throw new Error(`${file} is not a JSON file: ${(error as Error).message}`);
+    throw new Error(`${file} is not a JSON file: ${(error as Error).message}`, { cause: error });
   }
   const exported = parseNervExport(raw);
   const store = openFpvBuddyStore(dataDir);
