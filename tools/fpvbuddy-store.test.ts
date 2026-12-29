@@ -61,6 +61,29 @@ describe('FPVBuddy durable store (F-026)', () => {
     assert.equal(second.requests.get('req-2'), undefined);
   });
 
+  it('does not grow the journal when the storage alerts are read again and again (F-117-T03)', () => {
+    const dir = tempDir();
+    const store = openFpvBuddyStore(dir);
+    store.registry.register(battery);
+    const lines = () => readFileSync(join(dir, 'fpvbuddy.jsonl'), 'utf8').split('\n').length;
+    const before = lines();
+    for (let i = 0; i < 1000; i++) {
+      store.fallback.set({ lastReadAt: 1_000 + i, delivered: ['battery-3@x#0'], active: false });
+    }
+    assert.ok(lines() - before <= 3, 'the journal gained lines');
+    // A restart keeps the newest state, so the 30 minutes and the delivered reminders hold.
+    assert.deepEqual(openFpvBuddyStore(dir).fallback.get(), { lastReadAt: 1_999, delivered: ['battery-3@x#0'], active: false });
+  });
+
+  it('still opens a journal holding many old fallback lines, and the newest one counts', () => {
+    const dir = tempDir();
+    openFpvBuddyStore(dir).registry.register(battery);
+    for (let i = 0; i < 50; i++) {
+      appendFileSync(join(dir, 'fpvbuddy.jsonl'), JSON.stringify({ t: 'fallback', s: { lastReadAt: i, delivered: [], active: false } }) + '\n');
+    }
+    assert.equal(openFpvBuddyStore(dir).fallback.get()?.lastReadAt, 49);
+  });
+
   it('keeps nothing from a fleet transaction that failed', () => {
     const dir = tempDir();
     const first = openFpvBuddyStore(dir);
