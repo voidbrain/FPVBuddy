@@ -125,6 +125,11 @@
       "reason": "The shared page header (shared/UI), not a data concept"
     },
     {
+      "name": "StoreState",
+      "file": "src/app/shared/UI/store-state/store-state.ts",
+      "reason": "A shared screen part, not a data concept: what a page shows until its data is there"
+    },
+    {
       "name": "Footer",
       "file": "src/app/shared/UI/footer/footer.ts",
       "reason": "The shared page footer (shared/UI), not a data concept"

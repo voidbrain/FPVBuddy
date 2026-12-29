@@ -8,13 +8,8 @@
     {{ i18n.t('drone.back') }}
   </a>
 
-  @if (status() === 'unreachable') {
-    <bx-empty-state
-      [title]="i18n.t('store.unreachable')"
-      [hint]="i18n.t('store.unreachableHint')"
-    />
-  } @else if (status() === 'loading') {
-    <bx-empty-state [title]="i18n.t('store.loading')" [hint]="i18n.t('store.loadingHint')" />
+  @if (status() !== 'ready') {
+    <app-store-state [status]="status()" />
   } @else if (drone(); as d) {
     <h2 class="font-headline text-lg font-bold text-on-surface mt-4">
       {{ d.frame ? d.name + ' · ' + d.frame : d.name }}
