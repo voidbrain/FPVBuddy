@@ -93,7 +93,7 @@ Answered by the owner on 2026-12-29: the offline start stays, and what is noted 
     "detail": "Value: the page opens on a phone in the field. Cost: every build file must be cached and renewed, and it would show no data, because the data comes from the Mac. Without it the service worker can go, which is the smaller and safer repair of finding 1. Success: the app opens after every update; offline it opens or the documents no longer promise it.",
     "status": "accepted",
     "decided": "2026-12-29",
-    "step": "F-117-T05"
+    "evidence": "The offline start stays; notes in the field are sent later: F-117-T05, T12, T13"
   }
 ]
 ```
