@@ -1,4 +1,4 @@
-import { existsSync, fsyncSync, mkdirSync, openSync, readFileSync, truncateSync, writeSync } from 'node:fs';
+import { existsSync, fstatSync, fsyncSync, mkdirSync, openSync, readFileSync, truncateSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import {
@@ -33,6 +33,8 @@ type Entry =
 export interface RequestLog<T> {
   get(id: string): T | undefined;
   set(id: string, result: T): void;
+  /** F-117-T07: what `fn` changes and the request it records reach the journal in one write, or none of it does. */
+  together?<R>(fn: () => R): R;
 }
 
 /** F-013-T05: the storage reminder fallback's state, kept across restarts. */
@@ -192,10 +194,25 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string, options: OpenSto
 
   const fd = openSync(path, 'a', 0o600);
   let pending: Entry[] | undefined;
+  // F-117-T07: after a write that failed, memory holds a change the journal lacks. The journal is cut back to its last
+  // whole line and the store takes no further change: the restart replays only what was kept.
+  let failure: Error | undefined;
   const write = (entries: Entry[]) => {
+    if (failure) throw new Error(`The journal could not be written (${failure.message}); restart the service.`);
     if (entries.length === 0) return;
-    (options.writeSync ?? writeSync)(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
-    fsyncSync(fd);
+    const size = fstatSync(fd).size;
+    try {
+      (options.writeSync ?? writeSync)(fd, entries.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+      fsyncSync(fd);
+    } catch (error) {
+      failure = error as Error;
+      try {
+        truncateSync(path, size);
+      } catch {
+        // The next start drops a torn last line itself.
+      }
+      throw error;
+    }
   };
   const record = (entry: Entry) => (pending ? pending.push(entry) : write([entry]));
 
@@ -242,6 +259,17 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string, options: OpenSto
       },
     },
     requests: {
+      together: <R>(fn: () => R): R => {
+        const outer = pending === undefined;
+        if (outer) pending = [];
+        try {
+          const result = fn();
+          if (outer) write(pending!);
+          return result;
+        } finally {
+          if (outer) pending = undefined;
+        }
+      },
       get: (id) => requests.get(id),
       set: (id, result) => {
         record({ t: 'request', id, r: result });

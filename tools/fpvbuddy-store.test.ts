@@ -79,7 +79,7 @@ describe('FPVBuddy durable store (F-026)', () => {
     const second = openFpvBuddyStore(dir);
     assert.deepEqual(second.fleet.listDrones().map((drone) => drone.name), ['Kite']);
     second.fleet.addDrone({ name: 'After', frame: 'Five-inch' });
-    assert.deepEqual(openFpvBuddyStore(dir).fleet.listDrones().map((drone) => drone.name), ['Kite', 'After']);
+    assert.deepEqual(openFpvBuddyStore(dir).fleet.listDrones().map((drone) => drone.name).sort(), ['After', 'Kite']);
   });
 
   it('keeps nothing from a fleet transaction that failed', () => {

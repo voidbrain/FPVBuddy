@@ -134,15 +134,19 @@ export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {
   const docs = options.docs ?? new ManufacturerDocStore();
   // Results of applied writes by tool and requestId, shared by every request this handler serves (same lifetime as the registry).
   // B-011: keyed by tool too, so the same requestId on another write tool still applies.
-  const applied = options.requests ?? new Map<string, ToolResult>();
+  const applied: RequestLog<ToolResult> = options.requests ?? new Map<string, ToolResult>();
   const once = (tool: string, requestId: string, apply: () => ToolResult): ToolResult => {
     const key = `${tool}:${requestId}`;
     // A write journaled before B-011 kept the bare requestId: a retry of it after the update still applies once.
     const previous = applied.get(key) ?? applied.get(requestId);
     if (previous) return previous;
-    const outcome = apply();
-    if (!outcome.isError) applied.set(key, outcome);
-    return outcome;
+    // F-117-T07: the change and its request id are one journal write, so a stop never leaves one without the other.
+    const together = applied.together ? applied.together.bind(applied) : <R>(fn: () => R): R => fn();
+    return together(() => {
+      const outcome = apply();
+      if (!outcome.isError) applied.set(key, outcome);
+      return outcome;
+    });
   };
 
   const createServerInstance = () => {
