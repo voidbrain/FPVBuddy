@@ -21,7 +21,11 @@ export default tseslint.config(
       'test-results/**',
       'public/workers/**',
       'public/wasm/**',
-      'tools/**',
+      // the harness's copied tools (.harness.json "copied") are the template's to lint; the project's own tools are linted here
+      'tools/*.mjs',
+      '!tools/install-mcp-service.mjs',
+      '!tools/install-mcp-service.test.mjs',
+      '!tools/plain-controls.test.mjs',
       // project: build output of the framework-free FPV core package (npm run core:build)
       'src/fpv-core/dist/**',
     ],
@@ -39,6 +43,10 @@ export default tseslint.config(
         console: 'readonly',
       },
     },
+  },
+  {
+    files: ['tools/**/*.mjs'],
+    languageOptions: { globals: { process: 'readonly', URL: 'readonly', console: 'readonly' } },
   },
   {
     files: ['**/*.ts'],

@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { Batteries } from './pages/batteries/batteries';
 
 export const routes: Routes = [
   {
@@ -9,7 +8,7 @@ export const routes: Routes = [
   },
   {
     path: 'batteries',
-    component: Batteries,
+    loadComponent: () => import('./pages/batteries/batteries').then((m) => m.Batteries),
   },
   {
     path: 'batteries/:id',

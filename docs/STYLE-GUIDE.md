@@ -7,7 +7,7 @@ Colours, the text font and radii are 🧱 bricks tokens (`@voidbrain/bricks` `0.
 | Role | Tailwind name | Theme token | Value |
 |---|---|---|---|
 | Background | `background` | `--bx-surface` | `#121416` |
-| Surface containers | `surface-container-low`, `surface-container`, `-high`, `-highest` | `--fb-surface-container-low`, `--bx-surface-raised`, `--fb-surface-container-high`, `--fb-surface-container-highest` | `#1a1c1e`, `#1e2022`, `#282a2c`, `#333537` |
+| Surface containers | `surface-container-low`, `surface-container`, `surface-container-high`, `surface-container-highest` | `--fb-surface-container-low`, `--bx-surface-raised`, `--fb-surface-container-high`, `--fb-surface-container-highest` | `#1a1c1e`, `#1e2022`, `#282a2c`, `#333537` |
 | On surface / muted | `on-surface`, `on-surface-variant` | `--bx-text`, `--bx-text-muted` | `#e2e2e5`, `#c0c7d5` |
 | Primary | `primary`, `on-primary` | `--bx-accent` (and `--bx-focus`), `--bx-on-accent` | `#a3c9ff`, `#00315d` |
 | Primary container | `primary-container`, `on-primary-container` | `--fb-primary-container`, `--fb-on-primary-container` | `#1493ff`, `#002a51` |
@@ -50,7 +50,7 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Drawing (drone view) | 🧱 Bricks `BxBoardCard` (top view) and `BxWiringBoard` (wiring) in `pages/drone-view` (F-027-T02) | Read-only. Top view: a card per motor, arm and stack part; `red` (the danger token) with the word Damaged, `blue` with the word Replaced. Wiring: the word beside the part's name | The wiring board has no tone for a part until 🧱 Bricks:F-043-T04, so there only words say the state. The places of the wiring's parts (`place` in `drone-boards.ts`) repeat 🏗️ Blueprints' `web/src/app/drawing-boards.ts`, because the drawing's data has no places and Blueprints publishes no package |
 | Empty list | 🧱 Bricks `BxEmptyState` (F-008-T05) | Title and hint | — |
 | Controls (buttons, text inputs, LIVE label) | 🧱 Bricks `BxButton`, `BxInput`, `BxBadge` (`@voidbrain/bricks/components`, F-008-T03) | Buttons `primary` (send, start camera, describe), `secondary` (Live), `danger` (Stop Live); badge `danger` (LIVE) | Icons inside buttons stay the local Material Symbols font (`aria-hidden`; the button carries the name). A full-width action takes `block` (since `0.41.0`, 🧱 Bricks:F-009-T03); no page has one today: the vision panel that asked for it left with F-023-T02 |
-| Bottom navigation | 🧱 Bricks `BxNavBar` in `shared/UI/nav` (F-008-T09) | Batteries, Drones, Warehouse; the page you are on is marked, a battery's detail counts as Batteries | The fixed bottom position stays local. Bricks has no battery, drone or stock icon, so the icons are Material Symbols code points passed as text symbols (`.nav-symbols` adds the icon font after Inter) |
+| Bottom navigation | 🧱 Bricks `BxNavBar` in `shared/UI/nav` (F-008-T09), placed by `shared/UI/footer` | Batteries, Drones, Warehouse; the page you are on is marked, a battery's detail counts as Batteries | The fixed bottom position stays local. Bricks has no battery, drone or stock icon, so the icons are Material Symbols code points passed as text symbols (`.nav-symbols` adds the icon font after Inter) |
 
 ## Accessibility
 

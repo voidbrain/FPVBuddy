@@ -136,7 +136,9 @@ function replayJournal<T>(
       try {
         entry = parseEntry(line, allowed);
       } catch (error) {
-        throw new Error(`${JOURNAL_FILE} line ${index + 1} is not a valid change: ${(error as Error).message}`);
+        throw new Error(`${JOURNAL_FILE} line ${index + 1} is not a valid change: ${(error as Error).message}`, {
+          cause: error,
+        });
       }
       if (entry.t === 'request') requests.set(entry.id, entry.r as T);
       else if (entry.t === 'fallback') fallback = entry.s;

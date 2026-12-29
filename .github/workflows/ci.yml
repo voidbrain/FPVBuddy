@@ -146,6 +146,9 @@ jobs:
       - name: AGENTS conventions and unused exports
         run: npm run check:conventions
 
+      - name: Structure (specs, lazy routes, no literal colour, style guide index)
+        run: npm run check:structure
+
       - name: Lint
         run: npm run lint
 
