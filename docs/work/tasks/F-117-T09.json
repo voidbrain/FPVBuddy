@@ -19,7 +19,7 @@
   "id": "F-117-T09",
   "title": "Three small repairs",
   "goal": "Three small repairs",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Why: findings 6, 11, 12.",
     "Acceptance: a log date that is not a date is refused and changes nothing; the battery page shows its own title or the unused bindings are gone; ten snapshot checks leave no file open. A test for each, failing first.",
@@ -32,10 +32,15 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Built 2026-12-29 at agent speed: a bad log date is refused, the battery page no longer sets the header's missing title and subtitle, and the snapshot check opens the journal read-only. Each has its test, committed failing first; the battery page test runs in CI only (ng test did not start in the job's sandbox).",
     "reviewed": "2026-12-29",
-    "agentHours": 2
+    "agentHours": 0
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 196,
+      "note": "opened by NERV from coding/f-117-t09-49cabe60"
+    }
+  ]
 }

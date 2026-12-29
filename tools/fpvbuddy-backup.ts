@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, isAbsolute, join } from 'node:path';
-import { JOURNAL_FILE, openFpvBuddyStore } from './fpvbuddy-store.js';
+import { JOURNAL_FILE, openFpvBuddyStoreReadOnly } from './fpvbuddy-store.js';
 
 // F-016-T03 (plan: docs/decisions/data-backup.md): a nightly checked snapshot of the journal in
 // <data dir>/snapshots, the newest 7 kept, and the same file copied to each FPVBUDDY_BACKUP_DIRS folder.
@@ -31,12 +31,12 @@ function consistentCopy(dataDir: string): string {
   return text.slice(0, text.lastIndexOf('\n') + 1);
 }
 
-/** Replays the copy into a throwaway store: it throws with the line that is not a valid change. */
+/** Replays the copy into a throwaway read-only store, which keeps no file open: it throws with the line that is not a valid change. */
 function check(text: string): void {
   const dir = mkdtempSync(join(tmpdir(), 'fpvbuddy-snapshot-check-'));
   try {
     writeFileSync(join(dir, JOURNAL_FILE), text);
-    openFpvBuddyStore(dir);
+    openFpvBuddyStoreReadOnly(dir);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
