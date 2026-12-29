@@ -112,9 +112,9 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-019-T01 — The store tests remove their temporary folders (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -124,10 +124,17 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — The store tests remove their temporary folders | 0.25 h | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded |
-| 🟢 Small | **Total** | 0.25 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 0.25 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-019-t01"></a>B-019-T01 — The store tests remove their temporary folders | 0.25 h | 0 h | Completed | [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded; [PR #204](https://github.com/voidbrain/FPVBuddy/pull/204) derived closing 2026-12-29 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -136,7 +143,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-019-T01: [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded. — |
+| PR / evidence | Steps: B-019-T01: [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded; [PR #204](https://github.com/voidbrain/FPVBuddy/pull/204) derived closing 2026-12-29. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
