@@ -18,12 +18,14 @@ On the Mac:
 
 ```sh
 git clone --depth 1 https://github.com/voidbrain/FPVBuddy ~/Projects/NERV/previews/fpvbuddy/phone-look
-cd ~/Projects/NERV/previews/fpvbuddy/phone-look && npm ci
+cd ~/Projects/NERV/previews/fpvbuddy/phone-look && npm ci && npm run build
 echo "On the phone open http://$(ipconfig getifaddr en0):4280"
-npx ng serve --host 0.0.0.0 --port 4280
+node scripts/serve-dist.mjs 4280
 ```
 
-Expected: an address such as `http://192.168.1.20:4280`, then `Watch mode enabled`. If macOS asks whether node may accept incoming connections, allow it. If the address has no number, the Mac isn't on Wi-Fi.
+`npm start` would show "Store unreachable" on the phone: the real store is read only on the Mac itself. This serves the built app with the invented sample store instead.
+
+Expected: an address such as `http://192.168.1.20:4280`, then `Sample data served`. If macOS asks whether node may accept incoming connections, allow it. If the address has no number, the Mac isn't on Wi-Fi.
 
 On the phone, on the same Wi-Fi, open that address in the browser:
 
