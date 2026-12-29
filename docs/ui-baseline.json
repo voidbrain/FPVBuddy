@@ -10,7 +10,7 @@
     "tablist",
     "toolbar"
   ],
-  "total": 19,
+  "total": 16,
   "files": {
     "src/app/pages/batteries/batteries.html": {
       "copy": 2
@@ -31,7 +31,7 @@
       "header": 1
     },
     "src/styles.css": {
-      "look": 6
+      "look": 3
     }
   }
 }

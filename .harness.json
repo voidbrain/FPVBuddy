@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "15.0.0",
+  "version": "16.0.1",
   "stacks": [
     "core",
     "angular"
@@ -93,7 +93,10 @@
     "tools/check-private.mjs": "core/tools/check-private.mjs",
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
     "tools/harness-files.json": "core/tools/harness-files.json",
-    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs"
+    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs",
+    "tools/check-unused.mjs": "core/tools/check-unused.mjs",
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs",
+    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs"
   },
   "forked": {},
   "freshness": {
@@ -286,11 +289,16 @@
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
     "uiTokenMap": "src/fpvbuddy-theme.css",
     "uiReconciled": {
-      "version": "15.0.0",
-      "total": 19,
-      "previous": 0,
-      "reason": "The check of 15.0.0 counts texts and looks that the one before did not count; nothing was built by hand since. The 19 are listed in docs/ui-baseline.json and can only become fewer"
-    }
+      "version": "16.0.1",
+      "total": 16,
+      "previous": 19
+    },
+    "tokenFiles": [
+      "src/fpvbuddy-theme.css"
+    ],
+    "literalColours": [
+      "src/index.html"
+    ]
   },
   "coverage": {
     "summary": "coverage/FPVBuddy/coverage-summary.json",
@@ -319,5 +327,8 @@
   "sourceSize": {
     "maxLines": 600,
     "exclude": []
+  },
+  "overlap": {
+    "index": "~/.coordinator-index/index.sqlite"
   }
 }
