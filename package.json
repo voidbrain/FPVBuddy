@@ -67,7 +67,8 @@
     "check:conflict-markers": "node tools/check-conflict-markers.mjs",
     "check:overlap": "node tools/overlap.mjs",
     "new": "node tools/new.mjs",
-    "test:fonts": "node --test scripts/fonts.test.mjs",
+    "test:sw": "node --test scripts/sw.test.mjs",
+    "test:fonts":"node --test scripts/fonts.test.mjs",
     "test:axe": "node --test scripts/browser-choice.test.mjs scripts/launch-chrome.test.mjs scripts/axe.test.mjs"
   },
   "private": true,
