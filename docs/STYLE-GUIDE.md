@@ -43,6 +43,8 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 | Panel (header) | 🧱 Bricks `BxCard` in `shared/UI/header` (F-008-T04) | — | The fixed top position and the Material Symbols icon stay local |
 | Language switch | 🧱 Bricks `BxLanguageSwitch` in `shared/UI/header` (F-108-T03) | `DEFAULT_LANGUAGE_OPTIONS` (EN, IT); the group label comes from the catalogue (Language, Lingua) | — |
 | Loading and unreachable | 🧱 Bricks `BxEmptyState` in `shared/UI/store-state` | `status` of the store; shows nothing once it is `ready` | — |
+| Frame of a list page | `shared/UI/page-frame` | `status` of the store, `empty` with its title and hint; the page's sections go inside | — |
+| Section title | `shared/UI/section-title` | The text inside; `level` 2 or 3, `tone` a text colour class, `id` | — |
 | Item row (battery) | 🧱 Bricks `BxStatusRow` in `pages/batteries` (F-008-T05) | Tones `ok` (charged), `info` (stored), `warn` (discharged), `neutral` (retired) | The row link (`<a>` around the row) and the section headings stay local |
 | Item row (drone part, crash, log entry) | 🧱 Bricks `BxStatusRow` in `pages/drones` (F-011-T04, F-029-T03) | Part tones `ok` (installed), `danger` (damaged), `neutral` (removed); crash rows `warn` with the word Crash; log rows name the kind (Check `info`, Repair `accent`, Note `neutral`), detail date and part | The section headings (drone name and frame, Log, Recent crashes) stay local |
 | Item row (spare) | 🧱 Bricks `BxStatusRow` in `pages/warehouse` (F-011-T04) | Tones `ok` (In stock), `warn` (Used only), `danger` (None left) | The category headings with new and used totals stay local |
