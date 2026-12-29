@@ -1,1 +1,13 @@
-{}
+{
+  "wiring_answer": "The wiring cases (wiring-*) already test the answer a model gives from sources; the model is not asked to pick this tool, the service calls it itself.",
+  "blackbox_report": "Takes a blackbox log as input, up to a size limit; a prompt cannot carry one, so a model choice on it cannot be scored here. The tool's own test covers it.",
+  "list_storage_alerts": "Read by the service's own 21:00 reminder, not chosen by a model from a phrase; its own test covers it.",
+  "list_drones": "Listed in the fleet cases' tool list, but a phrase that needs only the list has no case yet: it needs a model run to fix the expected answer.",
+  "record_battery_cycle": "A write like record_battery_resistance, with no case yet: it needs Italian and English phrases and a model run to fix the expected answer.",
+  "add_drone_like": "A write with no case yet: it needs Italian and English phrases and a model run to fix the expected answer.",
+  "set_drone_colour": "A write with no case yet: it needs Italian and English phrases and a model run to fix the expected answer.",
+  "import_build": "A write that takes a whole build as input; a prompt cannot carry one, so a model choice on it cannot be scored here. The tool's own test covers it.",
+  "add_doc": "A write that takes a whole manufacturer document as input; a prompt cannot carry one, so a model choice on it cannot be scored here. The tool's own test covers it.",
+  "list_drone_log": "A read with no case yet: it needs Italian and English phrases and a model run to fix the expected answer.",
+  "add_drone_log": "A write with no case yet: it needs Italian and English phrases and a model run to fix the expected answer."
+}

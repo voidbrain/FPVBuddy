@@ -50,6 +50,12 @@
       "by": "open",
       "step": "F-117-T02",
       "note": "checked by tools/work-items.mjs check, check-backlog.mjs (ci.yml check); its proof is not named"
+    },
+    "07079d94": {
+      "rule": "**An MCP tool**: four places change together: the tool in `tools/fpvbuddy-mcp.ts",
+      "by": "check",
+      "check": "mcp:test",
+      "proof": "tools/fpvbuddy-mcp.test.ts"
     }
   },
   "without": {
