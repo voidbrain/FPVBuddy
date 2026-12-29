@@ -35,7 +35,7 @@ type Entry =
 export interface RequestLog<T> {
   get(id: string): T | undefined;
   set(id: string, result: T): void;
-  /** F-117-T07: what `fn` changes and the request it records reach the journal in one write, or none of it does. */
+  /** F-117-T07: what `fn` changes and the request it records reach the journal in one write. */
   together?<R>(fn: () => R): R;
 }
 
@@ -87,11 +87,8 @@ function parseEntry(line: string, allowed: Record<Kind, Set<string>>): Entry {
     return { t: 'import', key: entry['key'] };
   }
   if (entry['t'] === 'fallback') {
-    const state = entry['s'] as Record<string, unknown> | null;
-    if (typeof state !== 'object' || state === null || typeof state['lastReadAt'] !== 'number' || !Array.isArray(state['delivered']) || typeof state['active'] !== 'boolean') {
-      throw new Error('bad fallback entry');
-    }
-    return { t: 'fallback', s: entry['s'] as StorageReminderFallbackState };
+    if (!isFallbackState(entry['s'])) throw new Error('bad fallback entry');
+    return { t: 'fallback', s: entry['s'] };
   }
   const kind = entry['t'];
   if (typeof kind !== 'string' || !Object.hasOwn(allowed, kind)) throw new Error('unknown kind');
@@ -154,13 +151,20 @@ function replayJournal<T>(
   return { requests, fallback, imported };
 }
 
+function isFallbackState(value: unknown): value is StorageReminderFallbackState {
+  if (typeof value !== 'object' || value === null) return false;
+  const state = value as Record<string, unknown>;
+  return typeof state['lastReadAt'] === 'number' && Array.isArray(state['delivered']) && typeof state['active'] === 'boolean';
+}
+
+/** Undefined for a missing or damaged file: a reminder's memory must never keep the service from starting. */
 function readFallbackFile(path: string): StorageReminderFallbackState | undefined {
-  if (!existsSync(path)) return undefined;
-  const state = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown> | null;
-  if (typeof state !== 'object' || state === null || typeof state['lastReadAt'] !== 'number' || !Array.isArray(state['delivered']) || typeof state['active'] !== 'boolean') {
-    throw new Error(`${FALLBACK_FILE} is not a valid fallback state`);
+  try {
+    const state: unknown = JSON.parse(readFileSync(path, 'utf8'));
+    return isFallbackState(state) ? state : undefined;
+  } catch {
+    return undefined;
   }
-  return state as unknown as StorageReminderFallbackState;
 }
 
 /** Opens the journal read-only without creating files, truncating torn lines, or allowing writes (F-114-T01). */
@@ -239,11 +243,15 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string, options: OpenSto
         if (key === 'transaction') {
           return (fn: () => unknown) => {
             const outer = pending === undefined;
-            if (outer) pending = [];
+            const batch = (pending ??= []);
+            const start = batch.length;
             try {
               const result = (value as (fn: () => unknown) => unknown).call(target, fn);
-              if (outer) write(pending!);
+              if (outer) write(batch);
               return result;
+            } catch (error) {
+              batch.length = start; // memory was rolled back, so a request around this must not write it either
+              throw error;
             } finally {
               if (outer) pending = undefined;
             }
@@ -275,14 +283,14 @@ export function openFpvBuddyStore<T = unknown>(dataDir: string, options: OpenSto
     },
     requests: {
       together: <R>(fn: () => R): R => {
-        const outer = pending === undefined;
-        if (outer) pending = [];
+        if (pending) return fn();
+        const batch = (pending = []) as Entry[];
         try {
-          const result = fn();
-          if (outer) write(pending!);
-          return result;
+          return fn();
         } finally {
-          if (outer) pending = undefined;
+          // Also after an error: what was changed outside a transaction stays in memory, so the journal needs it.
+          pending = undefined;
+          write(batch);
         }
       },
       get: (id) => requests.get(id),

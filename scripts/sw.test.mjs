@@ -1,4 +1,4 @@
-/* global URL, Response */
+/* global URL, Response, performance, setTimeout, clearTimeout */
 // The service worker keeps the app opening in the field, also after an update (F-117-T05).
 // Runs the real public/sw.js in a fake worker scope: node --test scripts/sw.test.mjs
 import assert from 'node:assert/strict';
@@ -92,17 +92,19 @@ async function startWorker(site, caches) {
 }
 
 const build1 = {
-  '/': '<script src="main-AAAAAAAA.js">',
-  '/main-AAAAAAAA.js': 'build 1',
-  '/chunk-AAAAAAAA.js': 'drones page 1',
+  '/': '<script src="main-AA1a-_aA.js">',
+  '/main-AA1a-_aA.js': 'build 1',
+  '/chunk-DO-W1pT-.js': 'drones page 1',
   '/media/inter-AAAAAAAA.woff2': 'font',
+  '/assets/Symbols-Variable.woff2': 'icons 1',
   '/manifest.json': '{}',
 };
 const build2 = {
-  '/': '<script src="main-BBBBBBBB.js">',
-  '/main-BBBBBBBB.js': 'build 2',
-  '/chunk-BBBBBBBB.js': 'drones page 2',
+  '/': '<script src="main-Bb2b-_bB.js">',
+  '/main-Bb2b-_bB.js': 'build 2',
+  '/chunk-DC3M1d1Y.js': 'drones page 2',
   '/media/inter-AAAAAAAA.woff2': 'font',
+  '/assets/Symbols-Variable.woff2': 'icons 2',
   '/manifest.json': '{}',
 };
 
@@ -120,8 +122,11 @@ test('with a signal too weak to answer, the copy opens after a short wait', asyn
   const worker = await startWorker(site, makeCaches());
   site.network = 'silent';
   assert.equal(await worker.open('/warehouse'), build1['/']);
-  assert.equal(await worker.ask('/main-AAAAAAAA.js'), 'build 1');
   assert.equal(await worker.ask('/manifest.json'), '{}');
+  // The build's own files wait for nothing: a page loads several one after the other.
+  const start = performance.now();
+  for (let i = 0; i < 20; i++) await worker.ask('/chunk-DO-W1pT-.js');
+  assert.ok(performance.now() - start < 300, 'a build file waited for the network');
 });
 
 // An update of FPVBuddy leaves sw.js as it is, so the browser installs nothing again: the same worker goes on.
@@ -133,7 +138,8 @@ test('after an update the running worker shows the new build and keeps the whole
   assert.equal(await worker.open(), build2['/']);
   site.network = 'down';
   assert.equal(await worker.open('/drones'), build2['/']);
-  assert.equal(await worker.ask('/chunk-BBBBBBBB.js'), 'drones page 2');
+  assert.equal(await worker.ask('/chunk-DC3M1d1Y.js'), 'drones page 2');
+  assert.equal(await worker.ask('/assets/Symbols-Variable.woff2'), 'icons 2');
   assert.deepEqual(caches.paths(), [...Object.keys(build2), LIST].sort(), 'the old build is gone');
 });
 
@@ -141,11 +147,11 @@ test('an update cut off halfway leaves the old build whole', async () => {
   const site = makeSite(build1);
   const worker = await startWorker(site, makeCaches());
   site.files = makeSite(build2).files;
-  delete site.files['/chunk-BBBBBBBB.js'];
+  delete site.files['/chunk-DC3M1d1Y.js'];
   assert.equal(await worker.open(), build2['/']);
   site.network = 'down';
   assert.equal(await worker.open(), build1['/']);
-  assert.equal(await worker.ask('/chunk-AAAAAAAA.js'), 'drones page 1');
+  assert.equal(await worker.ask('/chunk-DO-W1pT-.js'), 'drones page 1');
 });
 
 test('a phone with no room left for the copy still shows what the network answers', async () => {
@@ -153,7 +159,7 @@ test('a phone with no room left for the copy still shows what the network answer
   caches.full = true;
   const worker = await startWorker(makeSite(build1), caches);
   assert.equal(await worker.open(), build1['/']);
-  assert.equal(await worker.ask('/main-AAAAAAAA.js'), 'build 1');
+  assert.equal(await worker.ask('/main-AA1a-_aA.js'), 'build 1');
 });
 
 test('a copy holding the old worker recovers: stale cache entries are dropped at activation', async () => {

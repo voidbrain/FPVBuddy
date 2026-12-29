@@ -9,5 +9,6 @@
   "import_build": "A write that takes a whole build as input; a prompt cannot carry one, so a model choice on it cannot be scored here. The tool's own test covers it.",
   "add_doc": "A write that takes a whole manufacturer document as input; a prompt cannot carry one, so a model choice on it cannot be scored here. The tool's own test covers it.",
   "list_drone_log": "A read with no case yet: it needs Italian and English phrases and a model run to fix the expected answer.",
-  "add_drone_log": "A write with no case yet: it needs Italian and English phrases and a model run to fix the expected answer."
+  "add_drone_log": "A write with no case yet: it needs Italian and English phrases and a model run to fix the expected answer.",
+  "record_part_repair": "A write with no case yet: it needs Italian and English phrases and a model run to fix the expected answer."
 }

@@ -28,6 +28,7 @@ import {
   droneListSurface,
   spareListSurface,
 } from './fpvbuddy-surfaces.js';
+import { reject, validRequest } from './fpvbuddy-mcp-host.js';
 import { createSnapshotSchedule, resolveBackupDirs } from './fpvbuddy-backup.js';
 import { BUILD_STAMP, createBuildCheck, readBuildStamp } from './fpvbuddy-build-check.js';
 import { openFpvBuddyStore, resolveDataDir, type FallbackLog, type RequestLog } from './fpvbuddy-store.js';
@@ -81,46 +82,6 @@ export function tickStorageReminderFallback(options: FpvBuddyMcpOptions): void {
   const { state: next, lines } = storageReminderFallbackTick(state, alerts, now, options.timeZone);
   if (next !== state || !options.fallback.get()) options.fallback.set(next);
   lines.forEach(options.showLine);
-}
-
-function normalizedHost(value: string | string[] | undefined): string | undefined {
-  if (typeof value !== 'string') return undefined;
-  try {
-    const parsed = new URL(`http://${value}`);
-    if (parsed.username || parsed.password) return undefined;
-    return parsed.hostname.toLowerCase();
-  } catch {
-    return undefined;
-  }
-}
-
-function reject(response: ServerResponse, status: number, message: string): void {
-  response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
-  response.end(JSON.stringify({ error: message }));
-}
-
-export function isAllowedMcpRequest(hostHeader: string | string[] | undefined, origin: string | string[] | undefined, allowedHost: string): boolean {
-  const host = normalizedHost(hostHeader);
-  if (!host || host !== allowedHost.toLowerCase()) return false;
-
-  if (origin === undefined) return true;
-  if (typeof origin !== 'string') return false;
-  try {
-    const parsed = new URL(origin);
-    return (
-      !parsed.username &&
-      !parsed.password &&
-      parsed.protocol === 'https:' &&
-      parsed.hostname.toLowerCase() === allowedHost.toLowerCase() &&
-      parsed.port === ''
-    );
-  } catch {
-    return false;
-  }
-}
-
-function validRequest(request: IncomingMessage, allowedHost: string): boolean {
-  return isAllowedMcpRequest(request.headers.host, request.headers.origin, allowedHost);
 }
 
 export function createFpvBuddyMcpHandler(options: FpvBuddyMcpOptions) {

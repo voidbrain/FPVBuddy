@@ -183,7 +183,7 @@ jobs:
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm run test:fonts
 
-      # project: the service worker shows the new build after an update and opens offline (F-117-T05); no browser needed
+      # project: the service worker shows the new build after an update and opens offline (F-117-T05), the second in the runner's Chrome
       - name: Service worker updates and opens offline
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm run test:sw
