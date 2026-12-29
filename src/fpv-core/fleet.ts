@@ -223,6 +223,17 @@ export function normalizePosition(raw: string): string {
   return value;
 }
 
+/** An ISO date (2026-06-08) or date and time (2026-06-08T10:00:00.000Z) that exists on the calendar. */
+function isRealDate(value: string): boolean {
+  const match =
+    /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/.exec(
+      value,
+    );
+  if (!match || Number.isNaN(Date.parse(value))) return false;
+  const day = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return day.toISOString().slice(0, 10) === `${match[1]}-${match[2]}-${match[3]}`;
+}
+
 /**
  * One part from a spoken name such as "left front arm", "front-left arm", "M4 arm" or "braccio
  * anteriore sinistro": its category and corner. Undefined without an arm, motor or prop word, or
@@ -1879,6 +1890,7 @@ export class FleetStore {
     }
     const part = input.part?.trim() || undefined;
     const date = input.date?.trim() || this.now();
+    if (!isRealDate(date)) throw new Error(`Log date is not a date: ${date}`);
     const entry: DroneLogEntry = {
       id: this.createId('log'),
       droneId: drone.id,
