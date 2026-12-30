@@ -63,6 +63,10 @@
     {
       "pr": 156,
       "note": "backlog refresh 2026-12-22"
+    },
+    {
+      "pr": 219,
+      "note": "the owner's no and the new drawing"
     }
   ],
   "ownerLink": "docs/acceptance/screens-2026-12-22.md#f-025-t04-resistance-chart"
