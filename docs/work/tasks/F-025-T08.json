@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-025-T08",
+  "parent": "F-025",
+  "title": "Theme: a yellow and a red that can be told apart",
+  "goal": "Late and too long never look the same",
+  "status": "planned",
+  "acceptance": [
+    "Today --bx-warn (#ffb3ae) and --bx-danger (#ffb4ab) are the same pink: a colour difference of 0.5, where 15 is the least the eye tells apart",
+    "A test, failing first: warn, danger and ok differ enough from each other, and each reads at 4.5:1 on the surfaces",
+    "The series colours the theme does not set (teal, pink) get dark values; today they fall back to the light ones",
+    "Before and after pictures of every page that shows a warning or a danger; docs/STYLE-GUIDE.md in the same change"
+  ],
+  "dependsOn": [
+    "F-025-T05"
+  ],
+  "resources": [
+    "src/fpvbuddy-theme.css",
+    "docs/STYLE-GUIDE.md",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "angular",
+    "ui"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "A few tokens, one test and the pictures of four pages. Estimated 2026-12-30. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "bricks-adoption"
+  ]
+}

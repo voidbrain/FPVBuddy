@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-025-T10",
+  "parent": "F-025",
+  "title": "Page: charged, stored and discharged over time",
+  "goal": "The owner sees how long and how often a battery stays charged or empty",
+  "status": "planned",
+  "acceptance": [
+    "As drawn in docs/design/F-025: one line on three levels that goes green, yellow, red; four figures above it; the same choice of time as the resistance chart",
+    "Drawn by 🧱 Bricks' state line from the release that has it; nothing drawn by hand here",
+    "Pressing or pointing at a stretch says the state, from when to when, and how long; keyboard, touch and axe pass",
+    "A side-by-side picture with the drawing at 390 px and on a computer"
+  ],
+  "dependsOn": [
+    "F-025-T06",
+    "F-025-T09"
+  ],
+  "resources": [
+    "src/app/**",
+    "docs/design/F-025/**",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "angular",
+    "ui"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "One page section on a finished part, two languages, pictures. Estimated 2026-12-30, without the wait for Bricks. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "category": "code",
+  "areas": [
+    "bricks-adoption"
+  ]
+}

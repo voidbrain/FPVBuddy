@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-025-T05",
+  "parent": "F-025",
+  "title": "Owner: is the battery page right as drawn?",
+  "goal": "The owner agrees the picture before any code",
+  "status": "planned",
+  "acceptance": [
+    "The owner looks at docs/design/F-025/battery-over-time.md and answers its three questions; each has a recommendation",
+    "The agent records the answers here; on a yes the record's `mock` names the pictures and the page"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/design/F-025/**",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "The answer in chat, recorded here with its date"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "One page with two pictures and three questions. Estimated 2026-12-30. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "areas": [
+    "bricks-adoption"
+  ],
+  "ownerLink": "docs/design/F-025/battery-over-time.md",
+  "prs": [
+    {
+      "pr": 219,
+      "note": "recorded"
+    }
+  ]
+}
