@@ -19,7 +19,7 @@
   "id": "F-117-T18",
   "title": "Tidy two steps",
   "goal": "B-012-T03 is ready; the goal of F-008-T08 says what is true now",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "B-012-T03 is ready; the goal of F-008-T08 says what is true now.",
     "Finding audit-2026-12-29-14 of docs/audits/2026-12-29-periodic-audit.md."
@@ -37,5 +37,11 @@
     "basis": "Estimated 2026-12-29. Not a measurement.",
     "reviewed": "2026-12-29",
     "agentHours": 0.25
-  }
+  },
+  "prs": [
+    {
+      "pr": 213,
+      "note": "opened by NERV from coding/f-117-t18-aa4fd087"
+    }
+  ]
 }

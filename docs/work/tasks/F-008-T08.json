@@ -3,7 +3,7 @@
   "id": "F-008-T08",
   "parent": "F-008",
   "title": "Owner: look at FPVBuddy on bricks on the phone",
-  "goal": "The owner checks the batteries page, the shell, vision and LLM panels in the installed app",
+  "goal": "The owner checks the Batteries, battery, Drones and Warehouse pages and the shell in the installed app (the vision and LLM panels left the app with F-023-T02)",
   "status": "planned",
   "acceptance": [
     "The owner says it looks right, or lists what differs; differences become steps or records"
