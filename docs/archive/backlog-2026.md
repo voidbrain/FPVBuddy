@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 3 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 4 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 3 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1837,6 +1837,42 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-019
+
+**The store tests leave their temporary folders**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #184 merged on green CI: the store tests remove their folders, also when a test fails.
+
+| | |
+|---|---|
+| **Issue** | `tools/fpvbuddy-store.test.ts` makes an `fpvbuddy-store-*` folder per test in the temporary folder and removes none of them: 883 older than two days on the owner's Mac on 2026-12-23. |
+| **Reproduce** | Count `fpvbuddy-store-*` in the temporary folder, run the test file, count again. |
+| **Check** | After the test file has ended the temporary folder holds no new `fpvbuddy-store-*` folder, also when a test fails. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #184 merged on green CI: the store tests remove their folders, also when a test fails. 2026-12-23: opened; first step B-019-T01. 2026-12-27: B-019-T01 implemented, evidence in the step.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
 
 </details>
 
