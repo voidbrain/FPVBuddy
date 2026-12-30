@@ -1,0 +1,50 @@
+{
+  "audit-baseline": {},
+  "axe-per-route": {
+    "scripts/axe.test.mjs": 1
+  },
+  "bounded-tests": {
+    "package.json": 6
+  },
+  "broad-claim": {
+    "docs/work/tasks/F-008-T08.json": 1,
+    "docs/work/tasks/F-009-T04.json": 1,
+    "docs/work/tasks/F-010-T09.json": 1,
+    "docs/work/tasks/F-011-T05.json": 1,
+    "docs/work/tasks/F-016-T04.json": 1,
+    "docs/work/tasks/F-016-T05.json": 1,
+    "docs/work/tasks/F-117-T11.json": 1,
+    "docs/work/tasks/F-117-T13.json": 1
+  },
+  "doc-length": {},
+  "doc-shipped-only": {},
+  "effect-reads-first": {},
+  "full-marker": {},
+  "impact-page": {},
+  "length-unit": {},
+  "mock-named": {},
+  "mock-owner-check": {},
+  "one-run-per-head": {},
+  "outside-skill-command": {},
+  "own-folder-path": {},
+  "page-after-code": {},
+  "planner-step": {},
+  "printed-token": {},
+  "record-links": {
+    "docs/work/records/F-010.md": 1
+  },
+  "record-size": {
+    "docs/work/records/F-009.md": 1,
+    "docs/work/records/F-025.md": 54
+  },
+  "root-service": {
+    "src/app/services/battery-registry.service.ts": 1,
+    "src/app/services/fleet.service.ts": 1,
+    "src/app/services/locale.service.ts": 1,
+    "src/app/services/store.service.ts": 1
+  },
+  "skill-source": {},
+  "step-area": {},
+  "template-forms": {},
+  "two-way-model": {}
+}
