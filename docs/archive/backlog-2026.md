@@ -1850,7 +1850,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #184 merged on green CI: the store tests remove their folders, also when a test fails.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #184 merged on green CI: the store tests remove their folders, also when a test fails. Test: tools/fpvbuddy-store-temp.test.ts.
 
 | | |
 |---|---|
@@ -1861,7 +1861,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #184 merged on green CI: the store tests remove their folders, also when a test fails. 2026-12-23: opened; first step B-019-T01. 2026-12-27: B-019-T01 implemented, evidence in the step.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #184 merged on green CI: the store tests remove their folders, also when a test fails. Test: tools/fpvbuddy-store-temp.test.ts. 2026-12-23: opened; first step B-019-T01. 2026-12-27: B-019-T01 implemented, evidence in the step.
 
 **Estimates:** No remaining effort.
 
