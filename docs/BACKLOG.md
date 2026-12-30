@@ -440,7 +440,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | `bricks:F-043-T04` | — | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-027-T05 — Damaged and replaced parts in colour on the drone view's wiring (Planned).
 
@@ -452,10 +452,10 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-027-t05"></a>F-027-T05 — Damaged and replaced parts in colour on the drone view's wiring | — | 0 h | 0.5 h | Planned | `bricks:F-043-T04` | — | fleet-and-mcp | [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded |
-| 🟢 Small | **Total** | 6 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 4 of 5 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-027-t05"></a>F-027-T05 — Damaged and replaced parts in colour on the drone view's wiring | — | 0 h | 0.5 h | Planned | fleet-and-mcp | [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded; [PR #217](https://github.com/voidbrain/FPVBuddy/pull/217) records its met prerequisites |
+| 🟢 Small | **Total** | 6 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 4 of 5 completed | | |
 
 <details><summary>Done steps (4)</summary>
 
@@ -475,7 +475,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02; [PR #142](https://github.com/voidbrain/FPVBuddy/pull/142) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward · F-027-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-027-T05: [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded. — |
+| PR / evidence | Steps: F-027-T01: [PR #97](https://github.com/voidbrain/FPVBuddy/pull/97) implemented; started by a NERV API job · F-027-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #133](https://github.com/voidbrain/FPVBuddy/pull/133) checked in queue QA3: waits on Blueprints F-005-T02; [PR #142](https://github.com/voidbrain/FPVBuddy/pull/142) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-027-T03: [PR #79](https://github.com/voidbrain/FPVBuddy/pull/79) planned; [PR #103](https://github.com/voidbrain/FPVBuddy/pull/103) implemented; started by a NERV API job, reworked by a steward · F-027-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-027-T05: [PR #185](https://github.com/voidbrain/FPVBuddy/pull/185) recorded; [PR #217](https://github.com/voidbrain/FPVBuddy/pull/217) records its met prerequisites. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |
