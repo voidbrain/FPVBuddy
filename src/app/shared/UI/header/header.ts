@@ -11,4 +11,6 @@ import { LocaleService } from '../../../services/locale.service';
 export class Header {
   protected readonly i18n = inject(LocaleService);
   protected readonly languages = DEFAULT_LANGUAGE_OPTIONS;
+  // Material Symbols' leaderboard by code point, drawn as the route bar draws its icons.
+  protected readonly icon = '\uf20c';
 }

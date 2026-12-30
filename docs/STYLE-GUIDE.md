@@ -40,7 +40,7 @@ The parts live in `src/app/shared/UI/`; the Bricks mapping below names each one'
 
 | Family | Shared part | Sizes or variants | Local exceptions (reason) |
 |---|---|---|---|
-| Panel (header) | 🧱 Bricks `BxCard` in `shared/UI/header` (F-008-T04) | — | The fixed top position and the Material Symbols icon stay local |
+| Panel (header) | 🧱 Bricks `BxCard` in `shared/UI/header` (F-008-T04) | — | The fixed top position and the Material Symbols icon (by code point, class `nav-symbols`) stay local |
 | Language switch | 🧱 Bricks `BxLanguageSwitch` in `shared/UI/header` (F-108-T03) | `DEFAULT_LANGUAGE_OPTIONS` (EN, IT); the group label comes from the catalogue (Language, Lingua) | — |
 | Loading, unreachable and last read | 🧱 Bricks `BxEmptyState` and `BxAlert` in `shared/UI/store-state` | `status` of the store; shows nothing once it is `ready`. `last-read`: a `warn` alert, "Not connected" with the day and time of the reading, that stays under the header while the page scrolls (F-117-T12) | — |
 | Copy on this device | 🧱 Bricks `BxButton` and `BxDialog` in `shared/UI/device-copy`, at the foot of `page-frame` (F-117-T12) | Shown while there is a copy; asks before it deletes, then says so where the focus goes on | `[&>dialog]:m-auto` on the dialog: Tailwind's reset takes away the browser's margin that centres it |
