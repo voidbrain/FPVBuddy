@@ -6,7 +6,8 @@
   "goal": "The owner's real list is in FPVBuddy and matches the paper list",
   "status": "planned",
   "acceptance": [
-    "The owner's list of 2026-11-29 is kept private on the Mac (never in git) and imported through the core's import once F-010-T06 to T08 are in; the owner compares the result with the list (counts, places, ordered UV filter, printed feet by side and colour) and the differences are fixed or recorded"
+    "The owner's list of 2026-11-29 is kept private on the Mac (never in git) and imported through the core's import once F-010-T06 to T08 are in; the owner compares the result with the list (counts, places, ordered UV filter, printed feet by side and colour) and the differences are fixed or recorded",
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer; its result is recorded here from that one answer. The steps themselves: docs/acceptance/spares-import.md"
   ],
   "dependsOn": [
     "F-010-T07",
@@ -37,7 +38,7 @@
     "ownerKind": "procedure"
   },
   "category": "owner-check",
-  "ownerLink": "docs/acceptance/spares-import.md",
+  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer",
   "prs": [
     {
       "pr": 46,

@@ -2,19 +2,21 @@
   "version": 1,
   "id": "F-013-T05",
   "parent": "F-013",
-  "title": "Show storage reminders when NERV stops reading them",
+  "title": "The phone's app shows the storage reminders that NERV stopped reading",
   "goal": "A stopped NERV no longer silences FPVBuddy's storage reminders",
-  "status": "implemented",
+  "status": "planned",
   "acceptance": [
     "Proposal 11 of 🚦 Coordinator:F-018-T03 (docs/proposals/alert-contract-side-changes.md), accepted. Owner 2026-12-14 in 🚦 Coordinator:F-018-T03: \"alert-contract ok\" (to \"ok alerts = all the recommendations, with yes on 4 and 5\"). Issue: FPVBuddy's storage reminders reach the owner only through NERV, so a stopped NERV silences them.",
     "Check: FPVBuddy stores lastReadAt durably on each successful list_storage_alerts call; after 30 minutes without one, the app shows the open storage reminders itself at the next 21:00, with no notice at night (they are minor); one line when reads return; an unread reminder is never dropped; tests with a fake clock",
     "2026-12-16, kept implemented (closing sweep): #121 merged green, and the tick runs every minute in startFpvBuddyMcpServer (tools/fpvbuddy-mcp.ts). The reminders go only to the service log as 'storage reminder: ...' lines (docs/mcp-tools.md). That is an agent assumption, and the acceptance says the app shows them; it needs confirming (or moving into the app) before close",
     "2026-12-21, kept implemented (closing sweep): owner check: the reminders still reach only the service log, and the acceptance says the app shows them; the owner confirms the log is enough or the work moves into the app",
     "2026-12-22, kept implemented (#156): the code is done; the open point is the owner's and is now marked as a decision, with its three answers on the linked page",
-    "2026-12-26, read on main: the step stays open. Left: The owner picks where a missed reminder shows: log, mac or app (docs/decisions/battery-storage-alerts.md, \"Open for the owner\")."
+    "2026-12-26, read on main: the step stays open. Left: The owner picks where a missed reminder shows: log, mac or app (docs/decisions/battery-storage-alerts.md, \"Open for the owner\").",
+    "2026-12-30, answered by the owner in chat: \"18. fpv buddy will be a server + client (native or pwa) on phone. so why notif on mac?\" (question 19 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md, which proposed a Mac notification). So `app`, not `mac`: the reminder shows on the phone, in FPVBuddy's own app. It waits for F-118-T02, which lets the app read the service. Until then a missed reminder stays in the service's log. Failing test first: with NERV silent for 30 minutes the app shows the open reminders, once each"
   ],
   "dependsOn": [
-    "F-013-T04"
+    "F-013-T04",
+    "F-118-T02"
   ],
   "resources": [
     "AGENTS.md"
@@ -31,12 +33,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0,
-    "ownerHours": 0.25,
-    "ownerKind": "decision"
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.5
   },
   "category": "code",
   "prs": [
@@ -63,6 +63,5 @@
   ],
   "areas": [
     "fleet-and-mcp"
-  ],
-  "ownerLink": "docs/decisions/battery-storage-alerts.md#open-for-the-owner-where-a-missed-reminder-shows-f-013-t05"
+  ]
 }

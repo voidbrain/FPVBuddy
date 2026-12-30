@@ -13,7 +13,8 @@
     "2. Paste: `mkdir -p \"$HOME/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy\" && launchctl bootout gui/$(id -u)/com.voidbrain.fpvbuddy-mcp; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist && launchctl kickstart -k gui/$(id -u)/com.voidbrain.fpvbuddy-mcp`. Expected: no error; if macOS asks whether node may access iCloud Drive, click Allow",
     "3. The next morning, paste: `ls \"$HOME/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy\"`. Expected: `fpvbuddy-<yesterday or today>.jsonl` is listed",
     "Tell the agent in an FPVBuddy session: `F-016-T05 done` and paste the listing; the agent records it here",
-    "2026-12-22, now after B-014-T02 (#156): the installed LaunchAgent has no FPVBUDDY_BACKUP_DIRS and names a removed Node, so step 2 as written would stop the service and copy nothing. Once B-014-T02 has rewritten it, the steps above work unchanged. iCloud Drive's folder still does not exist on this Mac"
+    "2026-12-22, now after B-014-T02 (#156): the installed LaunchAgent has no FPVBUDDY_BACKUP_DIRS and names a removed Node, so step 2 as written would stop the service and copy nothing. Once B-014-T02 has rewritten it, the steps above work unchanged. iCloud Drive's folder still does not exist on this Mac",
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal; its result is recorded here from that one answer. The steps themselves: docs/decisions/data-backup.md"
   ],
   "dependsOn": [
     "F-016-T03",
@@ -46,7 +47,7 @@
   "areas": [
     "fleet-and-mcp"
   ],
-  "ownerLink": "docs/decisions/data-backup.md",
+  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal",
   "prs": [
     {
       "pr": 112,
