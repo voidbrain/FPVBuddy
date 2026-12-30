@@ -540,6 +540,64 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
+### <a id="f-025"></a>[✨ F-025](#top)
+
+**Use the 🧱 bricks charts: battery resistance and cycles, flights**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-025-T06 — Core: a battery's states over time and their figures (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner request 2026-11-26 (late evening): bricks plans shared chart components (line, bar, stacked bar, donut) in 🧱 bricks:F-014; FPVBuddy is a consumer and owns its adoption here. FPVBuddy keeps per-cell internal resistance history and charge cycles (`src/fpv-core/battery-health.ts`, `batteries.ts`) but shows them as numbers only. Waits on the bricks release with the charts (bricks:F-014-T07) and on FPVBuddy adopting bricks (F-008-T02). |
+| **Reproduce** | The batteries page lists status and values; no chart shows resistance or cycles over time. |
+| **Check** | A battery's page shows each cell's resistance over time with the limits as bands, a bad cell red from its reading on, and its state over time (stored, charged, discharged) going green, yellow, red with the time spent there, both as the owner agreed them in the drawing (F-025-T05 to F-025-T10); cycles per week (and flights per week once FPVBuddy records flights) show as a bricks bar chart (F-025-T02); both pass their tests and axe in light and dark. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="f-025-t06"></a>F-025-T06 — Core: a battery's states over time and their figures | 2 h | 0 h | 2 h | Planned | — | [F-025-T10](#f-025-t10) | bricks-adoption | 🤖 | — |
+| 🟢 Small | <a id="f-025-t07"></a>F-025-T07 — Core: each cell's readings by date, with the reading at which it turned bad | 1 h | 0 h | 1 h | Planned | — | [F-025-T09](#f-025-t09) | bricks-adoption | 🤖 | — |
+| 🟢 Small | <a id="f-025-t08"></a>F-025-T08 — Theme: a yellow and a red that can be told apart | 1 h | 0 h | 1 h | Planned | — | [F-025-T09](#f-025-t09) | bricks-adoption | 🤖 | — |
+| 🟡 Medium | <a id="f-025-t09"></a>F-025-T09 — Page: resistance of each cell over time | 2 h | 0 h | 2 h | Planned | [F-025-T07](#f-025-t07), [F-025-T08](#f-025-t08) | [F-025-T10](#f-025-t10) | bricks-adoption | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-025-t10"></a>F-025-T10 — Page: charged, stored and discharged over time | 2 h | 0 h | 2 h | Planned | [F-025-T06](#f-025-t06), [F-025-T09](#f-025-t09) | — | bricks-adoption | ⏳ 🤖 | — |
+| 🔴 Large | **Total** | 11.5 h (9 of 10 steps) | 0 h (0 of 10 steps recorded) | 8 h | 5 of 10 completed | | | | | |
+
+<details><summary>Done steps (5)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-025-t01"></a>F-025-T01 — Per-cell resistance series in fpv-core | 0.5 h | 0 h | Completed | [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 |
+| — | <a id="f-025-t02"></a>F-025-T02 — Cycles per week (and flights, once recorded) as a bricks bar chart | 1 h | 0 h | Completed | [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded |
+| — | <a id="f-025-t03"></a>F-025-T03 — Battery detail route with its resistance series | 1 h | 0 h | Completed | [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03 |
+| — | <a id="f-025-t04"></a>F-025-T04 — Per-cell resistance line chart with the retirement band | 1 h | 0 h | Completed | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) the owner's no and the new drawing |
+| — | <a id="f-025-t05"></a>F-025-T05 — Owner: is the battery page right as drawn? | — | 0 h | Completed | [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) recorded; [PR #220](https://github.com/voidbrain/FPVBuddy/pull/220) the owner's yes |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-025.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-025-T01: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 · F-025-T02: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-025-T03: [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03 · F-025-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) the owner's no and the new drawing · F-025-T05: [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) recorded; [PR #220](https://github.com/voidbrain/FPVBuddy/pull/220) the owner's yes. — |
+| Components | — |
+| Decisions | — |
+| Mock | docs/design/F-025/battery-over-time-desktop.png, docs/design/F-025/battery-over-time-390.png · docs/design/F-025/battery-over-time.html · 2026-12-30 · the owner, in chat: "yes, right as drawn, discharged red after one day" |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-12-30 |
+
+</details>
+
+---
+
 ### <a id="f-007"></a>[✨ F-007](#top)
 
 **Upgrade Angular 21 → 22**
@@ -694,63 +752,6 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-025"></a>[✨ F-025](#top)
-
-**Use the 🧱 bricks charts: battery resistance and cycles, flights**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 8 h agent + 0.25 h owner | — | — | ⏳ | — | 🤔 |
-
-🧑 **→** Next: [🤔](design/F-025/battery-over-time.md) F-025-T05 — Owner: is the battery page right as drawn? (Planned).
-
-| | |
-|---|---|
-| **Issue** | Owner request 2026-11-26 (late evening): bricks plans shared chart components (line, bar, stacked bar, donut) in 🧱 bricks:F-014; FPVBuddy is a consumer and owns its adoption here. FPVBuddy keeps per-cell internal resistance history and charge cycles (`src/fpv-core/battery-health.ts`, `batteries.ts`) but shows them as numbers only. Waits on the bricks release with the charts (bricks:F-014-T07) and on FPVBuddy adopting bricks (F-008-T02). |
-| **Reproduce** | The batteries page lists status and values; no chart shows resistance or cycles over time. |
-| **Check** | A battery's page shows each cell's resistance over time with the limits as bands, a bad cell red from its reading on, and its state over time (stored, charged, discharged) going green, yellow, red with the time spent there, both as the owner agreed them in the drawing (F-025-T05 to F-025-T10); cycles per week (and flights per week once FPVBuddy records flights) show as a bricks bar chart (F-025-T02); both pass their tests and axe in light and dark. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-025-t05"></a>F-025-T05 — Owner: is the battery page right as drawn? | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-025-T06](#f-025-t06), [F-025-T07](#f-025-t07), [F-025-T08](#f-025-t08) | bricks-adoption | [🤔](design/F-025/battery-over-time.md) | [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) recorded |
-| 🟡 Medium | <a id="f-025-t06"></a>F-025-T06 — Core: a battery's states over time and their figures | 2 h | 0 h | 2 h | Planned | [F-025-T05](#f-025-t05) | [F-025-T10](#f-025-t10) | bricks-adoption | ⏳ 🤖 | — |
-| 🟢 Small | <a id="f-025-t07"></a>F-025-T07 — Core: each cell's readings by date, with the reading at which it turned bad | 1 h | 0 h | 1 h | Planned | [F-025-T05](#f-025-t05) | [F-025-T09](#f-025-t09) | bricks-adoption | ⏳ 🤖 | — |
-| 🟢 Small | <a id="f-025-t08"></a>F-025-T08 — Theme: a yellow and a red that can be told apart | 1 h | 0 h | 1 h | Planned | [F-025-T05](#f-025-t05) | [F-025-T09](#f-025-t09) | bricks-adoption | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-025-t09"></a>F-025-T09 — Page: resistance of each cell over time | 2 h | 0 h | 2 h | Planned | [F-025-T07](#f-025-t07), [F-025-T08](#f-025-t08) | [F-025-T10](#f-025-t10) | bricks-adoption | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-025-t10"></a>F-025-T10 — Page: charged, stored and discharged over time | 2 h | 0 h | 2 h | Planned | [F-025-T06](#f-025-t06), [F-025-T09](#f-025-t09) | — | bricks-adoption | ⏳ 🤖 | — |
-| 🔴 Large | **Total** | 11.5 h (9 of 10 steps) | 0 h (0 of 10 steps recorded) | 8 h agent + 0.25 h owner | 4 of 10 completed | | | | | |
-
-<details><summary>Done steps (4)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-025-t01"></a>F-025-T01 — Per-cell resistance series in fpv-core | 0.5 h | 0 h | Completed | [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 |
-| — | <a id="f-025-t02"></a>F-025-T02 — Cycles per week (and flights, once recorded) as a bricks bar chart | 1 h | 0 h | Completed | [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded |
-| — | <a id="f-025-t03"></a>F-025-T03 — Battery detail route with its resistance series | 1 h | 0 h | Completed | [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03 |
-| — | <a id="f-025-t04"></a>F-025-T04 — Per-cell resistance line chart with the retirement band | 1 h | 0 h | Completed | [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) the owner's no and the new drawing |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-025.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-025-T01: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #98](https://github.com/voidbrain/FPVBuddy/pull/98) implemented; split from the API job coding-f-025-t01-3fb08c54 · F-025-T02: [PR #37](https://github.com/voidbrain/FPVBuddy/pull/37) plan; [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded · F-025-T03: [PR #109](https://github.com/voidbrain/FPVBuddy/pull/109) implemented; started by a NERV API job, stewarded; screenshots in docs/acceptance/f-025-t03 · F-025-T04: [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) the owner's no and the new drawing · F-025-T05: [PR #219](https://github.com/voidbrain/FPVBuddy/pull/219) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-30 |
 
 </details>
 
