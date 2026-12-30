@@ -38,5 +38,11 @@
   "areas": [
     "bricks-adoption"
   ],
-  "ownerLink": "docs/design/F-025/battery-over-time.md"
+  "ownerLink": "docs/design/F-025/battery-over-time.md",
+  "prs": [
+    {
+      "pr": 219,
+      "note": "recorded"
+    }
+  ]
 }
