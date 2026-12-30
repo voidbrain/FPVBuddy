@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-010-T09",
   "parent": "F-010",
-  "title": "Owner: import the real spares list and check it",
+  "title": "Owner: say where your list of spares is, then read the differences, 15 minutes",
   "goal": "The owner's real list is in FPVBuddy and matches the paper list",
   "status": "planned",
   "acceptance": [
