@@ -23,7 +23,8 @@
   "acceptance": [
     "Why: findings 7, 9, 10.",
     "Acceptance: each sentence named there is corrected against the code; the phone page's commands show sample data on a phone, tried once; the README names `read:store` and the missing features.",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md"
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md",
+    "2026-12-30, read on main by a reader who did not build it, stays implemented. Missing: the phone page's commands tried once on a phone. The owner does that in F-008-T08 (planned), with the same page; the corrected sentences are on main"
   ],
   "resources": [
     "src/**",
@@ -31,11 +32,11 @@
     "test/**"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "2 h agent",
+    "size": "small",
+    "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
-    "reviewed": "2026-12-29",
-    "agentHours": 2
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25
   },
   "prs": [
     {
@@ -45,6 +46,10 @@
     {
       "pr": 205,
       "note": "built"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }

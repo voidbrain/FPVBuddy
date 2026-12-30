@@ -19,12 +19,13 @@
   "id": "F-117-T05",
   "title": "The app opens in the field without a connection, also after an update",
   "goal": "The app opens in the field without a connection, also after an update",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Why: finding 1.",
     "Acceptance: a test, failing first, installs the service worker, changes the build and opens `/`: the new page and its scripts load. A copy that already holds the old worker recovers by itself at the next opening. `/api/` and `/app/` are never answered from a copy. With no connection the installed app opens with its page, scripts and fonts.",
     "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md",
-    "Owner 2026-12-29: \"maybe FPVBuddy's promised offline was for pwa when in bando with no connection?\" The offline start stays; the audit had asked whether it may go"
+    "Owner 2026-12-29: \"maybe FPVBuddy's promised offline was for pwa when in bando with no connection?\" The offline start stays; the audit had asked whether it may go",
+    "2026-12-30, read on main by a reader who did not build it, closed: scripts/sw.test.mjs:111-165 with the real public/sw.js (an update, an old copy, no connection, /api/ and /app/ never stored), run by this reader on 2026-12-30 at d97e5ad4: green; scripts/offline.test.mjs in a browser, green in main run 52656141710 (d97e5ad4)"
   ],
   "resources": [
     "src/**",
@@ -34,8 +35,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Built 2026-12-29 at agent speed on branch coding/f-117-t05-ec045dc3: network-first worker, precache of page, scripts, styles and fonts, old caches dropped; scripts/sw.test.mjs (npm run test:sw, in CI) failed first. Not looked at in a real browser or on a phone: a real update of an installed copy and a real offline start are still unchecked.",
-    "reviewed": "2026-12-29",
+    "basis": "Built 2026-12-29 at agent speed on branch coding/f-117-t05-ec045dc3: network-first worker, precache of page, scripts, styles and fonts, old caches dropped; scripts/sw.test.mjs (npm run test:sw, in CI) failed first. Not looked at in a real browser or on a phone: a real update of an installed copy and a real offline start are still unchecked. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "prs": [
@@ -50,6 +51,10 @@
     {
       "pr": 205,
       "note": "built"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }

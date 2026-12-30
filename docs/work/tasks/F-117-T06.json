@@ -19,13 +19,14 @@
   "id": "F-117-T06",
   "title": "Record a repair or a replaced part over MCP",
   "goal": "Record a repair or a replaced part over MCP",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Why: finding 2.",
     "Acceptance: a write tool, applied once per `requestId`, sets a drone's part back to installed with an optional new model and date; afterwards the pre-flight check no longer blocks and the drone view says \"Replaced\"; tests across tool, store, pre-flight and view, failing first; tool page and grant line updated. Decide in the step whether a crash that names a spare already counts as replaced.",
     "Found by the review of 2026-12-29: docs/audits/2026-12-29-periodic-audit.md",
     "Decided in the step, 2026-12-29: a crash that names a spare does not count as replaced. It says which spare was taken, not that it is fitted, and the pre-flight check must not pass on a guess; the part stays damaged until record_part_repair",
-    "2026-12-29, branch coding/f-117-t06-c8deb960: the write tool record_part_repair and the core's repairPart. Their tests (tool, durable store after a restart, pre-flight, part states) failed first and pass; the drone view's test is written but did not run in the job (its sandbox stops ng test), so CI is its first run. Left: CI on the pull request, then the owner updates the live service and grants the tool in NERV (docs/mcp-tools.md)"
+    "2026-12-29, branch coding/f-117-t06-c8deb960: the write tool record_part_repair and the core's repairPart. Their tests (tool, durable store after a restart, pre-flight, part states) failed first and pass; the drone view's test is written but did not run in the job (its sandbox stops ng test), so CI is its first run. Left: CI on the pull request, then the owner updates the live service and grants the tool in NERV (docs/mcp-tools.md)",
+    "2026-12-30, read on main by a reader who did not build it, closed: part-repair.spec.ts:34-86, drone-view.spec.ts:106, preflight.spec.ts:187 and tools/fpvbuddy-mcp-writes.test.ts:114 (once per requestId, also after a restart), run by this reader on 2026-12-30 at d97e5ad4: green; docs/mcp-tools.md:132 and :158 name the tool and its grant"
   ],
   "resources": [
     "src/**",
@@ -35,8 +36,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement. Implemented 2026-12-29.",
-    "reviewed": "2026-12-29",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement. Implemented 2026-12-29. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
@@ -49,6 +50,10 @@
     {
       "pr": 205,
       "note": "built"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }

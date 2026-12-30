@@ -19,11 +19,12 @@
   "id": "F-117-T16",
   "title": "The list pages share one frame and one section title",
   "goal": "No page repeats the frame or the heading of another",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-29: \"dont duplicate things, use bricks, dont repeat\"",
     "Test: src/app/shared/UI/page-frame/page-frame.spec.ts and src/app/shared/UI/section-title/section-title.spec.ts; the look is unchanged",
-    "docs/ui-baseline.json counts 4 hand-built parts, 11 before; left: the header and three looks in src/styles.css"
+    "docs/ui-baseline.json counts 4 hand-built parts, 11 before; left: the header and three looks in src/styles.css",
+    "2026-12-30, read on main by a reader who did not build it, closed: page-frame.spec.ts and section-title.spec.ts, run by this reader on 2026-12-30 at d97e5ad4: green; docs/ui-baseline.json counts 4 on main"
   ],
   "resources": [
     "src/app/**",
@@ -32,14 +33,18 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Built 2026-12-29.",
-    "reviewed": "2026-12-29",
+    "basis": "Built 2026-12-29. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "prs": [
     {
       "pr": 210,
       "note": "built"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }

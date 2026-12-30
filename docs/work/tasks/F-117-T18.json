@@ -19,10 +19,11 @@
   "id": "F-117-T18",
   "title": "Tidy two steps",
   "goal": "B-012-T03 is ready; the goal of F-008-T08 says what is true now",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "B-012-T03 is ready; the goal of F-008-T08 says what is true now.",
-    "Finding audit-2026-12-29-14 of docs/audits/2026-12-29-periodic-audit.md."
+    "Finding audit-2026-12-29-14 of docs/audits/2026-12-29-periodic-audit.md.",
+    "2026-12-30, read on main by a reader who did not build it, closed: B-012-T03 is ready, and the goal of F-008-T08 says that the vision and LLM panels are gone"
   ],
   "resources": [
     ".harness.json",
@@ -33,15 +34,19 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-29. Not a measurement.",
-    "reviewed": "2026-12-29",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-29. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "prs": [
     {
       "pr": 213,
       "note": "opened by NERV from coding/f-117-t18-aa4fd087"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }
