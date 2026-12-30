@@ -73,7 +73,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "setupFiles": ["src/app/testing/new-device.ts"]
+            "setupFiles": ["src/app/testing/new-device.ts", "src/app/testing/compiled-library.ts"]
           }
         }
       }

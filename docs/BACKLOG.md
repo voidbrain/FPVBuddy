@@ -64,6 +64,47 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
+### <a id="b-020"></a>[🐞 B-020](#top)
+
+**The first test that opens a page waits for all of Bricks to be compiled**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-020-T01 — Bricks is compiled before the tests, never in one (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | `main` was red on 2026-12-30 (CI run 52664563207): the first test of `src/app/pages/drone-view/drone-view.spec.ts` passed its 5 s limit (5080 ms), while the next eleven took 28 to 273 ms. In the same run the first test of `src/app/store-pages.spec.ts` took 4807 ms. The cause is not the page. Angular's unit-test builder leaves packages out of its build, so Bricks arrives partly compiled, and Angular compiles its 100 components in the running test when the library is first imported. Pages are loaded on demand, so the first test that opens one in each worker pays for that inside its own limit. Profiled outside the tests: 645 of the 806 ms of importing `@voidbrain/bricks/components` are Angular's compiler. The app itself is built with Bricks already compiled. |
+| **Reproduce** | Run `npx ng test --watch=false --coverage --include='src/app/pages/drone-view/drone-view.spec.ts' --reporters=verbose` and compare the first test's time with the others'. |
+| **Check** | No unit test compiles a library component: one that does fails and says where the import belongs. The first test that opens a page takes no longer than its page; no time limit is raised; CI green. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-020-t01"></a>B-020-T01 — Bricks is compiled before the tests, never in one | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #215](https://github.com/voidbrain/FPVBuddy/pull/215) recorded |
+| 🟢 Small | **Total** | 0.25 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-020.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-020-T01: [PR #215](https://github.com/voidbrain/FPVBuddy/pull/215) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-30 |
+| Verification | Pending |
+| Reviewed | 2026-12-30 |
+
+</details>
+
+---
+
 ### <a id="b-019"></a>[🐞 B-019](#top)
 
 **The store tests leave their temporary folders**
