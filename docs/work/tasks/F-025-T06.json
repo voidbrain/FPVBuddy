@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-025-T06",
+  "parent": "F-025",
+  "title": "Core: a battery's states over time and their figures",
+  "goal": "The page and any other reader get the same stretches, colours and figures",
+  "status": "planned",
+  "acceptance": [
+    "Unit tests committed failing first",
+    "From the usage rows: one stretch per state with its start and end (two rows of the same state in a row are one stretch, a retired battery's line ends at its retirement), split at the times it turns late and too long",
+    "The times come from battery-storage-alerts.ts, never copied: 21:00 local, days counted on the calendar across a clock change; the discharged limit as answered in F-025-T05",
+    "Figures for a chosen span: times charged, longest left charged, longest left discharged, share of the time stored",
+    "A battery with no change of state says so; the line starts at the first change"
+  ],
+  "dependsOn": [
+    "F-025-T05"
+  ],
+  "resources": [
+    "src/fpv-core/**",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "One pure function over existing rows, the shared limits taken out of the alert code, and tests. Estimated 2026-12-30. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "category": "code",
+  "areas": [
+    "bricks-adoption"
+  ]
+}
