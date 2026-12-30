@@ -4,10 +4,11 @@
   "parent": "B-020",
   "title": "Bricks is compiled before the tests, never in one",
   "goal": "Bricks is compiled before the tests, never in one",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "A test in which a library component is compiled fails, naming the file where the import belongs; it fails first without the repair",
-    "The first test that opens a page takes no longer than its page; no time limit is raised"
+    "The first test that opens a page takes no longer than its page; no time limit is raised",
+    "2026-12-30, src/app/testing/compiled-library.ts imports the three Bricks entry points the pages use before the first test and fails a test in which a library component is compiled; without the imports the first drone view test fails with 100 names. With coverage on the same Mac the first drone view test went from 4832 to 779 ms, the slowest of the 266 from 5009 to 1306 ms; no time limit changed. Test: src/app/pages/drone-view/drone-view.spec.ts, under the check in src/app/testing/compiled-library.ts"
   ],
   "dependsOn": [],
   "resources": [

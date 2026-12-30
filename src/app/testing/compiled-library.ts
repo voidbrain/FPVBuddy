@@ -1,8 +1,12 @@
+import '@voidbrain/bricks/components';
+import '@voidbrain/bricks/patterns';
+import '@voidbrain/bricks/surfaces';
 import { afterEach, beforeEach, expect } from 'vitest';
 
 // Angular compiles the components of a published library (Bricks) in the running test, all of them, when the library
 // is first imported. Every page is loaded on demand, so the first test to open one paid for that inside its own 5 s,
-// and on a busy CI machine passed them (B-020). A test in which a library component is compiled fails here.
+// and on a busy CI machine passed them (B-020). The imports above do it before the first test; a test in which a
+// library component is compiled fails.
 interface Declaration {
   type: { name: string };
 }
