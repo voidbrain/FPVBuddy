@@ -4,10 +4,11 @@
   "parent": "F-007",
   "title": "Owner: open the upgraded app on the phone",
   "goal": "The owner checks the installed app offline and the batteries page",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner says it works, or lists what broke; breakages become B- records",
-    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone; its result is recorded here from that one answer. The steps themselves: docs/acceptance/f-007-t04-phone-check.md"
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone; its result is recorded here from that one answer. The steps themselves: docs/acceptance/f-007-t04-phone-check.md",
+    "2026-12-30, closed: joined into F-008-T08, which asks the owner once for everything on that page or device. Nothing of it is answered here"
   ],
   "dependsOn": [
     "F-007-T03"
@@ -32,11 +33,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-11-25: fifteen minutes; its page is written by F-007-T03.",
-    "reviewed": "2026-11-25",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: fifteen minutes; its page is written by F-007-T03. No actual: closed on records, no job was timed.",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
     "ownerKind": "procedure"
@@ -50,6 +51,10 @@
     {
       "pr": 218,
       "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 221,
+      "note": "joined and closed"
     }
   ]
 }

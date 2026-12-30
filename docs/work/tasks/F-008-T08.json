@@ -2,12 +2,13 @@
   "version": 1,
   "id": "F-008-T08",
   "parent": "F-008",
-  "title": "Owner: look at FPVBuddy on bricks on the phone",
+  "title": "Owner: look at FPVBuddy on the phone, 15 minutes: four pages, two languages, once in airplane mode",
   "goal": "The owner checks the Batteries, battery, Drones and Warehouse pages and the shell in the installed app (the vision and LLM panels left the app with F-023-T02)",
   "status": "planned",
   "acceptance": [
     "The owner says it looks right, or lists what differs; differences become steps or records",
-    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone; its result is recorded here from that one answer. The steps themselves: docs/acceptance/f-008-t08-phone-look.md"
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone; its result is recorded here from that one answer. The steps themselves: docs/acceptance/f-008-t08-phone-look.md",
+    "2026-12-30, the one look at the app on the phone; two others joined it: does the installed app open, also in airplane mode (F-007-T04), and is every label right in English and in Italian (F-108-T03)?"
   ],
   "dependsOn": [
     "F-008-T06",
@@ -33,11 +34,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
+    "estimate": "0.25 h owner",
     "basis": "Estimated 2026-11-25: half an hour on the phone; its page is written by F-008-T06.",
-    "reviewed": "2026-11-25",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.5,
+    "ownerHours": 0.25,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
     "ownerKind": "procedure"
@@ -58,7 +59,23 @@
     {
       "pr": 218,
       "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 221,
+      "note": "what is left for the owner"
     }
   ],
-  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone"
+  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone",
+  "relates": [
+    {
+      "step": "F-007-T04",
+      "kind": "supersedes",
+      "why": "tried in the same sitting"
+    },
+    {
+      "step": "F-108-T03",
+      "kind": "supersedes",
+      "why": "looked at in the same sitting"
+    }
+  ]
 }

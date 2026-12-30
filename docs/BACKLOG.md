@@ -264,6 +264,58 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
+### <a id="f-108"></a>[✨ F-108](#top)
+
+**Italian UI: English and Italian, a language switch, UI tests in both languages**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | The owner uses every module in Italian (nerv:F-008; owner 2026-11-26: "nerv and all modules will need to work with Italian"). FPVBuddy's pages, header, nav and footer are English only, and no language switch exists. F-022, F-023 and F-024 cover Italian phrases to the model, not the interface. |
+| **Reproduce** | Open the app: every label is English and nothing offers another language; grep for a locale or translation catalogue in src/ finds none. |
+| **Check** | A typed en and it message catalogue in src/fpv-core (same keys, a test that fails when one is missing); a language switch built in Bricks and used by the header; the choice is kept and the UI shows Italian when chosen; UI tests render the main pages in both languages. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| — | **Total** | — | 0 h (0 of 5 steps recorded) | 0 h | 5 of 5 completed | | |
+
+<details><summary>Done steps (5)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-108-t01"></a>F-108-T01 — Typed en/it catalogue and locale choice in the core | — | 0 h | Completed | [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded |
+| — | <a id="f-108-t02"></a>F-108-T02 — Language switch in Bricks | — | 0 h | Completed | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 |
+| — | <a id="f-108-t03"></a>F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue | — | 0 h | Completed | [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) joined and closed |
+| — | <a id="f-108-t04"></a>F-108-T04 — UI tests in English and Italian | — | 0 h | Completed | [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21 |
+| — | <a id="f-108-t05"></a>F-108-T05 — Part categories and positions read the catalogue | — | 0 h | Completed | [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #136](https://github.com/voidbrain/FPVBuddy/pull/136) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-108.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-108-T01: [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded · F-108-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 · F-108-T03: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) joined and closed · F-108-T04: [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21 · F-108-T05: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #136](https://github.com/voidbrain/FPVBuddy/pull/136) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-010"></a>[✨ F-010](#top)
 
 **M2 core: fleet, spares and crashes**
@@ -272,7 +324,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer) F-010-T09 — Owner: import the real spares list and check it (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer) F-010-T09 — Owner: say where your list of spares is, then read the differences, 15 minutes (Planned).
 
 | | |
 |---|---|
@@ -284,7 +336,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-010-t09"></a>F-010-T09 — Owner: import the real spares list and check it | — | 0 h | 0 h agent + 0.25 h owner | Planned | fleet-and-mcp | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer) | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
+| 🟢 Small | <a id="f-010-t09"></a>F-010-T09 — Owner: say where your list of spares is, then read the differences, 15 minutes | — | 0 h | 0 h agent + 0.25 h owner | Planned | fleet-and-mcp | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer) | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner |
 | 🟢 Small | **Total** | 13 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.25 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -309,7 +361,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-010-T01: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T02: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T03: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T04: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T05: [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
+| PR / evidence | Steps: F-010-T01: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T02: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T03: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T04: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T05: [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
@@ -328,7 +380,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) F-016-T05 — Owner: switch on iCloud Drive and paste two lines in Terminal, 10 minutes: FPVBuddy's backup (Planned).
 
 | | |
 |---|---|
@@ -340,7 +392,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T04](#f-016-t04) | fleet-and-mcp | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
+| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: switch on iCloud Drive and paste two lines in Terminal, 10 minutes: FPVBuddy's backup | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T04](#f-016-t04) | fleet-and-mcp | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner |
 | 🟢 Small | <a id="f-016-t04"></a>F-016-T04 — Owner: restore drill | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-016-T05](#f-016-t05) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
 | 🟢 Small | **Total** | 4 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.75 h owner | 3 of 5 completed | | | | | |
 
@@ -361,62 +413,10 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
+| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-108"></a>[✨ F-108](#top)
-
-**Italian UI: English and Italian, a language switch, UI tests in both languages**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](acceptance/screens-2026-12-22.md#f-108-t03-english-and-italian) F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The owner uses every module in Italian (nerv:F-008; owner 2026-11-26: "nerv and all modules will need to work with Italian"). FPVBuddy's pages, header, nav and footer are English only, and no language switch exists. F-022, F-023 and F-024 cover Italian phrases to the model, not the interface. |
-| **Reproduce** | Open the app: every label is English and nothing offers another language; grep for a locale or translation catalogue in src/ finds none. |
-| **Check** | A typed en and it message catalogue in src/fpv-core (same keys, a test that fails when one is missing); a language switch built in Bricks and used by the header; the choice is kept and the UI shows Italian when chosen; UI tests render the main pages in both languages. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-108-t03"></a>F-108-T03 — Header uses the switch; pages, nav and footer read the catalogue | — | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | bricks-adoption | [🧑‍🔧](acceptance/screens-2026-12-22.md#f-108-t03-english-and-italian) | [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
-| 🟢 Small | **Total** | — | 0 h (0 of 5 steps recorded) | 0.25 h owner | 4 of 5 completed | | | |
-
-<details><summary>Done steps (4)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-108-t01"></a>F-108-T01 — Typed en/it catalogue and locale choice in the core | — | 0 h | Completed | [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded |
-| — | <a id="f-108-t02"></a>F-108-T02 — Language switch in Bricks | — | 0 h | Completed | [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 |
-| — | <a id="f-108-t04"></a>F-108-T04 — UI tests in English and Italian | — | 0 h | Completed | [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21 |
-| — | <a id="f-108-t05"></a>F-108-T05 — Part categories and positions read the catalogue | — | 0 h | Completed | [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #136](https://github.com/voidbrain/FPVBuddy/pull/136) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-108.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-108-T01: [PR #118](https://github.com/voidbrain/FPVBuddy/pull/118) recorded · F-108-T02: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16 · F-108-T03: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-108-T04: [PR #141](https://github.com/voidbrain/FPVBuddy/pull/141) queue QB8; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21 · F-108-T05: [PR #135](https://github.com/voidbrain/FPVBuddy/pull/135) recorded; [PR #136](https://github.com/voidbrain/FPVBuddy/pull/136) implemented; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
 
@@ -471,6 +471,57 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 | Opened | 2026-11-25 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-007"></a>[✨ F-007](#top)
+
+**Upgrade Angular 21 → 22**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | FPVBuddy is on Angular 21 (`@angular/core` ^21.2.0, `@angular/cli` ^21.2.2, `angular-eslint` ^21.4.0, TypeScript ~5.9) while NERV `web/src` and Grover `apps/client` are on 22. The solution's Angular contract (coordinator [solution:F-012](https://github.com/voidbrain/coordinator/blob/main/docs/BACKLOG.md#f-012), F-012-T01) and the shared UI library 🧱 bricks (`@voidbrain/bricks`) target 22, so FPVBuddy cannot adopt bricks (F-008) until it upgrades. Owner approval 2026-11-25. |
+| **Reproduce** | `package.json` on main: every `@angular/*` package and `angular-eslint` on 21. |
+| **Check** | Every `@angular/*` package and `angular-eslint` on 22 through `ng update`, with its migrations applied; every other dependency checked against 22 (TypeScript, `@angular/build` with Vitest and jsdom, Tailwind 4 through PostCSS, `@runanywhere/web*`); `check:fast`, `npm test`, `core:test` and `npm run build` pass; CI green on the PR and on main after merge; the owner opens the installed app on the phone (camera, model load, batteries page). |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| — | **Total** | 1.25 h | 0 h (0 of 4 steps recorded) | 0 h | 4 of 4 completed | | |
+
+<details><summary>Done steps (4)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-007-t01"></a>F-007-T01 — Check every dependency against Angular 22 | 0.25 h | 0 h | Completed | [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) dependency compatibility matrix |
+| — | <a id="f-007-t02"></a>F-007-T02 — Run ng update to 22 and apply its migrations | 0.5 h | 0 h | Completed | [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) Angular 22 upgrade and migrations |
+| — | <a id="f-007-t03"></a>F-007-T03 — CI and offline build check on 22 | 0.5 h | 0 h | Completed | [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) headless PWA/font verification, Angular 22 docs and T04 procedure |
+| — | <a id="f-007-t04"></a>F-007-T04 — Owner: open the upgraded app on the phone | 0 h | 0 h | Completed | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) joined and closed |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-007.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-007-T01: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) dependency compatibility matrix · F-007-T02: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) Angular 22 upgrade and migrations · F-007-T03: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) headless PWA/font verification, Angular 22 docs and T04 procedure · F-007-T04: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) joined and closed. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-25 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
 
 </details>
 
@@ -692,66 +743,15 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
-### <a id="f-007"></a>[✨ F-007](#top)
-
-**Upgrade Angular 21 → 22**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) F-007-T04 — Owner: open the upgraded app on the phone (Planned).
-
-| | |
-|---|---|
-| **Issue** | FPVBuddy is on Angular 21 (`@angular/core` ^21.2.0, `@angular/cli` ^21.2.2, `angular-eslint` ^21.4.0, TypeScript ~5.9) while NERV `web/src` and Grover `apps/client` are on 22. The solution's Angular contract (coordinator [solution:F-012](https://github.com/voidbrain/coordinator/blob/main/docs/BACKLOG.md#f-012), F-012-T01) and the shared UI library 🧱 bricks (`@voidbrain/bricks`) target 22, so FPVBuddy cannot adopt bricks (F-008) until it upgrades. Owner approval 2026-11-25. |
-| **Reproduce** | `package.json` on main: every `@angular/*` package and `angular-eslint` on 21. |
-| **Check** | Every `@angular/*` package and `angular-eslint` on 22 through `ng update`, with its migrations applied; every other dependency checked against 22 (TypeScript, `@angular/build` with Vitest and jsdom, Tailwind 4 through PostCSS, `@runanywhere/web*`); `check:fast`, `npm test`, `core:test` and `npm run build` pass; CI green on the PR and on main after merge; the owner opens the installed app on the phone (camera, model load, batteries page). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-007-t04"></a>F-007-T04 — Owner: open the upgraded app on the phone | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
-| 🟢 Small | **Total** | 1.25 h | 0 h (0 of 4 steps recorded) | 0.25 h owner | 3 of 4 completed | | | |
-
-<details><summary>Done steps (3)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-007-t01"></a>F-007-T01 — Check every dependency against Angular 22 | 0.25 h | 0 h | Completed | [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) dependency compatibility matrix |
-| — | <a id="f-007-t02"></a>F-007-T02 — Run ng update to 22 and apply its migrations | 0.5 h | 0 h | Completed | [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) Angular 22 upgrade and migrations |
-| — | <a id="f-007-t03"></a>F-007-T03 — CI and offline build check on 22 | 0.5 h | 0 h | Completed | [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) headless PWA/font verification, Angular 22 docs and T04 procedure |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-007.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-007-T01: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) dependency compatibility matrix · F-007-T02: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) Angular 22 upgrade and migrations · F-007-T03: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) headless PWA/font verification, Angular 22 docs and T04 procedure · F-007-T04: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-25 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
-
-</details>
-
----
-
 ### <a id="f-008"></a>[✨ F-008](#top)
 
 **Adopt 🧱 bricks**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h owner | — | — | — | 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) F-008-T08 — Owner: look at FPVBuddy on bricks on the phone (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) F-008-T08 — Owner: look at FPVBuddy on the phone, 15 minutes: four pages, two languages, once in airplane mode (Planned).
 
 | | |
 |---|---|
@@ -763,8 +763,8 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | bricks-adoption | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
-| 🟢 Small | **Total** | 12.5 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.5 h owner | 8 of 9 completed | | | |
+| 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on the phone, 15 minutes: four pages, two languages, once in airplane mode | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | bricks-adoption | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner |
+| 🟢 Small | **Total** | 12.5 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.25 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
 
@@ -788,7 +788,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable; [PR #175](https://github.com/voidbrain/FPVBuddy/pull/175) recorded · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision · F-008-T08: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 · F-008-T09: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented; [PR #173](https://github.com/voidbrain/FPVBuddy/pull/173) closing sweep 2026-12-23. — |
+| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable; [PR #175](https://github.com/voidbrain/FPVBuddy/pull/175) recorded · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision · F-008-T08: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner · F-008-T09: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented; [PR #173](https://github.com/voidbrain/FPVBuddy/pull/173) closing sweep 2026-12-23. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |

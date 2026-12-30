@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-016-T05",
   "parent": "F-016",
-  "title": "Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder",
+  "title": "Owner: switch on iCloud Drive and paste two lines in Terminal, 10 minutes: FPVBuddy's backup",
   "goal": "The nightly snapshot is copied into iCloud Drive",
   "status": "planned",
   "acceptance": [
@@ -60,6 +60,10 @@
     {
       "pr": 218,
       "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 221,
+      "note": "what is left for the owner"
     }
   ]
 }

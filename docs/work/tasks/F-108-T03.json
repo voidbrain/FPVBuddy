@@ -4,13 +4,14 @@
   "parent": "F-108",
   "title": "Header uses the switch; pages, nav and footer read the catalogue",
   "goal": "Choosing Italian shows every label in Italian and the choice is kept",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "header renders the Bricks switch; every user-facing string in header, nav, footer and the pages comes from the catalogue; the choice persists across reloads; screenshots of both languages in the PR for the owner",
     "2026-12-16, implemented (queue QB4, branch queue/qb4-1216, #135): the header renders 🧱 Bricks BxLanguageSwitch (DEFAULT_LANGUAGE_OPTIONS, @voidbrain/bricks 0.34.1) named from the catalogue; LocaleService (src/app/services/locale.service.ts) keeps the choice through the core's loadLocale and saveLocale and sets <html lang>; header, nav and the batteries, battery detail, drones and warehouse pages read every label, accessible name and chart text from src/fpv-core/messages.ts (en and it keys added); src/app/language-switch.spec.ts covers switch, page and reload together; screenshots of both languages in docs/acceptance/F-108-T03/. Left English on purpose: part category and position names (fleetLabel), recorded as F-108-T05; user data (models, log text, damage) stays as entered. header.spec.ts now expects 'Telemetry' (the catalogue text; the capitals are the CSS uppercase), a deliberate change of the requirement. The owner's look at the screenshots is open.",
     "2026-12-21, kept implemented (closing sweep): visual: the owner's look at the en and it screenshots (docs/acceptance/F-108-T03/) is open",
     "2026-12-22, kept implemented (#156): the code is done; the owner's look is now marked as an owner step, with the screenshots on the linked page",
-    "2026-12-26, read on main: the step stays open. Left: The owner looks at the English and Italian pictures in docs/acceptance/screens-2026-12-22.md and answers \"F-108-T03 ok\"."
+    "2026-12-26, read on main: the step stays open. Left: The owner looks at the English and Italian pictures in docs/acceptance/screens-2026-12-22.md and answers \"F-108-T03 ok\".",
+    "2026-12-30, closed: joined into F-008-T08, which asks the owner once for everything on that page or device. Built and tested (src/app/language-switch.spec.ts); the owner has not said that he saw the pictures"
   ],
   "dependsOn": [
     "F-108-T01",
@@ -31,11 +32,11 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: closed on records, no job was timed.",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "procedure"
   },
   "category": "code",
@@ -51,6 +52,10 @@
     {
       "pr": 156,
       "note": "backlog refresh 2026-12-22"
+    },
+    {
+      "pr": 221,
+      "note": "joined and closed"
     }
   ],
   "areas": [
