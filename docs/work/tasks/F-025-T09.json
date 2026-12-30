@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-025-T09",
+  "parent": "F-025",
+  "title": "Page: resistance of each cell over time",
+  "goal": "The owner sees which cell goes bad and since when",
+  "status": "planned",
+  "acceptance": [
+    "As drawn in docs/design/F-025: weeks, months or all; the bands; a bad cell red from its reading on and named in a sentence, in English and Italian",
+    "Drawn by 🧱 Bricks' line chart from the release with its months axis, phone size, line names and colour from a point on; nothing drawn by hand here",
+    "Keyboard, touch and axe pass; without a connection the page keeps saying it is the last read",
+    "The chart against cycles is removed with its strings and its series",
+    "A side-by-side picture with the drawing at 390 px and on a computer"
+  ],
+  "dependsOn": [
+    "F-025-T07",
+    "F-025-T08"
+  ],
+  "resources": [
+    "src/app/**",
+    "docs/design/F-025/**",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "angular",
+    "ui"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "One page section on a finished part, two languages, pictures. Estimated 2026-12-30, without the wait for Bricks. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "category": "code",
+  "areas": [
+    "bricks-adoption"
+  ]
+}
