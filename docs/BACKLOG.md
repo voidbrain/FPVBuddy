@@ -105,54 +105,6 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
-### <a id="b-019"></a>[🐞 B-019](#top)
-
-**The store tests leave their temporary folders**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | `tools/fpvbuddy-store.test.ts` makes an `fpvbuddy-store-*` folder per test in the temporary folder and removes none of them: 883 older than two days on the owner's Mac on 2026-12-23. |
-| **Reproduce** | Count `fpvbuddy-store-*` in the temporary folder, run the test file, count again. |
-| **Check** | After the test file has ended the temporary folder holds no new `fpvbuddy-store-*` folder, also when a test fails. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.25 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-019-t01"></a>B-019-T01 — The store tests remove their temporary folders | 0.25 h | 0 h | Completed | [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded; [PR #204](https://github.com/voidbrain/FPVBuddy/pull/204) derived closing 2026-12-29 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-019.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-019-T01: [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #184](https://github.com/voidbrain/FPVBuddy/pull/184) recorded; [PR #204](https://github.com/voidbrain/FPVBuddy/pull/204) derived closing 2026-12-29. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
 ### <a id="f-117"></a>[✨ F-117](#top)
 
 **Harness 15 and the audit of 29 December: rules answered, findings repaired**
