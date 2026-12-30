@@ -46,9 +46,16 @@
     {
       "pr": 185,
       "note": "recorded"
+    },
+    {
+      "pr": 217,
+      "note": "records its met prerequisites"
     }
   ],
   "areas": [
     "fleet-and-mcp"
+  ],
+  "externalMet": [
+    "bricks:F-043-T04"
   ]
 }

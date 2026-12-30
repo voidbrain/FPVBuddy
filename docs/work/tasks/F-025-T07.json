@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-025-T07",
+  "parent": "F-025",
+  "title": "Core: each cell's readings by date, with the reading at which it turned bad",
+  "goal": "The line can turn red at the right reading, for the right reason",
+  "status": "planned",
+  "acceptance": [
+    "Unit tests committed failing first",
+    "buildCellResistanceSeries gives each point its date and evaluateBatteryHealth's own verdict at that reading, for the 30% distance from the other cells as well as the fixed limit",
+    "The limits of the battery's model for the bands: three for the Tattu R-Line, one for a battery without its own values",
+    "The series against cycles goes with F-025-T09, when its chart does"
+  ],
+  "dependsOn": [
+    "F-025-T05"
+  ],
+  "resources": [
+    "src/fpv-core/**",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "A change to one mapping that reuses the existing rules. Estimated 2026-12-30. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "bricks-adoption"
+  ]
+}
