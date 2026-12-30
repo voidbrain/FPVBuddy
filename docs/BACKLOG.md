@@ -170,6 +170,48 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
+### <a id="f-118"></a>[✨ F-118](#top)
+
+**FPVBuddy as a server and a client on the phone**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | [F-013-T05](#f-013-t05) | 🤖 | — | — |
+
+💻 **→** Next: F-118-T01 — Page: what FPVBuddy has of a server and a client on the phone, and what is missing (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner, 2026-12-30 in chat, on the battery reminders: "18. fpv buddy will be a server + client (native or pwa) on phone. so why notif on mac?" (question 19 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md). Today the app keeps its data in the browser, and the service on the Mac answers only the Mac itself; so the phone cannot show what the service knows, such as a missed battery reminder (F-013-T05). |
+| **Reproduce** | Open the app on the phone: it shows its own data and nothing of the service. |
+| **Check** | On the phone the app shows the service's data and its reminders, over the owner's private network; without a connection it shows the last reading with its age. Nothing is reachable from outside that network. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-118-t01"></a>F-118-T01 — Page: what FPVBuddy has of a server and a client on the phone, and what is missing | — | 0 h | 1 h | Planned | — | [F-118-T02](#f-118-t02) | maintenance | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
+| 🟡 Medium | <a id="f-118-t02"></a>F-118-T02 — The app on the phone reads the service over the private network | — | 0 h | 2 h | Planned | [F-118-T01](#f-118-t01) | [F-013-T05](#f-013-t05) | maintenance | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
+| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-118.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-118-T01: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 · F-118-T02: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-30 |
+| Verification | Pending |
+| Reviewed | 2026-12-30 |
+
+</details>
+
+---
+
 ### <a id="f-024"></a>[✨ F-024](#top)
 
 **fpv_preflight: a read-only pre-flight assessment over MCP**
@@ -230,7 +272,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](acceptance/spares-import.md) F-010-T09 — Owner: import the real spares list and check it (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer) F-010-T09 — Owner: import the real spares list and check it (Planned).
 
 | | |
 |---|---|
@@ -242,7 +284,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-010-t09"></a>F-010-T09 — Owner: import the real spares list and check it | — | 0 h | 0 h agent + 0.25 h owner | Planned | fleet-and-mcp | [🧑‍🔧](acceptance/spares-import.md) | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan |
+| 🟢 Small | <a id="f-010-t09"></a>F-010-T09 — Owner: import the real spares list and check it | — | 0 h | 0 h agent + 0.25 h owner | Planned | fleet-and-mcp | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-printer) | [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
 | 🟢 Small | **Total** | 13 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.25 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -267,7 +309,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-010-T01: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T02: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T03: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T04: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T05: [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan. — |
+| PR / evidence | Steps: F-010-T01: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T02: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T03: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T04: [PR #49](https://github.com/voidbrain/FPVBuddy/pull/49) implemented and verified; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T05: [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T06: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T07: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T08: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #50](https://github.com/voidbrain/FPVBuddy/pull/50) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-010-T09: [PR #46](https://github.com/voidbrain/FPVBuddy/pull/46) plan; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
@@ -286,7 +328,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](decisions/data-backup.md) F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder (Planned).
 
 | | |
 |---|---|
@@ -298,7 +340,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T04](#f-016-t04) | fleet-and-mcp | [🧑‍🔧](decisions/data-backup.md) | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02 |
+| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: turn on iCloud Drive on this Mac if needed, then reload the MCP service with the backup folder | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T04](#f-016-t04) | fleet-and-mcp | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
 | 🟢 Small | <a id="f-016-t04"></a>F-016-T04 — Owner: restore drill | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-016-T05](#f-016-t05) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
 | 🟢 Small | **Total** | 4 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.75 h owner | 3 of 5 completed | | | | | |
 
@@ -319,7 +361,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02. — |
+| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -427,6 +469,58 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-013"></a>[✨ F-013](#top)
+
+**Battery storage reminders as FPVBuddy alerts**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | [F-118-T02](#f-118-t02) | — | ⏳ | — | — |
+
+💻 **→** Next: F-013-T05 — The phone's app shows the storage reminders that NERV stopped reading (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV reminds the owner to put a charged battery into storage (`src/battery-storage-reminders.ts`: 21:00 the same day, then after 5 days, then daily at 21:00 until stored or retired). Once NERV's FPV code goes, FPVBuddy raises these as alerts and NERV delivers them through the alert contract it built for Grover ([nerv:F-122](https://github.com/voidbrain/nerv/blob/main/docs/BACKLOG.md#f-122): an MCP tool listing open alerts with `key`, `level`, `message` and `since`; NERV delivers each `(key, since)` episode once and a clear once). This record is the FPVBuddy side of nerv:F-101-T09. |
+| **Reproduce** | FPVBuddy has no schedule for storage reminders and no alerts tool. |
+| **Check** | The core computes open storage alerts with NERV's timing and wording; a read-only MCP tool lists them in nerv:F-122's shape, so each stage reaches the owner once and storing the battery clears it; specs, build and CI pass. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-013-t05"></a>F-013-T05 — The phone's app shows the storage reminders that NERV stopped reading | — | 0 h | 0.5 h | Planned | [F-118-T02](#f-118-t02) | — | fleet-and-mcp | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
+| 🟢 Small | **Total** | 4.5 h (3 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 4 of 5 completed | | | | |
+
+<details><summary>Done steps (4)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-013-t01"></a>F-013-T01 — Plan storage alerts against NERV's alert contract | 1 h | 0 h | Completed | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
+| — | <a id="f-013-t02"></a>F-013-T02 — Storage alert rules in the core | 2 h | 0 h | Completed | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
+| — | <a id="f-013-t03"></a>F-013-T03 — MCP alerts tool for storage alerts | 1.5 h | 0 h | Completed | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
+| — | <a id="f-013-t04"></a>F-013-T04 — Storage alerts in the alerts/1 shape | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-013.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-013-T04: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI · F-013-T05: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
 
@@ -606,7 +700,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](acceptance/f-007-t04-phone-check.md) F-007-T04 — Owner: open the upgraded app on the phone (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) F-007-T04 — Owner: open the upgraded app on the phone (Planned).
 
 | | |
 |---|---|
@@ -618,7 +712,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-007-t04"></a>F-007-T04 — Owner: open the upgraded app on the phone | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🧑‍🔧](acceptance/f-007-t04-phone-check.md) | — |
+| 🟢 Small | <a id="f-007-t04"></a>F-007-T04 — Owner: open the upgraded app on the phone | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
 | 🟢 Small | **Total** | 1.25 h | 0 h (0 of 4 steps recorded) | 0.25 h owner | 3 of 4 completed | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -638,7 +732,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-007-T01: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) dependency compatibility matrix · F-007-T02: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) Angular 22 upgrade and migrations · F-007-T03: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) headless PWA/font verification, Angular 22 docs and T04 procedure. — |
+| PR / evidence | Steps: F-007-T01: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) dependency compatibility matrix · F-007-T02: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) Angular 22 upgrade and migrations · F-007-T03: [PR #15](https://github.com/voidbrain/FPVBuddy/pull/15) headless PWA/font verification, Angular 22 docs and T04 procedure · F-007-T04: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
@@ -657,7 +751,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](acceptance/f-008-t08-phone-look.md) F-008-T08 — Owner: look at FPVBuddy on bricks on the phone (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) F-008-T08 — Owner: look at FPVBuddy on bricks on the phone (Planned).
 
 | | |
 |---|---|
@@ -669,7 +763,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | bricks-adoption | [🧑‍🔧](acceptance/f-008-t08-phone-look.md) | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded |
+| 🟢 Small | <a id="f-008-t08"></a>F-008-T08 — Owner: look at FPVBuddy on bricks on the phone | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | bricks-adoption | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone) | [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
 | 🟢 Small | **Total** | 12.5 h (8 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.5 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -694,64 +788,12 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable; [PR #175](https://github.com/voidbrain/FPVBuddy/pull/175) recorded · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision · F-008-T08: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded · F-008-T09: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented; [PR #173](https://github.com/voidbrain/FPVBuddy/pull/173) closing sweep 2026-12-23. — |
+| PR / evidence | Steps: F-008-T01: [PR #70](https://github.com/voidbrain/FPVBuddy/pull/70) implemented · F-008-T02: [PR #90](https://github.com/voidbrain/FPVBuddy/pull/90) implemented; fonts per the owner's B-009 decision · F-008-T03: [PR #99](https://github.com/voidbrain/FPVBuddy/pull/99) implemented; [PR #114](https://github.com/voidbrain/FPVBuddy/pull/114) closing sweep 2026-12-14 · F-008-T04: [PR #113](https://github.com/voidbrain/FPVBuddy/pull/113) recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-008-T05: [PR #123](https://github.com/voidbrain/FPVBuddy/pull/123) implemented in queue FPV · F-008-T06: [PR #127](https://github.com/voidbrain/FPVBuddy/pull/127) recorded; [PR #134](https://github.com/voidbrain/FPVBuddy/pull/134) recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22; [PR #165](https://github.com/voidbrain/FPVBuddy/pull/165) wait made readable; [PR #175](https://github.com/voidbrain/FPVBuddy/pull/175) recorded · F-008-T07: [PR #13](https://github.com/voidbrain/FPVBuddy/pull/13) decision · F-008-T08: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) also after F-008-T09; [PR #177](https://github.com/voidbrain/FPVBuddy/pull/177) recorded; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 · F-008-T09: [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) recorded; [PR #159](https://github.com/voidbrain/FPVBuddy/pull/159) implemented; [PR #173](https://github.com/voidbrain/FPVBuddy/pull/173) closing sweep 2026-12-23. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-25 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="f-013"></a>[✨ F-013](#top)
-
-**Battery storage reminders as FPVBuddy alerts**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
-
-🧑 **→** Next: [🤔](decisions/battery-storage-alerts.md#open-for-the-owner-where-a-missed-reminder-shows-f-013-t05) F-013-T05 — Show storage reminders when NERV stops reading them (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Owner decision 2026-11-26 (nerv:F-101, [nerv#792](https://github.com/voidbrain/nerv/pull/792)): NERV never imports `@fpvbuddy/fpv-core`; NERV reaches FPVBuddy over MCP (nerv:F-101-T05 cancelled), and its FPV data and tools move to FPVBuddy behind FPVBuddy's MCP server. NERV reminds the owner to put a charged battery into storage (`src/battery-storage-reminders.ts`: 21:00 the same day, then after 5 days, then daily at 21:00 until stored or retired). Once NERV's FPV code goes, FPVBuddy raises these as alerts and NERV delivers them through the alert contract it built for Grover ([nerv:F-122](https://github.com/voidbrain/nerv/blob/main/docs/BACKLOG.md#f-122): an MCP tool listing open alerts with `key`, `level`, `message` and `since`; NERV delivers each `(key, since)` episode once and a clear once). This record is the FPVBuddy side of nerv:F-101-T09. |
-| **Reproduce** | FPVBuddy has no schedule for storage reminders and no alerts tool. |
-| **Check** | The core computes open storage alerts with NERV's timing and wording; a read-only MCP tool lists them in nerv:F-122's shape, so each stage reaches the owner once and storing the battery clears it; specs, build and CI pass. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-013-t05"></a>F-013-T05 — Show storage reminders when NERV stops reading them | — | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | fleet-and-mcp | [🤔](decisions/battery-storage-alerts.md#open-for-the-owner-where-a-missed-reminder-shows-f-013-t05) | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
-| 🟢 Small | **Total** | 4.5 h (3 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.25 h owner | 4 of 5 completed | | | |
-
-<details><summary>Done steps (4)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-013-t01"></a>F-013-T01 — Plan storage alerts against NERV's alert contract | 1 h | 0 h | Completed | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
-| — | <a id="f-013-t02"></a>F-013-T02 — Storage alert rules in the core | 2 h | 0 h | Completed | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
-| — | <a id="f-013-t03"></a>F-013-T03 — MCP alerts tool for storage alerts | 1.5 h | 0 h | Completed | [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 |
-| — | <a id="f-013-t04"></a>F-013-T04 — Storage alerts in the alerts/1 shape | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-013.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-013-T01: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-013-T02: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-013-T03: [PR #51](https://github.com/voidbrain/FPVBuddy/pull/51) implemented; verified by green CI; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22 · F-013-T04: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #91](https://github.com/voidbrain/FPVBuddy/pull/91) implemented; awaiting CI · F-013-T05: [PR #86](https://github.com/voidbrain/FPVBuddy/pull/86) record; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F; [PR #139](https://github.com/voidbrain/FPVBuddy/pull/139) closing sweep 2026-12-16; [PR #147](https://github.com/voidbrain/FPVBuddy/pull/147) closing sweep 2026-12-21; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) backlog refresh 2026-12-22. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 
