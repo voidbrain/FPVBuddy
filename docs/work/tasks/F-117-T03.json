@@ -19,11 +19,12 @@
   "id": "F-117-T03",
   "title": "Reading the storage alerts does not make the store grow without limit",
   "goal": "Reading the storage alerts does not make the store grow without limit",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Acceptance: a test, failing first, reads the alerts 1,000 times with nothing changed and finds the store no more than a few lines longer; after a restart the 30-minute fallback still works and no reminder is lost or repeated; an existing file with many such lines still opens.",
     "Why: finding 1. Two ways: keep that state in a small file of its own, or rewrite the journal at start once its snapshot is checked.",
-    "Found by the review of 2026-12-29: docs/reviews/architecture/2026-12-29.md"
+    "Found by the review of 2026-12-29: docs/reviews/architecture/2026-12-29.md",
+    "2026-12-30, read on main by a reader who did not build it, closed: tools/fpvbuddy-store.test.ts:64 and :78 (1,000 reads, an old journal still opens) and tools/fpvbuddy-mcp.test.ts:993 (the reminder at 21:00, also after a restart), run by this reader on 2026-12-30 at d97e5ad4: green"
   ],
   "resources": [
     "src/**",
@@ -33,8 +34,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Built 2026-12-29 at agent speed.",
-    "reviewed": "2026-12-29",
+    "basis": "Built 2026-12-29 at agent speed. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "prs": [
@@ -45,6 +46,10 @@
     {
       "pr": 205,
       "note": "built"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }

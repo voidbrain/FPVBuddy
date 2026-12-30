@@ -19,11 +19,12 @@
   "id": "F-117-T04",
   "title": "Every MCP tool has an evaluation case, or a reason why not",
   "goal": "Every MCP tool has an evaluation case, or a reason why not",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Acceptance: a test, failing first, compares the registered tools with those the pack names; a tool without a case needs its reason in one list; the 9 tools above get a case in Italian and English, or a reason; AGENTS.md, \"Adding things\", names the four places a new tool touches (tool, documentation, test, pack).",
     "Why: a missing case is silent today, so nobody knows whether a model picks these tools correctly. `wiring_answer` may only need its reason: the pack already has cases on wiring answers that do not name the tool.",
-    "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md"
+    "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md",
+    "2026-12-30, read on main by a reader who did not build it, closed: tools/fpvbuddy-mcp-writes.test.ts:172 asks for a case or a reason for every registered tool, run by this reader on 2026-12-30 at d97e5ad4: green; docs/agents/areas/adding-things.md names the four places"
   ],
   "resources": [
     "src/**",
@@ -33,8 +34,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Built 2026-12-29 at agent speed.",
-    "reviewed": "2026-12-29",
+    "basis": "Built 2026-12-29 at agent speed. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "prs": [
@@ -45,6 +46,10 @@
     {
       "pr": 205,
       "note": "built"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }

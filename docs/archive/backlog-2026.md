@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 2 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 3 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 3 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1799,6 +1799,44 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-28 |
 | Verification | 2026-12-28, by a reader who did not build it, on main a68b44e: check-harness --strict says template v14.16.0, copied files match; the two changed lines of the safety block and the sweep setting left off read in the diff. |
 | Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+## Closed 2026-12-30
+
+### B-016
+
+**A killed browser test leaves a copy of Chrome in the temporary folder on a Mac**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: scripts/launch-chrome.test.mjs, scripts/browser-choice.test.mjs. B-016-T01: scripts/launch-chrome.test.mjs, green in main run 52656141710 (d97e5ad4); the count of copies was taken with killed runs on 2026-12-27: none more; B-016-T02: scripts/browser-choice.test.mjs, run by this reader on 2026-12-30 at d97e5ad4: green.
+
+| | |
+|---|---|
+| **Issue** | At each start the installed Chrome on a Mac copies itself into the temporary folder, about 1,350 files, and removes the copy only when it closes by itself. The accessibility and font tests (scripts/axe.test.mjs, scripts/fonts.test.mjs) start it through Playwright (`channel: 'chrome'`). When the test ends normally the copy goes; when the browser is killed, for example a run stopped halfway, it stays. Most of the 16,604 copies found on the owner's Mac on 2026-12-22 more likely come from another repository's tests, which ended Chrome with a signal each time (nerv:B-559). |
+| **Reproduce** | On a Mac, count the folders in `$(getconf DARWIN_USER_TEMP_DIR)../X/com.google.Chrome.code_sign_clone`, start Chrome through Playwright with `channel: 'chrome'`, kill it, count again: one more. Closed normally: none. Tried 2026-12-22 with Playwright 1.65.1, three normal ends and two kills. |
+| **Check** | The same count after a killed run: no copy more. The tests still pass. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: scripts/launch-chrome.test.mjs, scripts/browser-choice.test.mjs. B-016-T01: scripts/launch-chrome.test.mjs, green in main run 52656141710 (d97e5ad4); the count of copies was taken with killed runs on 2026-12-27: none more; B-016-T02: scripts/browser-choice.test.mjs, run by this reader on 2026-12-30 at d97e5ad4: green. 2026-12-22: opened; first step B-016-T01. 2026-12-27: B-016-T01 implemented, evidence in the step.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 
