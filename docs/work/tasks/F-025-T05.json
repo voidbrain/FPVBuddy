@@ -4,10 +4,13 @@
   "parent": "F-025",
   "title": "Owner: is the battery page right as drawn?",
   "goal": "The owner agrees the picture before any code",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner looks at docs/design/F-025/battery-over-time.md and answers its three questions; each has a recommendation",
-    "The agent records the answers here; on a yes the record's `mock` names the pictures and the page"
+    "The agent records the answers here; on a yes the record's `mock` names the pictures and the page",
+    "2026-12-30, owner in chat: \"yes, right as drawn, discharged red after one day\". Question 1: yes. Question 2: yes, discharged is yellow from 21:00 the same day and red from 21:00 the next day; charged stays yellow from 21:00 the same day and red five days later. Question 3: as drawn, the time starts again when the state changes",
+    "The one day is our proposal, not a number from the battery's maker. It changes the colour on the page only: the reminders FPVBuddy and NERV send stay as they are",
+    "2026-12-30, closed: the answers are recorded, the record's mock names the pictures and the page, and the drawing follows the one day"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,11 +30,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "One page with two pictures and three questions. Estimated 2026-12-30. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "One page with two pictures and three questions. Estimated 2026-12-30. Not a measurement. Closed 2026-12-30: answered in chat.",
     "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
@@ -43,6 +46,10 @@
     {
       "pr": 219,
       "note": "recorded"
+    },
+    {
+      "pr": 220,
+      "note": "the owner's yes"
     }
   ]
 }

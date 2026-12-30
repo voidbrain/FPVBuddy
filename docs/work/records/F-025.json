@@ -5,5 +5,14 @@
   "title": "Use the 🧱 bricks charts: battery resistance and cycles, flights",
   "priority": "P3",
   "opened": "2026-11-26",
-  "reviewed": "2026-12-30"
+  "reviewed": "2026-12-30",
+  "mock": {
+    "picture": [
+      "docs/design/F-025/battery-over-time-desktop.png",
+      "docs/design/F-025/battery-over-time-390.png"
+    ],
+    "source": "docs/design/F-025/battery-over-time.html",
+    "approved": "2026-12-30",
+    "by": "the owner, in chat: \"yes, right as drawn, discharged red after one day\""
+  }
 }
