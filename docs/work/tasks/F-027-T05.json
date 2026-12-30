@@ -50,5 +50,8 @@
   ],
   "areas": [
     "fleet-and-mcp"
+  ],
+  "externalMet": [
+    "bricks:F-043-T04"
   ]
 }
