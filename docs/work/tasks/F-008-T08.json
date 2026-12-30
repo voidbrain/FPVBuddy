@@ -6,7 +6,8 @@
   "goal": "The owner checks the Batteries, battery, Drones and Warehouse pages and the shell in the installed app (the vision and LLM panels left the app with F-023-T02)",
   "status": "planned",
   "acceptance": [
-    "The owner says it looks right, or lists what differs; differences become steps or records"
+    "The owner says it looks right, or lists what differs; differences become steps or records",
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone; its result is recorded here from that one answer. The steps themselves: docs/acceptance/f-008-t08-phone-look.md"
   ],
   "dependsOn": [
     "F-008-T06",
@@ -53,7 +54,11 @@
     {
       "pr": 177,
       "note": "recorded"
+    },
+    {
+      "pr": 218,
+      "note": "the owner's answers of 2026-12-30"
     }
   ],
-  "ownerLink": "docs/acceptance/f-008-t08-phone-look.md"
+  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-phone"
 }
