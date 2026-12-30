@@ -4,11 +4,12 @@
   "parent": "B-016",
   "title": "The browser tests leave no copy of Chrome, also when killed",
   "goal": "The browser tests leave no copy of Chrome, also when killed",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The same count after a killed run: no copy more. The tests still pass.",
     "Choose between Playwright's own Chromium, which makes no copy, where nothing needs the installed Chrome, and `--disable-features=MacAppCodeSignClone`. Check first whether that option replaces the list Playwright already passes under the same name: then add it to that list instead of sending a second one",
-    "2026-12-27, the installed Chrome stays (CI has no other browser), with MacAppCodeSignClone added to Playwright's own --disable-features list by scripts/launch-chrome.mjs: Chrome keeps only the last list it is given, tried on a Mac (a second list without the feature brought the copy back). On a Mac with Playwright 1.66.0: killed before the change, one copy more each time; the accessibility tests killed halfway after it, none. Tests failing first in scripts/launch-chrome.test.mjs, run by test:axe"
+    "2026-12-27, the installed Chrome stays (CI has no other browser), with MacAppCodeSignClone added to Playwright's own --disable-features list by scripts/launch-chrome.mjs: Chrome keeps only the last list it is given, tried on a Mac (a second list without the feature brought the copy back). On a Mac with Playwright 1.66.0: killed before the change, one copy more each time; the accessibility tests killed halfway after it, none. Tests failing first in scripts/launch-chrome.test.mjs, run by test:axe",
+    "2026-12-30, read on main by a reader who did not build it, closed: scripts/launch-chrome.test.mjs, green in main run 52656141710 (d97e5ad4); the count of copies was taken with killed runs on 2026-12-27: none more"
   ],
   "dependsOn": [],
   "resources": [
@@ -40,8 +41,8 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Implemented 2026-12-27.",
-    "reviewed": "2026-12-27",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Implemented 2026-12-27. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
@@ -55,6 +56,10 @@
     {
       "pr": 184,
       "note": "recorded"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ],
   "areas": [

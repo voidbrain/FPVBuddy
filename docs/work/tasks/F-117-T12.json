@@ -21,11 +21,12 @@
   "id": "F-117-T12",
   "title": "Without a connection the app shows the last data it read, with its date",
   "goal": "In the field the owner sees drones, batteries and the pre-flight list as last read, never as if they were current",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A test, failing first: after one good read the app opens without a connection and shows drones, batteries, the warehouse and the pre-flight answer as last read",
     "Every such page says that it is not connected and the day and time of the reading; nothing that depends on now (a storage reminder, \"ready to fly\") is shown as current",
-    "The copy stays on the phone only, is replaced by the next good read, and the owner can delete it"
+    "The copy stays on the phone only, is replaced by the next good read, and the owner can delete it",
+    "2026-12-30, read on main by a reader who did not build it, closed: last-read.spec.ts (each page says its day and time, no badge speaks of now), services/last-read.spec.ts and device-copy.spec.ts:45 (the copy is deleted after a yes), run by this reader on 2026-12-30 at d97e5ad4: green; scripts/offline.test.mjs:36 in a browser, green in main run 52656141710 (d97e5ad4)"
   ],
   "resources": [
     "src/**",
@@ -37,8 +38,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Built 2026-12-29 on branch feat/last-read. src/app/last-read.spec.ts failed first in its own commit; src/app/services/last-read.spec.ts covers a full, blocked, damaged and older copy; scripts/offline.test.mjs opens every page at 390 px in a real browser with the server gone and deletes the copy by keyboard; scripts/axe.test.mjs finds nothing on the last-read pages in English and Italian. Not tried on the owner's phone in the field.",
-    "reviewed": "2026-12-29",
+    "basis": "Built 2026-12-29 on branch feat/last-read. src/app/last-read.spec.ts failed first in its own commit; src/app/services/last-read.spec.ts covers a full, blocked, damaged and older copy; scripts/offline.test.mjs opens every page at 390 px in a real browser with the server gone and deletes the copy by keyboard; scripts/axe.test.mjs finds nothing on the last-read pages in English and Italian. Not tried on the owner's phone in the field. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "prs": [
@@ -49,6 +50,10 @@
     {
       "pr": 211,
       "note": "recorded"
+    },
+    {
+      "pr": 214,
+      "note": "read on main"
     }
   ]
 }
