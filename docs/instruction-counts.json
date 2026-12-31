@@ -19,15 +19,36 @@
   "doc-length": {},
   "doc-shipped-only": {},
   "effect-reads-first": {},
+  "fixed-wait": {
+    "scripts/offline.test.mjs": 1,
+    "tools/fpvbuddy-app-install.test.ts": 1,
+    "tools/fpvbuddy-app-server.test.ts": 1
+  },
   "full-marker": {},
   "impact-page": {},
   "length-unit": {},
+  "lost-error": {
+    "tools/fpvbuddy-drawing.ts": 1
+  },
   "mock-named": {},
   "mock-owner-check": {},
   "one-run-per-head": {},
   "outside-skill-command": {},
   "own-folder-path": {},
   "page-after-code": {},
+  "page-names-exist": {
+    "AGENTS.md": 4,
+    "docs/STYLE-GUIDE.md": 1,
+    "docs/agents/angular-checks.md": 2,
+    "docs/backlog/closure.md": 1,
+    "docs/backlog/documentation.md": 1,
+    "docs/backlog/ordering.md": 2,
+    "docs/backlog/records-json.md": 1,
+    "docs/backlog/step-fields.md": 1
+  },
+  "pages-checked": {
+    "src/app/app.routes.ts": 1
+  },
   "planner-step": {},
   "printed-token": {},
   "record-links": {
@@ -43,6 +64,7 @@
     "src/app/services/locale.service.ts": 1,
     "src/app/services/store.service.ts": 1
   },
+  "routes-read": {},
   "skill-source": {},
   "step-area": {},
   "template-forms": {},

@@ -31,6 +31,8 @@
 
   --font-body: var(--bx-font);
   --font-headline: var(--bx-font-display);
+  /* The header and the route bar draw their icons as text: letters are Inter, the icon code points fall through to the icon font. */
+  --font-symbols: var(--bx-font), 'Material Symbols Outlined';
 
   --radius-lg: var(--bx-radius);
   --radius-xl: var(--bx-radius-lg);
@@ -53,11 +55,6 @@ body {
 /* Bricks foundations set 14 px body text; FPVBuddy keeps 16 px. */
 body[data-bx-theme] {
   font-size: 1rem;
-}
-
-/* The header and the route bar draw their icons as text: letters are Inter, the icon code points fall through to the icon font. */
-.nav-symbols {
-  font-family: var(--bx-font), 'Material Symbols Outlined';
 }
 
 @keyframes spin {

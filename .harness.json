@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "18.3.0",
+  "version": "18.5.0",
   "stacks": [
     "core",
     "angular"
@@ -110,7 +110,17 @@
     "tools/instruction-records.mjs": "core/tools/instruction-records.mjs",
     "tools/behaviour-fixtures.mjs": "core/tools/behaviour-fixtures.mjs",
     "tools/library-styles.mjs": "angular/tools/library-styles.mjs",
-    "tools/instruction-angular.mjs": "angular/tools/instruction-angular.mjs"
+    "tools/instruction-angular.mjs": "angular/tools/instruction-angular.mjs",
+    "tools/inside-only.mjs": "core/tools/inside-only.mjs",
+    "tools/job-folder.mjs": "core/tools/job-folder.mjs",
+    "tools/repair-lines.mjs": "core/tools/repair-lines.mjs",
+    "tools/instruction-code.mjs": "core/tools/instruction-code.mjs",
+    "tools/instruction-tests.mjs": "core/tools/instruction-tests.mjs",
+    "tools/finished-steps.mjs": "core/tools/finished-steps.mjs",
+    "docs/agents/repairs.md": "core/docs/agents/repairs.md",
+    "tools/page-check.mjs": "angular/tools/page-check.mjs",
+    "tools/page-probes.mjs": "angular/tools/page-probes.mjs",
+    "tools/page-settings.mjs": "angular/tools/page-settings.mjs"
   },
   "forked": {},
   "freshness": {
@@ -305,9 +315,9 @@
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
     "uiTokenMap": "src/fpvbuddy-theme.css",
     "uiReconciled": {
-      "version": "18.3.0",
-      "total": 3,
-      "previous": 4
+      "version": "18.5.0",
+      "total": 2,
+      "previous": 3
     },
     "tokenFiles": [
       "src/fpvbuddy-theme.css"
@@ -346,5 +356,10 @@
   },
   "overlap": {
     "index": "~/.coordinator-index/index.sqlite"
+  },
+  "guard": {
+    "repositories": [
+      "~/Projects/NERV"
+    ]
   }
 }
