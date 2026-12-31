@@ -4,11 +4,15 @@
   "parent": "B-020",
   "title": "Bricks is compiled before the tests, never in one",
   "goal": "Bricks is compiled before the tests, never in one",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A test in which a library component is compiled fails, naming the file where the import belongs; it fails first without the repair",
     "The first test that opens a page takes no longer than its page; no time limit is raised",
-    "2026-12-30, src/app/testing/compiled-library.ts imports the three Bricks entry points the pages use before the first test and fails a test in which a library component is compiled; without the imports the first drone view test fails with 100 names. With coverage on the same Mac the first drone view test went from 4832 to 779 ms, the slowest of the 266 from 5009 to 1306 ms; no time limit changed. Test: src/app/pages/drone-view/drone-view.spec.ts, under the check in src/app/testing/compiled-library.ts"
+    "2026-12-30, src/app/testing/compiled-library.ts imports the three Bricks entry points the pages use before the first test and fails a test in which a library component is compiled; without the imports the first drone view test fails with 100 names. With coverage on the same Mac the first drone view test went from 4832 to 779 ms, the slowest of the 266 from 5009 to 1306 ms; no time limit changed. Test: src/app/pages/drone-view/drone-view.spec.ts, under the check in src/app/testing/compiled-library.ts",
+    "2026-12-31, read on main by a reader who did not build it, closed: #215 is merged. src/app/testing/compiled-library.ts is in setupFiles, imports the three entry points before the first test and fails a test in which a library component is compiled, naming the file. drone-view.spec.ts run here: 12 of 12. No time limit is raised. The tests ran in run 52868803531 of #224.",
+    "Proof seen: 2026-12-31, on the Mac: the whole drone view file, the first that opens a page, took 1.9 s with its setup, where its first test alone took 4.8 s before the repair",
+    "Looked for elsewhere: 7 projects with an app on Bricks; found the import before the tests in FPVBuddy alone; whether a first test is slow in the other 6 was not measured",
+    "Kept away by: the check in src/app/testing/compiled-library.ts, which runs around every unit test"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,10 +32,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h",
-    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-30",
-    "agentHours": 0.25,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0,
     "baselineAgentHours": 0.25,
     "estimateAgentHours": 0.25
   },
@@ -40,6 +44,10 @@
     {
       "pr": 215,
       "note": "recorded"
+    },
+    {
+      "pr": 228,
+      "note": "read on main"
     }
   ],
   "areas": [

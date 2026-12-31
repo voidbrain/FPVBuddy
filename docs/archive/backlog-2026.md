@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 4 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 5 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 3 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1873,6 +1873,44 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+## Closed 2026-12-31
+
+### B-020
+
+**The first test that opens a page waits for all of Bricks to be compiled**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-31: B-020-T01 is on main (#215): Bricks is compiled before the tests, and a test that compiles a part of it fails. Test: src/app/pages/drone-view/drone-view.spec.ts, run on 2026-12-31.
+
+| | |
+|---|---|
+| **Issue** | `main` was red on 2026-12-30 (CI run 52664563207): the first test of `src/app/pages/drone-view/drone-view.spec.ts` passed its 5 s limit (5080 ms), while the next eleven took 28 to 273 ms. In the same run the first test of `src/app/store-pages.spec.ts` took 4807 ms. The cause is not the page. Angular's unit-test builder leaves packages out of its build, so Bricks arrives partly compiled, and Angular compiles its 100 components in the running test when the library is first imported. Pages are loaded on demand, so the first test that opens one in each worker pays for that inside its own limit. Profiled outside the tests: 645 of the 806 ms of importing `@voidbrain/bricks/components` are Angular's compiler. The app itself is built with Bricks already compiled. |
+| **Reproduce** | Run `npx ng test --watch=false --coverage --include='src/app/pages/drone-view/drone-view.spec.ts' --reporters=verbose` and compare the first test's time with the others'. |
+| **Check** | No unit test compiles a library component: one that does fails and says where the import belongs. The first test that opens a page takes no longer than its page; no time limit is raised; CI green. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-31: B-020-T01 is on main (#215): Bricks is compiled before the tests, and a test that compiles a part of it fails. Test: src/app/pages/drone-view/drone-view.spec.ts, run on 2026-12-31. 2026-12-30: opened; first step B-020-T01. 2026-12-30: B-020-T01 implemented, evidence in the step.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-30 |
+| Verification | Pending |
+| Reviewed | 2026-12-30 |
 
 </details>
 
