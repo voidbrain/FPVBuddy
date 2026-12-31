@@ -164,3 +164,7 @@ Merged since the last entry: #174, #175, #177 and #179 to #189, with main's CI g
 #191 closed F-116-T01 and archived F-116, B-013, B-018, F-105 and F-114, whose steps were all closed; each check was read again on main by a reader who built none of it.
 
 Left: docs/agents/areas.md, Services, still says that the app shows invented data until it reads the store, which it does since F-114; the next maintenance review corrects it.
+
+## 2026-12-31 — merge train #227
+
+Merge train #227: #172, #176, #222, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
