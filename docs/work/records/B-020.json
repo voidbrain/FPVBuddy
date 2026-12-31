@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-020",
-  "kind": "bug",
-  "title": "The first test that opens a page waits for all of Bricks to be compiled",
-  "priority": "P2",
-  "opened": "2026-12-30",
-  "reviewed": "2026-12-30"
-}

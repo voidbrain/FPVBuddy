@@ -64,56 +64,15 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 ---
 
-### <a id="b-020"></a>[🐞 B-020](#top)
-
-**The first test that opens a page waits for all of Bricks to be compiled**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-020-T01 — Bricks is compiled before the tests, never in one (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | `main` was red on 2026-12-30 (CI run 52664563207): the first test of `src/app/pages/drone-view/drone-view.spec.ts` passed its 5 s limit (5080 ms), while the next eleven took 28 to 273 ms. In the same run the first test of `src/app/store-pages.spec.ts` took 4807 ms. The cause is not the page. Angular's unit-test builder leaves packages out of its build, so Bricks arrives partly compiled, and Angular compiles its 100 components in the running test when the library is first imported. Pages are loaded on demand, so the first test that opens one in each worker pays for that inside its own limit. Profiled outside the tests: 645 of the 806 ms of importing `@voidbrain/bricks/components` are Angular's compiler. The app itself is built with Bricks already compiled. |
-| **Reproduce** | Run `npx ng test --watch=false --coverage --include='src/app/pages/drone-view/drone-view.spec.ts' --reporters=verbose` and compare the first test's time with the others'. |
-| **Check** | No unit test compiles a library component: one that does fails and says where the import belongs. The first test that opens a page takes no longer than its page; no time limit is raised; CI green. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-020-t01"></a>B-020-T01 — Bricks is compiled before the tests, never in one | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #215](https://github.com/voidbrain/FPVBuddy/pull/215) recorded |
-| 🟢 Small | **Total** | 0.25 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-020.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-020-T01: [PR #215](https://github.com/voidbrain/FPVBuddy/pull/215) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-30 |
-| Verification | Pending |
-| Reviewed | 2026-12-30 |
-
-</details>
-
----
-
 ### <a id="f-117"></a>[✨ F-117](#top)
 
 **Harness 15 and the audit of 29 December: rules answered, findings repaired**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟣 Very large | 12.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟣 Very large | 11.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-117-T08 — The accessibility pass sees the pages with data (Implemented; verification pending).
+💻 **→** Next: F-117-T10 — The documents say what the app does today (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -125,16 +84,13 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-117-t08"></a>F-117-T08 — The accessibility pass sees the pages with data | 2 h | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #200](https://github.com/voidbrain/FPVBuddy/pull/200) opened by NERV from coding/f-117-t08-b23cc9ec; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | 🟢 Small | <a id="f-117-t10"></a>F-117-T10 — The documents say what the app does today | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #198](https://github.com/voidbrain/FPVBuddy/pull/198) opened by NERV from coding/f-117-t10-c54ab7a3; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | 🟡 Medium | <a id="f-117-t11"></a>F-117-T11 — Dependencies and documents tidy | — | 0 h | 1.5 h | Planned | maintenance | [PR #197](https://github.com/voidbrain/FPVBuddy/pull/197) opened by NERV from coding/f-117-t11-636d39b0; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #208](https://github.com/voidbrain/FPVBuddy/pull/208) built |
 | 🔴 Large | <a id="f-117-t13"></a>F-117-T13 — What is noted in the field is kept on the phone and sent later | — | 0 h | 7 h | Planned | maintenance | [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned |
-| 🟢 Small | <a id="f-117-t19"></a>F-117-T19 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #223](https://github.com/voidbrain/FPVBuddy/pull/223) built |
-| 🟢 Small | <a id="f-117-t20"></a>F-117-T20 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #224](https://github.com/voidbrain/FPVBuddy/pull/224) built; [PR #225](https://github.com/voidbrain/FPVBuddy/pull/225) correction |
 | 🟡 Medium | <a id="f-117-t21"></a>F-117-T21 — The page check runs: pageCheck and its browser test | — | 0 h | 3 h | Planned | maintenance | — |
-| 🟣 Very large | **Total** | 9 h (3 of 21 steps) | 0 h (0 of 21 steps recorded) | 12.25 h | 14 of 21 completed | | |
+| 🟣 Very large | **Total** | 9 h (3 of 21 steps) | 0 h (0 of 21 steps recorded) | 11.75 h | 17 of 21 completed | | |
 
-<details><summary>Done steps (14)</summary>
+<details><summary>Done steps (17)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -145,6 +101,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 | — | <a id="f-117-t05"></a>F-117-T05 — The app opens in the field without a connection, also after an update | — | 0 h | Completed | [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned; [PR #203](https://github.com/voidbrain/FPVBuddy/pull/203) opened by NERV from coding/f-117-t05-ec045dc3; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | — | <a id="f-117-t06"></a>F-117-T06 — Record a repair or a replaced part over MCP | 4 h | 0 h | Completed | [PR #199](https://github.com/voidbrain/FPVBuddy/pull/199) opened by NERV from coding/f-117-t06-c8deb960; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | — | <a id="f-117-t07"></a>F-117-T07 — A failed or interrupted write never damages the journal or applies twice | 3 h | 0 h | Completed | [PR #201](https://github.com/voidbrain/FPVBuddy/pull/201) opened by NERV from coding/f-117-t07-279ba147; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
+| — | <a id="f-117-t08"></a>F-117-T08 — The accessibility pass sees the pages with data | 2 h | 0 h | Completed | [PR #200](https://github.com/voidbrain/FPVBuddy/pull/200) opened by NERV from coding/f-117-t08-b23cc9ec; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main; [PR #228](https://github.com/voidbrain/FPVBuddy/pull/228) read on main |
 | — | <a id="f-117-t09"></a>F-117-T09 — Three small repairs | — | 0 h | Completed | [PR #196](https://github.com/voidbrain/FPVBuddy/pull/196) opened by NERV from coding/f-117-t09-49cabe60; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | — | <a id="f-117-t12"></a>F-117-T12 — Without a connection the app shows the last data it read, with its date | — | 0 h | Completed | [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned; [PR #211](https://github.com/voidbrain/FPVBuddy/pull/211) recorded; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | — | <a id="f-117-t14"></a>F-117-T14 — Harness 16.0.1: dead code, literal colours and private data stop the pull request | — | 0 h | Completed | [PR #207](https://github.com/voidbrain/FPVBuddy/pull/207) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
@@ -152,6 +109,8 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 | — | <a id="f-117-t16"></a>F-117-T16 — The list pages share one frame and one section title | — | 0 h | Completed | [PR #210](https://github.com/voidbrain/FPVBuddy/pull/210) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | — | <a id="f-117-t17"></a>F-117-T17 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | [PR #212](https://github.com/voidbrain/FPVBuddy/pull/212) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
 | — | <a id="f-117-t18"></a>F-117-T18 — Tidy two steps | — | 0 h | Completed | [PR #213](https://github.com/voidbrain/FPVBuddy/pull/213) opened by NERV from coding/f-117-t18-aa4fd087; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main |
+| — | <a id="f-117-t19"></a>F-117-T19 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | Completed | [PR #223](https://github.com/voidbrain/FPVBuddy/pull/223) built; [PR #228](https://github.com/voidbrain/FPVBuddy/pull/228) read on main |
+| — | <a id="f-117-t20"></a>F-117-T20 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | Completed | [PR #224](https://github.com/voidbrain/FPVBuddy/pull/224) built; [PR #225](https://github.com/voidbrain/FPVBuddy/pull/225) correction; [PR #228](https://github.com/voidbrain/FPVBuddy/pull/228) read on main |
 
 </details>
 
@@ -162,7 +121,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-117-T01: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T02: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned; [PR #194](https://github.com/voidbrain/FPVBuddy/pull/194) opened by NERV from coding/f-117-t02-4101cd69; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T03: [PR #195](https://github.com/voidbrain/FPVBuddy/pull/195) opened by NERV from coding/f-117-t03-204975ef; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T04: [PR #202](https://github.com/voidbrain/FPVBuddy/pull/202) opened by NERV from coding/f-117-t04-7c129eac; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T05: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned; [PR #203](https://github.com/voidbrain/FPVBuddy/pull/203) opened by NERV from coding/f-117-t05-ec045dc3; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T06: [PR #199](https://github.com/voidbrain/FPVBuddy/pull/199) opened by NERV from coding/f-117-t06-c8deb960; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T07: [PR #201](https://github.com/voidbrain/FPVBuddy/pull/201) opened by NERV from coding/f-117-t07-279ba147; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T08: [PR #200](https://github.com/voidbrain/FPVBuddy/pull/200) opened by NERV from coding/f-117-t08-b23cc9ec; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T09: [PR #196](https://github.com/voidbrain/FPVBuddy/pull/196) opened by NERV from coding/f-117-t09-49cabe60; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T10: [PR #198](https://github.com/voidbrain/FPVBuddy/pull/198) opened by NERV from coding/f-117-t10-c54ab7a3; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T11: [PR #197](https://github.com/voidbrain/FPVBuddy/pull/197) opened by NERV from coding/f-117-t11-636d39b0; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #208](https://github.com/voidbrain/FPVBuddy/pull/208) built · F-117-T12: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned; [PR #211](https://github.com/voidbrain/FPVBuddy/pull/211) recorded; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T13: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned · F-117-T14: [PR #207](https://github.com/voidbrain/FPVBuddy/pull/207) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T15: [PR #209](https://github.com/voidbrain/FPVBuddy/pull/209) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T16: [PR #210](https://github.com/voidbrain/FPVBuddy/pull/210) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T17: [PR #212](https://github.com/voidbrain/FPVBuddy/pull/212) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T18: [PR #213](https://github.com/voidbrain/FPVBuddy/pull/213) opened by NERV from coding/f-117-t18-aa4fd087; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T19: [PR #223](https://github.com/voidbrain/FPVBuddy/pull/223) built · F-117-T20: [PR #224](https://github.com/voidbrain/FPVBuddy/pull/224) built; [PR #225](https://github.com/voidbrain/FPVBuddy/pull/225) correction. — |
+| PR / evidence | Steps: F-117-T01: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T02: [PR #192](https://github.com/voidbrain/FPVBuddy/pull/192) step planned; [PR #194](https://github.com/voidbrain/FPVBuddy/pull/194) opened by NERV from coding/f-117-t02-4101cd69; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T03: [PR #195](https://github.com/voidbrain/FPVBuddy/pull/195) opened by NERV from coding/f-117-t03-204975ef; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T04: [PR #202](https://github.com/voidbrain/FPVBuddy/pull/202) opened by NERV from coding/f-117-t04-7c129eac; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T05: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned; [PR #203](https://github.com/voidbrain/FPVBuddy/pull/203) opened by NERV from coding/f-117-t05-ec045dc3; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T06: [PR #199](https://github.com/voidbrain/FPVBuddy/pull/199) opened by NERV from coding/f-117-t06-c8deb960; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T07: [PR #201](https://github.com/voidbrain/FPVBuddy/pull/201) opened by NERV from coding/f-117-t07-279ba147; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T08: [PR #200](https://github.com/voidbrain/FPVBuddy/pull/200) opened by NERV from coding/f-117-t08-b23cc9ec; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main; [PR #228](https://github.com/voidbrain/FPVBuddy/pull/228) read on main · F-117-T09: [PR #196](https://github.com/voidbrain/FPVBuddy/pull/196) opened by NERV from coding/f-117-t09-49cabe60; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T10: [PR #198](https://github.com/voidbrain/FPVBuddy/pull/198) opened by NERV from coding/f-117-t10-c54ab7a3; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T11: [PR #197](https://github.com/voidbrain/FPVBuddy/pull/197) opened by NERV from coding/f-117-t11-636d39b0; [PR #205](https://github.com/voidbrain/FPVBuddy/pull/205) built; [PR #208](https://github.com/voidbrain/FPVBuddy/pull/208) built · F-117-T12: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned; [PR #211](https://github.com/voidbrain/FPVBuddy/pull/211) recorded; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T13: [PR #193](https://github.com/voidbrain/FPVBuddy/pull/193) step planned · F-117-T14: [PR #207](https://github.com/voidbrain/FPVBuddy/pull/207) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T15: [PR #209](https://github.com/voidbrain/FPVBuddy/pull/209) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T16: [PR #210](https://github.com/voidbrain/FPVBuddy/pull/210) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T17: [PR #212](https://github.com/voidbrain/FPVBuddy/pull/212) built; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T18: [PR #213](https://github.com/voidbrain/FPVBuddy/pull/213) opened by NERV from coding/f-117-t18-aa4fd087; [PR #214](https://github.com/voidbrain/FPVBuddy/pull/214) read on main · F-117-T19: [PR #223](https://github.com/voidbrain/FPVBuddy/pull/223) built; [PR #228](https://github.com/voidbrain/FPVBuddy/pull/228) read on main · F-117-T20: [PR #224](https://github.com/voidbrain/FPVBuddy/pull/224) built; [PR #225](https://github.com/voidbrain/FPVBuddy/pull/225) correction; [PR #228](https://github.com/voidbrain/FPVBuddy/pull/228) read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-29 |
