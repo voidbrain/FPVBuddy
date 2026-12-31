@@ -40,5 +40,10 @@
   "areas": [
     "maintenance"
   ],
-  "prs": []
+  "prs": [
+    {
+      "pr": 226,
+      "note": "recorded"
+    }
+  ]
 }
