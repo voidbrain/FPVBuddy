@@ -6,7 +6,7 @@
   "goal": "The header takes its bar from Bricks, so that no page part is built here",
   "status": "planned",
   "acceptance": [
-    "bx-app-header, or another Bricks part, holds the page title and the language switch; today it has a brand link and links only, so the need goes to Bricks first",
+    "bx-app-header holds the page's title and the language switch: bricks:F-110-T01 gives the title a place, bx-language-switch can stand among its controls already, and bricks:B-146-T01 takes out the navigation that is empty without links",
     "src/app/shared/UI/header/header.html has no header element of its own, and docs/ui-baseline.json is lower by one"
   ],
   "dependsOn": [],

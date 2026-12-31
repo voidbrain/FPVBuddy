@@ -8,7 +8,8 @@
   "acceptance": [
     "Every copied file is the one of v18.6.0 (check:freshness)",
     "check:fast runs every light check that CI runs (check:fast-parts), and other-day.yml is in mainWorkflows",
-    "check:fast passes here, the tests and the build in CI"
+    "check:fast passes here, the tests and the build in CI",
+    "2026-12-31, waits (pull request 226 stays a draft): check:freshness asks for a lower count of hand-built parts, and two are left. One goes by itself with harness 18.6.1 (project-harness:B-238), which no longer counts the font-family of an @font-face rule: with that release here the count is 1, which is lower, and this pull request can be made ready. The header (F-117-T23) is the last one and does not hold it back; it waits for Bricks (bricks:F-110-T01, bricks:B-146-T01)"
   ],
   "dependsOn": [],
   "resources": [
