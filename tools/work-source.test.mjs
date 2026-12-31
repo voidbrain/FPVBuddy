@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,11 +9,21 @@ import { checkWorkItems } from './work-items.mjs';
 
 const here = fileURLToPath(new URL('..', import.meta.url));
 
-// a copy of the record and step sources, so a test breaks the copy and never this repository
+// A copy of the record and step sources, so a test breaks the copy and never this repository. The copy is its own main:
+// check:work asks its questions of the steps a branch changes, and none is changed until a test changes one.
 function copy() {
   const root = mkdtempSync(join(tmpdir(), 'work-source-'));
   cpSync(join(here, 'docs'), join(root, 'docs'), { recursive: true });
-  cpSync(join(here, '.harness.json'), join(root, '.harness.json'));
+  for (const file of ['.gitignore', '.harness.json']) cpSync(join(here, file), join(root, file));
+  const git = (...args) => {
+    const who = ['-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false'];
+    const r = spawnSync('git', [...who, ...args], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    assert.equal(r.status, 0, r.stderr);
+  };
+  git('init', '-q');
+  git('add', '-A');
+  git('commit', '-q', '--no-verify', '-m', 'main');
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
   return root;
 }
 

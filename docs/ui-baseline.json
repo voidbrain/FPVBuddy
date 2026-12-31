@@ -10,13 +10,13 @@
     "tablist",
     "toolbar"
   ],
-  "total": 3,
+  "total": 2,
   "files": {
     "src/app/shared/UI/header/header.html": {
       "header": 1
     },
     "src/styles.css": {
-      "look": 2
+      "look": 1
     }
   }
 }

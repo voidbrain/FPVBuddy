@@ -53,6 +53,7 @@ node_modules
 dist/
 .angular/
 playwright-report/
+page-pictures/
 test-results/
 
 # Optional local friction measurements; never automatic telemetry.
