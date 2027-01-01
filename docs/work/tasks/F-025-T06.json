@@ -45,5 +45,11 @@
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 232,
+      "note": "opened by NERV from coding/f-025-t06-a940dcbf"
+    }
   ]
 }
