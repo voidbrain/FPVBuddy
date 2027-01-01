@@ -62,6 +62,18 @@ export {
 export { countCyclesPerWeek, type WeeklyCycles } from './battery-cycles-per-week.js';
 
 export {
+  DISCHARGED_RED_DAYS,
+  buildStateStretches,
+  stateFigures,
+  type StateColour,
+  type StateFigures,
+  type StateStretch,
+  type StateStretches,
+  type StateStretchOptions,
+  type StretchPart,
+} from './battery-states-over-time.js';
+
+export {
   DEFAULT_STORAGE_ALERT_TIME_ZONE,
   STORAGE_ALERT_FOLLOWUP_DAYS,
   STORAGE_ALERT_TIME,
