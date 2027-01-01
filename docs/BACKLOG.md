@@ -342,7 +342,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) F-016-T05 — Owner: switch on iCloud Drive and paste two lines in Terminal, 10 minutes: FPVBuddy's backup (Planned).
+🧑 **→** Next: [🧑‍🔧](decisions/data-backup.md#owner-step-load-the-service-file-f-016-t05) F-016-T05 — Owner: load the service file again, two lines in Terminal, 5 minutes: FPVBuddy's backup to the home backup drive (Planned).
 
 | | |
 |---|---|
@@ -354,7 +354,7 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: switch on iCloud Drive and paste two lines in Terminal, 10 minutes: FPVBuddy's backup | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T04](#f-016-t04) | fleet-and-mcp | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal) | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner |
+| 🟢 Small | <a id="f-016-t05"></a>F-016-T05 — Owner: load the service file again, two lines in Terminal, 5 minutes: FPVBuddy's backup to the home backup drive | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-016-T04](#f-016-t04) | fleet-and-mcp | [🧑‍🔧](decisions/data-backup.md#owner-step-load-the-service-file-f-016-t05) | [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner; [PR #231](https://github.com/voidbrain/FPVBuddy/pull/231) recorded |
 | 🟢 Small | <a id="f-016-t04"></a>F-016-T04 — Owner: restore drill | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-016-T05](#f-016-t05) | — | fleet-and-mcp | ⏳ 🧑‍🔧 | — |
 | 🟢 Small | **Total** | 4 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.75 h owner | 3 of 5 completed | | | | | |
 
@@ -371,11 +371,11 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-016.md)
+[Full notes & evidence](work/records/F-016.md) · [Notes](work/notes/F-016/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner. — |
+| PR / evidence | Steps: F-016-T01: [PR #59](https://github.com/voidbrain/FPVBuddy/pull/59) · F-016-T02: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded · F-016-T03: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #121](https://github.com/voidbrain/FPVBuddy/pull/121) implemented in queue F · F-016-T05: [PR #112](https://github.com/voidbrain/FPVBuddy/pull/112) owner answer 2026-12-14 recorded; [PR #156](https://github.com/voidbrain/FPVBuddy/pull/156) now depends on B-014-T02; [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #221](https://github.com/voidbrain/FPVBuddy/pull/221) what is left for the owner; [PR #231](https://github.com/voidbrain/FPVBuddy/pull/231) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

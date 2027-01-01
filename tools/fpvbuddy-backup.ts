@@ -60,8 +60,8 @@ function place(dir: string, name: string, text: string): void {
 
 /**
  * Takes the day's snapshot: the checked copy replaces the previous file only once it passed, then
- * goes to each backup folder. A backup folder whose parent is missing (iCloud Drive off, a disk not
- * mounted) is not created: that folder fails and is retried. Returns the failures, one per folder.
+ * goes to each backup folder. A backup folder whose parent is missing (the home backup drive not
+ * connected) is not created: that folder fails and is retried. Returns the failures, one per folder.
  */
 export function takeSnapshot(dataDir: string, backupDirs: readonly string[], day: string): string[] {
   const text = consistentCopy(dataDir);
