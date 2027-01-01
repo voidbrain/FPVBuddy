@@ -4,7 +4,7 @@
   "parent": "F-118",
   "title": "Page: what FPVBuddy has of a server and a client on the phone, and what is missing",
   "goal": "Page: what FPVBuddy has of a server and a client on the phone, and what is missing",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "One page: what exists (the service's read route, which answers only on the Mac; the last reading kept offline, F-117-T12; notes from the field, F-117-T13) and what is missing for the owner's words \"a server + client (native or pwa) on phone\"",
     "Installed web app or native app: both with what each can do and costs, notifications with the app closed included; a recommendation and one question to the owner",
@@ -29,7 +29,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
     "reviewed": "2026-12-30",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
