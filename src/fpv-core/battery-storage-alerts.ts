@@ -123,6 +123,26 @@ function localDayTimeToUtc(dayKey: string, hhmm: string, timeZone: string): Date
 }
 
 /**
+ * The first 21:00 local at or after `anchorMs`: the same day, or the next one once 21:00 has passed.
+ * `dayKey` is that calendar day; F-025-T06 reads the same clock for a battery's colours over time.
+ */
+export function firstStorageTrigger(
+  anchorMs: number,
+  timeZone: string,
+): { dayKey: string; ms: number } {
+  const anchorDayKey = localDateParts(new Date(anchorMs), timeZone).dayKey;
+  const sameDayCandidate = localDayTimeToUtc(anchorDayKey, STORAGE_ALERT_TIME, timeZone);
+  const dayKey =
+    sameDayCandidate.getTime() <= anchorMs ? addCalendarDays(anchorDayKey, 1) : anchorDayKey;
+  return { dayKey, ms: localDayTimeToUtc(dayKey, STORAGE_ALERT_TIME, timeZone).getTime() };
+}
+
+/** 21:00 local, `days` calendar days after `dayKey` (a clock change does not move the day count). */
+export function storageTriggerAfterDays(dayKey: string, days: number, timeZone: string): number {
+  return localDayTimeToUtc(addCalendarDays(dayKey, days), STORAGE_ALERT_TIME, timeZone).getTime();
+}
+
+/**
  * Formats the storage reminder message in Italian or English, matching NERV's
  * `src/battery-storage-reminders.ts` wording.
  */
@@ -158,12 +178,7 @@ export function computeBatteryStorageAlert(
   const timeZone = options.timeZone?.trim() || DEFAULT_STORAGE_ALERT_TIME_ZONE;
   const language = options.language ?? 'it';
 
-  const anchorDate = new Date(anchorMs);
-  const anchorDayKey = localDateParts(anchorDate, timeZone).dayKey;
-  const sameDayCandidate = localDayTimeToUtc(anchorDayKey, STORAGE_ALERT_TIME, timeZone);
-  const firstDayKey =
-    sameDayCandidate.getTime() <= anchorMs ? addCalendarDays(anchorDayKey, 1) : anchorDayKey;
-  const firstTriggerMs = localDayTimeToUtc(firstDayKey, STORAGE_ALERT_TIME, timeZone).getTime();
+  const { dayKey: firstDayKey, ms: firstTriggerMs } = firstStorageTrigger(anchorMs, timeZone);
 
   if (now.getTime() < firstTriggerMs) return undefined;
 

@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "Core: a battery's states over time and their figures",
   "goal": "The page and any other reader get the same stretches, colours and figures",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Unit tests committed failing first",
     "From the usage rows: one stretch per state with its start and end (two rows of the same state in a row are one stretch, a retired battery's line ends at its retirement), split at the times it turns late and too long",
@@ -38,12 +38,18 @@
     "estimate": "2 h agent",
     "basis": "One pure function over existing rows, the shared limits taken out of the alert code, and tests. Estimated 2026-12-30. Not a measurement.",
     "reviewed": "2026-12-30",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 232,
+      "note": "opened by NERV from coding/f-025-t06-a940dcbf"
+    }
   ]
 }
