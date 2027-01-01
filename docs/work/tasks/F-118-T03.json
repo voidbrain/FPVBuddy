@@ -37,6 +37,11 @@
   "areas": [
     "maintenance"
   ],
-  "prs": [],
+  "prs": [
+    {
+      "pr": 234,
+      "note": "opened by NERV from coding/f-118-t01-39b6b88b"
+    }
+  ],
   "ownerLink": "docs/decisions/phone-server-client.md"
 }
