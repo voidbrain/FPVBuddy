@@ -4,9 +4,10 @@
   "parent": "F-118",
   "title": "Owner: review docs/decisions/phone-server-client.md",
   "goal": "Owner: review docs/decisions/phone-server-client.md",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "The owner reads docs/decisions/phone-server-client.md, written by F-118-T01 on branch coding/f-118-t01-39b6b88b, and answers ok, changes or no in chat; the answer and its date go in F-118's Notes."
+    "The owner reads docs/decisions/phone-server-client.md, written by F-118-T01 on branch coding/f-118-t01-39b6b88b, and answers ok, changes or no in chat; the answer and its date go in F-118's Notes.",
+    "2027-01-01, answered in chat: reminders only with the app open, nothing through Apple's or Google's push service. The installed web app, as recommended; push may come later as its own step"
   ],
   "dependsOn": [
     "F-118-T01"
@@ -26,8 +27,8 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Added by NERV when the job ended. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "No actual: one answer in chat, not timed.",
     "reviewed": "2027-01-01",
     "agentHours": 0,
     "ownerHours": 0,

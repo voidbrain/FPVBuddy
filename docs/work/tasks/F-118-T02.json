@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "The app shows the service's batteries and open reminders on the phone, with the time of the reading; without a connection the last one stays, with its age",
-    "Only the owner's private network reaches it, with a sign-in; failing test first, then a security review in a fresh context"
+    "Only the owner's private network reaches it, with a sign-in; failing test first, then a security review in a fresh context",
+    "2027-01-01, the owner's answer: the reminders show with the app open, and nothing leaves the private network (docs/decisions/phone-server-client.md)"
   ],
   "dependsOn": [
     "F-118-T01"

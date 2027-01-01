@@ -37,12 +37,12 @@ Nothing is reachable from outside the tailnet in either option. Push is the one 
 
 The installed web app: it reuses what F-117 built, costs no account and no second codebase, and steps 1 to 3 give the owner the service's data and reminders with the app open. Where a reminder must arrive with the app closed, add web push as its own step, after the owner has used the read route in the field. Choose native only if the closed-app reminder must work with no push service at all (local reminders), or if the owner wants something a browser cannot do.
 
-## Question to the owner
+## Answered: the app open is enough
+
+2027-01-01, the owner in chat: reminders show when they open the app; none goes through Apple's or Google's service. So: the installed web app, steps 1 to 3 (F-118-T02, then F-013-T05). Web push may be added later as its own step, with a new answer. The question as it was asked:
 
 Must a missed battery reminder reach the phone with the app closed, and if so, may it go through Apple's or Google's push service?
 
 - **No, the app open is enough**: the installed web app, steps 1 to 3 only.
 - **Yes, push is fine**: the installed web app with web push added.
 - **Yes, but nothing may leave the tailnet**: native, with reminders scheduled on the phone (they know only the last reading).
-
-Also say which phone (iOS or Android): the push rules above differ.
