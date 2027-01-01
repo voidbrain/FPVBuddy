@@ -43,3 +43,49 @@ describe('install-mcp-service: the Node the LaunchAgent runs (B-014-T01)', () =>
     assert.equal(installedNode(other), other);
   });
 });
+
+describe('install-mcp-service: the folders of the off-host copies (F-016-T05)', () => {
+  let home;
+  let target;
+  beforeEach(() => {
+    home = realpathSync(mkdtempSync(join(tmpdir(), 'fpvbuddy-install-')));
+    target = join(home, 'Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist');
+  });
+  afterEach(() => rmSync(home, { recursive: true, force: true }));
+
+  /** Runs the real installer with a throwaway HOME and returns what it prints; `dirs` is FPVBUDDY_BACKUP_DIRS. */
+  const install = (dirs) => {
+    const env = { ...process.env, HOME: home, FPVBUDDY_MCP_HOST: 'fpv-mac.example-tailnet.ts.net' };
+    delete env.FPVBUDDY_BACKUP_DIRS;
+    if (dirs) env.FPVBUDDY_BACKUP_DIRS = dirs;
+    return execFileSync(process.execPath, [installer], { env, encoding: 'utf8' });
+  };
+  const named = () => readFileSync(target, 'utf8').match(/<key>FPVBUDDY_BACKUP_DIRS<\/key>\s*<string>([^<]*)</)?.[1];
+
+  it('a reinstall keeps the folders the installed service file names', () => {
+    install('/drives/a & b/NERV-backups/fpvbuddy:/drives/c/fpvbuddy');
+    const before = named();
+    assert.equal(before, '/drives/a &amp; b/NERV-backups/fpvbuddy:/drives/c/fpvbuddy');
+    install();
+    assert.equal(named(), before);
+  });
+
+  it('keeps them too when macOS has written the service file again on separate lines', () => {
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, '<dict>\n\t<key>FPVBUDDY_BACKUP_DIRS</key>\n\t<string>/drives/c/fpvbuddy</string>\n</dict>\n');
+    install();
+    assert.equal(named(), '/drives/c/fpvbuddy');
+  });
+
+  it('folders given at the install replace the installed ones', () => {
+    install('/drives/old/fpvbuddy');
+    install('/drives/new/fpvbuddy');
+    assert.equal(named(), '/drives/new/fpvbuddy');
+  });
+
+  it('with none installed and none given it names no folder and says so', () => {
+    const printed = install();
+    assert.equal(named(), undefined);
+    assert.match(printed, /No backup folder is set/);
+  });
+});
