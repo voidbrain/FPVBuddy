@@ -138,9 +138,9 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | [F-013-T05](#f-013-t05) | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | [F-013-T05](#f-013-t05) | 🤖 | — | — |
 
-💻 **→** Next: F-118-T01 — Page: what FPVBuddy has of a server and a client on the phone, and what is missing (Planned).
+💻 **→** Next: F-118-T02 — The app on the phone reads the service over the private network (Planned).
 
 | | |
 |---|---|
@@ -150,20 +150,28 @@ Current work ledger, reviewed 28 December 2026 against main `a68b44e`. #191 clos
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-118-t01"></a>F-118-T01 — Page: what FPVBuddy has of a server and a client on the phone, and what is missing | — | 0 h | 1 h | Planned | — | [F-118-T02](#f-118-t02) | maintenance | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
-| 🟡 Medium | <a id="f-118-t02"></a>F-118-T02 — The app on the phone reads the service over the private network | — | 0 h | 2 h | Planned | [F-118-T01](#f-118-t01) | [F-013-T05](#f-013-t05) | maintenance | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
-| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="f-118-t02"></a>F-118-T02 — The app on the phone reads the service over the private network | — | 0 h | 2 h | Planned | — | [F-013-T05](#f-013-t05) | maintenance | 🤖 | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 |
+| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 2 h | 2 of 3 completed | | | | | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-118-t01"></a>F-118-T01 — Page: what FPVBuddy has of a server and a client on the phone, and what is missing | — | 0 h | Completed | [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #234](https://github.com/voidbrain/FPVBuddy/pull/234) opened by NERV from coding/f-118-t01-39b6b88b |
+| — | <a id="f-118-t03"></a>F-118-T03 — Owner: review docs/decisions/phone-server-client.md | — | 0 h | Completed | [PR #234](https://github.com/voidbrain/FPVBuddy/pull/234) opened by NERV from coding/f-118-t01-39b6b88b |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-118.md)
+[Full notes & evidence](work/records/F-118.md) · [Notes](work/notes/F-118/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-118-T01: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 · F-118-T02: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30. — |
+| PR / evidence | Steps: F-118-T01: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30; [PR #234](https://github.com/voidbrain/FPVBuddy/pull/234) opened by NERV from coding/f-118-t01-39b6b88b · F-118-T02: [PR #218](https://github.com/voidbrain/FPVBuddy/pull/218) the owner's answers of 2026-12-30 · F-118-T03: [PR #234](https://github.com/voidbrain/FPVBuddy/pull/234) opened by NERV from coding/f-118-t01-39b6b88b. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-30 |

@@ -1,0 +1,1 @@
+2027-01-01: the owner answered the question of docs/decisions/phone-server-client.md: a missed reminder shows when the app is opened; nothing goes through Apple's or Google's push service. Next: F-118-T02, then F-013-T05.
