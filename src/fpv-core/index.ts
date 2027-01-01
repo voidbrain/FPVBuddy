@@ -57,6 +57,7 @@ export {
   type BatteryModelProfile,
   type BatteryResistanceSeries,
   type CellResistanceSeries,
+  type ResistanceBand,
 } from './battery-health.js';
 
 export { countCyclesPerWeek, type WeeklyCycles } from './battery-cycles-per-week.js';
