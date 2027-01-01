@@ -46,7 +46,8 @@ describe('per-cell resistance series (F-025-T01)', () => {
       reading([4.1, 4.3, 4.0, 4.2], 30, '2026-03-01T10:00:00Z'),
       reading([3.0, 3.1, 3.0, 3.2], 0, '2026-01-10T10:00:00Z'),
     ]);
-    expect(series).toEqual({
+    // toMatchObject: F-025-T07 adds a date, a verdict and the bands (tested below)
+    expect(series).toMatchObject({
       state: 'ok',
       retireMohm: 12,
       cells: [
@@ -119,6 +120,75 @@ describe('per-cell resistance series (F-025-T01)', () => {
       [{ cycles: 10, mohm: 5 }],
       [{ cycles: 10, mohm: 5 }],
     ]);
+  });
+
+  it('gives each point its date and the health verdict at that reading (F-025-T07)', () => {
+    const series = buildCellResistanceSeries(battery(), [
+      reading([3, 3, 3, 3], 0, '2026-01-10T10:00:00Z'),
+      reading([3, 3, 12.5, 3], 20, '2026-02-10T10:00:00Z'),
+      reading([3, 3, 13, 3], 30, '2026-03-10T10:00:00Z'),
+    ]);
+    expect(series.state === 'ok' && series.cells[2]!.points).toEqual([
+      { cycles: 0, mohm: 3, recordedAt: '2026-01-10T10:00:00Z', bad: false },
+      { cycles: 20, mohm: 12.5, recordedAt: '2026-02-10T10:00:00Z', bad: true },
+      { cycles: 30, mohm: 13, recordedAt: '2026-03-10T10:00:00Z', bad: true },
+    ]);
+    expect(series.state === 'ok' && series.cells[0]!.points.map((p) => p.bad)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it('turns a cell bad at the reading where it is 30% over the other cells, for a model with that rule', () => {
+    const tattu = battery({
+      brand: 'Tattu',
+      label: 'R-Line V6',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1480,
+    });
+    const series = buildCellResistanceSeries(tattu, [
+      reading([3, 3, 3, 3, 3, 3], 0, '2026-01-10T10:00:00Z'),
+      reading([3, 3, 3, 4, 3, 3], 10, '2026-02-10T10:00:00Z'),
+      reading([3, 3, 3, 4.2, 3, 3], 20, '2026-03-10T10:00:00Z'),
+    ]);
+    expect(series.state === 'ok' && series.cells[3]!.points.map((p) => p.bad)).toEqual([
+      false,
+      true,
+      true,
+    ]);
+    // the same readings on a battery without its own values: 30% over the others is not the limit
+    const plain = buildCellResistanceSeries(battery({ cellCount: 6 }), [
+      reading([3, 3, 3, 3, 3, 3], 0, '2026-01-10T10:00:00Z'),
+      reading([3, 3, 3, 4, 3, 3], 10, '2026-02-10T10:00:00Z'),
+    ]);
+    expect(plain.state === 'ok' && plain.cells[3]!.points.map((p) => p.bad)).toEqual([
+      false,
+      false,
+    ]);
+  });
+
+  it('gives the bands of the battery model: three for the Tattu R-Line, one without its own values', () => {
+    const tattu = battery({
+      brand: 'Tattu',
+      label: 'R-Line V6',
+      batteryType: 'LiPo 6S',
+      cellCount: 6,
+      capacityMah: 1480,
+    });
+    const profiled = buildCellResistanceSeries(tattu, [
+      reading([3, 3, 3, 3, 3, 3], 0, '2026-01-10T10:00:00Z'),
+    ]);
+    expect(profiled.state === 'ok' && profiled.bands).toEqual([
+      { mohm: TATTU_RLINE_V6_1480_6S_PROFILE.agingWarningMohm, severity: 'warning' },
+      { mohm: TATTU_RLINE_V6_1480_6S_PROFILE.strongWarningMohm, severity: 'strong_warning' },
+      { mohm: TATTU_RLINE_V6_1480_6S_PROFILE.retireMohm, severity: 'retire' },
+    ]);
+    const plain = buildCellResistanceSeries(battery(), [
+      reading([3, 3, 3, 3], 0, '2026-01-10T10:00:00Z'),
+    ]);
+    expect(plain.state === 'ok' && plain.bands).toEqual([{ mohm: 12, severity: 'retire' }]);
   });
 
   it('says no_records when there is no reading', () => {
