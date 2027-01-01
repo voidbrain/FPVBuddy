@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-117-T23",
+  "parent": "F-117",
+  "title": "The app header is a Bricks part",
+  "goal": "The header takes its bar from Bricks, so that no page part is built here",
+  "status": "planned",
+  "acceptance": [
+    "bx-app-header holds the page's title and the language switch: bricks:F-110-T01 gives the title a place, bx-language-switch can stand among its controls already, and bricks:B-146-T01 takes out the navigation that is empty without links",
+    "src/app/shared/UI/header/header.html has no header element of its own, and docs/ui-baseline.json is lower by one"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/shared/UI/header",
+    "docs/STYLE-GUIDE.md",
+    "docs/ui-baseline.json",
+    "package.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-31 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-31",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
