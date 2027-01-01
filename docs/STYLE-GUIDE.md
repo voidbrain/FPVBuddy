@@ -12,7 +12,7 @@ Colours, the text font and radii are 🧱 bricks tokens (`@voidbrain/bricks` `0.
 | Primary | `primary`, `on-primary` | `--bx-accent` (and `--bx-focus`), `--bx-on-accent` | `#a3c9ff`, `#00315d` |
 | Primary container | `primary-container`, `on-primary-container` | `--fb-primary-container`, `--fb-on-primary-container` | `#1493ff`, `#002a51` |
 | Secondary (charged) | `secondary` | `--bx-ok` | `#78dc77` |
-| Tertiary / Error | `tertiary`, `error`, `on-error` | `--bx-warn`, `--bx-danger`, `--fb-on-error` | `#ffb3ae`, `#ffb4ab`, `#690005` |
+| Tertiary / Error | `tertiary`, `error`, `on-error` | `--bx-warn`, `--bx-danger`, `--fb-on-error` | `#ffd24d` (yellow), `#ff7a70` (red), `#690005` |
 | Outline | `outline`, `outline-variant` | `--fb-outline`, `--bx-border` | `#8a919f`, `#404753` |
 
 Radii: `rounded-lg` reads `--bx-radius` (0.25rem), `rounded-xl` `--bx-radius-lg` (8px), `rounded-full` `--fb-radius-full` (0.75rem); `--bx-radius-badge` is 0.125rem.

@@ -36,9 +36,9 @@
   "effort": {
     "size": "small",
     "estimate": "1 h agent",
-    "basis": "A few tokens, one test and the pictures of four pages. Estimated 2026-12-30. Not a measurement.",
-    "reviewed": "2026-12-30",
-    "agentHours": 1,
+    "basis": "A few tokens, one test and the pictures of four pages. Estimated 2026-12-30. Not a measurement. Tokens, test and style guide done 2027-01-02; the pictures remain.",
+    "reviewed": "2027-01-02",
+    "agentHours": 0.3,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
