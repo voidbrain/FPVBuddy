@@ -2,19 +2,19 @@
   "version": 1,
   "id": "F-016-T05",
   "parent": "F-016",
-  "title": "Owner: switch on iCloud Drive and paste two lines in Terminal, 10 minutes: FPVBuddy's backup",
-  "goal": "The nightly snapshot is copied into iCloud Drive",
+  "title": "Owner: load the service file again, two lines in Terminal, 5 minutes: FPVBuddy's backup to the home backup drive",
+  "goal": "The nightly snapshot is copied to the home backup drive",
   "status": "planned",
   "acceptance": [
     "Owner 2026-12-14 in chat, asked where the off-host backup copies go: \"iCloud Drive\"",
     "Owner 2026-12-14 in chat, asked whether a personal iCloud account is fine on this work Mac: \"i will try\". The step stays the owner's; the iCloud Drive check and how to turn it on stay as written",
     "Checked 2026-12-14 by the agent: `~/Library/Mobile Documents/com~apple~CloudDocs` does not exist on this Mac, so iCloud Drive is off or the Mac is not signed in to iCloud",
-    "1. Paste in Terminal: `ls -d \"$HOME/Library/Mobile Documents/com~apple~CloudDocs\"`. Expected: the path is printed. If it says `No such file or directory`: System Settings > your name > iCloud > iCloud Drive > turn on (sign in with your Apple ID first if asked), wait a minute, paste again",
-    "2. Paste: `mkdir -p \"$HOME/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy\" && launchctl bootout gui/$(id -u)/com.voidbrain.fpvbuddy-mcp; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist && launchctl kickstart -k gui/$(id -u)/com.voidbrain.fpvbuddy-mcp`. Expected: no error; if macOS asks whether node may access iCloud Drive, click Allow",
-    "3. The next morning, paste: `ls \"$HOME/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy\"`. Expected: `fpvbuddy-<yesterday or today>.jsonl` is listed",
-    "Tell the agent in an FPVBuddy session: `F-016-T05 done` and paste the listing; the agent records it here",
     "2026-12-22, now after B-014-T02 (#156): the installed LaunchAgent has no FPVBUDDY_BACKUP_DIRS and names a removed Node, so step 2 as written would stop the service and copy nothing. Once B-014-T02 has rewritten it, the steps above work unchanged. iCloud Drive's folder still does not exist on this Mac",
-    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal; its result is recorded here from that one answer. The steps themselves: docs/decisions/data-backup.md"
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal; its result is recorded here from that one answer. The steps themselves: docs/decisions/data-backup.md",
+    "2027-01-01, the owner decided that the off-host copies go to the home backup drive, `<drive>/NERV-backups/fpvbuddy`; it replaces iCloud Drive, so the lines above about it are history and its three steps are gone. Done that day: the service file on the Mac names the drive's folder; seven snapshots were copied there by hand, and one was compared and is equal",
+    "2027-01-01, the installer no longer writes the iCloud Drive folder back: a reinstall keeps the folders the installed service file names, and with none there and none given it says that no folder is set. Test: tools/install-mcp-service.test.mjs, failing first",
+    "Left: the running service reads the changed file only when it is loaded again, then the next night's snapshot must be on the drive. The two lines to paste, with their expected results: docs/decisions/data-backup.md, \"Owner step: load the service file\"",
+    "Tell the agent in an FPVBuddy session: `F-016-T05 done` and paste the listing; the agent records it here"
   ],
   "dependsOn": [
     "F-016-T03",
@@ -37,8 +37,8 @@
   "effort": {
     "size": "small",
     "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-12-14: an iCloud Drive switch and two pasted commands. Not a measurement.",
-    "reviewed": "2026-12-14",
+    "basis": "Estimated 2026-12-14: an iCloud Drive switch and two pasted commands. Read again 2027-01-01: two pasted commands are left, the estimate stays. Not a measurement.",
+    "reviewed": "2027-01-01",
     "agentHours": 0,
     "ownerHours": 0.25,
     "ownerKind": "procedure"
@@ -47,7 +47,7 @@
   "areas": [
     "fleet-and-mcp"
   ],
-  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-terminal",
+  "ownerLink": "docs/decisions/data-backup.md#owner-step-load-the-service-file-f-016-t05",
   "prs": [
     {
       "pr": 112,

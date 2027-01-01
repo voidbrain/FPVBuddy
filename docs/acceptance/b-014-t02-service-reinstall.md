@@ -44,6 +44,6 @@ Step 1 can be done at any time. Do steps 2 to 4 in one go, without a break: step
 
    If no line with `build <commit>` appears, the service is down but the data is untouched: paste the output to the agent and wait. A `listening` line without `build` is an old one from the log: the new service did not start.
 
-Then tell the agent in an FPVBuddy session: `B-014-T02 done`, with the last output. Until iCloud Drive is on (F-016-T05), a log line about the missing backup folder is normal.
+Then tell the agent in an FPVBuddy session: `B-014-T02 done`, with the last output. While the home backup drive is not connected, a log line about the missing backup folder is normal.
 
 That Node path is Homebrew's own link, so a later Node upgrade needs nothing here. If step 3 printed a path with `Cellar` in it, step 1 did not reach the main that has B-014-T01: start again from step 1.

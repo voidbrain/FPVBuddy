@@ -29,5 +29,28 @@ Since F-026 the MCP service keeps all its data (batteries, fleet, spares, crashe
 
 ## Owner answers
 
+- 2027-01-01, decision 2 again: the owner decided that the home backup drive is the place of the off-host copies of every NERV app that needs one; it replaces iCloud Drive below. `FPVBUDDY_BACKUP_DIRS` lists `<drive>/NERV-backups/fpvbuddy`, where `<drive>` is the folder in which the Mac shows the drive. Still not encrypted, for the same reason: no secrets or tokens in the journal. A drive that is not connected is reported in the service's log and nothing is created; the service tries again every hour.
 - 2026-12-14, decision 2, owner in chat: "iCloud Drive". `FPVBUDDY_BACKUP_DIRS` lists `~/Library/Mobile Documents/com~apple~CloudDocs/NERV-backups/fpvbuddy/` (the shared pattern `NERV-backups/<repo>/`, also used by Blueprints and Grover). Not encrypted: the journal holds batteries, fleet, spares, crashes and drone notes, no secrets or tokens; iCloud Drive encrypts in transit and at rest. The owner turns on iCloud Drive and reloads the service in F-016-T05.
 - 2026-12-14, decision 1, owner in chat: "2 ok". The plan is accepted as written: no NERV-02 copy, not encrypted, up to 24 h lost. F-016-T03 builds it as planned.
+
+## Owner step: load the service file (F-016-T05)
+
+The service file on the Mac names the drive's folder since 2027-01-01. The running service read its file before that, so it has to be loaded again once. On the Mac, with the home backup drive connected:
+
+1. Paste. `kickstart` alone does not read the changed file, so it is unloaded first.
+
+   ```sh
+   launchctl bootout "gui/$(id -u)/com.voidbrain.fpvbuddy-mcp"; sleep 3; launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist; sleep 5; tail -1 ~/Library/Logs/fpvbuddy-mcp.log
+   ```
+
+   Expected: a new line `FPVBuddy MCP listening …`. If `bootstrap` says `Input/output error`, wait ten seconds and paste again. If macOS asks whether node may use files on a network volume, click Allow.
+
+2. The next morning, paste:
+
+   ```sh
+   ls "$(plutil -extract EnvironmentVariables.FPVBUDDY_BACKUP_DIRS raw ~/Library/LaunchAgents/com.voidbrain.fpvbuddy-mcp.plist)"
+   ```
+
+   Expected: `fpvbuddy-<that day>.jsonl` is listed. The snapshots up to 2027-01-01 were copied by hand, so only a newer one shows that the service does it.
+
+Then tell the agent in an FPVBuddy session that it is done, with the listing.

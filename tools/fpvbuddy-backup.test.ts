@@ -83,7 +83,7 @@ describe('nightly snapshot and off-host copy (F-016-T03)', () => {
 
   it('does not create a backup folder whose parent is missing; the failure is logged once and retried', () => {
     const dataDir = storeWithOneBattery();
-    const parent = join(tempDir(), 'com~apple~CloudDocs');
+    const parent = join(tempDir(), 'NERV-backups');
     const offHost = join(parent, 'fpvbuddy');
     const lines: string[] = [];
     const tick = createSnapshotSchedule({ dataDir, backupDirs: [offHost], timeZone: 'Europe/Rome', log: (line) => lines.push(line) });
@@ -94,7 +94,7 @@ describe('nightly snapshot and off-host copy (F-016-T03)', () => {
     assert.deepEqual(list(join(dataDir, 'snapshots')), ['fpvbuddy-2026-12-15.jsonl']);
     assert.equal(existsSync(offHost), false);
     assert.equal(lines.length, 1);
-    assert.match(lines[0]!, /backup copy to .*fpvbuddy failed: .*com~apple~CloudDocs does not exist/);
+    assert.match(lines[0]!, /backup copy to .*fpvbuddy failed: .*NERV-backups does not exist/);
 
     tick(new Date('2026-12-15T02:45:00Z')); // within the hour: no retry
     tick(new Date('2026-12-15T03:30:00Z')); // retried, same reason: not logged again
