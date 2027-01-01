@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "Core: each cell's readings by date, with the reading at which it turned bad",
   "goal": "The line can turn red at the right reading, for the right reason",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Unit tests committed failing first",
     "buildCellResistanceSeries gives each point its date and evaluateBatteryHealth's own verdict at that reading, for the 30% distance from the other cells as well as the fixed limit",
@@ -37,12 +37,18 @@
     "estimate": "1 h agent",
     "basis": "A change to one mapping that reuses the existing rules. Estimated 2026-12-30. Not a measurement.",
     "reviewed": "2026-12-30",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
   "category": "code",
   "areas": [
     "bricks-adoption"
+  ],
+  "prs": [
+    {
+      "pr": 233,
+      "note": "opened by NERV from coding/f-025-t07-d4506b08"
+    }
   ]
 }

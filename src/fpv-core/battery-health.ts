@@ -388,12 +388,19 @@ export function buildBatteryDashboardCards(
 /** One cell's resistance readings against the pack's cycle count (F-025-T01). */
 export interface CellResistanceSeries {
   cellNumber: number;
-  points: { cycles: number; mohm: number }[];
+  /** `bad`: the health rules flag the cell for retirement at this reading (F-025-T07). */
+  points: { cycles: number; mohm: number; recordedAt: string; bad: boolean }[];
+}
+
+/** A limit of the battery's model, drawn as a band on the chart. */
+export interface ResistanceBand {
+  mohm: number;
+  severity: BatteryHealthSeverity;
 }
 
 export type BatteryResistanceSeries =
   | { state: 'no_records' }
-  | { state: 'ok'; retireMohm: number; cells: CellResistanceSeries[] };
+  | { state: 'ok'; retireMohm: number; bands: ResistanceBand[]; cells: CellResistanceSeries[] };
 
 /**
  * Each cell's resistance against cycle count, oldest reading first (same cycle count: by date), with
@@ -408,16 +415,42 @@ export function buildCellResistanceSeries(
     (a, b) => a.cyclesAtRecord - b.cyclesAtRecord || a.recordedAt.localeCompare(b.recordedAt),
   );
   const cellCount = Math.max(battery.cellCount, ...readings.map((r) => r.valuesMohm.length));
+  // The verdict at each reading is evaluateBatteryHealth's own, on the readings up to that one.
+  const retiredAt = readings.map(
+    (_, k) =>
+      new Set(
+        evaluateBatteryHealth(battery, readings.slice(0, k + 1))
+          .findings.filter((f) => f.severity === 'retire')
+          .map((f) => f.cellIndex),
+      ),
+  );
   const cells: CellResistanceSeries[] = Array.from({ length: cellCount }, (_, i) => ({
     cellNumber: i + 1,
-    points: readings
-      .filter((r) => i < r.valuesMohm.length)
-      .map((r) => ({ cycles: r.cyclesAtRecord, mohm: r.valuesMohm[i]! })),
+    points: readings.flatMap((r, k) =>
+      i < r.valuesMohm.length
+        ? [
+            {
+              cycles: r.cyclesAtRecord,
+              mohm: r.valuesMohm[i]!,
+              recordedAt: r.recordedAt,
+              bad: retiredAt[k]!.has(i),
+            },
+          ]
+        : [],
+    ),
   }));
   const profile = matchBatteryModelProfile(battery);
+  const bands: ResistanceBand[] = profile
+    ? [
+        { mohm: profile.agingWarningMohm, severity: 'warning' },
+        { mohm: profile.strongWarningMohm, severity: 'strong_warning' },
+        { mohm: profile.retireMohm, severity: 'retire' },
+      ]
+    : [{ mohm: defaultRetirementMohm(battery), severity: 'retire' }];
   return {
     state: 'ok',
     retireMohm: profile ? profile.retireMohm : defaultRetirementMohm(battery),
+    bands,
     cells,
   };
 }
