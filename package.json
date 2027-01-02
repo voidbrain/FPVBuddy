@@ -61,7 +61,7 @@
     "app:server:build": "tsc -p tsconfig.app-server.json && node -e \"require('node:fs').writeFileSync('dist/app/package.json', '{\\\"type\\\":\\\"module\\\"}\\n')\"",
     "build:app": "npm run build && npm run app:server:build",
     "app": "npm run app:server:build && node dist/app/tools/fpvbuddy-app.js",
-    "app:test": "npm run app:server:build && node --test tools/plain-controls.test.mjs tools/check-structure.test.mjs tools/eslint-config.test.mjs tools/work-source.test.mjs dist/app/tools/fpvbuddy-app-server.test.js dist/app/tools/fpvbuddy-app-install.test.js dist/app/tools/fpvbuddy-drawing.test.js",
+    "app:test": "npm run app:server:build && node --test tools/plain-controls.test.mjs tools/check-structure.test.mjs tools/theme-colours.test.mjs tools/eslint-config.test.mjs tools/work-source.test.mjs dist/app/tools/fpvbuddy-app-server.test.js dist/app/tools/fpvbuddy-app-install.test.js dist/app/tools/fpvbuddy-drawing.test.js",
     "deps:install": "node tools/install-deps.mjs",
     "worktree:sweep": "node tools/worktree-sweep.mjs",
     "deps:audit": "node tools/dependency-audit.mjs",
