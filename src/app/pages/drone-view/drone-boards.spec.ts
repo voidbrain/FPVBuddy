@@ -53,6 +53,20 @@ describe('the boards of the drone view (F-027-T02)', () => {
     expect(byId(narrow.items, 'fc').label).toMatch(/^Example flight.*…$/);
   });
 
+  it('marks a damaged part in the danger tone and a replaced one in the info tone, words kept', () => {
+    const drawing = parseBlueprintDrawing(createDemoDrawing());
+    const states: DronePartState[] = [
+      damaged('motor', 'front-left'),
+      { category: 'motor', position: 'front-right', state: 'replaced' },
+    ];
+    const { items } = wiringBoard(drawing, states, false, i18n)!;
+    expect(byId(items, 'motor-1')).toMatchObject({ tone: 'danger', label: 'Motor M4 · Damaged' });
+    const replaced = items.filter(({ tone }) => tone === 'info');
+    expect(replaced).toHaveLength(1);
+    expect(replaced[0].label).toMatch(/· Replaced$/);
+    expect(items.filter(({ tone }) => !tone)).toHaveLength(items.length - 2);
+  });
+
   it('warns of a wire that joins plus and ground, and of one that may', () => {
     const warning = (plusToGround?: string) =>
       wiringBoard(pair({ plusToGround }), [], false, i18n)!.links[0].warning;

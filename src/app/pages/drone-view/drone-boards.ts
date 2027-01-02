@@ -25,6 +25,7 @@ export function cornerOf(position: string): string | undefined {
 
 const STATE_WORDS = { damaged: 'part.damaged', replaced: 'part.replaced' } as const;
 const STATE_COLOURS = { damaged: 'red', replaced: 'blue' } as const;
+const STATE_TONES = { damaged: 'danger', replaced: 'info' } as const;
 const SHORTS = { certain: 'drawing.short', possible: 'drawing.maybeShort' } as const;
 
 const clip = (text: string, most: number) =>
@@ -38,11 +39,16 @@ export function wiringBoard(
   i18n: LocaleService,
 ): BoardSurface['props'] | undefined {
   const slots = drawnPartSlots(drawing);
-  // The board has no tone for a part yet (bricks:F-043-T04): its name says the state.
+  const stateOf = (part: DrawnPart) => drawnPartState(states, slots.get(part.id))?.state;
+  // The tone marks the state; the name says it too, so the tone is never the only cue.
+  const toneOf = (part: DrawnPart) => {
+    const state = stateOf(part);
+    return state && STATE_TONES[state];
+  };
   const nameOf = (part: DrawnPart, letters: number) => {
     const slot = slots.get(part.id);
     const corner = slot?.position && cornerOf(slot.position);
-    const state = drawnPartState(states, slot)?.state;
+    const state = stateOf(part);
     const said = state ? ` · ${i18n.t(STATE_WORDS[state])}` : '';
     // Cut only a model's name: a corner's says which motor it is.
     const name = corner
@@ -67,7 +73,7 @@ export function wiringBoard(
       {
         title: i18n.t('drawing.wiring'),
         readOnly: true,
-        items: place(drawing.parts, wires, narrow, nameOf),
+        items: place(drawing.parts, wires, narrow, nameOf, toneOf),
         links,
       },
       'wiring',
@@ -125,6 +131,7 @@ function place(
   wires: Wire[],
   narrow: boolean,
   nameOf: (part: DrawnPart, letters: number) => string,
+  toneOf: (part: DrawnPart) => BoardItem['tone'],
 ): BoardItem[] {
   // Where each wired pad goes: its first wire's other end.
   const goes = new Map<Pad, End>();
@@ -177,7 +184,18 @@ function place(
         (pad): BoardPad => ({ id: pad.id, label: clip(pad.label, 40), side: side as BoardSide }),
       ),
     );
-    items.push({ id: part.id, kind: 'box', x, y, w, h, label: nameOf(part, letters), pads });
+    const tone = toneOf(part);
+    items.push({
+      id: part.id,
+      kind: 'box',
+      x,
+      y,
+      w,
+      h,
+      label: nameOf(part, letters),
+      pads,
+      ...(tone && { tone }),
+    });
   };
   const height = (pads: number) => PAD_ROOM * (pads + 1);
   const column = (hub: DrawnPart, at: Column, side: BoardSide, top: number, gap: number) => {
